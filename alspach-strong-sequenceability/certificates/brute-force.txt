@@ -1,0 +1,57 @@
+Z1           n= 1 subsets=1 sequenced=1 failures=0 retried=0 max_nodes=0 nodes=0 hard21=0 hard21+=0 seconds=0.0 ok
+Z2           n= 2 subsets=2 sequenced=2 failures=0 retried=0 max_nodes=0 nodes=0 hard21=0 hard21+=0 seconds=0.0 ok
+Z3           n= 3 subsets=4 sequenced=4 failures=0 retried=0 max_nodes=1 nodes=1 hard21=0 hard21+=0 seconds=0.0 ok
+Z2xZ2        n= 4 subsets=8 sequenced=8 failures=0 retried=0 max_nodes=2 nodes=5 hard21=0 hard21+=0 seconds=0.0 ok
+Z4           n= 4 subsets=8 sequenced=8 failures=0 retried=0 max_nodes=2 nodes=5 hard21=0 hard21+=0 seconds=0.0 ok
+Z5           n= 5 subsets=16 sequenced=16 failures=0 retried=0 max_nodes=3 nodes=17 hard21=0 hard21+=0 seconds=0.0 ok
+Z6           n= 6 subsets=32 sequenced=32 failures=0 retried=0 max_nodes=6 nodes=52 hard21=0 hard21+=0 seconds=0.0 ok
+Z7           n= 7 subsets=64 sequenced=64 failures=0 retried=0 max_nodes=6 nodes=132 hard21=0 hard21+=0 seconds=0.0 ok
+Z2xZ2xZ2     n= 8 subsets=128 sequenced=128 failures=0 retried=0 max_nodes=6 nodes=328 hard21=0 hard21+=0 seconds=0.0 ok
+Z2xZ4        n= 8 subsets=128 sequenced=128 failures=0 retried=0 max_nodes=18 nodes=390 hard21=0 hard21+=0 seconds=0.0 ok
+Z8           n= 8 subsets=128 sequenced=128 failures=0 retried=0 max_nodes=12 nodes=345 hard21=0 hard21+=0 seconds=0.0 ok
+Z3xZ3        n= 9 subsets=256 sequenced=256 failures=0 retried=0 max_nodes=39 nodes=1050 hard21=0 hard21+=0 seconds=0.0 ok
+Z9           n= 9 subsets=256 sequenced=256 failures=0 retried=0 max_nodes=23 nodes=858 hard21=0 hard21+=0 seconds=0.0 ok
+Z10          n=10 subsets=512 sequenced=512 failures=0 retried=0 max_nodes=30 nodes=1948 hard21=0 hard21+=0 seconds=0.0 ok
+Z11          n=11 subsets=1024 sequenced=1024 failures=0 retried=0 max_nodes=31 nodes=4465 hard21=0 hard21+=0 seconds=0.0 ok
+Z2xZ6        n=12 subsets=2048 sequenced=2048 failures=0 retried=0 max_nodes=70 nodes=10347 hard21=0 hard21+=0 seconds=0.0 ok
+Z12          n=12 subsets=2048 sequenced=2048 failures=0 retried=0 max_nodes=103 nodes=10345 hard21=0 hard21+=0 seconds=0.0 ok
+Z13          n=13 subsets=4096 sequenced=4096 failures=0 retried=0 max_nodes=41 nodes=22513 hard21=0 hard21+=0 seconds=0.0 ok
+Z14          n=14 subsets=8192 sequenced=8192 failures=0 retried=0 max_nodes=223 nodes=50329 hard21=0 hard21+=0 seconds=0.0 ok
+Z15          n=15 subsets=16384 sequenced=16384 failures=0 retried=0 max_nodes=99 nodes=109242 hard21=0 hard21+=0 seconds=0.0 ok
+Z2xZ2xZ2xZ2  n=16 subsets=32768 sequenced=32768 failures=0 retried=0 max_nodes=6891 nodes=340643 hard21=0 hard21+=0 seconds=0.0 ok
+Z2xZ2xZ4     n=16 subsets=32768 sequenced=32768 failures=0 retried=0 max_nodes=445 nodes=243424 hard21=0 hard21+=0 seconds=0.0 ok
+Z2xZ8        n=16 subsets=32768 sequenced=32768 failures=0 retried=0 max_nodes=129 nodes=237310 hard21=0 hard21+=0 seconds=0.0 ok
+Z4xZ4        n=16 subsets=32768 sequenced=32768 failures=0 retried=0 max_nodes=374 nodes=242394 hard21=0 hard21+=0 seconds=0.0 ok
+Z16          n=16 subsets=32768 sequenced=32768 failures=0 retried=0 max_nodes=318 nodes=236334 hard21=0 hard21+=0 seconds=0.0 ok
+Z17          n=17 subsets=65536 sequenced=65536 failures=0 retried=0 max_nodes=190 nodes=510278 hard21=0 hard21+=0 seconds=0.0 ok
+Z3xZ6        n=18 subsets=131072 sequenced=131072 failures=0 retried=0 max_nodes=589 nodes=1117561 hard21=0 hard21+=0 seconds=0.0 ok
+Z18          n=18 subsets=131072 sequenced=131072 failures=0 retried=0 max_nodes=191 nodes=1098871 hard21=0 hard21+=0 seconds=0.0 ok
+Z19          n=19 subsets=262144 sequenced=262144 failures=0 retried=0 max_nodes=407 nodes=2352723 hard21=0 hard21+=0 seconds=0.0 ok
+Z2xZ10       n=20 subsets=524288 sequenced=524288 failures=0 retried=0 max_nodes=712 nodes=5005499 hard21=0 hard21+=0 seconds=0.0 ok
+Z20          n=20 subsets=524288 sequenced=524288 failures=0 retried=0 max_nodes=432 nodes=4992125 hard21=0 hard21+=0 seconds=0.0 ok
+Z21          n=21 subsets=1048576 sequenced=1048576 failures=0 retried=0 max_nodes=532 nodes=10608775 hard21=0 hard21+=0 seconds=0.0 ok
+Z22          n=22 subsets=2097152 sequenced=2097152 failures=0 retried=0 max_nodes=1261 nodes=22373193 hard21=1 hard21+=1 seconds=0.0 ok
+Z23          n=23 subsets=4194304 sequenced=4194304 failures=0 retried=0 max_nodes=1106 nodes=47097025 hard21=0 hard21+=0 seconds=0.0 ok
+Z2xZ2xZ6     n=24 subsets=8388608 sequenced=8388608 failures=0 retried=0 max_nodes=4838 nodes=98764031 hard21=245 hard21+=245 seconds=0.1 ok
+Z2xZ12       n=24 subsets=8388608 sequenced=8388608 failures=0 retried=0 max_nodes=4251 nodes=99026603 hard21=243 hard21+=243 seconds=0.1 ok
+Z24          n=24 subsets=8388608 sequenced=8388608 failures=0 retried=0 max_nodes=2433 nodes=98994616 hard21=221 hard21+=244 seconds=0.1 ok
+Z5xZ5        n=25 subsets=16777216 sequenced=16777216 failures=0 retried=0 max_nodes=2582 nodes=207916067 hard21=1680 hard21+=1944 seconds=0.2 ok
+Z25          n=25 subsets=16777216 sequenced=16777216 failures=0 retried=0 max_nodes=4017 nodes=208305053 hard21=1680 hard21+=1944 seconds=0.2 ok
+Z26          n=26 subsets=33554432 sequenced=33554432 failures=0 retried=0 max_nodes=7735 nodes=435261753 hard21=10230 hard21+=12455 seconds=0.4 ok
+Z3xZ3xZ3     n=27 subsets=67108864 sequenced=67108864 failures=0 retried=554 max_nodes=48915 nodes=1031324922 hard21=51324 hard21+=65832 seconds=1.1 ok
+Z3xZ9        n=27 subsets=67108864 sequenced=67108864 failures=0 retried=0 max_nodes=13200 nodes=916372026 hard21=51198 hard21+=65844 seconds=0.8 ok
+Z27          n=27 subsets=67108864 sequenced=67108864 failures=0 retried=0 max_nodes=6719 nodes=914847578 hard21=51156 hard21+=65848 seconds=0.8 ok
+Z2xZ14       n=28 subsets=134217728 sequenced=134217728 failures=0 retried=2 max_nodes=20019 nodes=1898914462 hard21=222240 hard21+=302721 seconds=1.7 ok
+Z28          n=28 subsets=134217728 sequenced=134217728 failures=0 retried=0 max_nodes=10650 nodes=1909979483 hard21=222088 hard21+=302708 seconds=1.6 ok
+Z29          n=29 subsets=268435456 sequenced=268435456 failures=0 retried=0 max_nodes=16533 nodes=3980715012 hard21=857388 hard21+=1241268 seconds=3.3 ok
+Z30          n=30 subsets=536870912 sequenced=536870912 failures=0 retried=5 max_nodes=20440 nodes=8293584001 hard21=3004841 hard21+=4631595 seconds=6.7 ok
+Z31          n=31 subsets=1073741824 sequenced=1073741824 failures=0 retried=42 max_nodes=20948 nodes=17251485847 hard21=9691920 hard21+=15957600 seconds=13.5 ok
+Z2xZ2xZ2xZ2xZ2 n=32 subsets=2147483648 sequenced=2147483648 failures=0 retried=1640759 max_nodes=2548859 nodes=110703974459 hard21=29138109 hard21+=51354507 seconds=73.2 ok
+Z2xZ2xZ2xZ4  n=32 subsets=2147483648 sequenced=2147483648 failures=0 retried=6032 max_nodes=61074 nodes=36188626232 hard21=29121813 hard21+=51353491 seconds=34.6 ok
+Z2xZ2xZ8     n=32 subsets=2147483648 sequenced=2147483648 failures=0 retried=277 max_nodes=24513 nodes=35253095187 hard21=29113413 hard21+=51352999 seconds=32.3 ok
+Z2xZ4xZ4     n=32 subsets=2147483648 sequenced=2147483648 failures=0 retried=3460 max_nodes=61124 nodes=35540928402 hard21=29113665 hard21+=51352983 seconds=32.0 ok
+Z2xZ16       n=32 subsets=2147483648 sequenced=2147483648 failures=0 retried=188 max_nodes=53001 nodes=35698004805 hard21=29109255 hard21+=51352749 seconds=31.6 ok
+Z4xZ8        n=32 subsets=2147483648 sequenced=2147483648 failures=0 retried=300 max_nodes=61224 nodes=35369968314 hard21=29109339 hard21+=51352745 seconds=31.3 ok
+Z32          n=32 subsets=2147483648 sequenced=2147483648 failures=0 retried=209 max_nodes=22530 nodes=35835446942 hard21=29107155 hard21+=51352630 seconds=28.2 ok
+groups=55 subsets=17482648071 seconds=294.0 threads=24
+PASS: all 55 abelian groups of order at most 32 are strongly sequenceable.

@@ -13,8 +13,8 @@ Ollis 这样记录 Alspach 猜想（[Electron. J. Combin. 32(1) (2025), #DS10v3�
 
 ## 结果
 
-- **定理 A。** 群 F₂⁵ 是强可序列化的：F₂⁵ \ {0} 的全部 2³¹ 个子集都有序列化排列。Ollis 的综述只对阶不超过 21 的交换群列出了完整验证。
-- **定理 B。** 设 H 是 G 的子群，陪集 c + H 在 G/H 中的阶是 q。设 A ⊆ H ∪ (c + H)，A 有 m 个元素落在 c + H 中，且 1 ≤ m < q。再设 A 落在 H 中的元素少于 15·2^(m−1) 个。那么 A 有一个排列，它的每一段（包括整个排列）的和都不为零。这 m 个陪集元素可以按任意给定的次序出现。
+- **定理 A。** 阶不超过 32 的每个交换群都是强可序列化的：对 55 个群中的每个群 G，G \ {0} 的全部 2^(n−1) 个子集都有序列化排列。Ollis 的综述只对阶不超过 21 的交换群列出了完整验证。一次计算机搜索证明这个定理。对搜索步数最多的群 F₂⁵，第二个证明用到 GL(5,2) 下的 686 个代表和一份证书。
+- **定理 B。** 设 H 是 G 的子群，陪集 c + H 在 G/H 中的阶是 q。设 A ⊆ (H \ {0}) ∪ (c + H)，A 有 m 个元素落在 c + H 中，且 1 ≤ m < q。再设 A 落在 H 中的元素少于 15·2^(m−1) 个。那么 A 有一个排列，它的每一段（包括整个排列）的和都不为零。这 m 个陪集元素可以按任意给定的次序出现。
 - **定理 C。** 设一个和为 0 的排列的非空部分和两两不同。删去任意一项，再循环移位，使紧跟在删去项后面的那一项排在最前。结果中没有任何一段的和为 0。所以和 s ≠ 0 且 −s ∉ A 的集合，可以归结为和为零的集合 A ∪ {−s}。
 - **PDF 第 7 节。** Costa、Della Fiore、Fontana 和 Vena 公开的搜索代码（[arXiv:2603.20961](https://arxiv.org/abs/2603.20961)，Zenodo 记录 18997905）有四处缺口。每处缺口都有具体的见证。我们没有重新检验他们的上界 20、22 和 23。
 
@@ -22,7 +22,8 @@ Ollis 这样记录 Alspach 猜想（[Electron. J. Combin. 32(1) (2025), #DS10v3�
 
 | 结果 | 证明 | 检验 |
 |---|---|---|
-| 定理 A | 覆盖引理和证书 | Lean `BinaryFive.sequenceableByExtensions`、`scripts/binary_five_verify.py`、`scripts/brute_force_f2_5.cpp` |
+| 定理 A | 直接搜索全部子集 | `scripts/brute_force_abelian.cpp`，由 `scripts/brute_force_reference.py` 检验 |
+| F₂⁵ 情形下定理 A 的第二个证明 | 覆盖引理和证书 | Lean `BinaryFive.sequenceableByExtensions`、`scripts/binary_five_verify.py` |
 | 小集合（引理 4.1） | 证书 | `scripts/check_tree.py` |
 | t < 2^(m+1) 时的定理 B | 贪心引理和编织引理 | Lean `GroupSequencing.cosetSequencing` |
 | t < 15·2^(m−1) 时的定理 B | 手工证明，用到引理 4.1 | 例子见 `scripts/coset_paths.py` |
@@ -35,21 +36,22 @@ Ollis 这样记录 Alspach 猜想（[Electron. J. Combin. 32(1) (2025), #DS10v3�
 Python 检验只需 Python 3.10 或更高版本，只用标准库。
 C++ 程序和重建的证书都放进一个新建的临时目录，所以这些命令不往仓库里写任何文件。
 
-1. 检验全部证书、F₂⁶ 中的 2,016 个集合、陪集例子、审计见证和 PDF 的表 2（约 10 秒）。末行以 `PASS` 开头。
+1. 检验全部证书、F₂⁶ 中的 2,016 个集合、陪集例子、审计见证，并检查 PDF 的表 1 和表 3 与各自的日志一致（约 10 秒）。末行以 `PASS` 开头。
 
    ```sh
    python scripts/replay.py
    ```
 
-2. 不用对称性和证书，直接搜索 F₂⁵ \ {0} 的全部 2³¹ 个子集（24 个硬件线程上约 70 秒）。末行以 `PASS` 开头。
+2. 证明定理 A：对阶不超过 32 的 55 个交换群，逐个搜索 G \ {0} 的每个子集（24 个硬件线程上约 5 分钟）。脚本先拿这个程序和一个 Python 参考实现比对：比对群的清单，再比对阶 8 到 12 的 9 个群中每个子集的序列化排列个数（约 25 秒）。每条命令的末行都以 `PASS` 开头。除秒数外，搜索的输出与 `certificates/brute-force.txt` 相同。
 
    ```sh
    out=$(mktemp -d)
-   g++ -std=c++17 -O2 -march=native scripts/brute_force_f2_5.cpp -o "$out/brute-force"
+   g++ -std=c++17 -O2 -march=native scripts/brute_force_abelian.cpp -o "$out/brute-force"
+   python scripts/brute_force_reference.py "$out/brute-force"
    "$out/brute-force"
    ```
 
-3. 用 Burnside 引理计算 GL(5,2) 的轨道数。结果与 PDF 的表 1 一致。
+3. 用 Burnside 引理计算 GL(5,2) 的轨道数。结果与 PDF 的表 2 一致。
 
    ```sh
    out=$(mktemp -d)
@@ -93,7 +95,8 @@ C++ 程序和重建的证书都放进一个新建的临时目录，所以这些�
 
 - `docs/strong-sequencings.tex` 和 `docs/strong-sequencings.pdf`：证明（英文），导言区在 `docs/preamble-en.tex`。
 - `docs/strong-sequencings-zh.tex` 和 `docs/strong-sequencings-zh.pdf`：中文副本，导言区在 `docs/preamble-zh.tex`。
-- `docs/audit-table.tex` 和 `docs/audit-table-zh.tex`：表 2。命令 `python scripts/audit_table.py` 从 `certificates/source-audit.txt` 生成它们，`python scripts/replay.py` 检查它们与日志一致。
-- `certificates/`：F₂⁵ 的证书、至多 7 个元素的集合的证书和审计日志。
-- `scripts/`：检查器、生成器、直接搜索程序、审计脚本和 Lean 检查脚本。
+- `docs/brute-force-table.tex` 和 `docs/brute-force-table-zh.tex`：表 1。命令 `python scripts/brute_force_table.py` 从 `certificates/brute-force.txt` 生成它们，`python scripts/replay.py` 检查它们与日志一致。
+- `docs/audit-table.tex` 和 `docs/audit-table-zh.tex`：表 3。命令 `python scripts/audit_table.py` 从 `certificates/source-audit.txt` 生成它们，`python scripts/replay.py` 检查它们与日志一致。
+- `certificates/`：F₂⁵ 的证书、至多 7 个元素的集合的证书、直接搜索的日志和审计日志。
+- `scripts/`：检查器、生成器、直接搜索程序及其 Python 参考实现、审计脚本和 Lean 检查脚本。
 - `lean/GroupSequencing/`：Lean 文件。每个 `*Statement.lean` 文件存放一条命题，去掉 `Statement` 的同名文件存放它的证明。库的根文件是 `lean/GroupSequencing.lean`。

@@ -19,6 +19,7 @@ for script, arguments in [
     ("audit_source", ["--examples", "--cross-check", "--from-size", "3", "--through-size", "10",
                       "--depth", "6", *source_args]),
     ("audit_table", ["--check"]),
+    ("brute_force_table", ["--check"]),
 ]:
     subprocess.run([sys.executable, "-B", str(ROOT / "scripts" / f"{script}.py"), *arguments], check=True)
-print("PASS: universal trees, binary group, coset construction, source-audit examples, audit table.")
+print("PASS: universal trees, binary group, coset construction, source-audit examples, audit table, search table.")

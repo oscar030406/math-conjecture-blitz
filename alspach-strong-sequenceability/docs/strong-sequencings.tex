@@ -13,10 +13,11 @@ A sequencing is an ordering in which no block of consecutive terms sums to $0$, 
 We prove three results.
 The general conjecture stays open.
 \begin{enumerate}
-\item Theorem~\ref{thm:F25}: the group $\F_2^5$ is strongly sequenceable.
-The survey of Ollis lists complete checks only for abelian groups of order at most $21$ \cite[Theorem~39(10)]{Ollis25}, and $\F_2^5$ has order $32$.
+\item Theorem~\ref{thm:small}: every abelian group of order at most $32$ is strongly sequenceable.
+The survey of Ollis lists complete checks only for abelian groups of order at most $21$ \cite[Theorem~39(10)]{Ollis25}.
+Theorem~\ref{thm:small} extends this check of all subsets from order $21$ to order $32$, which covers $23$ further groups.
 \item Theorem~\ref{thm:coset}: let $H$ be a subgroup of a finite abelian group $G$, and let the coset $c+H$ have order $q$ in $G/H$.
-Suppose that $A\subseteq H\cup(c+H)$ and that $A$ has $m$ elements in $c+H$, with $1\le m<q$.
+Suppose that $A\subseteq(H\setminus\{0\})\cup(c+H)$ and that $A$ has $m$ elements in $c+H$, with $1\le m<q$.
 Suppose also that $A$ has fewer than $15\cdot2^{m-1}$ elements in $H$.
 Then $A$ has an ordering in which no block of consecutive terms sums to $0$.
 In this ordering, the $m$ elements in $c+H$ can appear in any prescribed order.
@@ -26,8 +27,10 @@ Then no block of consecutive terms of the result sums to $0$.
 This reduces a set with sum $s\ne 0$ and $-s\notin A$ to a set with sum $0$.
 \end{enumerate}
 The main idea of each proof fits in one sentence.
-For Theorem~\ref{thm:F25}, invertible linear maps reduce the $2^{31}$ subsets to $686$ representatives and their complements.
-A second program checks the result by a direct search of all $2^{31}$ subsets.
+For Theorem~\ref{thm:small}, a computer search finds a sequencing of every subset of $G\setminus\{0\}$ in each of the $55$ groups.
+A separate routine checks each sequencing.
+The group $\F_2^5$ is the elementary abelian group of order $32$.
+For $G=\F_2^5$, a second proof uses invertible linear maps to reduce the $2^{31}$ subsets to $686$ representatives and their complements.
 For Theorem~\ref{thm:coset}, the quotient map $G\to G/H$ separates the coset elements, and greedy blocks of subgroup elements fill the gaps between them.
 For Theorem~\ref{thm:delete}, we read the zero-sum ordering as a cycle and cut the cycle at the deleted term.
 Section~\ref{sec:audit} records four gaps in the public search code of Costa, Della Fiore, Fontana and Vena \cite{CDFV26}.
@@ -36,6 +39,7 @@ We did not check their bounds $20$, $22$ and $23$ a second time.
 \section{Definitions and notation}\label{sec:defs}
 
 Throughout, $G$ is a finite abelian group, written additively.
+We write $\Z_n=\Z/n\Z$ for the cyclic group of order $n$.
 The set $A\subseteq G\setminus\{0\}$ has $k$ elements, and $s=\sum_{a\in A}a$ is its sum.
 An \emph{ordering} of $A$ is a list $(a_1,\dots,a_k)$ that contains each element of $A$ once.
 Its \emph{partial sums} are $p_0=0$ and $p_i=a_1+\dots+a_i$ for $1\le i\le k$.
@@ -90,9 +94,11 @@ It has $9{,}999{,}360$ elements, and it is the automorphism group of $\F_2^5$.
 \subsection{Known results}\label{sec:known}
 
 The survey of Ollis lists complete checks for all abelian groups of order at most $21$ \cite[Theorem~39(10)]{Ollis25}.
+For sets with sum $0$, it lists complete checks up to order $23$, and up to order $25$ for cyclic groups \cite[Theorem~39(10) and~(11)]{Ollis25}.
 For sets of bounded size, Alspach and Liversidge prove the conjecture for $|A|\le9$ in every abelian group \cite[Corollary~5.2]{AL20}.
 Costa et al.\ report the bound $|A|\le20$ for all sets and $|A|\le22$ for zero-sum sets \cite[Theorems~1.4 and~1.5]{CDFV26}.
-They report $|A|\le23$ for zero-sum sets that contain no pair $\{x,-x\}$ \cite[Theorem~1.6]{CDFV26}.
+They report $|A|\le23$ for zero-sum sets $A$ with $\{x,-x\}\not\subseteq A$ for every $x\in G$ \cite[Theorem~1.6]{CDFV26}.
+This condition also excludes elements of order $2$.
 Their proofs use a computer search, which Section~\ref{sec:audit} discusses.
 For large sets, Nguyen, Tran and Vu prove that every set of size at least an absolute constant $C$ has a valid ordering \cite[Theorem~1.5]{NTV26}.
 A set $D$ is \emph{dissociated} if its subset sums are pairwise distinct.
@@ -100,22 +106,30 @@ Kuang and Wang prove a sufficient condition with an absolute constant $c$ \cite[
 If $A$ contains a dissociated subset of size at least $c(\log k)^2/\log\log k$, then $A$ is sequenceable.
 Bedert, Buci\'c, Kravitz, Montgomery and M\"uyesser treat subsets of $\F_2^n\setminus\{0\}$ of size at least an absolute constant \cite{BBKMM25}.
 Nguyen, Tran and Vu state this result as the existence of a valid ordering \cite[Theorem~1.4]{NTV26}.
+Costa, Della Fiore, Feng and Liu use small strongly sequenceable groups as input \cite[Corollary~1.6]{CDFL26}.
+Let $t\ge2$ and let $\Z_t$ be strongly sequenceable.
+Then, for every sufficiently large prime $p\nmid t$, every subset of $\Z_{tp}\setminus\{0\}$ has a valid ordering.
+They apply this for $2\le t\le21$.
 
 \section{Results and proof roadmap}\label{sec:roadmap}
 
-\begin{theorem}\label{thm:F25}
-Every subset of $\F_2^5\setminus\{0\}$ is sequenceable.
-So the group $\F_2^5$ is strongly sequenceable.
+\begin{theorem}\label{thm:small}
+Every abelian group of order at most $32$ is strongly sequenceable.
 \end{theorem}
 
-The proof of Theorem~\ref{thm:F25} has three steps.
+The proof of Theorem~\ref{thm:small} is a computer search (Section~\ref{sec:brute}).
+For each of the $55$ abelian groups $G$ of order at most $32$, a program finds a sequencing of every subset of $G\setminus\{0\}$.
+A separate routine checks each sequencing against the definition.
+
+For $G=\F_2^5$, we give a second proof without this search (Sections~\ref{sec:cover} and~\ref{sec:certificate}).
+It has three steps.
 \begin{enumerate}
-\item A covering lemma (Lemma~\ref{lem:cover}) reduces the subsets with at most $15$ elements to $686$ representatives, one for each orbit of $\GL(5,2)$.
+\item A covering lemma (Lemma~\ref{lem:cover}) reduces the subsets with at most $15$ elements to $686$ representatives under $\GL(5,2)$.
 A finite list of $10{,}495$ linear maps checks the hypothesis of this lemma.
+A separate Burnside count shows that no two representatives lie in the same orbit, but the proof needs only the reduction.
 \item A complement lemma (Lemma~\ref{lem:complement}) handles the subsets with $16$ or more elements.
 \item A checker examines $1{,}372$ explicit sequencings: one for each representative and one for each complement of a representative.
 \end{enumerate}
-A second program checks Theorem~\ref{thm:F25} without symmetry: it searches all $2^{31}$ subsets one by one (Section~\ref{sec:brute}).
 
 \begin{theorem}\label{thm:coset}
 Let $H$ be a subgroup of $G$, let $c\in G$, and let $q$ be the order of $c+H$ in $G/H$.
@@ -145,9 +159,67 @@ Corollary~\ref{cor:reduce} applies the theorem to sets with $s\ne0$ and $-s\noti
 Section~\ref{sec:status} lists the proof type of each result.
 It also gives the Lean theorem or the program that checks the result.
 
-\section{Proof of \texorpdfstring{Theorem~\ref{thm:F25}}{Theorem A}}\label{sec:F25}
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:small}}{Theorem A}}\label{sec:small-groups}
 
-\subsection{Covering by extensions}
+\subsection{A direct search of all subsets}\label{sec:brute}
+
+By the structure theorem, every finite abelian group is isomorphic to exactly one group $\Z_{d_1}\times\dots\times\Z_{d_r}$ with $d_1\ge2$ and $d_1\mid d_2\mid\dots\mid d_r$.
+Its order is $n=d_1\cdots d_r$, and the trivial group has $r=0$.
+For $n\le32$ there are $55$ such groups.
+The program \code{scripts/brute_force_abelian.cpp} lists them and treats each of them in turn.
+It writes the element with coordinates $(c_1,\dots,c_r)$, where $0\le c_i<d_i$, as the integer $c_1+d_1(c_2+d_2(c_3+\cdots))$, so the element $0$ is the integer $0$.
+A set $A\subseteq G\setminus\{0\}$ becomes the integer $S=\sum_{a\in A}2^a$.
+So the subsets of $G\setminus\{0\}$ correspond exactly to the even integers $S=2i$ with $0\le i<2^{n-1}$.
+The empty set has $S=0$, and $G\setminus\{0\}$ has $S=2^n-2$.
+The threads take disjoint blocks of consecutive values of $i$ from a shared counter, and together they take every value once.
+
+For each subset $A$, the program runs a depth-first search for an ordering.
+If $k\le1$, the only ordering is a sequencing.
+Otherwise, the search chooses $a_1,\dots,a_{k-1}$ one at a time, and it keeps $p_1,\dots,p_{k-1}$ pairwise distinct and different from $0$ and from $s$.
+The last element then gives $p_k=s$.
+By Remark~\ref{rem:partial}, such an ordering is a sequencing, and every sequencing arises in this way.
+The first search for a set stops after $20{,}000$ steps.
+A search that reaches its limit decides nothing, and the program repeats it with another order of the candidates and twice the limit.
+A search that ends below its limit examines every choice.
+If such a search finds no sequencing, then the set has none.
+The program reports a failure in this case, and also when $40$ searches for one set reach their limits.
+The search is deterministic.
+In search number $j=0,1,\dots$ for the set with $S=2i$, it tries the candidates in the cyclic order of their integers, from $(7j+i)\bmod 32$ on.
+A step is one call of the search with at least two elements left.
+
+Before the program counts a set as sequenced, a separate routine checks the ordering found.
+This routine checks that the ordering lists each element of $A$ exactly once and no other element.
+It then adds the elements coordinate by coordinate, without the tables of the search, and it tests Definition~\ref{def:seq}(a) directly.
+For each group and each size $k$, the program also checks that exactly $\binom{n-1}{k}$ subsets of size $k$ have a checked sequencing.
+Finally, it adds the integers $S$ of all treated subsets.
+Each nonzero element lies in $2^{n-2}$ subsets, so this total must be $2^{n-2}(2^n-2)$.
+A subset treated twice and a missing subset of the same size would pass the count by size, but they change this total.
+On a computer with $24$ hardware threads, the run for all $55$ groups takes about five minutes.
+It reports no failure.
+This proves Theorem~\ref{thm:small}.
+
+Table~\ref{tab:brute} gives the $23$ groups of order $22$ to $32$.
+The $32$ groups of order at most $21$ take less than one second together.
+The group $\Z_2^5=\F_2^5$ needs by far the most search steps.
+Sections~\ref{sec:cover} and~\ref{sec:certificate} give a second proof for this group.
+
+\begin{table}[h]
+\centering\small
+\input{brute-force-table}
+\caption{The direct search for the abelian groups of order $22$ to $32$. The column ``retried'' counts the subsets whose first search reached its limit. The column ``most steps'' gives the largest number of search steps for one subset. The times are for $24$ hardware threads.}\label{tab:brute}
+\end{table}
+
+The script \code{scripts/brute_force_reference.py} checks the program in two ways.
+First, it builds the abelian groups of each order $n\le32$ from elementary divisors.
+Their number for each $n$ agrees with the sequence A000688 of the OEIS \cite{OEIS}, and the groups agree with the list of the program.
+Second, it counts the sequencings of every subset in each of the $9$ groups of order $8$ to $12$, directly from the definition.
+The program counts the same sequencings twice: with its search, and by testing all $k!$ orderings with its separate routine.
+The three counts agree for all $6{,}528$ subsets.
+
+\subsection{Covering by extensions}\label{sec:cover}
+
+This subsection and the next one give a second proof of Theorem~\ref{thm:small} for $G=\F_2^5$.
+The proof uses a certificate instead of the search.
 
 Let $V$ be an abelian group and let $U\subseteq V$ be a finite set that every automorphism of $V$ maps onto itself.
 Fix $N\ge0$.
@@ -234,51 +306,42 @@ The checker computes every interval sum itself.
 \end{enumerate}
 Properties 1 to 4 give the hypothesis of Lemma~\ref{lem:cover}.
 Property 5 gives the hypothesis of Lemma~\ref{lem:complement}.
-So Lemma~\ref{lem:complement} proves Theorem~\ref{thm:F25}.
+So Lemma~\ref{lem:complement} proves Theorem~\ref{thm:small} for $G=\F_2^5$ a second time.
 
 Two further checks support the certificate, and the proof does not need them.
 A separate C++ program counts the $\GL(5,2)$-orbits of $n$-element subsets of $U$ by Burnside's lemma, with a loop over all $9{,}999{,}360$ maps.
 Let a map have cycles of the lengths $d_1,\dots,d_r$ on $U$.
 A subset that the map fixes is a union of cycles, so the map fixes exactly $[z^n]\prod_{i=1}^r(1+z^{d_i})$ subsets of size $n$.
+Here $[z^n]$ denotes the coefficient of $z^n$.
 The program averages this number over all maps.
 Its counts equal Table~\ref{tab:reps}, so no two representatives lie in the same orbit.
 The generator \code{scripts/binary_five_generate.py} uses a fixed random seed, and it reproduces the certificate file byte for byte.
 
-\subsection{A direct search of all subsets}\label{sec:brute}
-
-The program \code{scripts/brute_force_f2_5.cpp} checks Theorem~\ref{thm:F25} by a second method.
-It uses no symmetry, no complements and no certificate.
-For each of the $2^{31}=2{,}147{,}483{,}648$ subsets $A$, it runs a depth-first search for an ordering.
-The search chooses $a_1,\dots,a_{k-1}$ one at a time, and it keeps $p_1,\dots,p_{k-1}$ pairwise distinct and different from $0$ and from $s$.
-The last element then gives $p_k=s$.
-By Remark~\ref{rem:partial}, such an ordering is a sequencing.
-The program then checks the ordering found against Definition~\ref{def:seq}(a) with a separate routine.
-On a computer with $24$ hardware threads, the run takes about $70$ seconds.
-It found a sequencing for every subset, and the number of checked subsets of each size $k$ equals $\binom{31}{k}$.
-
 \subsection{Consequences}\label{sec:consequences}
 
 \begin{corollary}\label{cor:pullback}
-Let $f\colon G\to\F_2^5$ be a homomorphism that is injective on $A\cup\{0\}$.
+Let $G'$ be an abelian group of order at most $32$, and let $f\colon G\to G'$ be a homomorphism that is injective on $A\cup\{0\}$.
 Then $A$ is sequenceable.
 \end{corollary}
 
 \begin{proof}
 The set $f(A)$ has $k$ elements, and it does not contain $0$.
-Theorem~\ref{thm:F25} gives a sequencing $(f(a_1),\dots,f(a_k))$ of $f(A)$.
+Theorem~\ref{thm:small} gives a sequencing $(f(a_1),\dots,f(a_k))$ of $f(A)$.
 Remark~\ref{rem:hom} shows that $(a_1,\dots,a_k)$ is a sequencing of $A$.
 \end{proof}
 
 The order and the rank of $G$ in Corollary~\ref{cor:pullback} can be arbitrarily large.
+For example, let $G=\Z_{32}\times\F_2^d$, and let the elements of $A$ have pairwise distinct nonzero first coordinates.
+Then the projection onto $\Z_{32}$ shows that $A$ is sequenceable.
 
 \begin{corollary}\label{cor:plusone}
-Let $H$ be a subgroup of $G$ with $H\cong\F_2^5$, let $K\subseteq H\setminus\{0\}$, and let $x\in G\setminus H$.
+Let $H$ be a subgroup of $G$ of order at most $32$, let $K\subseteq H\setminus\{0\}$, and let $x\in G\setminus H$.
 Then $K\cup\{x\}$ has a linear sequencing.
 \end{corollary}
 
 \begin{proof}
 If $K=\varnothing$, the ordering $(x)$ works.
-Otherwise, Theorem~\ref{thm:F25} gives a sequencing $(h_1,\dots,h_r)$ of $K$.
+Otherwise, Theorem~\ref{thm:small} gives a sequencing $(h_1,\dots,h_r)$ of $K$.
 We claim that $(h_1,x,h_2,\dots,h_r)$ is a linear sequencing.
 An interval that contains $x$ has its sum in the coset $x+H$, and this coset does not contain $0$.
 An interval that does not contain $x$ is either $(h_1)$ or an interval of $(h_2,\dots,h_r)$.
@@ -291,6 +354,13 @@ The $63$ hyperplanes and the $32$ vectors outside each hyperplane give $63\cdot3
 These sets are distinct, because two hyperplanes share only $15$ nonzero vectors, so $K\cup\{x\}$ determines $H$.
 Each of these sets has sum $s=x$, so it contains its own sum.
 The checker examines the $2{,}016$ orderings of Corollary~\ref{cor:plusone} directly.
+
+\begin{remark}\label{rem:cdfl}
+Theorem~\ref{thm:small} supplies the hypothesis of \cite[Corollary~1.6]{CDFL26} (Section~\ref{sec:known}) for every $t$ with $2\le t\le32$.
+There are finitely many such $t$, so one threshold $p_0$ serves all of them.
+So, for every $t$ with $2\le t\le32$ and every prime $p\ge p_0$ with $p\nmid t$, every subset of $\Z_{tp}\setminus\{0\}$ has a valid ordering.
+This consequence depends on \cite{CDFL26}, which we did not check.
+\end{remark}
 
 \subsection{The sets that contain their own sum}\label{sec:hard}
 
@@ -305,7 +375,7 @@ So the checker counts the zero-sum $(k-1)$-subsets of the $30$ vectors other tha
 The group $\GL(5,2)$ acts transitively on the $31$ nonzero vectors, so this count does not depend on $a$.
 A sum over all $31$ values of $a$ counts each set with $s\ne0$ and $s\in A$ exactly once, for $a=s$.
 So the checker multiplies the count by $31$.
-A direct enumeration of all $2^{31}$ subsets gives the same two counts.
+The program of Section~\ref{sec:brute} enumerates all $2^{31}$ subsets of $\F_2^5\setminus\{0\}$ and gives the same two counts.
 
 \section{Small sets in any abelian group}\label{sec:small}
 
@@ -456,8 +526,8 @@ This list is an ordering of $A$, so it is a linear sequencing of $A$.
 It lists $Y$ in the order $(y_1,\dots,y_m)$.
 \end{proof}
 
-\begin{example}[The construction in $\Z/3\times\Z/7$]\label{ex:worked}
-Let $G=\Z/3\times\Z/7$, $H=\{0\}\times\Z/7$ and $c=(1,0)$, so $q=3$.
+\begin{example}[The construction in $\Z_3\times\Z_7$]\label{ex:worked}
+Let $G=\Z_3\times\Z_7$, $H=\{0\}\times\Z_7$ and $c=(1,0)$, so $q=3$.
 Let $K=\{(0,1),\dots,(0,6)\}$, so $t=6$, and let $y_1=(1,0)$ and $y_2=(1,1)$, so $m=2$.
 The conditions hold: $m=2<3=q$ and $t=6<30=15\cdot2^{m-1}$.
 In this example we write $h$ for the element $(0,h)$ of $H$, and we compute modulo $7$.
@@ -502,7 +572,7 @@ With this result and item~(b), the family of Theorem~\ref{thm:coset} stays open 
 \end{remark}
 
 \begin{example}[A set that contains $-s$]\label{ex:21}
-Let $G=\Z/4\times\Z/101$ and $H=\{0\}\times\Z/101$.
+Let $G=\Z_4\times\Z_{101}$ and $H=\{0\}\times\Z_{101}$.
 Let $K$ consist of the $18$ elements $(0,\pm1),\dots,(0,\pm9)$, and let $Y=\{(1,0),(1,1),(1,-1)\}$, so $m=3$ and $q=4$.
 The sum is $s=(3,0)$, so $-s=(1,0)\in A$.
 Corollary~\ref{cor:reduce} below does not apply to this set, but Theorem~\ref{thm:coset} does, because $t=18<60=15\cdot2^{m-1}$.
@@ -514,14 +584,14 @@ So this interval sum is nonzero modulo $101$.
 An interval that contains $j$ coset elements has the first coordinate $j\in\{1,2,3\}$ modulo $4$.
 \end{example}
 
-The script \code{scripts/coset_paths.py} runs the construction of Theorem~\ref{thm:coset} in groups $\Z/q\times\Z/h$, with $H=\{0\}\times\Z/h$ and $c=(1,0)$.
+The script \code{scripts/coset_paths.py} runs the construction of Theorem~\ref{thm:coset} in groups $\Z_q\times\Z_h$, with $H=\{0\}\times\Z_h$ and $c=(1,0)$.
 An input is a set $K\subseteq H\setminus\{0\}$ and a set $Y\subseteq c+H$ with $1\le|Y|<q$.
 The script lists $Y$ in increasing order of the second coordinate, and it checks every interval of every output.
 \begin{itemize}
-\item In $\Z/3\times\Z/5$ there are $2^4$ choices of $K$ and $\binom51+\binom52=15$ choices of $Y$.
-In $\Z/4\times\Z/8$ there are $2^7$ choices of $K$ and $\binom81+\binom82+\binom83=92$ choices of $Y$.
+\item In $\Z_3\times\Z_5$ there are $2^4$ choices of $K$ and $\binom51+\binom52=15$ choices of $Y$.
+In $\Z_4\times\Z_8$ there are $2^7$ choices of $K$ and $\binom81+\binom82+\binom83=92$ choices of $Y$.
 The script runs all $240+11{,}776=12{,}016$ of these inputs.
-\item In $\Z/2\times\Z/16$, it runs the $16{,}383$ inputs with $Y=\{(1,0)\}$ and $8\le t\le14$.
+\item In $\Z_2\times\Z_{16}$, it runs the $16{,}383$ inputs with $Y=\{(1,0)\}$ and $8\le t\le14$.
 These inputs use the second part of the proof of Corollary~\ref{cor:two}.
 \item It also runs Example~\ref{ex:21}.
 \end{itemize}
@@ -564,7 +634,7 @@ Because $s\ne0$, every sequencing of $A$ is linear.
 So $A$ is sequenceable exactly when $B$ has a valid ordering.
 
 \begin{example}\label{ex:delete}
-In $\Z/7$, let $A=\{1,4\}$.
+In $\Z_7$, let $A=\{1,4\}$.
 Then $s=5$ and $-s=2\notin A$, so $B=\{1,2,4\}$.
 The ordering $(1,2,4)$ of $B$ has the partial sums $1,3,0$, so it is valid.
 Deleting $2$ and rotating gives $(4,1)$, with the partial sums $4$ and $5$.
@@ -578,7 +648,7 @@ Section~\ref{sec:audit} shows that the computer proofs of \cite[Theorems~1.5 and
 \item With \cite[Theorem~1.5]{NTV26}, every $A$ with $s\ne0$, $-s\notin A$ and $k+1\ge C$ has a linear sequencing.
 If $s=0$ and $k\ge C$, a valid ordering of $A$ is already a sequencing, because $p_k=0$ and $p_1,\dots,p_k$ are pairwise distinct.
 \item With \cite[Theorem~1.5]{CDFV26} (zero-sum sets with at most $22$ elements), Corollary~\ref{cor:reduce} covers the class $s\ne0$, $-s\notin A$ for $k=21$.
-\item With \cite[Theorem~1.6]{CDFV26}, Corollary~\ref{cor:reduce} also covers $k=22$ when $B$ contains no pair $\{x,-x\}$.
+\item With \cite[Theorem~1.6]{CDFV26}, Corollary~\ref{cor:reduce} also covers $k=22$ when $\{x,-x\}\not\subseteq B$ for every $x\in G$.
 \end{enumerate}
 The class $s\ne0$, $-s\in A$ does not reduce in this way, because adding $-s$ would repeat an element.
 Section~\ref{sec:hard} and Example~\ref{ex:21} concern this class.
@@ -685,7 +755,7 @@ The code takes the intervals $[8,10]$, $[6,7]$, $[6,8]$ and $[5,10]$ in turn, in
 These intervals give the rows $R_1=\mathbf 1_{\{8,9,10\}}$, $R_2=\mathbf 1_{\{6,8\}}$, $R_3=\mathbf 1_{\{5,7,8\}}$ and $R_4=\mathbf 1_{\{5,\dots,10\}}$.
 The first target that the code finds at the last state is $e_6=(R_2+R_4-R_1-R_3)/2$.
 The vector $e_6$ is not an integer combination of the rows.
-Indeed, the values $x_i=1$ for $i\in\{6,7,8,10\}$ and $x_i=0$ for the other $i$ satisfy all four rows in $\Z/2$, but $x_6\ne0$.
+Indeed, the values $x_i=1$ for $i\in\{6,7,8,10\}$ and $x_i=0$ for the other $i$ satisfy all four rows in $\Z_2$, but $x_6\ne0$.
 In the general family, the rows are all the relations that the search knows.
 This state still closes correctly, because $R_4-R_1-R_3=e_6-e_8$.
 
@@ -694,7 +764,7 @@ In the zero-sum family, the sum of all $k$ labels is also $0$, and the code does
 For example, with $k=4$ the code takes the intervals $[1,3]$, $[2,3]$ and $[2,4]$ in the orderings $(1,2,3,4)$, $(1,2,4,3)$ and $(2,1,4,3)$.
 They give the rows $\mathbf 1_{\{1,2,3\}}$, $\mathbf 1_{\{2,4\}}$ and $\mathbf 1_{\{1,3,4\}}$, and the first target is $e_2$.
 Twice $e_2$ is the sum of the first two rows minus the third row.
-The values $(0,1,1,1)$ in $\Z/2$ satisfy the three rows but not $e_2$, so $e_2$ is not an integer combination of the three rows.
+The values $(0,1,1,1)$ in $\Z_2$ satisfy the three rows but not $e_2$, so $e_2$ is not an integer combination of the three rows.
 But $e_2$ is the all-ones vector minus the third row.
 So at this state the first target is an integer combination of all known relations.
 
@@ -737,7 +807,8 @@ The list below gives the proof type and the check of each result.
 ``Lean'' means that the named theorem compiles with Lean 4.35.0-rc4 and Mathlib commit \code{1f414401f69059aa7eead47b53ee40bd38455eeb}.
 It also means that the independent checker Nanoda replays the exported proof and accepts only the axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
 \begin{itemize}
-\item Theorem~\ref{thm:F25}. Proof: Lemmas~\ref{lem:cover} and~\ref{lem:complement} with a certificate. Checks: the Lean theorem \code{BinaryFive.sequenceableByExtensions} for the two lemmas, the program \code{binary_five_verify.py} for the certificate, and the program \code{brute_force_f2_5.cpp} as a second method.
+\item Theorem~\ref{thm:small}. Proof: a direct computer search (Section~\ref{sec:brute}). Checks: the program \code{brute_force_abelian.cpp}, and the script \code{brute_force_reference.py} for the program.
+\item Theorem~\ref{thm:small} for $\F_2^5$, second proof. Proof: Lemmas~\ref{lem:cover} and~\ref{lem:complement} with a certificate. Checks: the Lean theorem \code{BinaryFive.sequenceableByExtensions} for the two lemmas, and the program \code{binary_five_verify.py} for the certificate.
 \item Lemma~\ref{lem:small}. Proof: a certificate, and also \cite[Corollary~5.2]{AL20}. Check: the program \code{check_tree.py}.
 \item Theorem~\ref{thm:coset} with $t<2^{m+1}$. Proof: Lemmas~\ref{lem:greedy} and~\ref{lem:weave}. Check: the Lean theorem \code{GroupSequencing.cosetSequencing}.
 \item Theorem~\ref{thm:coset} with $t<15\cdot2^{m-1}$. Proof: Section~\ref{sec:coset}, with Lemma~\ref{lem:small}. Check: hand proof, with examples in \code{coset_paths.py}.
@@ -750,15 +821,30 @@ The files are in the folder \code{alspach-strong-sequenceability} of the reposit
 Its file \code{README.md} gives all commands.
 The command \code{python scripts/replay.py} checks all certificates, the $2{,}016$ sets, the coset examples and the audit witnesses in about ten seconds.
 Python 3.10 or later suffices, and the checks use only the standard library.
-The direct search of Section~\ref{sec:brute} is a separate C++ program, and the replay of Table~\ref{tab:audit} is a separate command of about one minute.
+The replay of Table~\ref{tab:audit} is a separate command of about one minute.
+
+The proof of Theorem~\ref{thm:small} needs a C++17 compiler and three commands in this folder.
+\begin{verbatim}
+g++ -std=c++17 -O2 -march=native scripts/brute_force_abelian.cpp -o brute-force
+python scripts/brute_force_reference.py ./brute-force
+./brute-force
+\end{verbatim}
+The second command takes about $25$ seconds.
+It prints \code{PASS} in its last line.
+The third command takes about five minutes with $24$ hardware threads.
+It prints one line per group, and apart from the seconds these lines equal the file \code{certificates/brute-force.txt}.
+Then it prints \code{groups=55 subsets=17482648071} with the total time, and its last line reports \code{PASS}.
 
 \section{Open questions}\label{sec:open}
 
 \begin{enumerate}
 \item Alspach's conjecture is open for general finite abelian groups.
-The survey of Ollis lists no complete check for any abelian group of order between $22$ and $31$ \cite[Theorem~39]{Ollis25}.
-It also lists none for the other six abelian groups of order $32$.
-\item The family of Theorem~\ref{thm:coset} is open for $t\ge19\cdot2^{m-1}$ without \cite{NTV26}, and for $19\cdot2^{m-1}\le t<C$ with it.
+The first order outside Theorem~\ref{thm:small} is $33$.
+For the direct search of Section~\ref{sec:brute}, the number of subsets doubles with each order.
+A group of order $39$ has $2^{38}$ subsets to search, $128$ times as many as a group of order $32$.
+The program stores sets of elements, including $0$, as $32$-bit integers, so orders above $32$ need wider integers.
+\item In general, the family of Theorem~\ref{thm:coset} is open for $t\ge19\cdot2^{m-1}$ without \cite{NTV26}, and for $19\cdot2^{m-1}\le t<C$ with it.
+Corollary~\ref{cor:plusone} settles the case $m=1$ with $|H|\le32$.
 \item The proofs of the bounds $20$, $22$ and $23$ of \cite{CDFV26} need a complete search.
 One such search branches on every proper interval and closes branches only by integer certificates.
 A search can also omit an interval if it proves that this interval gives a contradiction, as in case~1 of the proof of Lemma~\ref{lem:small}.
@@ -767,10 +853,12 @@ A search can also omit an interval if it proves that this interval gives a contr
 \begin{thebibliography}{9}
 \bibitem{AL20} B.~Alspach and G.~Liversidge, On strongly sequenceable abelian groups, \emph{Art Discrete Appl.\ Math.} \textbf{3} (2020), \#P1.02. \url{https://doi.org/10.26493/2590-9770.1291.c54}
 \bibitem{BBKMM25} B.~Bedert, M.~Buci\'c, N.~Kravitz, R.~Montgomery and A.~M\"uyesser, On Graham's rearrangement conjecture over $\mathbb{F}_2^n$, arXiv:2508.18254v1 (2025). \url{https://arxiv.org/abs/2508.18254}
+\bibitem{CDFL26} S.~Costa, S.~Della Fiore, T.~Feng and H.~Liu, Kneserized anticoncentration and reverse absorption for Graham's rearrangement conjecture, arXiv:2608.10015v2 (2026). \url{https://arxiv.org/abs/2608.10015}
 \bibitem{CDFV26} S.~Costa, S.~Della Fiore, M.~Fontana and L.~Vena, Graham conjecture on small sets in abelian groups, arXiv:2603.20961v1 (2026). Code: Zenodo record 18997905. \url{https://arxiv.org/abs/2603.20961}
 \bibitem{HOS19} J.~Hicks, M.~A.~Ollis and J.~R.~Schmitt, Distinct partial sums in cyclic groups: polynomial method and constructive approaches, \emph{J.\ Combin.\ Des.} \textbf{27}(6) (2019), 369--385. \url{https://doi.org/10.1002/jcd.21652}. We cite the theorem number of the preprint \url{https://community.middlebury.edu/~jschmitt/papers/HicksOllisSchmitt2018.pdf}.
 \bibitem{KW26} P.~Kuang and Y.~Wang, Graham's rearrangement conjecture in finite abelian groups, arXiv:2610.34424v1 (2026). \url{https://arxiv.org/abs/2610.34424}
 \bibitem{NTV26} H.~H.~Nguyen, T.~Tran and V.~H.~Vu, Anti-concentration and Graham's rearrangement problem in finite abelian groups, arXiv:2610.40712v1 (2026). \url{https://arxiv.org/abs/2610.40712}
+\bibitem{OEIS} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, sequence A000688. \url{https://oeis.org/A000688}
 \bibitem{Ollis25} M.~A.~Ollis, Sequenceable groups and related topics, \emph{Electron.\ J.\ Combin.} \textbf{32}(1) (2025), \#DS10v3. \url{https://doi.org/10.37236/30}
 \end{thebibliography}
 
