@@ -1,0 +1,26 @@
+n=3 mode=nonzero: {'no integral certificate': 0, 'nodes': 5, 'rational terminals': 3}, queue=0
+n=3 mode=zero: {'no integral certificate': 0, 'nodes': 5, 'rational terminals': 3}, queue=0
+n=4 mode=nonzero: {'no integral certificate': 0, 'nodes': 20, 'rational terminals': 16, 'live nodes with a repeated interval row': 1}, queue=0
+n=4 mode=zero: {'no integral certificate': 0, 'nodes': 25, 'rational terminals': 20, 'live nodes with a repeated interval row': 1, 'first rational certificate not integral': 1}, queue=0
+n=5 mode=nonzero: {'no integral certificate': 0, 'nodes': 40, 'rational terminals': 34, 'live nodes with a repeated interval row': 3}, queue=0
+n=5 mode=zero: {'no integral certificate': 0, 'nodes': 34, 'rational terminals': 29, 'live nodes with a repeated interval row': 2}, queue=0
+n=6 mode=nonzero: {'no integral certificate': 0, 'nodes': 182, 'rational terminals': 166, 'live nodes with a repeated interval row': 10}, queue=0
+n=6 mode=zero: {'no integral certificate': 0, 'nodes': 125, 'rational terminals': 114, 'live nodes with a repeated interval row': 7}, queue=0
+n=7 mode=nonzero: {'no integral certificate': 0, 'nodes': 359, 'rational terminals': 334, 'live nodes with a repeated interval row': 16}, queue=0
+n=7 mode=zero: {'no integral certificate': 0, 'nodes': 258, 'rational terminals': 240, 'live nodes with a repeated interval row': 12}, queue=0
+n=8 mode=nonzero: {'no integral certificate': 0, 'nodes': 1187, 'rational terminals': 1131, 'live nodes with a repeated interval row': 41}, queue=0
+n=8 mode=zero: {'no integral certificate': 0, 'nodes': 806, 'rational terminals': 768, 'live nodes with a repeated interval row': 28}, queue=0
+n=9 mode=nonzero: {'no integral certificate': 0, 'nodes': 2165, 'rational terminals': 2079, 'live nodes with a repeated interval row': 64}, queue=0
+n=9 mode=zero: {'no integral certificate': 0, 'nodes': 1486, 'rational terminals': 1427, 'live nodes with a repeated interval row': 44}, queue=0
+n=10 mode=nonzero: {'no integral certificate': 0, 'nodes': 6172, 'rational terminals': 5991, 'live nodes with a repeated interval row': 144, 'first rational certificate not integral': 4}, queue=0
+n=10 mode=zero: {'no integral certificate': 0, 'nodes': 4161, 'rational terminals': 4039, 'live nodes with a repeated interval row': 97, 'first rational certificate not integral': 3}, queue=0
+n=11 mode=nonzero: {'no integral certificate': 0, 'nodes': 11063, 'rational terminals': 10780, 'live nodes with a repeated interval row': 227, 'first rational certificate not integral': 7}, queue=0
+n=11 mode=zero: {'no integral certificate': 0, 'nodes': 7311, 'rational terminals': 7124, 'live nodes with a repeated interval row': 150, 'first rational certificate not integral': 4}, queue=0
+n=12 mode=nonzero: {'no integral certificate': 0, 'nodes': 28330, 'rational terminals': 27764, 'live nodes with a repeated interval row': 472, 'first rational certificate not integral': 18}, queue=0
+n=12 mode=zero: {'no integral certificate': 0, 'nodes': 18420, 'rational terminals': 18052, 'live nodes with a repeated interval row': 307, 'first rational certificate not integral': 11}, queue=0
+n=13 mode=nonzero: {'no integral certificate': 0, 'nodes': 49603, 'rational terminals': 48718, 'live nodes with a repeated interval row': 740, 'first rational certificate not integral': 28}, queue=0
+n=13 mode=zero: {'no integral certificate': 0, 'nodes': 32286, 'rational terminals': 31710, 'live nodes with a repeated interval row': 482, 'first rational certificate not integral': 18}, queue=0
+n=14 mode=nonzero: {'no integral certificate': 0, 'nodes': 116654, 'rational terminals': 114964, 'live nodes with a repeated interval row': 1452, 'first rational certificate not integral': 55}, queue=0
+n=14 mode=zero: {'no integral certificate': 0, 'nodes': 75172, 'rational terminals': 74083, 'live nodes with a repeated interval row': 936, 'first rational certificate not integral': 35}, queue=0
+n=15 mode=nonzero: {'no integral certificate': 0, 'nodes': 200554, 'rational terminals': 197916, 'live nodes with a repeated interval row': 2270, 'first rational certificate not integral': 85}, queue=0
+n=15 mode=zero: {'no integral certificate': 0, 'nodes': 129700, 'rational terminals': 127994, 'live nodes with a repeated interval row': 1468, 'first rational certificate not integral': 55}, queue=0

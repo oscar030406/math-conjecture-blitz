@@ -1,0 +1,2 @@
+# The certificates must stay byte for byte equal to the generator output (README step 4).
+certificates/*.json -text

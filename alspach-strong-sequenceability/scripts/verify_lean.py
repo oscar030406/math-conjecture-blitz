@@ -1,0 +1,110 @@
+"""Build the Lean library GroupSequencing and replay its three main theorems in Nanoda.
+
+The script first checks that the five statement files are the audited statements.
+It then checks in each kernel export that the theorem proves exactly its statement.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+
+# The Lake project sits at the repository root; this conjecture keeps its sources in ../lean.
+ROOT = Path(__file__).resolve().parents[2]
+LEAN = Path(__file__).resolve().parents[1] / "lean"
+LIBRARY = "GroupSequencing"
+# SHA-256 of each statement file with LF line endings. Change a value only after a
+# new audit of that statement against the write-up.
+STATEMENTS = {
+    "GroupSequencing/RotationStatement.lean":
+        "2bfa08332f68e27d48495bf94c9f4a914a30afc0933826324f2058139652c469",
+    "GroupSequencing/KernelBlocksStatement.lean":
+        "11d4cfef14de1c5fc77e650f57fd784eb6998af27e8805ddf08f7c4f8eed69de",
+    "GroupSequencing/WeaveStatement.lean":
+        "37b49ef07d6308ea682de992627e336708ef3f993a6ac7108aba0a46df7db61f",
+    "GroupSequencing/CosetStatement.lean":
+        "111b3da1f26c6cc1c746b85ea67af91d69da5f3d6c99a9a281ec257d6c9cca55",
+    "GroupSequencing/BinaryFiveStatement.lean":
+        "f1b48804195667c01f3b96e8b49a49b9f381784b71b6f12b628a0e92488d442f",
+}
+# Each theorem must have exactly the named statement as its type.
+THEOREMS = (
+    ("GroupSequencing.Rotation", "GroupSequencing.deleteAtCut",
+     "GroupSequencing.DeleteAtCutStatement"),
+    ("GroupSequencing.Coset", "GroupSequencing.cosetSequencing",
+     "GroupSequencing.CosetStatement"),
+    ("GroupSequencing.BinaryFive", "BinaryFive.sequenceableByExtensions",
+     "BinaryFive.SequenceableByExtensionsStatement"),
+)
+
+
+def check_statements():
+    for name, expected in STATEMENTS.items():
+        text = (LEAN / name).read_bytes().replace(b"\r\n", b"\n")
+        digest = hashlib.sha256(text).hexdigest()
+        if digest != expected:
+            raise SystemExit(f"{name} differs from the audited statement (sha256 {digest})")
+
+
+def confirm_export(proof, theorem_name, statement):
+    names, consts, theorem = {0: ""}, {}, None
+    with proof.open("rb") as rows:
+        for row in rows:
+            entry = json.loads(row)
+            if "in" in entry:
+                # A name component is a string or, for private names, a number.
+                part = entry.get("str") or entry["num"]
+                pre, last = names[part["pre"]], str(part.get("str", part.get("i")))
+                names[entry["in"]] = f"{pre}.{last}" if pre else last
+            elif "ie" in entry and "const" in entry:
+                consts[entry["ie"]] = entry["const"]["name"]
+            elif "thm" in entry and names.get(entry["thm"]["name"]) == theorem_name:
+                theorem = entry["thm"]
+    if theorem is None:
+        raise RuntimeError(f"The export does not contain the theorem {theorem_name}")
+    if theorem["type"] not in consts or names[consts[theorem["type"]]] != statement:
+        raise RuntimeError(f"{theorem_name} does not have the type {statement}")
+
+
+def check(fetch_cache):
+    check_statements()
+    if fetch_cache:
+        imports = {module for source in LEAN.rglob("*.lean")
+                   for module in re.findall(r"^import (Mathlib[.\w]+)$",
+                                            source.read_text(encoding="utf-8"), re.MULTILINE)}
+        subprocess.run(["lake", "exe", "cache", "get", *sorted(imports)], cwd=ROOT, check=True)
+    subprocess.run(["lake", "build", LIBRARY], cwd=ROOT, check=True)
+    toolchain = Path(subprocess.check_output(["lean", "--print-prefix"], cwd=ROOT, text=True).strip())
+    suffix = ".exe" if os.name == "nt" else ""
+    exporter = toolchain / "bin" / ("leanexport" + suffix)
+    checker = toolchain / "bin" / ("nanoda_bin" + suffix)
+    with tempfile.TemporaryDirectory(prefix="group-sequencing-proof-") as temp:
+        for module, theorem, statement in THEOREMS:
+            proof = Path(temp) / f"{module}.ndjson"
+            config = Path(temp) / f"{module}.json"
+            with proof.open("wb") as output:
+                subprocess.run(["lake", "env", str(exporter), module, "--", theorem],
+                               cwd=ROOT, stdout=output, check=True)
+            confirm_export(proof, theorem, statement)
+            config.write_text(json.dumps({
+                "export_file_path": str(proof),
+                "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+                "unpermitted_axiom_hard_error": True,
+                "nat_extension": True,
+                "string_extension": True,
+                "print_success_message": True,
+                "pp_to_stdout": True,
+            }), encoding="utf-8")
+            print("Checking", theorem, "with Nanoda", flush=True)
+            subprocess.run([str(checker), str(config)], cwd=ROOT, check=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cache", action="store_true",
+                        help="fetch compiled Mathlib dependencies before building")
+    check(parser.parse_args().cache)

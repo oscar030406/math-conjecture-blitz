@@ -1,0 +1,777 @@
+\input{preamble-en}
+
+\begin{document}
+\maketitle
+
+\section*{Summary}
+
+Ollis records Alspach's conjecture as follows \cite[Conjecture~38, p.~31]{Ollis25}: ``Every finite abelian group is strongly sequenceable.''
+Alspach and Liversidge published the underlying problem \cite[Definition~1.1 and Research problem~1.2, p.~2]{AL20}.
+A finite abelian group $G$ is strongly sequenceable if every subset $A\subseteq G\setminus\{0\}$ has a sequencing.
+A sequencing is an ordering in which no block of consecutive terms sums to $0$, except possibly the whole ordering (Definition~\ref{def:seq}).
+
+We prove three results.
+The general conjecture stays open.
+\begin{enumerate}
+\item Theorem~\ref{thm:F25}: the group $\F_2^5$ is strongly sequenceable.
+The survey of Ollis lists complete checks only for abelian groups of order at most $21$ \cite[Theorem~39(10)]{Ollis25}, and $\F_2^5$ has order $32$.
+\item Theorem~\ref{thm:coset}: let $H$ be a subgroup of a finite abelian group $G$, and let the coset $c+H$ have order $q$ in $G/H$.
+Suppose that $A\subseteq H\cup(c+H)$ and that $A$ has $m$ elements in $c+H$, with $1\le m<q$.
+Suppose also that $A$ has fewer than $15\cdot2^{m-1}$ elements in $H$.
+Then $A$ has an ordering in which no block of consecutive terms sums to $0$.
+In this ordering, the $m$ elements in $c+H$ can appear in any prescribed order.
+\item Theorem~\ref{thm:delete}: let an ordering with sum $0$ have pairwise distinct nonempty partial sums.
+Delete any one term, and rotate the rest so that the term after the deleted one in cyclic order comes first.
+Then no block of consecutive terms of the result sums to $0$.
+This reduces a set with sum $s\ne 0$ and $-s\notin A$ to a set with sum $0$.
+\end{enumerate}
+The main idea of each proof fits in one sentence.
+For Theorem~\ref{thm:F25}, invertible linear maps reduce the $2^{31}$ subsets to $686$ representatives and their complements.
+A second program checks the result by a direct search of all $2^{31}$ subsets.
+For Theorem~\ref{thm:coset}, the quotient map $G\to G/H$ separates the coset elements, and greedy blocks of subgroup elements fill the gaps between them.
+For Theorem~\ref{thm:delete}, we read the zero-sum ordering as a cycle and cut the cycle at the deleted term.
+Section~\ref{sec:audit} records four gaps in the public search code of Costa, Della Fiore, Fontana and Vena \cite{CDFV26}.
+We did not check their bounds $20$, $22$ and $23$ a second time.
+
+\section{Definitions and notation}\label{sec:defs}
+
+Throughout, $G$ is a finite abelian group, written additively.
+The set $A\subseteq G\setminus\{0\}$ has $k$ elements, and $s=\sum_{a\in A}a$ is its sum.
+An \emph{ordering} of $A$ is a list $(a_1,\dots,a_k)$ that contains each element of $A$ once.
+Its \emph{partial sums} are $p_0=0$ and $p_i=a_1+\dots+a_i$ for $1\le i\le k$.
+For $0\le i<j\le k$, the \emph{interval} $(a_{i+1},\dots,a_j)$ is a block of consecutive terms, and its sum is $p_j-p_i$.
+An interval is \emph{proper} if $(i,j)\ne(0,k)$, that is, if it is not the whole ordering.
+
+\begin{definition}\label{def:seq}
+We use three kinds of orderings of $A$:
+\begin{enumerate}[label=(\alph*)]
+\item A \emph{sequencing} is an ordering in which every proper interval has a nonzero sum.
+\item A \emph{linear sequencing} is an ordering in which every interval, including the whole ordering, has a nonzero sum.
+\item An ordering is \emph{valid} if every interval that does not contain $a_1$ has a nonzero sum.
+\end{enumerate}
+A set is \emph{sequenceable} if it has a sequencing.
+A group $G$ is \emph{strongly sequenceable} if every subset of $G\setminus\{0\}$ is sequenceable.
+\end{definition}
+
+Partial sums and intervals make sense for every finite list of elements of $G$, also for a list with repeated entries.
+We call a list a \emph{path list} if its partial sums $p_0,\dots,p_k$ are pairwise distinct.
+Equivalently, every interval of the list, including the whole list, has a nonzero sum.
+So a linear sequencing of $A$ is an ordering of $A$ that is a path list.
+The empty list is a path list, and it is a linear sequencing of the empty set.
+For a finite set $Z\subseteq G$, we write $\sum Z$ for the sum of its elements.
+
+\begin{remark}\label{rem:partial}
+The sum of the interval $(a_{i+1},\dots,a_j)$ is $p_j-p_i$.
+So an ordering is valid exactly when $p_1,\dots,p_k$ are pairwise distinct.
+It is a sequencing exactly when it is valid and $p_1,\dots,p_{k-1}$ are nonzero.
+It is a linear sequencing exactly when $p_0,\dots,p_k$ are pairwise distinct.
+If $s\ne0$, then every sequencing is linear.
+If $s=0$ and $k\ge1$, then $p_k=p_0$ is the only repeated partial sum of a sequencing.
+These two cases are the linear and rotational sequencings of Ollis \cite[p.~30]{Ollis25}.
+They are also the orthogonal directed paths and cycles of Alspach and Liversidge \cite{AL20}.
+Costa et al.\ \cite{CDFV26} use the words ``sequencing'' and ``valid'' in our sense.
+\end{remark}
+
+\begin{remark}\label{rem:hom}
+Let $f\colon G\to G'$ be a homomorphism that is injective on $A\cup\{0\}$.
+Then $f(A)$ is a subset of $G'\setminus\{0\}$ with $k$ elements.
+Let $(a_1,\dots,a_k)$ be an ordering of $A$.
+Each interval sum of $(f(a_1),\dots,f(a_k))$ is the image of the corresponding interval sum of $(a_1,\dots,a_k)$.
+If the image is nonzero, then the original sum is nonzero.
+So if $(f(a_1),\dots,f(a_k))$ is a sequencing of $f(A)$, then $(a_1,\dots,a_k)$ is a sequencing of $A$.
+In particular, an automorphism of $G$ maps sequencings to sequencings in both directions.
+\end{remark}
+
+For $\F_2^n$ we write a vector as the integer whose binary digits are its coordinates.
+Addition is then bitwise exclusive or.
+$\GL(5,2)$ denotes the group of invertible linear maps of $\F_2^5$.
+It has $9{,}999{,}360$ elements, and it is the automorphism group of $\F_2^5$.
+
+\subsection{Known results}\label{sec:known}
+
+The survey of Ollis lists complete checks for all abelian groups of order at most $21$ \cite[Theorem~39(10)]{Ollis25}.
+For sets of bounded size, Alspach and Liversidge prove the conjecture for $|A|\le9$ in every abelian group \cite[Corollary~5.2]{AL20}.
+Costa et al.\ report the bound $|A|\le20$ for all sets and $|A|\le22$ for zero-sum sets \cite[Theorems~1.4 and~1.5]{CDFV26}.
+They report $|A|\le23$ for zero-sum sets that contain no pair $\{x,-x\}$ \cite[Theorem~1.6]{CDFV26}.
+Their proofs use a computer search, which Section~\ref{sec:audit} discusses.
+For large sets, Nguyen, Tran and Vu prove that every set of size at least an absolute constant $C$ has a valid ordering \cite[Theorem~1.5]{NTV26}.
+A set $D$ is \emph{dissociated} if its subset sums are pairwise distinct.
+Kuang and Wang prove a sufficient condition with an absolute constant $c$ \cite[Theorem~1.8]{KW26}.
+If $A$ contains a dissociated subset of size at least $c(\log k)^2/\log\log k$, then $A$ is sequenceable.
+Bedert, Buci\'c, Kravitz, Montgomery and M\"uyesser treat subsets of $\F_2^n\setminus\{0\}$ of size at least an absolute constant \cite{BBKMM25}.
+Nguyen, Tran and Vu state this result as the existence of a valid ordering \cite[Theorem~1.4]{NTV26}.
+
+\section{Results and proof roadmap}\label{sec:roadmap}
+
+\begin{theorem}\label{thm:F25}
+Every subset of $\F_2^5\setminus\{0\}$ is sequenceable.
+So the group $\F_2^5$ is strongly sequenceable.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:F25} has three steps.
+\begin{enumerate}
+\item A covering lemma (Lemma~\ref{lem:cover}) reduces the subsets with at most $15$ elements to $686$ representatives, one for each orbit of $\GL(5,2)$.
+A finite list of $10{,}495$ linear maps checks the hypothesis of this lemma.
+\item A complement lemma (Lemma~\ref{lem:complement}) handles the subsets with $16$ or more elements.
+\item A checker examines $1{,}372$ explicit sequencings: one for each representative and one for each complement of a representative.
+\end{enumerate}
+A second program checks Theorem~\ref{thm:F25} without symmetry: it searches all $2^{31}$ subsets one by one (Section~\ref{sec:brute}).
+
+\begin{theorem}\label{thm:coset}
+Let $H$ be a subgroup of $G$, let $c\in G$, and let $q$ be the order of $c+H$ in $G/H$.
+Let $A=K\cup Y$, where $K\subseteq H\setminus\{0\}$ has $t$ elements and $Y\subseteq c+H$ has $m$ elements, with $1\le m<q$.
+If $t<15\cdot2^{m-1}$, then $A$ has a linear sequencing.
+Moreover, for every order $(y_1,\dots,y_m)$ of $Y$, there is such a linear sequencing that lists $Y$ in this order.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:coset} has three steps.
+\begin{enumerate}
+\item A greedy procedure (Lemma~\ref{lem:greedy}) splits all but at most $14$ elements of $K$ into at most $m-1$ blocks.
+Each block is a path list.
+\item The remaining at most $14$ elements form at most $2$ more path lists (Corollary~\ref{cor:two}).
+\item A weaving lemma (Lemma~\ref{lem:weave}) places the at most $m+1$ blocks around $y_1,\dots,y_m$.
+\end{enumerate}
+
+\begin{theorem}\label{thm:delete}
+Let $(b_1,\dots,b_n)$ be a list of elements of $G$ with sum $0$ and pairwise distinct partial sums $b_1,\ b_1+b_2,\ \dots,\ b_1+\dots+b_n$.
+Fix $r\in\{1,\dots,n\}$.
+Then the list $(b_{r+1},\dots,b_n,b_1,\dots,b_{r-1})$ is a path list.
+If the $b_i$ are pairwise distinct, this list is a linear sequencing of $\{b_1,\dots,b_n\}\setminus\{b_r\}$.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:delete} has one step: the partial sums lie on a cycle, and the deletion cuts this cycle into a path.
+Corollary~\ref{cor:reduce} applies the theorem to sets with $s\ne0$ and $-s\notin A$.
+
+Section~\ref{sec:status} lists the proof type of each result.
+It also gives the Lean theorem or the program that checks the result.
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:F25}}{Theorem A}}\label{sec:F25}
+
+\subsection{Covering by extensions}
+
+Let $V$ be an abelian group and let $U\subseteq V$ be a finite set that every automorphism of $V$ maps onto itself.
+Fix $N\ge0$.
+For each $n\le N$, let $\mathcal R_n$ be a finite family of $n$-element subsets of $U$.
+We call the members of $\mathcal R_n$ \emph{representatives}, and we require $\mathcal R_0=\{\varnothing\}$.
+
+\begin{lemma}[Covering by extensions]\label{lem:cover}
+Assume the following extension property.
+For every $n<N$, every $B\in\mathcal R_n$ and every $b\in U\setminus B$, some automorphism of $V$ maps $B\cup\{b\}$ onto a member of $\mathcal R_{n+1}$.
+Then, for every $T\subseteq U$ with $|T|\le N$, some automorphism maps $T$ onto a member of $\mathcal R_{|T|}$.
+\end{lemma}
+
+\begin{proof}
+We use induction on $|T|$.
+For $T=\varnothing$, the identity map works.
+Let $|T|=n+1\le N$ and pick $x\in T$.
+By induction, an automorphism $f$ maps $T\setminus\{x\}$ onto some $B\in\mathcal R_n$.
+The element $b=f(x)$ lies in $U$, and $b\notin B$ because $f$ is injective.
+By hypothesis, an automorphism $g$ maps $B\cup\{b\}=f(T)$ onto a member of $\mathcal R_{n+1}$.
+Then $g\circ f$ maps $T$ onto this member.
+\end{proof}
+
+\begin{lemma}[Complements]\label{lem:complement}
+Assume the hypothesis of Lemma~\ref{lem:cover}, $0\notin U$ and $|U|\le 2N+1$.
+Suppose that $B$ and $U\setminus B$ are sequenceable for every representative $B$.
+Then every subset of $U$ is sequenceable.
+\end{lemma}
+
+\begin{proof}
+Let $T\subseteq U$.
+If $|T|\le N$, then Lemma~\ref{lem:cover} gives an automorphism $f$ with $f(T)=B$ for a representative $B$.
+Remark~\ref{rem:hom}, applied to $f^{-1}$, maps a sequencing of $B$ to a sequencing of $T$.
+If $|T|>N$, then $|U\setminus T|\le N$ because $|U|\le2N+1$.
+So an automorphism $f$ maps $U\setminus T$ onto a representative $B$.
+Because $f(U)=U$, the same map sends $T$ onto $U\setminus B$, which is sequenceable.
+Remark~\ref{rem:hom} again gives a sequencing of $T$.
+\end{proof}
+
+The Lean theorem \code{BinaryFive.sequenceableByExtensions} states and proves Lemmas~\ref{lem:cover} and~\ref{lem:complement} together for an arbitrary abelian group $V$ with decidable equality.
+
+\begin{example}[The same method in $\F_2^3$]\label{ex:F23}
+Take $V=\F_2^3$, $U=V\setminus\{0\}$ and $N=3$, so $|U|=7=2N+1$.
+Write $e_1,e_2,e_3$ for the standard basis.
+The representatives are $\varnothing$, $\{e_1\}$, $\{e_1,e_2\}$, the basis $\{e_1,e_2,e_3\}$ and the set $\{e_1,e_2,e_1+e_2\}$ of the nonzero vectors in the span of $e_1$ and $e_2$.
+Every $b\in U\setminus\{e_1\}$ is linearly independent of $e_1$, so some $g\in\GL(3,2)$ fixes $e_1$ and sends $b$ to $e_2$.
+For $B=\{e_1,e_2\}$ and $b\in U\setminus B$, either $b=e_1+e_2$, or some $g$ fixes $e_1,e_2$ and sends $b$ to $e_3$.
+So the hypothesis of Lemma~\ref{lem:cover} holds.
+Lemma~\ref{lem:complement} then needs only $10$ sequencings: the $5$ representatives and their $5$ complements.
+\end{example}
+
+\subsection{The certificate for \texorpdfstring{$\F_2^5$}{F2\textasciicircum 5}}\label{sec:certificate}
+
+We apply Lemmas~\ref{lem:cover} and~\ref{lem:complement} with $V=\F_2^5$, $U=\F_2^5\setminus\{0\}$ and $N=15$, so $|U|=31=2N+1$.
+The certificate file \code{certificates/binary_five.json} lists the representatives.
+Table~\ref{tab:reps} gives their number for each size $n$.
+The total is $686$.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{l*{16}{r}}
+\toprule
+$n$ & 0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\
+$|\mathcal R_n|$ & 1&1&1&2&3&5&9&14&21&34&50&67&91&113&129&145\\
+\bottomrule
+\end{tabular}
+\caption{Number of representatives of each size in the certificate for $\F_2^5$.}\label{tab:reps}
+\end{table}
+
+Let $B$ be a representative with $|B|\le14$, and let $b\in U\setminus B$.
+For each such pair $(B,b)$, the certificate gives a $5\times5$ matrix over $\F_2$ and the index of a representative $B'$ of size $|B|+1$.
+There are $\sum_{n=0}^{14}|\mathcal R_n|\,(31-n)=10{,}495$ such pairs $(B,b)$.
+The certificate also gives one ordering of each representative and one ordering of each complement $U\setminus B$, which makes $1{,}372$ orderings.
+
+The checker \code{scripts/binary_five_verify.py} reads only the certificate file.
+It checks five properties:
+\begin{enumerate}
+\item Each member of $\mathcal R_n$ is an $n$-element subset of $U$, and $\mathcal R_0=\{\varnothing\}$.
+No set occurs twice in $\mathcal R_n$.
+\item Each matrix is invertible: the checker computes all $32$ images and checks that they are distinct.
+\item Each matrix maps $B\cup\{b\}$ exactly onto the named representative $B'$.
+\item Each pair $(B,b)$ occurs exactly once, and no pair is missing.
+\item Each of the $1{,}372$ orderings contains every element of its set once, and every proper interval has a nonzero sum.
+The checker computes every interval sum itself.
+\end{enumerate}
+Properties 1 to 4 give the hypothesis of Lemma~\ref{lem:cover}.
+Property 5 gives the hypothesis of Lemma~\ref{lem:complement}.
+So Lemma~\ref{lem:complement} proves Theorem~\ref{thm:F25}.
+
+Two further checks support the certificate, and the proof does not need them.
+A separate C++ program counts the $\GL(5,2)$-orbits of $n$-element subsets of $U$ by Burnside's lemma, with a loop over all $9{,}999{,}360$ maps.
+Let a map have cycles of the lengths $d_1,\dots,d_r$ on $U$.
+A subset that the map fixes is a union of cycles, so the map fixes exactly $[z^n]\prod_{i=1}^r(1+z^{d_i})$ subsets of size $n$.
+The program averages this number over all maps.
+Its counts equal Table~\ref{tab:reps}, so no two representatives lie in the same orbit.
+The generator \code{scripts/binary_five_generate.py} uses a fixed random seed, and it reproduces the certificate file byte for byte.
+
+\subsection{A direct search of all subsets}\label{sec:brute}
+
+The program \code{scripts/brute_force_f2_5.cpp} checks Theorem~\ref{thm:F25} by a second method.
+It uses no symmetry, no complements and no certificate.
+For each of the $2^{31}=2{,}147{,}483{,}648$ subsets $A$, it runs a depth-first search for an ordering.
+The search chooses $a_1,\dots,a_{k-1}$ one at a time, and it keeps $p_1,\dots,p_{k-1}$ pairwise distinct and different from $0$ and from $s$.
+The last element then gives $p_k=s$.
+By Remark~\ref{rem:partial}, such an ordering is a sequencing.
+The program then checks the ordering found against Definition~\ref{def:seq}(a) with a separate routine.
+On a computer with $24$ hardware threads, the run takes about $70$ seconds.
+It found a sequencing for every subset, and the number of checked subsets of each size $k$ equals $\binom{31}{k}$.
+
+\subsection{Consequences}\label{sec:consequences}
+
+\begin{corollary}\label{cor:pullback}
+Let $f\colon G\to\F_2^5$ be a homomorphism that is injective on $A\cup\{0\}$.
+Then $A$ is sequenceable.
+\end{corollary}
+
+\begin{proof}
+The set $f(A)$ has $k$ elements, and it does not contain $0$.
+Theorem~\ref{thm:F25} gives a sequencing $(f(a_1),\dots,f(a_k))$ of $f(A)$.
+Remark~\ref{rem:hom} shows that $(a_1,\dots,a_k)$ is a sequencing of $A$.
+\end{proof}
+
+The order and the rank of $G$ in Corollary~\ref{cor:pullback} can be arbitrarily large.
+
+\begin{corollary}\label{cor:plusone}
+Let $H$ be a subgroup of $G$ with $H\cong\F_2^5$, let $K\subseteq H\setminus\{0\}$, and let $x\in G\setminus H$.
+Then $K\cup\{x\}$ has a linear sequencing.
+\end{corollary}
+
+\begin{proof}
+If $K=\varnothing$, the ordering $(x)$ works.
+Otherwise, Theorem~\ref{thm:F25} gives a sequencing $(h_1,\dots,h_r)$ of $K$.
+We claim that $(h_1,x,h_2,\dots,h_r)$ is a linear sequencing.
+An interval that contains $x$ has its sum in the coset $x+H$, and this coset does not contain $0$.
+An interval that does not contain $x$ is either $(h_1)$ or an interval of $(h_2,\dots,h_r)$.
+In the second case, it is a proper interval of the sequencing of $K$.
+So its sum is nonzero in both cases.
+\end{proof}
+
+In $\F_2^6$, take a hyperplane $H$, the set $K=H\setminus\{0\}$ and a vector $x\notin H$.
+The $63$ hyperplanes and the $32$ vectors outside each hyperplane give $63\cdot32=2{,}016$ sets $K\cup\{x\}$ of $32$ elements.
+These sets are distinct, because two hyperplanes share only $15$ nonzero vectors, so $K\cup\{x\}$ determines $H$.
+Each of these sets has sum $s=x$, so it contains its own sum.
+The checker examines the $2{,}016$ orderings of Corollary~\ref{cor:plusone} directly.
+
+\subsection{The sets that contain their own sum}\label{sec:hard}
+
+Sets with $s\ne0$ and $-s\in A$ are the sets that Corollary~\ref{cor:reduce} below does not reduce.
+In $\F_2^5$ we have $-s=s$, so these are the sets with $s\ne0$ and $s\in A$.
+For $k=21$, there are $29{,}138{,}109$ such sets among the $\binom{31}{21}=44{,}352{,}165$ subsets.
+For $21\le k\le31$, there are $51{,}354{,}507$ such sets among $75{,}973{,}189$ subsets.
+These sets also exceed the bound $k\le20$ of \cite[Theorem~1.4]{CDFV26}.
+To count them, fix $a\ne0$.
+A set that contains $a$ has the sum $a$ exactly when its other elements have the sum $0$.
+So the checker counts the zero-sum $(k-1)$-subsets of the $30$ vectors other than $0$ and $a$.
+The group $\GL(5,2)$ acts transitively on the $31$ nonzero vectors, so this count does not depend on $a$.
+A sum over all $31$ values of $a$ counts each set with $s\ne0$ and $s\in A$ exactly once, for $a=s$.
+So the checker multiplies the count by $31$.
+A direct enumeration of all $2^{31}$ subsets gives the same two counts.
+
+\section{Small sets in any abelian group}\label{sec:small}
+
+\begin{lemma}\label{lem:small}
+Let $G$ be any abelian group.
+Every set $A\subseteq G\setminus\{0\}$ with $|A|\le7$ is sequenceable.
+\end{lemma}
+
+Alspach and Liversidge prove the same statement for $|A|\le9$ \cite[Corollary~5.2]{AL20}.
+We include a separate proof by certificate, so that Theorem~\ref{thm:coset} uses only material that a reader can check with the files of this project.
+
+\begin{proof}[Proof by certificate]
+Fix $k\le7$ and label the elements of $A$ as $x_1,\dots,x_k$.
+The $x_i$ are unknown, pairwise distinct and nonzero.
+Assume that $A$ has no sequencing.
+Then every ordering has a proper interval with sum $0$.
+Such an interval with label set $I\subseteq\{1,\dots,k\}$ gives the relation $\sum_{i\in I}x_i=0$.
+We record this relation as the $0/1$ vector $\mathbf 1_I\in\Z^k$.
+
+The certificate \code{certificates/universal-}$k$\code{.json} describes a finite tree of nodes.
+The file stores each distinct node once, and a node can have several parents, so the stored object is a directed acyclic graph.
+Each node holds a set of recorded vectors.
+The root holds only the vector $\mathbf 1_\varnothing=0$.
+At a node, the certificate either names an ordering or gives an integer combination of the recorded vectors.
+In the second case, the combination must equal $\pm e_i$ or $e_i-e_j$ with $i\ne j$, where $e_i$ is a unit vector.
+Then the relations give $x_i=0$ or $x_i=x_j$, which contradicts the assumptions.
+
+If the node names an ordering, the checker \code{scripts/check_tree.py} lists all proper intervals of this ordering.
+For each interval $I$, one of the following two cases must hold.
+\begin{enumerate}
+\item The vector $\mathbf 1_I$ minus a recorded vector equals $\pm e_i$ or $e_i-e_j$ with $i\ne j$.
+This gives $x_i=0$ or $x_i=x_j$, a contradiction.
+\item The certificate names a child node.
+The child holds the recorded vectors together with $\mathbf 1_I$, after a permutation of the labels.
+The checker checks that the permutation is a bijection.
+\end{enumerate}
+A permutation of the labels changes nothing in the assumption, so the child is a valid instance of the same problem.
+The checker also rejects a certificate that names an ordering with a recorded vector as an interval.
+So every child holds one more vector than its parent, and the tree is finite.
+For the same reason, no node is its own descendant.
+So the checker can skip a node that it already checked, without a circular argument.
+
+If the check passes, every branch ends in a contradiction.
+So the assumption is false, and $A$ is sequenceable.
+The contradictions use only integer combinations of relations, so they hold in every abelian group, including groups with elements of finite order.
+A rational combination is not enough: $2x_i=0$ does not imply $x_i=0$ in a group with an element of order $2$.
+\end{proof}
+
+The certificates for $k=1,\dots,7$ have $1, 1, 2, 4, 12, 229$ and $25{,}961$ nodes.
+Only $8$ nodes for $k=6$ and $5$ nodes for $k=7$ need an explicit integer combination.
+Every such combination uses at most $5$ vectors with coefficients $\pm1$.
+For example, one node for $k=7$ uses the label sets $\{2,3\}$, $\{5,6\}$ and $\{2,3,5,6,7\}$.
+Then $(e_2+e_3)+(e_5+e_6)-(e_2+e_3+e_5+e_6+e_7)=-e_7$, which gives $x_7=0$.
+
+\begin{corollary}\label{cor:two}
+Let $X\subseteq G\setminus\{0\}$ with $|X|\le14$.
+Then some ordering of $X$ is the concatenation of at most $2$ path lists.
+\end{corollary}
+
+\begin{proof}
+First let $|X|\le7$.
+If $X=\varnothing$, we use no block.
+Otherwise, Lemma~\ref{lem:small} gives a sequencing $(a_1,\dots,a_r)$ of $X$.
+If $\sum X\ne0$, this sequencing is linear by Remark~\ref{rem:partial}, so it is a path list.
+If $\sum X=0$, we use the two blocks $(a_1)$ and $(a_2,\dots,a_r)$.
+The first block has the nonzero sum $a_1$.
+Every interval of the second block is a proper interval of the sequencing, so its sum is nonzero.
+
+Now let $8\le|X|\le14$, and put $d=|X|-7$, so $1\le d\le7$.
+Choose a set $F$ of $d-1$ elements of $X$.
+The $|X|-d+1=8$ elements $x\in X\setminus F$ give $8$ distinct sums $\sum F+x$.
+At most two of these sums lie in $\{0,\sum X\}$, so we can choose $x$ with $\sum F+x\notin\{0,\sum X\}$.
+Put $D=F\cup\{x\}$.
+Then $D$ has $d\le7$ elements and a nonzero sum.
+The set $X\setminus D$ has $7$ elements and the sum $\sum X-\sum D\ne0$.
+By Lemma~\ref{lem:small} and Remark~\ref{rem:partial}, both sets have linear sequencings.
+These two linear sequencings are path lists, and together they order $X$.
+\end{proof}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:coset}}{Theorem B}}\label{sec:coset}
+
+\begin{lemma}[Greedy halving]\label{lem:greedy}
+Let $X\subseteq G\setminus\{0\}$ be finite.
+Then $X$ is the disjoint union of a set $W$ with a linear sequencing and a set $R$ with $|R|\le\lfloor|X|/2\rfloor$.
+Consequently, if $|X|<2^g$, then some ordering of $X$ is the concatenation of at most $g$ path lists.
+\end{lemma}
+
+\begin{proof}
+We build an ordering $(w_1,\dots,w_j)$ of $W$ step by step.
+At each step we append an unused element $x$ of $X$ if the new partial sum differs from all earlier partial sums, including $p_0=0$.
+We stop when no unused element qualifies.
+At the stop, the partial sums $p_0,\dots,p_j$ are pairwise distinct, so $(w_1,\dots,w_j)$ is a linear sequencing.
+An unused element $x$ fails only if $p_j+x=p_i$ for some $i$ with $0\le i<j$.
+The case $i=j$ cannot occur, because $x\ne0$.
+Each index $i$ excludes at most one element, namely $x=p_i-p_j$.
+So at most $j$ unused elements fail.
+At the stop, all elements of $R=X\setminus W$ fail, so $|R|\le j=|X|-|R|$.
+This gives $|R|\le\lfloor|X|/2\rfloor$.
+For the second statement we use induction on $g\ge0$.
+If $g=0$, then $X=\varnothing$, and we use no block.
+Let $g\ge1$ and $|X|<2^g$.
+The first statement gives $W$ and $R$ with $|R|\le\lfloor|X|/2\rfloor<2^{g-1}$.
+By induction, some ordering of $R$ is the concatenation of at most $g-1$ path lists.
+We put the linear sequencing of $W$ in front of these blocks, and we get at most $g$ path lists.
+\end{proof}
+
+The Lean theorem \code{GroupSequencing.kernelBlocks} proves the second statement of Lemma~\ref{lem:greedy}.
+The Lean proof adds elements at the front of the block instead of the end, which is the same argument in reverse order.
+
+\begin{lemma}[Weaving]\label{lem:weave}
+Let $\varphi\colon G\to Q$ be a homomorphism of abelian groups.
+Let $B_0,\dots,B_m$ be lists of elements of $\ker\varphi$, and let each $B_i$ be empty or a path list.
+Let $y_1,\dots,y_m\in G$, and let $(\varphi(y_1),\dots,\varphi(y_m))$ be a path list in $Q$.
+Then the concatenation $B_0,y_1,B_1,y_2,\dots,y_m,B_m$ is a path list.
+\end{lemma}
+
+\begin{proof}
+Take an interval $I$ of the concatenation.
+If $I$ contains no $y_i$, then $I$ lies inside one block $B_i$, so its sum is nonzero.
+Otherwise, $I$ contains $y_a,y_{a+1},\dots,y_b$ for some $a\le b$, and possibly some block elements.
+The map $\varphi$ sends every block element to $0$.
+So $\varphi$ sends the sum of $I$ to $\varphi(y_a)+\dots+\varphi(y_b)$, which is a nonzero interval sum in $Q$.
+Hence the sum of $I$ is nonzero.
+\end{proof}
+
+The Lean theorem \code{GroupSequencing.weaveOpenPath} proves Lemma~\ref{lem:weave}.
+In the Lean files, the predicate \code{OpenPath} is our notion of a path list.
+
+\begin{proof}[Proof of Theorem~\ref{thm:coset}]
+Let $\varphi\colon G\to G/H$ be the quotient map.
+Then $\varphi(y)=c+H$ for every $y\in Y$.
+An interval of $(\varphi(y_1),\dots,\varphi(y_m))$ with $j$ terms has the sum $j(c+H)$.
+This sum is nonzero, because $1\le j\le m<q$.
+So $(\varphi(y_1),\dots,\varphi(y_m))$ is a path list in $G/H$.
+
+\emph{Step 1.} We apply the first statement of Lemma~\ref{lem:greedy} to the remaining elements of $K$, at most $m-1$ times.
+Each application gives one block, which is a path list, and it at least halves the number of remaining elements.
+After $m-1$ applications, at most $\lfloor t/2^{m-1}\rfloor$ elements remain, and $\lfloor t/2^{m-1}\rfloor\le14$ because $t<15\cdot2^{m-1}$.
+We can also stop earlier, as soon as at most $14$ elements remain.
+In both cases we get at most $m-1$ blocks and a remainder $R\subseteq K$ with $|R|\le14$.
+
+\emph{Step 2.} Corollary~\ref{cor:two} gives an ordering of $R$ that is the concatenation of at most $2$ path lists.
+
+\emph{Step 3.} Steps 1 and 2 give at most $m+1$ blocks in $H=\ker\varphi$.
+We add empty blocks until there are exactly $m+1$ blocks $B_0,\dots,B_m$.
+Lemma~\ref{lem:weave} shows that $B_0,y_1,B_1,\dots,y_m,B_m$ is a path list.
+This list is an ordering of $A$, so it is a linear sequencing of $A$.
+It lists $Y$ in the order $(y_1,\dots,y_m)$.
+\end{proof}
+
+\begin{example}[The construction in $\Z/3\times\Z/7$]\label{ex:worked}
+Let $G=\Z/3\times\Z/7$, $H=\{0\}\times\Z/7$ and $c=(1,0)$, so $q=3$.
+Let $K=\{(0,1),\dots,(0,6)\}$, so $t=6$, and let $y_1=(1,0)$ and $y_2=(1,1)$, so $m=2$.
+The conditions hold: $m=2<3=q$ and $t=6<30=15\cdot2^{m-1}$.
+In this example we write $h$ for the element $(0,h)$ of $H$, and we compute modulo $7$.
+
+Because $t\le14$, Step 1 could stop at once.
+We apply it once, to show the greedy procedure.
+We try the unused elements in increasing order.
+The elements $1$, $2$ and $3$ give the partial sums $0,1,3,6$.
+The element $4$ fails, because $6+4=3$ is already a partial sum.
+The element $5$ gives the partial sum $6+5=4$.
+Then $4$ fails because $4+4=1$, and $6$ fails because $4+6=3$.
+So the block is $W=(1,2,3,5)$ with partial sums $0,1,3,6,4$, and the remainder is $R=\{4,6\}$.
+As Lemma~\ref{lem:greedy} predicts, $|R|=2\le\lfloor6/2\rfloor$.
+
+In Step 2, the set $R=\{4,6\}$ has sum $3\ne0$.
+The ordering $(4,6)$ has partial sums $4$ and $3$, so it is a linear sequencing.
+For a remainder with sum $0$, such as $\{3,4\}$, Step 2 uses two blocks, here $(3)$ and $(4)$.
+
+Step 3 puts $W$ before $y_1$, the block $(4,6)$ between $y_1$ and $y_2$, and an empty block after $y_2$.
+The result is the ordering
+\[
+\bigl((0,1),(0,2),(0,3),(0,5),(1,0),(0,4),(0,6),(1,1)\bigr).
+\]
+Its partial sums are $(0,0)$, $(0,1)$, $(0,3)$, $(0,6)$, $(0,4)$, $(1,4)$, $(1,1)$, $(1,0)$ and $(2,1)$.
+These nine elements are pairwise distinct, so the ordering is a linear sequencing of $A$, and it lists $y_1$ before $y_2$.
+\end{example}
+
+\begin{remark}[Variants]\label{rem:variants}
+\begin{enumerate}[label=(\alph*)]
+\item If $t<2^{m+1}$, then the second statement of Lemma~\ref{lem:greedy} alone splits $K$ into at most $m+1$ blocks, and Lemma~\ref{lem:small} is not needed.
+The Lean theorem \code{GroupSequencing.cosetSequencing} proves this version, including the prescribed order of $Y$.
+\item Alspach and Liversidge prove the statement of Lemma~\ref{lem:small} for $|A|\le9$ \cite[Corollary~5.2]{AL20}.
+With their result, the proof of Corollary~\ref{cor:two} works for $|X|\le18$, with $9$ in place of $7$ and $10$ candidates for $x$.
+Then the proof of Theorem~\ref{thm:coset} gives the bound $t<19\cdot2^{m-1}$.
+\item Nguyen, Tran and Vu prove a result for large sets \cite[Theorem~1.5]{NTV26}.
+There is an absolute constant $C$ such that every subset of size at least $C$ of a finite abelian group has a valid ordering.
+Let $(h_1,\dots,h_t)$ be a valid ordering of $K$.
+Then $(h_1)$ and $(h_2,\dots,h_t)$ are path lists, because every interval of the second block has a sum $p_j-p_i$ with $1\le i<j\le t$.
+So Lemma~\ref{lem:weave} also covers $t\ge C$.
+With this result and item~(b), the family of Theorem~\ref{thm:coset} stays open only for $19\cdot2^{m-1}\le t<C$.
+\end{enumerate}
+\end{remark}
+
+\begin{example}[A set that contains $-s$]\label{ex:21}
+Let $G=\Z/4\times\Z/101$ and $H=\{0\}\times\Z/101$.
+Let $K$ consist of the $18$ elements $(0,\pm1),\dots,(0,\pm9)$, and let $Y=\{(1,0),(1,1),(1,-1)\}$, so $m=3$ and $q=4$.
+The sum is $s=(3,0)$, so $-s=(1,0)\in A$.
+Corollary~\ref{cor:reduce} below does not apply to this set, but Theorem~\ref{thm:coset} does, because $t=18<60=15\cdot2^{m-1}$.
+One linear sequencing that is easy to check by hand is as follows.
+Its first nine terms are $(0,1),\dots,(0,9)$, and its tenth term is $(1,0)$.
+Its next nine terms are $(0,-1),\dots,(0,-9)$, and its last two terms are $(1,1)$ and $(1,-1)$.
+Inside each of the two blocks in $H$, the second coordinate of an interval sum lies between $1$ and $45$ in absolute value.
+So this interval sum is nonzero modulo $101$.
+An interval that contains $j$ coset elements has the first coordinate $j\in\{1,2,3\}$ modulo $4$.
+\end{example}
+
+The script \code{scripts/coset_paths.py} runs the construction of Theorem~\ref{thm:coset} in groups $\Z/q\times\Z/h$, with $H=\{0\}\times\Z/h$ and $c=(1,0)$.
+An input is a set $K\subseteq H\setminus\{0\}$ and a set $Y\subseteq c+H$ with $1\le|Y|<q$.
+The script lists $Y$ in increasing order of the second coordinate, and it checks every interval of every output.
+\begin{itemize}
+\item In $\Z/3\times\Z/5$ there are $2^4$ choices of $K$ and $\binom51+\binom52=15$ choices of $Y$.
+In $\Z/4\times\Z/8$ there are $2^7$ choices of $K$ and $\binom81+\binom82+\binom83=92$ choices of $Y$.
+The script runs all $240+11{,}776=12{,}016$ of these inputs.
+\item In $\Z/2\times\Z/16$, it runs the $16{,}383$ inputs with $Y=\{(1,0)\}$ and $8\le t\le14$.
+These inputs use the second part of the proof of Corollary~\ref{cor:two}.
+\item It also runs Example~\ref{ex:21}.
+\end{itemize}
+The script stops Step 1 as soon as at most $14$ elements remain.
+So Step 1 runs only in Example~\ref{ex:21}, and the other runs test Steps 2 and 3.
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:delete}}{Theorem C} and a reduction}\label{sec:delete}
+
+\begin{proof}[Proof of Theorem~\ref{thm:delete}]
+Let $q_0=0$ and $q_i=b_1+\dots+b_i$, so $q_n=0=q_0$.
+By hypothesis, $q_1,\dots,q_n$ are pairwise distinct.
+Because $q_n=0$, the sums $q_1,\dots,q_{n-1}$ are nonzero.
+So the $n$ elements $q_0,\dots,q_{n-1}$ are pairwise distinct.
+We read the indices modulo $n$ and place $q_0,\dots,q_{n-1}$ on a cycle, where the step from $q_{i-1}$ to $q_i$ adds $b_i$.
+The list $(b_{r+1},\dots,b_n,b_1,\dots,b_{r-1})$ walks along this cycle from $q_r$ and stops at $q_{r-1}$.
+Its partial sums are $q_{r+i}-q_r$ for $i=0,\dots,n-1$.
+These $n$ elements are pairwise distinct, so the list is a path list.
+\end{proof}
+
+The Lean theorem \code{GroupSequencing.deleteAtCut} proves Theorem~\ref{thm:delete} for lists of the form $l\mathbin{+\!\!+}[x]\mathbin{+\!\!+}r$.
+It states that every nonempty interval of $r\mathbin{+\!\!+}l$, including the whole list, has a nonzero sum.
+Hicks, Ollis and Schmitt use the same deletion for rotational sequencings of the cyclic group $\Z_n$ \cite[Theorem~4.3]{HOS19}.
+
+\begin{corollary}\label{cor:reduce}
+Let $A\subseteq G\setminus\{0\}$ have the sum $s\ne0$, and let $-s\notin A$.
+Put $B=A\cup\{-s\}$.
+Then $B$ has a valid ordering if and only if $A$ has a linear sequencing.
+\end{corollary}
+
+\begin{proof}
+The set $B$ has $k+1$ distinct nonzero elements and the sum $0$.
+Theorem~\ref{thm:delete}, applied to a valid ordering of $B$ with $b_r=-s$, gives a linear sequencing of $A$.
+Conversely, let $(a_1,\dots,a_k)$ be a linear sequencing of $A$.
+The ordering $(a_1,\dots,a_k,-s)$ of $B$ has the partial sums $p_1,\dots,p_k,0$.
+These are pairwise distinct, because $p_0=0,p_1,\dots,p_k$ are pairwise distinct.
+So this ordering is valid by Remark~\ref{rem:partial}.
+\end{proof}
+
+Because $s\ne0$, every sequencing of $A$ is linear.
+So $A$ is sequenceable exactly when $B$ has a valid ordering.
+
+\begin{example}\label{ex:delete}
+In $\Z/7$, let $A=\{1,4\}$.
+Then $s=5$ and $-s=2\notin A$, so $B=\{1,2,4\}$.
+The ordering $(1,2,4)$ of $B$ has the partial sums $1,3,0$, so it is valid.
+Deleting $2$ and rotating gives $(4,1)$, with the partial sums $4$ and $5$.
+This is a linear sequencing of $A$.
+\end{example}
+
+Corollary~\ref{cor:reduce} combines with published bounds as follows.
+These consequences depend on the cited theorems, and we did not check those theorems.
+Section~\ref{sec:audit} shows that the computer proofs of \cite[Theorems~1.5 and~1.6]{CDFV26} have gaps.
+\begin{enumerate}
+\item With \cite[Theorem~1.5]{NTV26}, every $A$ with $s\ne0$, $-s\notin A$ and $k+1\ge C$ has a linear sequencing.
+If $s=0$ and $k\ge C$, a valid ordering of $A$ is already a sequencing, because $p_k=0$ and $p_1,\dots,p_k$ are pairwise distinct.
+\item With \cite[Theorem~1.5]{CDFV26} (zero-sum sets with at most $22$ elements), Corollary~\ref{cor:reduce} covers the class $s\ne0$, $-s\notin A$ for $k=21$.
+\item With \cite[Theorem~1.6]{CDFV26}, Corollary~\ref{cor:reduce} also covers $k=22$ when $B$ contains no pair $\{x,-x\}$.
+\end{enumerate}
+The class $s\ne0$, $-s\in A$ does not reduce in this way, because adding $-s$ would repeat an element.
+Section~\ref{sec:hard} and Example~\ref{ex:21} concern this class.
+
+\section{The public search code of Costa et al.}\label{sec:audit}
+
+Costa, Della Fiore, Fontana and Vena prove their Theorems~1.4 to~1.6 with a computer search \cite[Section~3]{CDFV26}.
+They publish the code as the single file \code{treeSearch.py} in Zenodo record 18997905.
+The record has one version, and the file has $12{,}868$ bytes and the MD5 checksum \code{d80510b8397b9d7d31276ee1f54a7fa2}.
+The paper claims that a finished search excludes every counterexample \cite[Section~3, ``Correctness and completeness'']{CDFV26}.
+We found four gaps between this claim and the code.
+The script \code{scripts/audit_source.py} checks a witness for each gap.
+Each witness set has a sequencing, so no witness is a counterexample to the conjecture.
+The witnesses also do not show that the bounds $20$, $22$ and $23$ are false.
+
+\paragraph{The algorithm}
+The code treats a set of size $k$ whose elements are unknown.
+It gives the elements the labels $1,\dots,k$.
+\begin{itemize}
+\item A \emph{state} is an ordering of the labels together with a set of \emph{rows}.
+A row is the $0/1$ vector $\mathbf 1_I\in\Z^k$ of a label set $I$ whose sum the search assumes to be $0$.
+The root state is the ordering $(1,\dots,k)$ with no rows.
+\item The \emph{targets} are $e_1,\dots,e_k$, then $e_i-e_j$ for $i<j$, and then the initial constraints below, in this order.
+A state is \emph{closed} if a target lies in the span of its rows over $\mathbb Q$.
+The code does not expand a closed state.
+\item An interval $[i,j]$ of an ordering consists of the terms at the positions $i,\dots,j$, with $1\le i<j\le k$.
+It has $j-i+1$ terms.
+The code uses only intervals with $j-i\le\lfloor k/2\rfloor$, and it skips an interval whose row is already present.
+\item The child for an interval $[i,j]$ adds the row of this interval.
+If $i\ge2$, the child swaps the terms at the positions $i-1$ and $i$, a left-border swap.
+If $i=1$, it swaps the terms at the positions $j$ and $j+1$, a right-border swap.
+\item The code visits the states breadth first.
+\end{itemize}
+The initial constraints are label sets that the search assumes to have a nonzero sum.
+There are two families.
+The \emph{general family} consists of the intervals of $(1,\dots,k-1)$ with at least $2$ terms.
+The \emph{zero-sum family} consists of the intervals of $(1,\dots,k)$ with $2$ to $k-1$ terms that contain both or neither of the labels $k-1$ and $k$.
+For $k=5$, the general family is $\{1,2\}$, $\{2,3\}$, $\{3,4\}$, $\{1,2,3\}$, $\{2,3,4\}$ and $\{1,2,3,4\}$.
+The zero-sum family is $\{1,2\}$, $\{2,3\}$, $\{4,5\}$, $\{1,2,3\}$, $\{3,4,5\}$ and $\{2,3,4,5\}$.
+
+The completeness claim of the paper needs the following property of every state that is not closed.
+Suppose that the elements of a set satisfy all rows and all initial constraints, and that the current ordering is not a sequencing.
+Then the elements also satisfy the row of some child.
+Gaps 1 to 3 give states without this property.
+The correctness claim says that a closed state contradicts the hypotheses in every abelian group.
+Gap 4 concerns this claim.
+
+\paragraph{Gap 1: long intervals in the general case}
+Section~3 of the paper uses the length bound $j-i\le\lfloor k/2\rfloor$ only for zero-sum sets.
+In the general case, the paper excludes only the full interval.
+The function \code{generate_children} (lines 47--93 of the file) applies the length bound in both cases (line 56).
+Witness, with the general family: modulo $101$, give the labels $1,\dots,5$ the values $(1,2,4,8,87)$.
+The partial sums $1,3,7,15$ of the first four values are distinct and nonzero, so the values satisfy the initial constraints.
+The root ordering has the partial sums $(1,3,7,15,1)$.
+Its only zero-sum proper interval is $[2,5]$, with $4$ terms.
+For $k=5$ the code generates only the $7$ intervals with $2$ or $3$ terms.
+So no child of the root has a row that holds for these values.
+The set has the sequencing $(2,1,4,8,87)$, with the partial sums $(2,3,7,15,1)$.
+
+\paragraph{Gap 2: wrapped complements in the zero-sum case}
+In a zero-sum ordering, an interval sums to $0$ exactly when its cyclic complement does.
+But this complement is an interval only when the original interval contains the first or the last position.
+Witness, with the zero-sum family: modulo $1009$, the set $\{1,2,4,8,16,32,64,128,764,1002,1006\}$ has $11$ distinct nonzero elements, the sum $0$ and no pair $\{x,-x\}$.
+The merged list $(1,2,4,8,16,32,64,128,764,999)$, with $999=1002+1006$, is a sequencing.
+So the values satisfy the zero-sum initial constraints.
+With the split pair in the order $(1002,1006)$ at the end, the only zero-sum proper interval of the root ordering is $[3,10]$, with $8$ terms.
+With the order $(1006,1002)$, it is $[4,10]$, with $7$ terms.
+The code allows at most $6$ terms, and the cyclic complements wrap around the ends, so the code generates neither interval.
+The set has the sequencing $(16,2,4,8,1,32,64,128,764,1002,1006)$.
+
+\paragraph{Gap 3: repeated rows}
+The code skips an interval whose row is already present.
+The paper explains that a duplicate row ``gives no new information''.
+But every zero-sum interval of the current ordering can be too long or already present.
+Witness, with the zero-sum family: modulo $101$, give the labels $1,\dots,7$ the values $(1,2,100,4,8,90,98)$.
+The merged list $(1,2,100,4,8,87)$ is a sequencing, so the values satisfy the zero-sum initial constraints.
+For $k=7$ the code uses only intervals with at most $4$ terms.
+\begin{enumerate}
+\item The root ordering $(1,\dots,7)$ has the values $(1,2,100,4,8,90,98)$.
+Its only zero-sum proper interval is $[3,6]$, because $100+4+8+90=202$.
+The child for $[3,6]$ has the row $\mathbf 1_{\{3,4,5,6\}}$, and its left-border swap gives the ordering $(1,3,2,4,5,6,7)$.
+\item This ordering has the values $(1,100,2,4,8,90,98)$ and the partial sums $(0,1,0,2,6,14,3,0)$.
+Its zero-sum proper intervals are $[1,2]$ and $[3,7]$, with the sums $101$ and $202$.
+The interval $[3,7]$ has $5$ terms, so the code does not generate it.
+The child for $[1,2]$ has the rows $\mathbf 1_{\{3,4,5,6\}}$ and $\mathbf 1_{\{1,3\}}$, and its right-border swap gives the ordering $(1,\dots,7)$ again.
+\item At this state, the only zero-sum proper interval is $[3,6]$ again.
+Its row is already present, so the code skips it.
+\end{enumerate}
+No target lies in the span of the two rows, so this state is not closed.
+The row of every child of this state fails for these values.
+The set has the sequencing $(1,2,100,4,8,98,90)$.
+The script also checks a second witness of this kind, with $9$ elements and no pair $\{x,-x\}$.
+
+\paragraph{Gap 4: rational instead of integer certificates}
+The code tests membership in the row span over $\mathbb{Q}$ with \code{numpy.linalg.matrix_rank}.
+This function computes the rank in floating point.
+The paper states that clearing denominators gives a relation $a_i=0$.
+In fact it gives $d\,a_i=0$ for some integer $d\ge1$, which is no contradiction if $G$ has an element of order dividing $d$.
+Witness, with the general family: let $k=10$.
+The code takes the intervals $[8,10]$, $[6,7]$, $[6,8]$ and $[5,10]$ in turn, in the orderings
+\[
+(1,\dots,10),\quad (1,\dots,6,8,7,9,10),\quad (1,2,3,4,6,5,8,7,9,10),\quad (1,\dots,6,8,7,9,10).
+\]
+These intervals give the rows $R_1=\mathbf 1_{\{8,9,10\}}$, $R_2=\mathbf 1_{\{6,8\}}$, $R_3=\mathbf 1_{\{5,7,8\}}$ and $R_4=\mathbf 1_{\{5,\dots,10\}}$.
+The first target that the code finds at the last state is $e_6=(R_2+R_4-R_1-R_3)/2$.
+The vector $e_6$ is not an integer combination of the rows.
+Indeed, the values $x_i=1$ for $i\in\{6,7,8,10\}$ and $x_i=0$ for the other $i$ satisfy all four rows in $\Z/2$, but $x_6\ne0$.
+In the general family, the rows are all the relations that the search knows.
+This state still closes correctly, because $R_4-R_1-R_3=e_6-e_8$.
+
+The count $324$ below uses the same lattice, the integer span of the stored rows.
+In the zero-sum family, the sum of all $k$ labels is also $0$, and the code does not store this relation.
+For example, with $k=4$ the code takes the intervals $[1,3]$, $[2,3]$ and $[2,4]$ in the orderings $(1,2,3,4)$, $(1,2,4,3)$ and $(2,1,4,3)$.
+They give the rows $\mathbf 1_{\{1,2,3\}}$, $\mathbf 1_{\{2,4\}}$ and $\mathbf 1_{\{1,3,4\}}$, and the first target is $e_2$.
+Twice $e_2$ is the sum of the first two rows minus the third row.
+The values $(0,1,1,1)$ in $\Z/2$ satisfy the three rows but not $e_2$, so $e_2$ is not an integer combination of the three rows.
+But $e_2$ is the all-ones vector minus the third row.
+So at this state the first target is an integer combination of all known relations.
+
+\paragraph{Scope of the audit}
+The script also replays the public algorithm for $k=3,\dots,15$ with both families of initial constraints.
+It computes ranks exactly over $\mathbb Q$, so it replays the algorithm and not its floating-point arithmetic.
+It merges two states with the same ordering and the same set of rows.
+This changes no result, because the subtree of a state depends only on these two things.
+Every search queue ran empty, so no depth or node limit cut the search.
+Table~\ref{tab:audit} gives the totals for each $k$.
+Over all $k$, the replay visits $686{,}123$ distinct states and closes $675{,}499$ of them.
+At $324$ of the closed states, the first target is not an integer combination of the stored rows.
+Each of these $324$ states has a later target that is an integer combination, so each of them closes correctly.
+This replay covers only the states that the public algorithm visits, so it says nothing about the branches that Gaps 1 to 3 omit.
+
+\begin{table}[h]
+\centering\small
+\input{audit-table}
+\caption{Exact replay of the public algorithm. The column ``not integral'' counts the closed states whose first target is not an integer combination of the stored rows.}\label{tab:audit}
+\end{table}
+
+\paragraph{Initial constraints}
+The general family comes from the function \code{generate_initial_cons_non_zero}, and the zero-sum family from \code{generate_initial_cons}.
+The default entry point \code{full_tree} sets $n=22$ and calls \code{generate_initial_cons_non_zero}, whatever the value of \code{sum_zero} (lines 357--360).
+Our replay uses the general family for sets with $s\ne0$ and the zero-sum family for sets with $s=0$.
+The general family says that every interval of the first $k-1$ labels has a nonzero sum.
+They fit a valid reduction: in a minimal counterexample, delete an element $x\ne s$, take a linear sequencing of the rest, and append $x$.
+Proposition~4.2 of the paper uses a different reduction, which splits one term into two.
+Witness: modulo $101$, merging the last two terms of $(1,2,4,97,9)$ gives the sequencing $(1,2,4,5)$, but $4+97=0$ violates the general family.
+So each of the two reductions needs its own proof.
+
+\paragraph{Conclusion}
+Because of Gaps 1 to 3, a finished run of the public code does not by itself prove Theorems~1.4 to~1.6 of \cite{CDFV26}.
+The gaps concern the completeness argument, not the truth of the bounds.
+We did not check the bounds $20$, $22$ and $23$ a second time.
+
+\section{Proof status and reproduction}\label{sec:status}
+
+The list below gives the proof type and the check of each result.
+``Lean'' means that the named theorem compiles with Lean 4.35.0-rc4 and Mathlib commit \code{1f414401f69059aa7eead47b53ee40bd38455eeb}.
+It also means that the independent checker Nanoda replays the exported proof and accepts only the axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+\begin{itemize}
+\item Theorem~\ref{thm:F25}. Proof: Lemmas~\ref{lem:cover} and~\ref{lem:complement} with a certificate. Checks: the Lean theorem \code{BinaryFive.sequenceableByExtensions} for the two lemmas, the program \code{binary_five_verify.py} for the certificate, and the program \code{brute_force_f2_5.cpp} as a second method.
+\item Lemma~\ref{lem:small}. Proof: a certificate, and also \cite[Corollary~5.2]{AL20}. Check: the program \code{check_tree.py}.
+\item Theorem~\ref{thm:coset} with $t<2^{m+1}$. Proof: Lemmas~\ref{lem:greedy} and~\ref{lem:weave}. Check: the Lean theorem \code{GroupSequencing.cosetSequencing}.
+\item Theorem~\ref{thm:coset} with $t<15\cdot2^{m-1}$. Proof: Section~\ref{sec:coset}, with Lemma~\ref{lem:small}. Check: hand proof, with examples in \code{coset_paths.py}.
+\item Theorem~\ref{thm:delete}. Proof: Section~\ref{sec:delete}. Check: the Lean theorem \code{GroupSequencing.deleteAtCut}.
+\item Corollaries~\ref{cor:pullback} and~\ref{cor:plusone}. Proof: Section~\ref{sec:consequences}. Check: hand proof, and \code{binary_five_verify.py} for the $2{,}016$ sets.
+\item Section~\ref{sec:audit}. Proof: explicit witnesses and a replay. Check: the program \code{audit_source.py}, with the log \code{certificates/source-audit.txt}.
+\end{itemize}
+
+The files are in the folder \code{alspach-strong-sequenceability} of the repository \url{https://github.com/oscar030406/math-conjecture-blitz}.
+Its file \code{README.md} gives all commands.
+The command \code{python scripts/replay.py} checks all certificates, the $2{,}016$ sets, the coset examples and the audit witnesses in about ten seconds.
+Python 3.10 or later suffices, and the checks use only the standard library.
+The direct search of Section~\ref{sec:brute} is a separate C++ program, and the replay of Table~\ref{tab:audit} is a separate command of about one minute.
+
+\section{Open questions}\label{sec:open}
+
+\begin{enumerate}
+\item Alspach's conjecture is open for general finite abelian groups.
+The survey of Ollis lists no complete check for any abelian group of order between $22$ and $31$ \cite[Theorem~39]{Ollis25}.
+It also lists none for the other six abelian groups of order $32$.
+\item The family of Theorem~\ref{thm:coset} is open for $t\ge19\cdot2^{m-1}$ without \cite{NTV26}, and for $19\cdot2^{m-1}\le t<C$ with it.
+\item The proofs of the bounds $20$, $22$ and $23$ of \cite{CDFV26} need a complete search.
+One such search branches on every proper interval and closes branches only by integer certificates.
+A search can also omit an interval if it proves that this interval gives a contradiction, as in case~1 of the proof of Lemma~\ref{lem:small}.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{AL20} B.~Alspach and G.~Liversidge, On strongly sequenceable abelian groups, \emph{Art Discrete Appl.\ Math.} \textbf{3} (2020), \#P1.02. \url{https://doi.org/10.26493/2590-9770.1291.c54}
+\bibitem{BBKMM25} B.~Bedert, M.~Buci\'c, N.~Kravitz, R.~Montgomery and A.~M\"uyesser, On Graham's rearrangement conjecture over $\mathbb{F}_2^n$, arXiv:2508.18254v1 (2025). \url{https://arxiv.org/abs/2508.18254}
+\bibitem{CDFV26} S.~Costa, S.~Della Fiore, M.~Fontana and L.~Vena, Graham conjecture on small sets in abelian groups, arXiv:2603.20961v1 (2026). Code: Zenodo record 18997905. \url{https://arxiv.org/abs/2603.20961}
+\bibitem{HOS19} J.~Hicks, M.~A.~Ollis and J.~R.~Schmitt, Distinct partial sums in cyclic groups: polynomial method and constructive approaches, \emph{J.\ Combin.\ Des.} \textbf{27}(6) (2019), 369--385. \url{https://doi.org/10.1002/jcd.21652}. We cite the theorem number of the preprint \url{https://community.middlebury.edu/~jschmitt/papers/HicksOllisSchmitt2018.pdf}.
+\bibitem{KW26} P.~Kuang and Y.~Wang, Graham's rearrangement conjecture in finite abelian groups, arXiv:2610.34424v1 (2026). \url{https://arxiv.org/abs/2610.34424}
+\bibitem{NTV26} H.~H.~Nguyen, T.~Tran and V.~H.~Vu, Anti-concentration and Graham's rearrangement problem in finite abelian groups, arXiv:2610.40712v1 (2026). \url{https://arxiv.org/abs/2610.40712}
+\bibitem{Ollis25} M.~A.~Ollis, Sequenceable groups and related topics, \emph{Electron.\ J.\ Combin.} \textbf{32}(1) (2025), \#DS10v3. \url{https://doi.org/10.37236/30}
+\end{thebibliography}
+
+\end{document}

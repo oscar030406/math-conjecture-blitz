@@ -1,0 +1,779 @@
+\input{preamble-zh}
+
+\begin{document}
+\maketitle
+
+\section*{摘要}
+
+Ollis 这样记录 Alspach 猜想 \cite[猜想~38，第~31~页]{Ollis25}：“每个有限交换群都是强可序列化的。”
+Alspach 和 Liversidge 发表了这个问题的原始形式 \cite[定义~1.1 和研究问题~1.2，第~2~页]{AL20}。
+如果有限交换群 $G$ 的每个子集 $A\subseteq G\setminus\{0\}$ 都有序列化排列，就称 $G$ 是强可序列化的。
+序列化排列是这样的排列：除整个排列外，任何一段连续项的和都不为 $0$（定义~\ref{def:seq}）。
+
+本文证明三个结果。
+一般情形的猜想仍未解决。
+\begin{enumerate}
+\item 定理~\ref{thm:F25}：群 $\F_2^5$ 是强可序列化的。
+Ollis 的综述只对阶不超过 $21$ 的交换群列出了完整验证 \cite[定理~39(10)]{Ollis25}，而 $\F_2^5$ 的阶是 $32$。
+\item 定理~\ref{thm:coset}：设 $H$ 是有限交换群 $G$ 的子群，陪集 $c+H$ 在 $G/H$ 中的阶是 $q$。
+设 $A\subseteq H\cup(c+H)$，$A$ 有 $m$ 个元素落在 $c+H$ 中，且 $1\le m<q$。
+再设 $A$ 落在 $H$ 中的元素少于 $15\cdot2^{m-1}$ 个。
+那么 $A$ 有一个排列，其中任何一段连续项的和都不为 $0$。
+在这个排列中，$c+H$ 中的 $m$ 个元素可以按任意给定的次序出现。
+\item 定理~\ref{thm:delete}：设一个和为 $0$ 的排列的非空部分和两两不同。
+删去任意一项，再循环移位，使按循环次序紧跟在删去项后面的那一项排在最前。
+结果中没有任何一段连续项的和为 $0$。
+这把和 $s\ne 0$ 且 $-s\notin A$ 的集合归结为和为 $0$ 的集合。
+\end{enumerate}
+每个证明的主要想法可以用一句话说清。
+对定理~\ref{thm:F25}，可逆线性映射把 $2^{31}$ 个子集归结为 $686$ 个代表及其补集。
+另一个程序直接搜索全部 $2^{31}$ 个子集，独立检验这个结果。
+对定理~\ref{thm:coset}，商映射 $G\to G/H$ 把陪集元素分隔开，子群元素组成的贪心段填进它们之间的空位。
+对定理~\ref{thm:delete}，我们把和为 $0$ 的排列看成一个圈，并在删去的项处剪开这个圈。
+第~\ref{sec:audit}~节记录了 Costa、Della Fiore、Fontana 和 Vena 公开的搜索代码中的四处缺口 \cite{CDFV26}。
+我们没有重新检验他们的上界 $20$、$22$ 和 $23$。
+
+\section{定义与记号}\label{sec:defs}
+
+全文中，$G$ 是有限交换群，用加法记号。
+集合 $A\subseteq G\setminus\{0\}$ 有 $k$ 个元素，$s=\sum_{a\in A}a$ 是它的和。
+$A$ 的一个\emph{排列}是把 $A$ 的每个元素恰好列出一次的序列 $(a_1,\dots,a_k)$。
+它的\emph{部分和}是 $p_0=0$ 和 $p_i=a_1+\dots+a_i$，其中 $1\le i\le k$。
+对 $0\le i<j\le k$，\emph{区间} $(a_{i+1},\dots,a_j)$ 是一段连续项，它的和是 $p_j-p_i$。
+如果 $(i,j)\ne(0,k)$，即区间不是整个排列，就称它是\emph{真区间}。
+
+\begin{definition}\label{def:seq}
+我们使用 $A$ 的三类排列：
+\begin{enumerate}[label=(\alph*)]
+\item \emph{序列化排列}（sequencing）：每个真区间的和都不为零。
+\item \emph{线性序列化排列}（linear sequencing）：每个区间的和都不为零，包括整个排列。
+\item \emph{有效排列}（valid ordering）：每个不含 $a_1$ 的区间的和都不为零。
+\end{enumerate}
+有序列化排列的集合称为\emph{可序列化的}（sequenceable）。
+如果 $G\setminus\{0\}$ 的每个子集都可序列化，就称群 $G$ 是\emph{强可序列化的}（strongly sequenceable）。
+\end{definition}
+
+部分和与区间对 $G$ 中元素组成的任何有限序列都有意义，包括含重复项的序列。
+如果一个序列的部分和 $p_0,\dots,p_k$ 两两不同，就称它为\emph{路序列}（path list）。
+等价地说，它的每个区间（包括整个序列）的和都不为零。
+所以 $A$ 的线性序列化排列，就是 $A$ 的一个本身是路序列的排列。
+空序列是路序列，它也是空集的线性序列化排列。
+对有限集合 $Z\subseteq G$，我们用 $\sum Z$ 表示它的元素之和。
+
+\begin{remark}\label{rem:partial}
+区间 $(a_{i+1},\dots,a_j)$ 的和是 $p_j-p_i$。
+所以排列有效，当且仅当 $p_1,\dots,p_k$ 两两不同。
+排列是序列化排列，当且仅当它有效并且 $p_1,\dots,p_{k-1}$ 都不为零。
+排列是线性序列化排列，当且仅当 $p_0,\dots,p_k$ 两两不同。
+如果 $s\ne0$，每个序列化排列都是线性的。
+如果 $s=0$ 且 $k\ge1$，序列化排列唯一重复的部分和是 $p_k=p_0$。
+这两种情形就是 Ollis 所说的线性序列化和旋转序列化 \cite[第~30~页]{Ollis25}。
+它们也就是 Alspach 和 Liversidge 所说的正交有向路和正交有向圈 \cite{AL20}。
+Costa 等人 \cite{CDFV26} 用 sequencing 和 valid 两个词的含义与本文相同。
+\end{remark}
+
+\begin{remark}\label{rem:hom}
+设同态 $f\colon G\to G'$ 在 $A\cup\{0\}$ 上是单射。
+那么 $f(A)$ 是 $G'\setminus\{0\}$ 中有 $k$ 个元素的子集。
+设 $(a_1,\dots,a_k)$ 是 $A$ 的一个排列。
+$(f(a_1),\dots,f(a_k))$ 的每个区间和，是 $(a_1,\dots,a_k)$ 中对应区间和的像。
+如果像不为零，原来的和也不为零。
+所以，如果 $(f(a_1),\dots,f(a_k))$ 是 $f(A)$ 的序列化排列，那么 $(a_1,\dots,a_k)$ 是 $A$ 的序列化排列。
+特别地，$G$ 的自同构在两个方向上都把序列化排列变成序列化排列。
+\end{remark}
+
+对 $\F_2^n$，我们把向量写成以其坐标为二进制位的整数。
+于是加法就是按位异或。
+$\GL(5,2)$ 表示 $\F_2^5$ 的可逆线性映射组成的群。
+它有 $9{,}999{,}360$ 个元素，也就是 $\F_2^5$ 的自同构群。
+
+\subsection{已知结果}\label{sec:known}
+
+Ollis 的综述对阶不超过 $21$ 的全部交换群列出了完整验证 \cite[定理~39(10)]{Ollis25}。
+对大小有界的集合，Alspach 和 Liversidge 在任意交换群中对 $|A|\le9$ 证明了猜想 \cite[推论~5.2]{AL20}。
+Costa 等人对一般集合报告了 $|A|\le20$，对和为零的集合报告了 $|A|\le22$ \cite[定理~1.4 和~1.5]{CDFV26}。
+对不含形如 $\{x,-x\}$ 的元素对、和为零的集合，他们报告了 $|A|\le23$ \cite[定理~1.6]{CDFV26}。
+他们的证明依靠计算机搜索，第~\ref{sec:audit}~节讨论这个搜索。
+对大集合，Nguyen、Tran 和 Vu 证明，大小至少为某个绝对常数 $C$ 的集合都有有效排列 \cite[定理~1.5]{NTV26}。
+如果集合 $D$ 的各个子集和两两不同，就称 $D$ 是\emph{分离的}（dissociated）。
+Kuang 和 Wang 用一个绝对常数 $c$ 给出了一个充分条件 \cite[定理~1.8]{KW26}。
+如果 $A$ 含有大小至少为 $c(\log k)^2/\log\log k$ 的分离子集，那么 $A$ 可序列化。
+Bedert、Buci\'c、Kravitz、Montgomery 和 M\"uyesser 处理了 $\F_2^n\setminus\{0\}$ 中大小至少为某个绝对常数的子集 \cite{BBKMM25}。
+Nguyen、Tran 和 Vu 把这个结果表述为有效排列的存在性 \cite[定理~1.4]{NTV26}。
+
+\section{结果与证明路线}\label{sec:roadmap}
+
+\begin{theorem}\label{thm:F25}
+$\F_2^5\setminus\{0\}$ 的每个子集都可序列化。
+所以群 $\F_2^5$ 是强可序列化的。
+\end{theorem}
+
+定理~\ref{thm:F25} 的证明分三步。
+\begin{enumerate}
+\item 覆盖引理（引理~\ref{lem:cover}）把至多 $15$ 个元素的子集归结为 $686$ 个代表，$\GL(5,2)$ 的每个轨道一个。
+一张含 $10{,}495$ 个线性映射的有限清单检验这个引理的条件。
+\item 补集引理（引理~\ref{lem:complement}）处理含 $16$ 个或更多元素的子集。
+\item 检查器逐一检查 $1{,}372$ 个具体的序列化排列：每个代表一个，每个代表的补集一个。
+\end{enumerate}
+另一个程序不用对称性检验定理~\ref{thm:F25}：它逐个搜索全部 $2^{31}$ 个子集（第~\ref{sec:brute}~节）。
+
+\begin{theorem}\label{thm:coset}
+设 $H$ 是 $G$ 的子群，$c\in G$，$q$ 是 $c+H$ 在 $G/H$ 中的阶。
+设 $A=K\cup Y$，其中 $K\subseteq H\setminus\{0\}$ 有 $t$ 个元素，$Y\subseteq c+H$ 有 $m$ 个元素，且 $1\le m<q$。
+如果 $t<15\cdot2^{m-1}$，那么 $A$ 有线性序列化排列。
+并且，对 $Y$ 的任意给定次序 $(y_1,\dots,y_m)$，都有这样一个线性序列化排列按这个次序列出 $Y$。
+\end{theorem}
+
+定理~\ref{thm:coset} 的证明分三步。
+\begin{enumerate}
+\item 贪心过程（引理~\ref{lem:greedy}）把 $K$ 中除至多 $14$ 个元素以外的部分分成至多 $m-1$ 段。
+每一段都是路序列。
+\item 剩下的至多 $14$ 个元素再组成至多 $2$ 个路序列（推论~\ref{cor:two}）。
+\item 编织引理（引理~\ref{lem:weave}）把这至多 $m+1$ 段放到 $y_1,\dots,y_m$ 周围。
+\end{enumerate}
+
+\begin{theorem}\label{thm:delete}
+设 $(b_1,\dots,b_n)$ 是 $G$ 中元素组成的序列，其和为 $0$。
+再设部分和 $b_1,\ b_1+b_2,\ \dots,\ b_1+\dots+b_n$ 两两不同。
+固定 $r\in\{1,\dots,n\}$。
+那么序列 $(b_{r+1},\dots,b_n,b_1,\dots,b_{r-1})$ 是路序列。
+如果各个 $b_i$ 两两不同，这个序列就是 $\{b_1,\dots,b_n\}\setminus\{b_r\}$ 的线性序列化排列。
+\end{theorem}
+
+定理~\ref{thm:delete} 的证明只有一步：部分和排在一个圈上，删项把这个圈剪成一条路。
+推论~\ref{cor:reduce} 把这个定理用于 $s\ne0$ 且 $-s\notin A$ 的集合。
+
+第~\ref{sec:status}~节列出每个结果的证明类型。
+它也给出检验该结果的 Lean 定理或程序。
+
+\section{定理 A 的证明}\label{sec:F25}
+
+\subsection{用扩展覆盖}
+
+设 $V$ 是交换群，$U\subseteq V$ 是有限集，并且 $V$ 的每个自同构都把 $U$ 映满到 $U$ 自身。
+固定 $N\ge0$。
+对每个 $n\le N$，设 $\mathcal R_n$ 是由 $U$ 的 $n$ 元子集组成的有限族。
+我们称 $\mathcal R_n$ 的成员为\emph{代表}，并要求 $\mathcal R_0=\{\varnothing\}$。
+
+\begin{lemma}[用扩展覆盖]\label{lem:cover}
+假设以下扩展性质成立。
+对每个 $n<N$、每个 $B\in\mathcal R_n$ 和每个 $b\in U\setminus B$，$V$ 的某个自同构把 $B\cup\{b\}$ 映满到 $\mathcal R_{n+1}$ 的某个成员。
+那么，对每个满足 $|T|\le N$ 的 $T\subseteq U$，某个自同构把 $T$ 映满到 $\mathcal R_{|T|}$ 的某个成员。
+\end{lemma}
+
+\begin{proof}
+对 $|T|$ 用归纳法。
+当 $T=\varnothing$ 时，恒等映射即可。
+设 $|T|=n+1\le N$，取 $x\in T$。
+由归纳假设，某个自同构 $f$ 把 $T\setminus\{x\}$ 映满到某个 $B\in\mathcal R_n$。
+元素 $b=f(x)$ 属于 $U$，并且因为 $f$ 是单射，$b\notin B$。
+由条件，某个自同构 $g$ 把 $B\cup\{b\}=f(T)$ 映满到 $\mathcal R_{n+1}$ 的某个成员。
+于是 $g\circ f$ 把 $T$ 映满到这个成员。
+\end{proof}
+
+\begin{lemma}[补集]\label{lem:complement}
+假设引理~\ref{lem:cover} 的条件成立，$0\notin U$，并且 $|U|\le 2N+1$。
+再设对每个代表 $B$，$B$ 和 $U\setminus B$ 都可序列化。
+那么 $U$ 的每个子集都可序列化。
+\end{lemma}
+
+\begin{proof}
+设 $T\subseteq U$。
+如果 $|T|\le N$，引理~\ref{lem:cover} 给出自同构 $f$，使 $f(T)=B$ 是一个代表。
+把注~\ref{rem:hom} 用于 $f^{-1}$，就把 $B$ 的序列化排列变成 $T$ 的序列化排列。
+如果 $|T|>N$，由 $|U|\le2N+1$ 得 $|U\setminus T|\le N$。
+所以某个自同构 $f$ 把 $U\setminus T$ 映满到一个代表 $B$。
+因为 $f(U)=U$，同一个映射把 $T$ 映满到可序列化的 $U\setminus B$。
+再用注~\ref{rem:hom}，就得到 $T$ 的序列化排列。
+\end{proof}
+
+Lean 定理 \code{BinaryFive.sequenceableByExtensions} 对任意具有可判定相等的交换群 $V$，一起陈述并证明了引理~\ref{lem:cover} 和引理~\ref{lem:complement}。
+
+\begin{example}[同一方法用于 $\F_2^3$]\label{ex:F23}
+取 $V=\F_2^3$、$U=V\setminus\{0\}$、$N=3$，于是 $|U|=7=2N+1$。
+记标准基为 $e_1,e_2,e_3$。
+代表是 $\varnothing$、$\{e_1\}$、$\{e_1,e_2\}$、基 $\{e_1,e_2,e_3\}$ 和集合 $\{e_1,e_2,e_1+e_2\}$。
+最后这个集合由 $e_1$ 和 $e_2$ 张成的子空间中的非零向量组成。
+每个 $b\in U\setminus\{e_1\}$ 都与 $e_1$ 线性无关，所以某个 $g\in\GL(3,2)$ 固定 $e_1$ 并把 $b$ 映到 $e_2$。
+对 $B=\{e_1,e_2\}$ 和 $b\in U\setminus B$，要么 $b=e_1+e_2$，要么某个 $g$ 固定 $e_1,e_2$ 并把 $b$ 映到 $e_3$。
+所以引理~\ref{lem:cover} 的条件成立。
+这时引理~\ref{lem:complement} 只需要 $10$ 个序列化排列：$5$ 个代表和它们的 $5$ 个补集。
+\end{example}
+
+\subsection{\texorpdfstring{$\F_2^5$}{F2\textasciicircum 5} 的证书}\label{sec:certificate}
+
+我们把引理~\ref{lem:cover} 和引理~\ref{lem:complement} 用于 $V=\F_2^5$、$U=\F_2^5\setminus\{0\}$、$N=15$，于是 $|U|=31=2N+1$。
+证书文件 \code{certificates/binary_five.json} 列出全部代表。
+表~\ref{tab:reps} 给出每个大小 $n$ 的代表个数。
+总数是 $686$。
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{l*{16}{r}}
+\toprule
+$n$ & 0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\
+$|\mathcal R_n|$ & 1&1&1&2&3&5&9&14&21&34&50&67&91&113&129&145\\
+\bottomrule
+\end{tabular}
+\caption{$\F_2^5$ 证书中各个大小的代表个数。}\label{tab:reps}
+\end{table}
+
+设 $B$ 是满足 $|B|\le14$ 的代表，$b\in U\setminus B$。
+对每个这样的对 $(B,b)$，证书给出一个 $\F_2$ 上的 $5\times5$ 矩阵，以及一个大小为 $|B|+1$ 的代表 $B'$ 的编号。
+这样的对共有 $\sum_{n=0}^{14}|\mathcal R_n|\,(31-n)=10{,}495$ 个。
+证书还给出每个代表的一个排列和每个补集 $U\setminus B$ 的一个排列，共 $1{,}372$ 个排列。
+
+检查器 \code{scripts/binary_five_verify.py} 只读取证书文件。
+它检查五条性质：
+\begin{enumerate}
+\item $\mathcal R_n$ 的每个成员都是 $U$ 的 $n$ 元子集，并且 $\mathcal R_0=\{\varnothing\}$。
+$\mathcal R_n$ 中没有重复的集合。
+\item 每个矩阵可逆：检查器算出全部 $32$ 个像，并检查它们两两不同。
+\item 每个矩阵把 $B\cup\{b\}$ 恰好映满到指定的代表 $B'$。
+\item 每个对 $(B,b)$ 恰好出现一次，没有遗漏。
+\item 这 $1{,}372$ 个排列都把所属集合的每个元素恰好列出一次，并且每个真区间的和都不为零。
+检查器自己计算每个区间和。
+\end{enumerate}
+性质 1 到 4 给出引理~\ref{lem:cover} 的条件。
+性质 5 给出引理~\ref{lem:complement} 的条件。
+所以引理~\ref{lem:complement} 证明了定理~\ref{thm:F25}。
+
+另有两项检查支持这份证书，但证明不需要它们。
+一个独立的 C++ 程序遍历 $\GL(5,2)$ 的全部 $9{,}999{,}360$ 个映射，用 Burnside 引理计算 $U$ 的 $n$ 元子集的轨道数。
+设一个映射在 $U$ 上的圈长是 $d_1,\dots,d_r$。
+被这个映射固定的子集是若干个圈的并，所以它恰好固定 $[z^n]\prod_{i=1}^r(1+z^{d_i})$ 个 $n$ 元子集。
+程序对全部映射求这个数的平均值。
+它的计数与表~\ref{tab:reps} 一致，所以任何两个代表都不在同一轨道。
+生成器 \code{scripts/binary_five_generate.py} 使用固定的随机种子，它能逐字节重现证书文件。
+
+\subsection{直接搜索全部子集}\label{sec:brute}
+
+程序 \code{scripts/brute_force_f2_5.cpp} 用第二种方法检验定理~\ref{thm:F25}。
+它不用对称性，不用补集，也不用证书。
+对 $2^{31}=2{,}147{,}483{,}648$ 个子集 $A$ 中的每一个，它做深度优先搜索来寻找排列。
+搜索逐个选取 $a_1,\dots,a_{k-1}$，并保持 $p_1,\dots,p_{k-1}$ 两两不同，且都不等于 $0$ 和 $s$。
+最后一个元素再给出 $p_k=s$。
+由注~\ref{rem:partial}，这样的排列是序列化排列。
+然后程序用另一个独立的函数，按定义~\ref{def:seq}(a) 检查找到的排列。
+在有 $24$ 个硬件线程的计算机上，一次运行约需 $70$ 秒。
+它为每个子集都找到了序列化排列，并且检查过的大小为 $k$ 的子集个数等于 $\binom{31}{k}$。
+
+\subsection{推论}\label{sec:consequences}
+
+\begin{corollary}\label{cor:pullback}
+设同态 $f\colon G\to\F_2^5$ 在 $A\cup\{0\}$ 上是单射。
+那么 $A$ 可序列化。
+\end{corollary}
+
+\begin{proof}
+集合 $f(A)$ 有 $k$ 个元素，并且不含 $0$。
+定理~\ref{thm:F25} 给出 $f(A)$ 的序列化排列 $(f(a_1),\dots,f(a_k))$。
+由注~\ref{rem:hom}，$(a_1,\dots,a_k)$ 是 $A$ 的序列化排列。
+\end{proof}
+
+推论~\ref{cor:pullback} 中群 $G$ 的阶和秩可以任意大。
+
+\begin{corollary}\label{cor:plusone}
+设 $H$ 是 $G$ 的子群且 $H\cong\F_2^5$，$K\subseteq H\setminus\{0\}$，$x\in G\setminus H$。
+那么 $K\cup\{x\}$ 有线性序列化排列。
+\end{corollary}
+
+\begin{proof}
+如果 $K=\varnothing$，排列 $(x)$ 即可。
+否则，定理~\ref{thm:F25} 给出 $K$ 的序列化排列 $(h_1,\dots,h_r)$。
+我们断言 $(h_1,x,h_2,\dots,h_r)$ 是线性序列化排列。
+含 $x$ 的区间，其和落在陪集 $x+H$ 中，而这个陪集不含 $0$。
+不含 $x$ 的区间要么是 $(h_1)$，要么是 $(h_2,\dots,h_r)$ 的一个区间。
+在后一种情形，它是 $K$ 的序列化排列的真区间。
+所以两种情形下它的和都不为零。
+\end{proof}
+
+在 $\F_2^6$ 中，取一个超平面 $H$、集合 $K=H\setminus\{0\}$ 和一个向量 $x\notin H$。
+$63$ 个超平面和每个超平面外的 $32$ 个向量，给出 $63\cdot32=2{,}016$ 个 $32$ 元集合 $K\cup\{x\}$。
+这些集合两两不同，因为两个超平面只有 $15$ 个公共的非零向量，所以 $K\cup\{x\}$ 决定 $H$。
+这些集合的和都是 $s=x$，所以每个集合都含有它自己的和。
+检查器直接检查推论~\ref{cor:plusone} 给出的这 $2{,}016$ 个排列。
+
+\subsection{含有自身之和的集合}\label{sec:hard}
+
+$s\ne0$ 且 $-s\in A$ 的集合，正是下面的推论~\ref{cor:reduce} 不能归约的集合。
+在 $\F_2^5$ 中 $-s=s$，所以它们就是 $s\ne0$ 且 $s\in A$ 的集合。
+当 $k=21$ 时，$\binom{31}{21}=44{,}352{,}165$ 个子集中有 $29{,}138{,}109$ 个这样的集合。
+当 $21\le k\le31$ 时，$75{,}973{,}189$ 个子集中有 $51{,}354{,}507$ 个这样的集合。
+这些集合也超出了 \cite[定理~1.4]{CDFV26} 的范围 $k\le20$。
+计数方法如下：固定 $a\ne0$。
+一个含 $a$ 的集合和为 $a$，当且仅当它的其余元素之和为 $0$。
+所以检查器在 $0$ 和 $a$ 以外的 $30$ 个向量中数出和为零的 $(k-1)$ 元子集。
+$\GL(5,2)$ 在 $31$ 个非零向量上可迁，所以这个计数与 $a$ 无关。
+对 $a$ 的全部 $31$ 个取值求和时，每个满足 $s\ne0$ 且 $s\in A$ 的集合恰好在 $a=s$ 时被数一次。
+所以检查器把计数乘以 $31$。
+直接枚举全部 $2^{31}$ 个子集，得到同样的两个计数。
+
+\section{任意交换群中的小集合}\label{sec:small}
+
+\begin{lemma}\label{lem:small}
+设 $G$ 是任意交换群。
+满足 $|A|\le7$ 的每个集合 $A\subseteq G\setminus\{0\}$ 都可序列化。
+\end{lemma}
+
+Alspach 和 Liversidge 对 $|A|\le9$ 证明了同样的结论 \cite[推论~5.2]{AL20}。
+我们另给一个用证书的证明，使定理~\ref{thm:coset} 只依赖读者能用本项目文件检验的材料。
+
+\begin{proof}[用证书证明]
+固定 $k\le7$，把 $A$ 的元素记为 $x_1,\dots,x_k$。
+这些 $x_i$ 是未知的、两两不同的非零元素。
+假设 $A$ 没有序列化排列。
+那么每个排列都有一个和为 $0$ 的真区间。
+标签集为 $I\subseteq\{1,\dots,k\}$ 的这样一个区间，给出关系 $\sum_{i\in I}x_i=0$。
+我们把这个关系记成 $0/1$ 向量 $\mathbf 1_I\in\Z^k$。
+
+证书 \code{certificates/universal-}$k$\code{.json} 描述一棵由节点组成的有限树。
+文件只保存每个不同的节点一次，一个节点可以有几个父节点，所以文件保存的对象是一个有向无圈图。
+每个节点保存一组已记录的向量。
+根节点只保存向量 $\mathbf 1_\varnothing=0$。
+在每个节点，证书要么给出一个排列，要么给出已记录向量的一个整系数组合。
+在后一种情形，这个组合必须等于 $\pm e_i$ 或 $e_i-e_j$（其中 $i\ne j$），这里 $e_i$ 是单位向量。
+于是这些关系给出 $x_i=0$ 或 $x_i=x_j$，与假设矛盾。
+
+如果节点给出一个排列，检查器 \code{scripts/check_tree.py} 列出这个排列的全部真区间。
+对每个区间 $I$，以下两种情形必须有一种成立。
+\begin{enumerate}
+\item 向量 $\mathbf 1_I$ 减去某个已记录向量等于 $\pm e_i$ 或 $e_i-e_j$（其中 $i\ne j$）。
+这给出 $x_i=0$ 或 $x_i=x_j$，矛盾。
+\item 证书给出一个子节点。
+子节点保存已记录的向量和 $\mathbf 1_I$，并对标签做一次置换。
+检查器检查这个置换是双射。
+\end{enumerate}
+置换标签不改变假设，所以子节点仍是同一个问题的合法实例。
+如果证书给出的排列把某个已记录向量当作区间，检查器也会拒绝它。
+所以每个子节点比父节点多一个向量，这棵树是有限的。
+同样的原因保证没有节点是它自己的后代。
+所以检查器跳过已经检查过的节点，不会造成循环论证。
+
+如果检查通过，每个分支都以矛盾结束。
+所以假设不成立，$A$ 可序列化。
+这些矛盾只用到关系的整系数组合，所以在每个交换群中都成立，包括含有限阶元素的群。
+有理系数组合是不够的：在含 $2$ 阶元素的群中，由 $2x_i=0$ 推不出 $x_i=0$。
+\end{proof}
+
+$k=1,\dots,7$ 的证书分别有 $1$、$1$、$2$、$4$、$12$、$229$ 和 $25{,}961$ 个节点。
+只有 $k=6$ 的 $8$ 个节点和 $k=7$ 的 $5$ 个节点需要显式的整系数组合。
+每个这样的组合至多用 $5$ 个向量，系数为 $\pm1$。
+例如，$k=7$ 的一个节点用到标签集 $\{2,3\}$、$\{5,6\}$ 和 $\{2,3,5,6,7\}$。
+于是 $(e_2+e_3)+(e_5+e_6)-(e_2+e_3+e_5+e_6+e_7)=-e_7$，给出 $x_7=0$。
+
+\begin{corollary}\label{cor:two}
+设 $X\subseteq G\setminus\{0\}$ 且 $|X|\le14$。
+那么 $X$ 有一个排列，它是至多 $2$ 个路序列的串联。
+\end{corollary}
+
+\begin{proof}
+先设 $|X|\le7$。
+如果 $X=\varnothing$，不用任何段。
+否则，引理~\ref{lem:small} 给出 $X$ 的序列化排列 $(a_1,\dots,a_r)$。
+如果 $\sum X\ne0$，由注~\ref{rem:partial}，这个排列是线性的，所以它是路序列。
+如果 $\sum X=0$，我们用两段 $(a_1)$ 和 $(a_2,\dots,a_r)$。
+第一段的和是非零元素 $a_1$。
+第二段的每个区间都是原排列的真区间，所以它的和不为零。
+
+再设 $8\le|X|\le14$，令 $d=|X|-7$，于是 $1\le d\le7$。
+从 $X$ 中任取 $d-1$ 个元素组成集合 $F$。
+$X\setminus F$ 中的 $|X|-d+1=8$ 个元素 $x$ 给出 $8$ 个两两不同的和 $\sum F+x$。
+其中至多两个和属于 $\{0,\sum X\}$，所以可以选出 $x$，使 $\sum F+x\notin\{0,\sum X\}$。
+令 $D=F\cup\{x\}$。
+那么 $D$ 有 $d\le7$ 个元素，和不为零。
+集合 $X\setminus D$ 有 $7$ 个元素，和为 $\sum X-\sum D\ne0$。
+由引理~\ref{lem:small} 和注~\ref{rem:partial}，这两个集合都有线性序列化排列。
+这两个线性序列化排列都是路序列，合起来正好排出 $X$。
+\end{proof}
+
+\section{定理 B 的证明}\label{sec:coset}
+
+\begin{lemma}[贪心减半]\label{lem:greedy}
+设 $X\subseteq G\setminus\{0\}$ 是有限集。
+那么 $X$ 是两个不交集合的并：一个集合 $W$ 有线性序列化排列，另一个集合 $R$ 满足 $|R|\le\lfloor|X|/2\rfloor$。
+因此，如果 $|X|<2^g$，那么 $X$ 有一个排列，它是至多 $g$ 个路序列的串联。
+\end{lemma}
+
+\begin{proof}
+我们逐步构造 $W$ 的排列 $(w_1,\dots,w_j)$。
+每一步，如果某个未用元素 $x\in X$ 使新的部分和不同于之前的全部部分和（包括 $p_0=0$），就把 $x$ 接到末尾。
+当没有未用元素满足条件时停止。
+停止时，部分和 $p_0,\dots,p_j$ 两两不同，所以 $(w_1,\dots,w_j)$ 是线性序列化排列。
+未用元素 $x$ 不满足条件，只在 $p_j+x=p_i$ 对某个 $0\le i<j$ 成立时发生。
+$i=j$ 的情形不会出现，因为 $x\ne0$。
+每个下标 $i$ 至多排除一个元素，即 $x=p_i-p_j$。
+所以至多有 $j$ 个未用元素不满足条件。
+停止时，$R=X\setminus W$ 的元素都不满足条件，所以 $|R|\le j=|X|-|R|$。
+由此得 $|R|\le\lfloor|X|/2\rfloor$。
+对第二个结论，对 $g\ge0$ 用归纳法。
+如果 $g=0$，那么 $X=\varnothing$，不用任何段。
+设 $g\ge1$ 且 $|X|<2^g$。
+第一个结论给出 $W$ 和 $R$，其中 $|R|\le\lfloor|X|/2\rfloor<2^{g-1}$。
+由归纳假设，$R$ 有一个排列，它是至多 $g-1$ 个路序列的串联。
+把 $W$ 的线性序列化排列放在这些段的前面，就得到至多 $g$ 个路序列。
+\end{proof}
+
+Lean 定理 \code{GroupSequencing.kernelBlocks} 证明了引理~\ref{lem:greedy} 的第二个结论。
+Lean 的证明把元素加在段的前端而不是末端，这是同一个论证的倒序形式。
+
+\begin{lemma}[编织]\label{lem:weave}
+设 $\varphi\colon G\to Q$ 是交换群的同态。
+设 $B_0,\dots,B_m$ 是由 $\ker\varphi$ 中元素组成的序列，每个 $B_i$ 要么为空，要么是路序列。
+设 $y_1,\dots,y_m\in G$，并且 $(\varphi(y_1),\dots,\varphi(y_m))$ 是 $Q$ 中的路序列。
+那么串联 $B_0,y_1,B_1,y_2,\dots,y_m,B_m$ 是路序列。
+\end{lemma}
+
+\begin{proof}
+取串联中的一个区间 $I$。
+如果 $I$ 不含任何 $y_i$，那么 $I$ 落在某一段 $B_i$ 之内，所以它的和不为零。
+否则，$I$ 含有 $y_a,y_{a+1},\dots,y_b$（其中 $a\le b$），可能还含有一些段中的元素。
+映射 $\varphi$ 把段中的每个元素都映到 $0$。
+所以 $\varphi$ 把 $I$ 的和映到 $\varphi(y_a)+\dots+\varphi(y_b)$，这是 $Q$ 中一个不为零的区间和。
+因此 $I$ 的和不为零。
+\end{proof}
+
+Lean 定理 \code{GroupSequencing.weaveOpenPath} 证明了引理~\ref{lem:weave}。
+在 Lean 文件中，谓词 \code{OpenPath} 就是本文的路序列。
+
+\begin{proof}[定理~\ref{thm:coset} 的证明]
+设 $\varphi\colon G\to G/H$ 是商映射。
+那么对每个 $y\in Y$，有 $\varphi(y)=c+H$。
+$(\varphi(y_1),\dots,\varphi(y_m))$ 中含 $j$ 项的区间，其和为 $j(c+H)$。
+因为 $1\le j\le m<q$，这个和不为零。
+所以 $(\varphi(y_1),\dots,\varphi(y_m))$ 是 $G/H$ 中的路序列。
+
+\emph{第一步。}把引理~\ref{lem:greedy} 的第一个结论用于 $K$ 中剩下的元素，至多用 $m-1$ 次。
+每用一次给出一段，这一段是路序列，并且剩下的元素个数至少减半。
+用 $m-1$ 次后，至多剩下 $\lfloor t/2^{m-1}\rfloor$ 个元素。因为 $t<15\cdot2^{m-1}$，所以 $\lfloor t/2^{m-1}\rfloor\le14$。
+也可以提前停止，只要剩下的元素不超过 $14$ 个。
+两种做法都给出至多 $m-1$ 段和一个余集 $R\subseteq K$，其中 $|R|\le14$。
+
+\emph{第二步。}推论~\ref{cor:two} 给出 $R$ 的一个排列，它是至多 $2$ 个路序列的串联。
+
+\emph{第三步。}前两步在 $H=\ker\varphi$ 中给出至多 $m+1$ 段。
+补上空段，使段数恰好为 $m+1$，记为 $B_0,\dots,B_m$。
+由引理~\ref{lem:weave}，$B_0,y_1,B_1,\dots,y_m,B_m$ 是路序列。
+这个序列是 $A$ 的排列，所以它是 $A$ 的线性序列化排列。
+它按次序 $(y_1,\dots,y_m)$ 列出 $Y$。
+\end{proof}
+
+\begin{example}[在 $\Z/3\times\Z/7$ 中的构造]\label{ex:worked}
+设 $G=\Z/3\times\Z/7$、$H=\{0\}\times\Z/7$、$c=(1,0)$，于是 $q=3$。
+设 $K=\{(0,1),\dots,(0,6)\}$，于是 $t=6$。再设 $y_1=(1,0)$、$y_2=(1,1)$，于是 $m=2$。
+条件成立：$m=2<3=q$，$t=6<30=15\cdot2^{m-1}$。
+在本例中，我们把 $H$ 的元素 $(0,h)$ 简写为 $h$，并按模 $7$ 计算。
+
+因为 $t\le14$，第一步本可以立即停止。
+为了展示贪心过程，我们仍用它一次。
+我们按从小到大的次序尝试未用元素。
+元素 $1$、$2$、$3$ 给出部分和 $0,1,3,6$。
+元素 $4$ 不满足条件，因为 $6+4=3$ 已经是部分和。
+元素 $5$ 给出部分和 $6+5=4$。
+接着 $4$ 不满足条件，因为 $4+4=1$。$6$ 也不满足条件，因为 $4+6=3$。
+所以这一段是 $W=(1,2,3,5)$，部分和为 $0,1,3,6,4$，余集是 $R=\{4,6\}$。
+与引理~\ref{lem:greedy} 一致，$|R|=2\le\lfloor6/2\rfloor$。
+
+在第二步，集合 $R=\{4,6\}$ 的和为 $3\ne0$。
+排列 $(4,6)$ 的部分和是 $4$ 和 $3$，所以它是线性序列化排列。
+对和为 $0$ 的余集，例如 $\{3,4\}$，第二步用两段，这里是 $(3)$ 和 $(4)$。
+
+第三步把 $W$ 放在 $y_1$ 之前，把 $(4,6)$ 放在 $y_1$ 和 $y_2$ 之间，在 $y_2$ 之后放一个空段。
+结果是排列
+\[
+\bigl((0,1),(0,2),(0,3),(0,5),(1,0),(0,4),(0,6),(1,1)\bigr).
+\]
+它的部分和是 $(0,0)$、$(0,1)$、$(0,3)$、$(0,6)$、$(0,4)$、$(1,4)$、$(1,1)$、$(1,0)$ 和 $(2,1)$。
+这九个元素两两不同，所以这个排列是 $A$ 的线性序列化排列，并且 $y_1$ 排在 $y_2$ 之前。
+\end{example}
+
+\begin{remark}[变体]\label{rem:variants}
+\begin{enumerate}[label=(\alph*)]
+\item 如果 $t<2^{m+1}$，只用引理~\ref{lem:greedy} 的第二个结论，就能把 $K$ 分成至多 $m+1$ 段，不需要引理~\ref{lem:small}。
+Lean 定理 \code{GroupSequencing.cosetSequencing} 证明了这个版本，包括 $Y$ 的给定次序。
+\item Alspach 和 Liversidge 对 $|A|\le9$ 证明了引理~\ref{lem:small} 的结论 \cite[推论~5.2]{AL20}。
+用他们的结果，推论~\ref{cor:two} 的证明对 $|X|\le18$ 成立：把 $7$ 换成 $9$，$x$ 有 $10$ 个候选。
+于是定理~\ref{thm:coset} 的证明给出界 $t<19\cdot2^{m-1}$。
+\item Nguyen、Tran 和 Vu 证明了一个关于大集合的结果 \cite[定理~1.5]{NTV26}。
+存在绝对常数 $C$，使有限交换群中大小至少为 $C$ 的子集都有有效排列。
+设 $(h_1,\dots,h_t)$ 是 $K$ 的有效排列。
+那么 $(h_1)$ 和 $(h_2,\dots,h_t)$ 都是路序列，因为第二段的每个区间和都是某个 $p_j-p_i$，其中 $1\le i<j\le t$。
+所以引理~\ref{lem:weave} 也覆盖 $t\ge C$。
+用上这个结果和第~(b)~条，定理~\ref{thm:coset} 的族只在 $19\cdot2^{m-1}\le t<C$ 时仍未解决。
+\end{enumerate}
+\end{remark}
+
+\begin{example}[含 $-s$ 的集合]\label{ex:21}
+设 $G=\Z/4\times\Z/101$、$H=\{0\}\times\Z/101$。
+设 $K$ 由 $18$ 个元素 $(0,\pm1),\dots,(0,\pm9)$ 组成，$Y=\{(1,0),(1,1),(1,-1)\}$，于是 $m=3$、$q=4$。
+和为 $s=(3,0)$，所以 $-s=(1,0)\in A$。
+下面的推论~\ref{cor:reduce} 不适用于这个集合，但定理~\ref{thm:coset} 适用，因为 $t=18<60=15\cdot2^{m-1}$。
+下面是一个容易手算检验的线性序列化排列。
+它的前九项是 $(0,1),\dots,(0,9)$，第十项是 $(1,0)$。
+接下来九项是 $(0,-1),\dots,(0,-9)$，最后两项是 $(1,1)$ 和 $(1,-1)$。
+在 $H$ 中的两段内部，区间和的第二个坐标的绝对值在 $1$ 到 $45$ 之间。
+所以这个区间和模 $101$ 不为零。
+含 $j$ 个陪集元素的区间，其第一个坐标是模 $4$ 的 $j\in\{1,2,3\}$。
+\end{example}
+
+脚本 \code{scripts/coset_paths.py} 在群 $\Z/q\times\Z/h$ 中运行定理~\ref{thm:coset} 的构造，其中 $H=\{0\}\times\Z/h$，$c=(1,0)$。
+一个输入是一个集合 $K\subseteq H\setminus\{0\}$ 和一个集合 $Y\subseteq c+H$，其中 $1\le|Y|<q$。
+脚本按第二个坐标从小到大列出 $Y$，并逐个区间检查每个输出。
+\begin{itemize}
+\item 在 $\Z/3\times\Z/5$ 中，$K$ 有 $2^4$ 种取法，$Y$ 有 $\binom51+\binom52=15$ 种取法。
+在 $\Z/4\times\Z/8$ 中，$K$ 有 $2^7$ 种取法，$Y$ 有 $\binom81+\binom82+\binom83=92$ 种取法。
+脚本运行全部 $240+11{,}776=12{,}016$ 个这样的输入。
+\item 在 $\Z/2\times\Z/16$ 中，它运行 $Y=\{(1,0)\}$ 且 $8\le t\le14$ 的 $16{,}383$ 个输入。
+这些输入用到推论~\ref{cor:two} 证明的第二部分。
+\item 它还运行例~\ref{ex:21}。
+\end{itemize}
+只要剩下的元素不超过 $14$ 个，脚本就停止第一步。
+所以第一步只在例~\ref{ex:21} 中运行，其他运行检验第二步和第三步。
+
+\section{定理 C 的证明与一个归约}\label{sec:delete}
+
+\begin{proof}[定理~\ref{thm:delete} 的证明]
+设 $q_0=0$、$q_i=b_1+\dots+b_i$，于是 $q_n=0=q_0$。
+由条件，$q_1,\dots,q_n$ 两两不同。
+因为 $q_n=0$，$q_1,\dots,q_{n-1}$ 都不为零。
+所以 $q_0,\dots,q_{n-1}$ 这 $n$ 个元素两两不同。
+下标按模 $n$ 理解。我们把 $q_0,\dots,q_{n-1}$ 排在一个圈上，从 $q_{i-1}$ 到 $q_i$ 的一步加上 $b_i$。
+序列 $(b_{r+1},\dots,b_n,b_1,\dots,b_{r-1})$ 从 $q_r$ 出发沿这个圈走，停在 $q_{r-1}$。
+它的部分和是 $q_{r+i}-q_r$，其中 $i=0,\dots,n-1$。
+这 $n$ 个元素两两不同，所以这个序列是路序列。
+\end{proof}
+
+Lean 定理 \code{GroupSequencing.deleteAtCut} 对形如 $l\mathbin{+\!\!+}[x]\mathbin{+\!\!+}r$ 的序列证明了定理~\ref{thm:delete}。
+它断言 $r\mathbin{+\!\!+}l$ 的每个非空区间（包括整个序列）的和都不为零。
+Hicks、Ollis 和 Schmitt 对循环群 $\Z_n$ 的旋转序列化排列用过同样的删项方法 \cite[定理~4.3]{HOS19}。
+
+\begin{corollary}\label{cor:reduce}
+设 $A\subseteq G\setminus\{0\}$ 的和 $s\ne0$，并且 $-s\notin A$。
+令 $B=A\cup\{-s\}$。
+那么 $B$ 有有效排列，当且仅当 $A$ 有线性序列化排列。
+\end{corollary}
+
+\begin{proof}
+集合 $B$ 有 $k+1$ 个两两不同的非零元素，其和为 $0$。
+取 $B$ 的一个有效排列，对 $b_r=-s$ 应用定理~\ref{thm:delete}，就得到 $A$ 的线性序列化排列。
+反过来，设 $(a_1,\dots,a_k)$ 是 $A$ 的线性序列化排列。
+$B$ 的排列 $(a_1,\dots,a_k,-s)$ 的部分和是 $p_1,\dots,p_k,0$。
+因为 $p_0=0,p_1,\dots,p_k$ 两两不同，这些部分和两两不同。
+由注~\ref{rem:partial}，这个排列是有效排列。
+\end{proof}
+
+因为 $s\ne0$，$A$ 的每个序列化排列都是线性的。
+所以 $A$ 可序列化，当且仅当 $B$ 有有效排列。
+
+\begin{example}\label{ex:delete}
+在 $\Z/7$ 中取 $A=\{1,4\}$。
+那么 $s=5$，$-s=2\notin A$，所以 $B=\{1,2,4\}$。
+$B$ 的排列 $(1,2,4)$ 的部分和为 $1,3,0$，所以它是有效排列。
+删去 $2$ 并循环移位，得到 $(4,1)$，其部分和为 $4$ 和 $5$。
+这是 $A$ 的线性序列化排列。
+\end{example}
+
+推论~\ref{cor:reduce} 与已发表的界结合，给出以下结论。
+这些结论依赖被引用的定理，我们没有检验那些定理。
+第~\ref{sec:audit}~节指出，\cite[定理~1.5 和~1.6]{CDFV26} 的计算机证明有缺口。
+\begin{enumerate}
+\item 结合 \cite[定理~1.5]{NTV26}，每个满足 $s\ne0$、$-s\notin A$、$k+1\ge C$ 的 $A$ 都有线性序列化排列。
+如果 $s=0$ 且 $k\ge C$，$A$ 的有效排列已经是序列化排列，因为 $p_k=0$ 而 $p_1,\dots,p_k$ 两两不同。
+\item 结合 \cite[定理~1.5]{CDFV26}（元素不超过 $22$ 个、和为零的集合），推论~\ref{cor:reduce} 覆盖 $k=21$ 时 $s\ne0$、$-s\notin A$ 这一类。
+\item 结合 \cite[定理~1.6]{CDFV26}，当 $B$ 不含形如 $\{x,-x\}$ 的元素对时，推论~\ref{cor:reduce} 还覆盖 $k=22$。
+\end{enumerate}
+$s\ne0$ 且 $-s\in A$ 这一类不能这样归约，因为加入 $-s$ 会使元素重复。
+第~\ref{sec:hard}~节和例~\ref{ex:21} 讨论的正是这一类。
+
+\section{Costa 等人公开的搜索代码}\label{sec:audit}
+
+Costa、Della Fiore、Fontana 和 Vena 用计算机搜索证明了他们的定理~1.4 到~1.6 \cite[第~3~节]{CDFV26}。
+他们把代码作为单个文件 \code{treeSearch.py} 发布在 Zenodo 记录 18997905 中。
+这个记录只有一个版本，文件有 $12{,}868$ 字节，MD5 校验和为 \code{d80510b8397b9d7d31276ee1f54a7fa2}。
+论文声称，跑完的搜索排除了所有反例 \cite[第~3~节“Correctness and completeness”]{CDFV26}。
+我们在这个声称和代码之间找到了四处缺口。
+脚本 \code{scripts/audit_source.py} 对每处缺口检查一个见证。
+每个见证集合都有序列化排列，所以没有一个见证是猜想的反例。
+这些见证也不说明上界 $20$、$22$ 和 $23$ 不成立。
+
+\paragraph{算法}
+代码处理一个元素未知、大小为 $k$ 的集合。
+它给这些元素加上标签 $1,\dots,k$。
+\begin{itemize}
+\item 一个\emph{状态}由标签的一个排列和一组\emph{行}组成。
+行是标签集 $I$ 的 $0/1$ 向量 $\mathbf 1_I\in\Z^k$，搜索假设 $I$ 的和为 $0$。
+根状态是排列 $(1,\dots,k)$，没有行。
+\item \emph{目标}依次是 $e_1,\dots,e_k$，然后是 $i<j$ 时的 $e_i-e_j$，最后是下面的初始约束。
+如果某个目标落在状态的行在 $\mathbb Q$ 上张成的空间里，就称这个状态\emph{封闭}。
+代码不展开封闭的状态。
+\item 排列的区间 $[i,j]$ 由第 $i,\dots,j$ 位上的项组成，其中 $1\le i<j\le k$。
+它有 $j-i+1$ 项。
+代码只用满足 $j-i\le\lfloor k/2\rfloor$ 的区间，并跳过行已经存在的区间。
+\item 区间 $[i,j]$ 的子状态加入这个区间的行。
+如果 $i\ge2$，子状态交换第 $i-1$ 位和第 $i$ 位上的项，称为左边界交换。
+如果 $i=1$，它交换第 $j$ 位和第 $j+1$ 位上的项，称为右边界交换。
+\item 代码按广度优先的次序访问状态。
+\end{itemize}
+初始约束是搜索假设和不为零的标签集。
+初始约束有两族。
+\emph{一般族}由 $(1,\dots,k-1)$ 中至少有 $2$ 项的区间组成。
+\emph{零和族}由 $(1,\dots,k)$ 中有 $2$ 到 $k-1$ 项、并且同时含有或同时不含标签 $k-1$ 和 $k$ 的区间组成。
+当 $k=5$ 时，一般族是 $\{1,2\}$、$\{2,3\}$、$\{3,4\}$、$\{1,2,3\}$、$\{2,3,4\}$ 和 $\{1,2,3,4\}$。
+零和族是 $\{1,2\}$、$\{2,3\}$、$\{4,5\}$、$\{1,2,3\}$、$\{3,4,5\}$ 和 $\{2,3,4,5\}$。
+
+论文的完备性声称，要求每个不封闭的状态具有以下性质。
+设一个集合的元素满足全部行和全部初始约束，并且当前排列不是序列化排列。
+那么这些元素也满足某个子状态的行。
+缺口 1 到 3 给出不具有这个性质的状态。
+正确性声称说，封闭的状态在每个交换群中都与假设矛盾。
+缺口 4 涉及这个声称。
+
+\paragraph{缺口 1：一般情形下的长区间}
+论文第~3~节只对和为零的集合使用长度限制 $j-i\le\lfloor k/2\rfloor$。
+在一般情形，论文只排除整个区间。
+函数 \code{generate_children}（文件第 47--93 行）在两种情形下都使用长度限制（第 56 行）。
+见证（一般族）：模 $101$，给标签 $1,\dots,5$ 取值 $(1,2,4,8,87)$。
+前四个值的部分和 $1,3,7,15$ 两两不同且都不为零，所以这些值满足初始约束。
+根排列的部分和是 $(1,3,7,15,1)$。
+它唯一的和为零的真区间是 $[2,5]$，有 $4$ 项。
+当 $k=5$ 时，代码只生成有 $2$ 项或 $3$ 项的 $7$ 个区间。
+所以根状态没有一个子状态的行对这些值成立。
+这个集合有序列化排列 $(2,1,4,8,87)$，其部分和为 $(2,3,7,15,1)$。
+
+\paragraph{缺口 2：和为零时绕过首尾的补区间}
+在和为零的排列中，一个区间的和为 $0$，当且仅当它的循环补区间的和为 $0$。
+但只有当原区间含第一位或最后一位时，这个补区间才是区间。
+见证（零和族）：模 $1009$，集合 $\{1,2,4,8,16,32,64,128,764,1002,1006\}$ 有 $11$ 个两两不同的非零元素，和为 $0$，并且不含形如 $\{x,-x\}$ 的元素对。
+合并后的序列 $(1,2,4,8,16,32,64,128,764,999)$ 是序列化排列，其中 $999=1002+1006$。
+所以这些值满足零和族的初始约束。
+把拆开的一对按 $(1002,1006)$ 放在末尾时，根排列唯一的和为零的真区间是 $[3,10]$，有 $8$ 项。
+按 $(1006,1002)$ 放置时，它是 $[4,10]$，有 $7$ 项。
+代码最多允许 $6$ 项，而它们的循环补区间绕过了首尾，所以代码两个区间都不生成。
+这个集合有序列化排列 $(16,2,4,8,1,32,64,128,764,1002,1006)$。
+
+\paragraph{缺口 3：重复的行}
+代码跳过行已经存在的区间。
+论文的解释是，重复的行“不带来新信息”。
+但当前排列的每个和为零的区间，都可能太长或者行已经存在。
+见证（零和族）：模 $101$，给标签 $1,\dots,7$ 取值 $(1,2,100,4,8,90,98)$。
+合并后的序列 $(1,2,100,4,8,87)$ 是序列化排列，所以这些值满足零和族的初始约束。
+当 $k=7$ 时，代码只用至多 $4$ 项的区间。
+\begin{enumerate}
+\item 根排列 $(1,\dots,7)$ 的取值是 $(1,2,100,4,8,90,98)$。
+它唯一的和为零的真区间是 $[3,6]$，因为 $100+4+8+90=202$。
+$[3,6]$ 的子状态有行 $\mathbf 1_{\{3,4,5,6\}}$，它的左边界交换给出排列 $(1,3,2,4,5,6,7)$。
+\item 这个排列的取值是 $(1,100,2,4,8,90,98)$，部分和是 $(0,1,0,2,6,14,3,0)$。
+它的和为零的真区间是 $[1,2]$ 和 $[3,7]$，和分别为 $101$ 和 $202$。
+区间 $[3,7]$ 有 $5$ 项，所以代码不生成它。
+$[1,2]$ 的子状态有行 $\mathbf 1_{\{3,4,5,6\}}$ 和 $\mathbf 1_{\{1,3\}}$，它的右边界交换又给出排列 $(1,\dots,7)$。
+\item 在这个状态，唯一的和为零的真区间又是 $[3,6]$。
+它的行已经存在，所以代码跳过它。
+\end{enumerate}
+没有目标落在这两行张成的空间里，所以这个状态不封闭。
+这个状态的每个子状态的行，对这些值都不成立。
+这个集合有序列化排列 $(1,2,100,4,8,98,90)$。
+脚本还检查第二个同类见证，它有 $9$ 个元素，并且不含形如 $\{x,-x\}$ 的元素对。
+
+\paragraph{缺口 4：用有理证书代替整数证书}
+代码用 \code{numpy.linalg.matrix_rank} 检验向量是否属于 $\mathbb{Q}$ 上的行空间。
+这个函数用浮点运算计算秩。
+论文写道，清除分母后得到关系 $a_i=0$。
+实际上得到的是 $d\,a_i=0$，其中 $d\ge1$ 是某个整数。如果 $G$ 有阶整除 $d$ 的元素，这并不矛盾。
+见证（一般族）：取 $k=10$。
+代码依次取区间 $[8,10]$、$[6,7]$、$[6,8]$ 和 $[5,10]$，所在的排列依次是
+\[
+(1,\dots,10),\quad (1,\dots,6,8,7,9,10),\quad (1,2,3,4,6,5,8,7,9,10),\quad (1,\dots,6,8,7,9,10).
+\]
+这些区间给出行 $R_1=\mathbf 1_{\{8,9,10\}}$、$R_2=\mathbf 1_{\{6,8\}}$、$R_3=\mathbf 1_{\{5,7,8\}}$ 和 $R_4=\mathbf 1_{\{5,\dots,10\}}$。
+代码在最后一个状态找到的第一个目标是 $e_6=(R_2+R_4-R_1-R_3)/2$。
+向量 $e_6$ 不是这些行的整系数组合。
+事实上，取 $i\in\{6,7,8,10\}$ 时 $x_i=1$、其余 $x_i=0$，这组值在 $\Z/2$ 中满足全部四行，但 $x_6\ne0$。
+在一般族中，这些行就是搜索知道的全部关系。
+这个状态仍然正确封闭，因为 $R_4-R_1-R_3=e_6-e_8$。
+
+下面的计数 $324$ 用的是同一个格，即已存行的整系数张成。
+在零和族中，全部 $k$ 个标签之和也为 $0$，而代码不存这个关系。
+例如 $k=4$ 时，代码在排列 $(1,2,3,4)$、$(1,2,4,3)$ 和 $(2,1,4,3)$ 中依次取区间 $[1,3]$、$[2,3]$ 和 $[2,4]$。
+它们给出行 $\mathbf 1_{\{1,2,3\}}$、$\mathbf 1_{\{2,4\}}$ 和 $\mathbf 1_{\{1,3,4\}}$，第一个目标是 $e_2$。
+$e_2$ 的两倍等于前两行之和减去第三行。
+$\Z/2$ 中的取值 $(0,1,1,1)$ 满足这三行，却不满足 $e_2$，所以 $e_2$ 不是这三行的整系数组合。
+但 $e_2$ 等于全 $1$ 向量减去第三行。
+所以在这个状态，第一个目标是全部已知关系的整系数组合。
+
+\paragraph{审计范围}
+脚本还对 $k=3,\dots,15$ 和两族初始约束重放公开的算法。
+它在 $\mathbb Q$ 上精确计算秩，所以它重放的是算法本身，不是算法的浮点运算。
+它把排列相同、行集相同的两个状态合并。
+这不改变任何结果，因为一个状态的子树只取决于这两样东西。
+每个搜索队列都已耗尽，所以没有深度或节点上限截断搜索。
+表~\ref{tab:audit} 给出每个 $k$ 的总数。
+对全部 $k$，重放访问了 $686{,}123$ 个不同状态，其中 $675{,}499$ 个封闭。
+在 $324$ 个封闭状态中，第一个目标不是已存行的整系数组合。
+这 $324$ 个状态都有一个靠后的目标是整系数组合，所以它们都正确封闭。
+这次重放只覆盖公开算法访问到的状态，所以它对缺口 1 到 3 遗漏的分支没有任何结论。
+
+\begin{table}[h]
+\centering\small
+\input{audit-table-zh}
+\caption{公开算法的精确重放。“非整数”一列统计第一个目标不是已存行整系数组合的封闭状态。}\label{tab:audit}
+\end{table}
+
+\paragraph{初始约束}
+一般族来自函数 \code{generate_initial_cons_non_zero}，零和族来自 \code{generate_initial_cons}。
+默认入口 \code{full_tree} 设定 $n=22$，并且不论 \code{sum_zero} 取什么值，都调用 \code{generate_initial_cons_non_zero}（第 357--360 行）。
+我们的重放对 $s\ne0$ 的集合用一般族，对 $s=0$ 的集合用零和族。
+一般族说前 $k-1$ 个标签的每个区间的和都不为零。
+它对应一个成立的归约：在最小反例中删去一个元素 $x\ne s$，取其余元素的线性序列化排列，再把 $x$ 接在末尾。
+论文的命题~4.2 用的是另一个归约，它把一项拆成两项。
+见证：模 $101$，把 $(1,2,4,97,9)$ 的最后两项合并，得到序列化排列 $(1,2,4,5)$，但 $4+97=0$ 违反一般族。
+所以这两个归约各自需要单独的证明。
+
+\paragraph{结论}
+由于缺口 1 到 3，公开代码跑完一次本身并不能证明 \cite{CDFV26} 的定理~1.4 到~1.6。
+这些缺口涉及完备性论证，不涉及这些上界是否成立。
+我们没有重新检验上界 $20$、$22$ 和 $23$。
+
+\section{证明状态与复算}\label{sec:status}
+
+下面的列表给出每个结果的证明类型和检验方式。
+“Lean”指所列定理在 Lean 4.35.0-rc4 和 Mathlib 提交 \code{1f414401f69059aa7eead47b53ee40bd38455eeb} 下编译通过。
+它还指独立检查器 Nanoda 重放了导出的证明，并且只接受 \code{propext}、\code{Classical.choice} 和 \code{Quot.sound} 三个公理。
+\begin{itemize}
+\item 定理~\ref{thm:F25}。证明：引理~\ref{lem:cover}、引理~\ref{lem:complement} 和一份证书。检验：Lean 定理 \code{BinaryFive.sequenceableByExtensions} 检验两个引理，程序 \code{binary_five_verify.py} 检验证书，程序 \code{brute_force_f2_5.cpp} 是第二种方法。
+\item 引理~\ref{lem:small}。证明：一份证书，另见 \cite[推论~5.2]{AL20}。检验：程序 \code{check_tree.py}。
+\item $t<2^{m+1}$ 时的定理~\ref{thm:coset}。证明：引理~\ref{lem:greedy} 和引理~\ref{lem:weave}。检验：Lean 定理 \code{GroupSequencing.cosetSequencing}。
+\item $t<15\cdot2^{m-1}$ 时的定理~\ref{thm:coset}。证明：第~\ref{sec:coset}~节，用到引理~\ref{lem:small}。检验：手工证明，例子见 \code{coset_paths.py}。
+\item 定理~\ref{thm:delete}。证明：第~\ref{sec:delete}~节。检验：Lean 定理 \code{GroupSequencing.deleteAtCut}。
+\item 推论~\ref{cor:pullback} 和推论~\ref{cor:plusone}。证明：第~\ref{sec:consequences}~节。检验：手工证明，$2{,}016$ 个集合由 \code{binary_five_verify.py} 检验。
+\item 第~\ref{sec:audit}~节。证明：具体的见证和一次重放。检验：程序 \code{audit_source.py}，日志 \code{certificates/source-audit.txt}。
+\end{itemize}
+
+这些文件在仓库 \url{https://github.com/oscar030406/math-conjecture-blitz} 的文件夹 \code{alspach-strong-sequenceability} 中。
+其中的文件 \code{README.md} 给出全部命令。
+命令 \code{python scripts/replay.py} 约用十秒，检验全部证书、$2{,}016$ 个集合、陪集例子和审计见证。
+Python 3.10 或更高版本即可，这些检验只用标准库。
+第~\ref{sec:brute}~节的直接搜索是一个单独的 C++ 程序，表~\ref{tab:audit} 的重放是一条单独的命令，约需一分钟。
+
+\section{未解决的问题}\label{sec:open}
+
+\begin{enumerate}
+\item Alspach 猜想对一般有限交换群仍未解决。
+Ollis 的综述没有对阶在 $22$ 到 $31$ 之间的任何交换群列出完整验证 \cite[定理~39]{Ollis25}。
+它也没有对另外六个 $32$ 阶交换群列出完整验证。
+\item 不用 \cite{NTV26} 时，定理~\ref{thm:coset} 的族在 $t\ge19\cdot2^{m-1}$ 时仍未解决。用上它时，在 $19\cdot2^{m-1}\le t<C$ 时仍未解决。
+\item \cite{CDFV26} 的上界 $20$、$22$ 和 $23$ 的证明需要一个完备的搜索。
+一种这样的搜索在每个真区间上分支，并且只用整数证书关闭分支。
+搜索也可以略去一个区间，只要它证明这个区间导致矛盾，就像引理~\ref{lem:small} 证明中的情形~1。
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{AL20} B.~Alspach and G.~Liversidge, On strongly sequenceable abelian groups, \emph{Art Discrete Appl.\ Math.} \textbf{3} (2020), \#P1.02. \url{https://doi.org/10.26493/2590-9770.1291.c54}
+\bibitem{BBKMM25} B.~Bedert, M.~Buci\'c, N.~Kravitz, R.~Montgomery and A.~M\"uyesser, On Graham's rearrangement conjecture over $\mathbb{F}_2^n$, arXiv:2508.18254v1 (2025). \url{https://arxiv.org/abs/2508.18254}
+\bibitem{CDFV26} S.~Costa, S.~Della Fiore, M.~Fontana and L.~Vena, Graham conjecture on small sets in abelian groups, arXiv:2603.20961v1 (2026). Code: Zenodo record 18997905. \url{https://arxiv.org/abs/2603.20961}
+\bibitem{HOS19} J.~Hicks, M.~A.~Ollis and J.~R.~Schmitt, Distinct partial sums in cyclic groups: polynomial method and constructive approaches, \emph{J.\ Combin.\ Des.} \textbf{27}(6) (2019), 369--385. \url{https://doi.org/10.1002/jcd.21652}。定理编号引自预印本 \url{https://community.middlebury.edu/~jschmitt/papers/HicksOllisSchmitt2018.pdf}。
+\bibitem{KW26} P.~Kuang and Y.~Wang, Graham's rearrangement conjecture in finite abelian groups, arXiv:2610.34424v1 (2026). \url{https://arxiv.org/abs/2610.34424}
+\bibitem{NTV26} H.~H.~Nguyen, T.~Tran and V.~H.~Vu, Anti-concentration and Graham's rearrangement problem in finite abelian groups, arXiv:2610.40712v1 (2026). \url{https://arxiv.org/abs/2610.40712}
+\bibitem{Ollis25} M.~A.~Ollis, Sequenceable groups and related topics, \emph{Electron.\ J.\ Combin.} \textbf{32}(1) (2025), \#DS10v3. \url{https://doi.org/10.37236/30}
+\end{thebibliography}
+
+\end{document}

@@ -12,6 +12,7 @@
 |---|---|---|---|---|
 | [Zhan–Bie 猜想 1](zhan-bie-conjecture-1/README.zh-CN.md)：循环避型栈接 West 栈能排好的排列（[Integers 26 (2026) A15](https://math.colgate.edu/~integers/aa15/aa15.pdf)） | 已证明：个数是大 Schröder 数 $R_{n-1}$ | [论文](zhan-bie-conjecture-1/docs/proof.zh-CN.pdf) | `CyclicStack.ConjectureOne.zhan_bie_conjecture_one` | `python zhan-bie-conjecture-1/scripts/verify_lean.py --cache` |
 | [Hill–Luo–Trinh–Vindas-Meléndez 猜想 8.1](parking-polytope-magic-positivity/README.zh-CN.md)：广义停车函数多面体的 magic positivity（[arXiv:2607.15503](https://arxiv.org/abs/2607.15503)） | 已推翻：$n=20$ 时有反例 | [论文](parking-polytope-magic-positivity/docs/counterexample-zh.pdf) | — | `cd parking-polytope-magic-positivity && python scripts/verify.py` |
+| [Alspach 猜想](alspach-strong-sequenceability/README.zh-CN.md)：每个有限交换群都是强可序列化的（[Electron. J. Combin. 32(1) (2025) #DS10v3，猜想 38](https://doi.org/10.37236/30)） | 部分结果：$\mathbb F_2^5$ 是强可序列化的，另有一个陪集族和一条删项引理 | [论文](alspach-strong-sequenceability/docs/strong-sequencings-zh.pdf) | `GroupSequencing.cosetSequencing`、`GroupSequencing.deleteAtCut`、`BinaryFive.sequenceableByExtensions` | `cd alspach-strong-sequenceability && python scripts/replay.py` |
 
 ## 目录结构
 
