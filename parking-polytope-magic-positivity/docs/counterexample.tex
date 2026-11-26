@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{link}{HTML}{125866}
+\hypersetup{colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdftitle={A counterexample to the magic positivity conjecture for generalized parking-function polytopes}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem*{example}{Running example}
+\newcommand{\X}{\mathfrak X}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ehr}{\operatorname{ehr}}
+\title{A counterexample to the magic positivity conjecture\\ for generalized parking-function polytopes}
+\author{GPT-6.2 Astra \and Claude Opus 5.5 \and Zexin Lin}
+\date{November 27, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hill, Luo, Trinh and Vindas-Mel\'endez conjectured that every $\bb$-parking-function polytope $\X_n(\bb)$ with $n\ge3$ is magic positive. We show that the conjecture fails for $n=20$, $b_8=b_{14}=2$ and all other entries equal to $1$. For this vector the second magic coefficient is negative, and so is the $t^2$ coefficient of the Ehrhart polynomial. The second magic coefficient is a polynomial of degree at most two in $\bb$. Its quadratic part is the $t^2$ Ehrhart coefficient of a Minkowski combination of independence polytopes of uniform matroids, and for $I_{13,20}+I_{7,20}$ this coefficient is negative. We also show that the second magic coefficient is positive for every $\bb$ when $3\le n\le13$, and that it can be negative when $n=14$. All arithmetic is exact. Two independent methods compute the values for $n=20$ at $b_8=b_{14}=2$, the quadratic coefficient along this line, the exceptional block of coefficients for $n=13$ and the witness for $n=14$. The other coefficients for $n\le13$ come from one method.
+\end{abstract}
+
+\section{The conjecture and our results}
+For $\bb=(b_1,\dots,b_n)\in\ZZ_{>0}^n$, a $\bb$-parking function is a vector of positive integers whose nondecreasing rearrangement $p'_1\le\cdots\le p'_n$ satisfies $p'_i\le b_1+\cdots+b_i$ for every $i$. The polytope $\X_n(\bb)\subset\mathbb R^n$ is the convex hull of all $\bb$-parking functions. For a lattice polytope $P\subset\mathbb R^n$, write $\ehr_P(t)=\#(tP\cap\ZZ^n)$ for integers $t\ge0$ and $e_j(P)=[t^j]\ehr_P(t)$. If $P$ has dimension $d$, then $\ehr_P$ is a polynomial of degree $d$, and $P$ is \emph{magic positive} when all coefficients $\mu_j$ in
+\[
+  \ehr_P(t)=\sum_{j=0}^{d}\mu_j\,t^j(1+t)^{d-j}
+\]
+are nonnegative \cite[Definition 7.1, p.~21]{HLTV}. We call $\mu_0,\dots,\mu_d$ the magic coefficients of $P$, and write $\mu_j(\bb)=\mu_j(\X_n(\bb))$. Following \cite[\S2.2, p.~5]{HLTV}, $P$ is \emph{Ehrhart positive} when all $e_j(P)$ are nonnegative. Some authors require strict positivity \cite{LS}. Theorem~\ref{thm:main} gives a strictly negative coefficient, so it applies under either convention. Hill, Luo, Trinh and Vindas-Mel\'endez state the following.
+
+\begin{quote}
+\textbf{Conjecture 8.1} \cite[p.~27]{HLTV}. For every $n\ge3$ and every $\bb\in\ZZ_{>0}^n$, the polytope $\X_n(\bb)$ is magic positive.
+\end{quote}
+
+Write $\one=(1,\dots,1)$ and let $\mathbf e_i$ be the $i$-th unit vector. For $n\ge2$, $\X_n(\bb)$ has dimension $n$, because $\one$ and $\one+\mathbf e_1,\dots,\one+\mathbf e_n$ are affinely independent $\bb$-parking functions. So $d=n$ throughout. The authors prove the conjecture for $\bb=(a,c,\dots,c)$ \cite[Theorem 7.2, p.~21]{HLTV} and verify it numerically for all $\bb\in\{1,2,3,4\}^3$ \cite[p.~27]{HLTV}. In dimension two, magic positivity fails only for $\bb=(1,1)$.
+
+\begin{theorem}\label{thm:main}
+Let $n=20$, let $k\ge0$ be an integer, let $b_8=b_{14}=1+k$, and let all other entries of $\bb$ equal $1$. For $k=1$,
+\[
+  \mu_2(\bb)=-\frac{260316261282989}{15437822400},\qquad
+  e_2\bigl(\X_{20}(\bb)\bigr)=-\frac{10007742397957}{908107200}.
+\]
+For every integer $k\ge1$, both $\mu_2(\bb)$ and $e_2(\X_{20}(\bb))$ are negative. Hence Conjecture 8.1 is false, and none of these polytopes is Ehrhart positive.
+\end{theorem}
+
+\begin{theorem}\label{thm:small}
+If $3\le n\le13$, then $\mu_2(\bb)>0$ for every $\bb\in\ZZ_{>0}^n$. For $n=14$, $b_6=182$, $b_{10}=230$ and all other entries equal to $1$, $\mu_2(\bb)=-15146619883/50450400$.
+\end{theorem}
+
+The main idea is that $\mu_2$ depends only on $e_1$ and $e_2$, the two lowest nonconstant Ehrhart coefficients, and these have closed forms in $\bb$. Raising $b_i$ adds a Minkowski summand to $\X_n(\bb)$. The quadratic part of $\mu_2$ is the $e_2$ of the added summands, and in our example this number is negative.
+
+\paragraph{Roadmap.}
+\begin{enumerate}
+\item Section~\ref{sec:setup}: $e_1$ and $e_2$ determine $\mu_2$ (Lemma~\ref{lem:basis}).
+\item Section~\ref{sec:route1} (Route 1): Theorem 5.9 of \cite{HLTV} gives closed formulas for $e_1$ and $e_2$ (Lemma~\ref{lem:low}). Evaluating them gives the two values in Theorem~\ref{thm:main} for $k=1$.
+\item Section~\ref{sec:route2} (Route 2): an independent count of lattice points (Lemmas~\ref{lem:sorted} and~\ref{lem:recurrence}) gives the same $e_1$ and $e_2$.
+\item Section~\ref{sec:mechanism}: a Minkowski decomposition and McMullen's theorem make $\mu_2$ and $e_2$ polynomials of degree at most two in $k$ with a negative $k^2$ coefficient (Lemma~\ref{lem:quadratic}). Both are positive at $k=0$ and negative at $k=1$, so concavity proves Theorem~\ref{thm:main} for all $k\ge1$.
+\item Section~\ref{sec:small}: a table of the exact coefficients of $\mu_2$ proves Theorem~\ref{thm:small}.
+\item Section~\ref{sec:computation}: what the computer does, why it covers every case, and how to recompute it.
+\end{enumerate}
+We follow one small case through Sections~\ref{sec:setup}--\ref{sec:mechanism}: $n=2$, $\bb=(1,1)$, the exception in dimension two.
+
+\section{Setup}\label{sec:setup}
+Throughout, $S_i=b_1+\cdots+b_i$, $[n]=\{1,\dots,n\}$, $\ehr=\ehr_{\X_n(\bb)}$ and $e_i=e_i(\X_n(\bb))$. By \cite[Theorem 2.2, p.~4]{HLTV},
+\begin{equation}
+  \X_n(\bb)=\Bigl\{x\in\mathbb R^n:\ x_i\ge1\ \text{for all}\ i,\ \ \sum_{i\in I}x_i\le\sum_{i=n-|I|+1}^{n}S_i\ \text{for every nonempty}\ I\subseteq[n]\Bigr\}. \tag{1}
+\end{equation}
+Its vertices are the permutations of $(1,\dots,1,S_{k+1},\dots,S_n)$ for $0\le k\le n$ \cite[p.~4]{HLTV}. They are integral, so by Ehrhart's theorem \cite[\S2.2, p.~5]{HLTV} $\ehr$ is a polynomial of degree $n$ with $e_0=1$.
+
+\begin{lemma}\label{lem:basis}
+$\mu_0=1$, $\mu_1=e_1-n$ and $\mu_2=e_2-(n-1)e_1+\binom n2$.
+\end{lemma}
+\begin{proof}
+Expand $t^j(1+t)^{n-j}$ and compare coefficients. The constant term gives $\mu_0=e_0=1$. The coefficient of $t$ gives $n\mu_0+\mu_1=e_1$. The coefficient of $t^2$ gives $\binom n2\mu_0+(n-1)\mu_1+\mu_2=e_2$. Substitute the first two into the third.
+\end{proof}
+
+\begin{example}
+For $\bb=(1,1)$, (1) reads $x_1,x_2\ge1$, $x_1,x_2\le2$, $x_1+x_2\le3$. This is the triangle with vertices $(1,1),(1,2),(2,1)$, and $\ehr(t)=(t+1)(t+2)/2$. So $e_1=3/2$, $e_2=1/2$, and Lemma~\ref{lem:basis} gives $\mu_1=-1/2$ and $\mu_2=0$.
+\end{example}
+
+\section{Route 1: the low-order terms of Theorem 5.9}\label{sec:route1}
+Following \cite[equation (3), p.~14]{HLTV}, define
+\[
+  w_1=b_1-1,\qquad w_a=\sum_{\ell=0}^{a-2}(-1)^\ell\binom{a-2}{\ell}b_{a-\ell}\quad(2\le a\le n).
+\]
+Let $H_m=\sum_{i=1}^m1/i$ with $H_0=0$. For integers $a,c,u\ge1$, let $\kappa(a,c,u)$ be the sum of $1/(ij)$ over all integers $1\le i\le a$ and $1\le j\le c$ with $i+j\le u$. An empty sum is $0$, so $\kappa(a,c,1)=0$.
+
+A multiplicity vector $\alpha$ assigns an integer $\alpha_A\ge0$ to each nonempty $A\subseteq[n]$. Let $D(n)$ be the set of $\alpha$ such that $\sum_{A\in\mathcal E}\alpha_A\le\bigl|\bigcup_{A\in\mathcal E}A\bigr|$ for every nonempty family $\mathcal E$ of nonempty subsets of $[n]$. By \cite[Theorem 5.9, p.~14]{HLTV},
+\begin{equation}
+  \ehr(t)=\sum_{\alpha\in D(n)}\ \prod_{\emptyset\ne A\subseteq[n]}\binom{w_{|A|}t+\alpha_A-1}{\alpha_A}. \tag{2}
+\end{equation}
+Each factor is the polynomial $y(y+1)\cdots(y+m-1)/m!$ in $y=w_{|A|}t$, with $m=\alpha_A$, and equals $1$ when $m=0$. The family $\{A\}$ gives $\alpha_A\le|A|$, so $D(n)$ is finite and (2) is a finite sum of polynomials in $t$.
+
+\begin{lemma}\label{lem:low}
+\begin{align}
+  e_1&=\sum_{a=1}^{n}\binom na H_a\,w_a, \tag{3}\\
+  e_2&=\frac12\sum_{a=1}^{n}\sum_{c=1}^{n}\ \sum_{h=\max(0,a+c-n)}^{\min(a,c)}\binom na\binom ah\binom{n-a}{c-h}\,\kappa(a,c,a+c-h)\,w_aw_c . \tag{4}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $m\ge1$, the factor in (2) is
+\[
+  \binom{y+m-1}{m}=\frac{y}{m}\prod_{i=1}^{m-1}\Bigl(1+\frac yi\Bigr)=\frac ym+\frac{H_{m-1}}{m}\,y^2+O(y^3).
+\]
+Each factor with $\alpha_A\ge1$ is divisible by $t$. So a term of (2) in which $r$ subsets carry a positive multiplicity is divisible by $t^r$. Hence $e_1$ comes from the $\alpha$ supported on one set, and $e_2$ from the $\alpha$ supported on one or two sets. For such $\alpha$, the condition $\alpha\in D(n)$ only needs the families made of the supporting sets. Adding a set with $\alpha_A=0$ to a family leaves the left side unchanged and can only enlarge the union.
+
+\emph{One set.} If only $A$ has $\alpha_A=m\ge1$, then $\alpha\in D(n)$ exactly when $m\le|A|$. The term contributes $w_{|A|}/m$ to $e_1$ and $w_{|A|}^2H_{m-1}/m$ to $e_2$. Summing $1/m$ over $m\le a$ gives $H_a$, and there are $\binom na$ sets of size $a$. This proves (3).
+
+\emph{Two sets.} If only $A\ne B$ carry multiplicities $i,j\ge1$, the families $\{A\}$, $\{B\}$, $\{A,B\}$ give exactly the conditions $i\le|A|$, $j\le|B|$ and $i+j\le|A\cup B|$. The term contributes $w_{|A|}w_{|B|}/(ij)$ to $e_2$. Put $a=|A|$, $c=|B|$ and $h=|A\cap B|$, so $|A\cup B|=a+c-h$. For fixed $(a,c,h)$, there are $\binom na\binom ah\binom{n-a}{c-h}$ ordered pairs $(A,B)$. The sum in (4) runs over all ordered $(a,c)$, so it meets each unordered pair $\{A,B\}$ twice: once as $(A,B)$ and once as $(B,A)$, the latter in the summand with $a$ and $c$ exchanged. The factor $\tfrac12$ removes this double count. These are the terms of (4) with $(a,c,h)\ne(a,a,a)$.
+
+\emph{The diagonal.} The terms of (4) with $h=a=c$ have $A=B$ and one ordered pair per set. For them, $\tfrac12\kappa(a,a,a)=\tfrac12\sum_{m=2}^{a}\sum_{i=1}^{m-1}\frac1{i(m-i)}=\sum_{m=2}^{a}\frac{H_{m-1}}m$, because $\frac1{i(m-i)}=\frac1m\bigl(\frac1i+\frac1{m-i}\bigr)$. This is exactly the one-set contribution to $e_2$ found above.
+\end{proof}
+
+\begin{example}
+For $\bb=(1,1)$, $w_1=0$ and $w_2=1$. Formula (3) gives $e_1=\binom22H_2=3/2$. In (4), only $a=c=h=2$ survives, with $\binom22\binom22\binom00=1$ and $\kappa(2,2,2)=1$ (only $i=j=1$), so $e_2=1/2$. Both agree with Section~\ref{sec:setup}.
+\end{example}
+
+For the vector of Theorem~\ref{thm:main} with $k=1$, $\bb-\one$ has entries $1$ in positions $8$ and $14$ and $0$ elsewhere. In the sum defining $w_a$, the entry $b_8$ appears at $\ell=a-8$ and the entry $b_{14}$ at $\ell=a-14$. Since $\sum_\ell(-1)^\ell\binom{a-2}{\ell}=0$ for $a\ge3$, we get $w_1=0$ and, for $a\ge2$,
+\[
+  w_a=[a=2]+(-1)^a\Bigl(\binom{a-2}{6}+\binom{a-2}{12}\Bigr).
+\]
+Here $[a=2]$ is $1$ if $a=2$ and $0$ otherwise, and $\binom mj=0$ for $j>m\ge0$. For example $w_8=1$, $w_9=-7$, $w_{14}=925$ and $w_{20}=37128$. Formulas (3) and (4) are finite sums of rationals, and they give
+\[
+  e_1=\frac{36951518561}{116396280},\qquad e_2=-\frac{10007742397957}{908107200}.
+\]
+Lemma~\ref{lem:basis} then gives the value of $\mu_2$ in Theorem~\ref{thm:main}.
+
+\section{Route 2: counting lattice points}\label{sec:route2}
+This route uses only (1) and Ehrhart's theorem. All of $t,v,k,s$ below are integers. Fix $t\ge0$ and translate $t\X_n(\bb)$ by the lattice vector $-t\one$. This preserves the number of lattice points. By (1), the translate is the set of $y\in\mathbb R^n$ with $y\ge0$ and $\sum_{i\in I}y_i\le C_{|I|}$ for all nonempty $I$, where
+\[
+  C_0=0,\qquad C_k=t\sum_{i=n-k+1}^{n}(S_i-1)\quad(1\le k\le n).
+\]
+The increments $C_k-C_{k-1}=t(S_{n-k+1}-1)$ are nonnegative and do not increase with $k$, because $S_i$ increases with $i$. Lemmas~\ref{lem:sorted} and~\ref{lem:recurrence} use only these properties. So we state them for any integers $C_0=0,C_1,\dots,C_n$ whose increments are nonnegative and nonincreasing.
+
+\begin{lemma}\label{lem:sorted}
+Let $y\ge0$ and let $y_{(1)}\ge\cdots\ge y_{(n)}$ be its coordinates in decreasing order. Then $\sum_{i\in I}y_i\le C_{|I|}$ for all nonempty $I$ if and only if $y_{(1)}+\cdots+y_{(k)}\le C_k$ for $k=1,\dots,n$.
+\end{lemma}
+\begin{proof}
+Among the subsets of size $k$, the $k$ largest coordinates have the largest sum.
+\end{proof}
+
+For $v\ge0$, $0\le k\le n$ and $s\ge0$, let $F_v(k,s)$ count the pairs $(L,f)$ with $L\subseteq[n]$, $|L|=k$, $f:L\to\{v,v+1,\dots\}$ and $\sum f=s$. We require that the values of $f$, listed in decreasing order, have prefix sums at most $C_1,C_2,\dots,C_k$. Think of $L$ as the coordinates already filled, all with values at least $v$. Set $F_v(k,s)=0$ for $s<0$.
+
+\begin{lemma}\label{lem:recurrence}
+$F_{C_1+1}(k,s)=1$ if $k=s=0$ and $0$ otherwise. For $0\le v\le C_1$,
+\[
+  F_v(k,s)=\begin{cases}\displaystyle\sum_{r=0}^{k}\binom{n-k+r}{r}F_{v+1}(k-r,\,s-rv) & \text{if } s\le C_k,\\[1ex] 0 & \text{if } s>C_k.\end{cases}
+\]
+The number of $y\in\ZZ_{\ge0}^n$ with $\sum_{i\in I}y_i\le C_{|I|}$ for all nonempty $I$ is $\sum_{s=0}^{C_n}F_0(n,s)$. For the $C_k$ defined from $\bb$ and $t$, this is the number of lattice points of $t\X_n(\bb)$.
+\end{lemma}
+\begin{proof}
+No coordinate exceeds $C_1$, which gives the initial value. Classify a pair $(L,f)$ counted by $F_v(k,s)$ by the number $r$ of coordinates with value exactly $v$. These are the $r$ smallest values. The other $k-r$ coordinates form a pair counted by $F_{v+1}(k-r,s-rv)$. Their labels leave $n-k+r$ labels free, and we choose $r$ of them for the new coordinates.
+
+It remains to verify the prefix bounds at positions $j=k-r+1,\dots,k$. There the prefix sum is $(s-rv)+(j-k+r)v$. The function $j\mapsto C_j-\bigl[(s-rv)+(j-k+r)v\bigr]$ has nonincreasing increments, because the bracket is linear in $j$. So on the integers of $[k-r,k]$ it attains its minimum at an endpoint. At $j=k-r$ the bound holds by induction, and at $j=k$ it is the condition $s\le C_k$. Finally, by Lemma~\ref{lem:sorted}, the vectors counted by $F_0(n,s)$ for some $s$ are exactly the $y$ in the statement. For the $C_k$ from $\bb$ and $t$, these are the lattice points of the translate.
+\end{proof}
+
+\begin{example}
+For $\bb=(1,1)$ and $t=1$, $C_1=C_2=1$. At $v=1$: $F_1(0,0)=1$, $F_1(1,1)=\binom21=2$, and $F_1(2,2)=0$ since $2>C_2$. At $v=0$: $F_0(2,0)=\binom22F_1(0,0)=1$ and $F_0(2,1)=\binom11F_1(1,1)=2$. So the count is $3=\ehr(1)$. The same recurrence gives $\ehr(0)=1$ and $\ehr(2)=6$.
+\end{example}
+
+Since $\ehr$ has degree $n$, its values at $t=0,1,\dots,n$ determine it through Newton's forward-difference formula
+\[
+  \ehr(t)=\sum_{j=0}^{n}\Delta^j\ehr(0)\binom tj,\qquad \Delta f(t)=f(t+1)-f(t).
+\]
+Expanding $\binom tj$ in powers of $t$ gives $e_1$ and $e_2$. In the running example, $\Delta\ehr(0)=2$ and $\Delta^2\ehr(0)=1$, so $\ehr(t)=1+2t+\tfrac12t(t-1)=1+\tfrac32t+\tfrac12t^2$. For the vector of Theorem~\ref{thm:main} with $k=1$, we run the recurrence for $t=0,\dots,20$. For example, $\ehr(1)=267400338971938072668319778$. Table~\ref{tab:diff} in the appendix lists all $d_j=\Delta^j\ehr(0)$. Since $[t]\binom tj=(-1)^{j-1}/j$ and $[t^2]\binom tj=(-1)^jH_{j-1}/j$,
+\[
+  e_1=\sum_{j=1}^{20}\frac{(-1)^{j-1}}{j}\,d_j,\qquad e_2=\sum_{j=2}^{20}\frac{(-1)^jH_{j-1}}{j}\,d_j ,
+\]
+and these values agree with Section~\ref{sec:route1}.
+
+\section{The sign of $\mu_2$ and $e_2$ along a line}\label{sec:mechanism}
+Let $I_{r,n}=\{x\in[0,1]^n:\sum_ix_i\le r\}$, the independence polytope of the uniform matroid of rank $r$ on $n$ elements, and let $\mathrm{PF}_n=\X_n(\one)$ be the classical parking-function polytope. Liu and Thawinrak use a second notion of parking function \cite[p.~1]{LT}. Let $u\in\mathbb R^n_{\ge0}$ be nondecreasing with $u\ne0$. A vector $a\in\mathbb R^n_{\ge0}$ is a $u$-parking function when its nondecreasing rearrangement $a'$ satisfies $a'_i\le u_i$ for all $i$, and $\mathrm{PF}(u)$ is the convex hull of these vectors. Their Proposition 5.24 \cite[p.~30]{LT} shows that $\mathrm{PF}(u)$ consists of the $y\ge0$ whose $k$ largest coordinates sum to at most $u_n+u_{n-1}+\cdots+u_{n-k+1}$, for each $k$. Write $0^p1^q$ for $p$ zeros followed by $q$ ones. For $u=0^{n-r}1^r$ with $1\le r\le n$, the bound for $k$ is $\min(k,r)$. The bounds for $k=1$ and $k=n$ say $y_i\le1$ and $\sum_iy_i\le r$, and these imply the others. So $\mathrm{PF}(0^{n-r}1^r)=I_{r,n}$. Their Proposition 7.2 \cite[p.~36]{LT} reads
+\[
+  \mathrm{PF}(u)=u_1\,\mathrm{PF}(1^n)+\sum_{i=2}^{n}(u_i-u_{i-1})\,\mathrm{PF}(0^{i-1}1^{n-i+1}).
+\]
+Take $u_i=S_i-1$, which is nonzero because $u_n\ge n-1\ge1$. Comparing with (1) shows $\X_n(\bb)-\one=\mathrm{PF}(u)$. Since $u_1=b_1-1$ and $u_i-u_{i-1}=b_i$ for $i\ge2$,
+\begin{equation}
+  \X_n(\bb)-\one=(b_1-1)\,I_{n,n}+\sum_{i=2}^{n}b_i\,I_{n-i+1,n}. \tag{5}
+\end{equation}
+For $\bb=(1,1)$, (5) gives $\X_2(1,1)-\one=I_{1,2}$, the triangle with vertices $0$, $(1,0)$ and $(0,1)$.
+
+\begin{lemma}\label{lem:quadratic}
+Let $P_0,P_1,\dots,P_m$ be lattice polytopes in $\mathbb R^n$ and $j\ge0$. On $\lambda\in\ZZ_{\ge0}^{m}$, the function $\lambda\mapsto e_j(P_0+\lambda_1P_1+\cdots+\lambda_mP_m)$ is a polynomial of total degree at most $j$, and its homogeneous part of degree $j$ is $e_j(\lambda_1P_1+\cdots+\lambda_mP_m)$.
+\end{lemma}
+\begin{proof}
+By the theorem of Bernstein and McMullen \cite{McM}, in the form stated in \cite[Theorem 2.3]{HJST}, the function $G(\lambda_0,\dots,\lambda_m)=\#\bigl((\lambda_0P_0+\cdots+\lambda_mP_m)\cap\ZZ^n\bigr)$ agrees with a polynomial on $\ZZ_{\ge0}^{m+1}$. Write $G=\sum_jG_j$ with $G_j$ homogeneous of degree $j$. Then $\ehr_{\lambda_0P_0+\cdots+\lambda_mP_m}(t)=G(t\lambda)=\sum_jt^jG_j(\lambda)$, so $e_j(\lambda_0P_0+\cdots+\lambda_mP_m)=G_j(\lambda)$. Put $\lambda_0=1$. Then $G_j(1,\lambda_1,\dots,\lambda_m)$ has total degree at most $j$, and its degree-$j$ part is $G_j(0,\lambda_1,\dots,\lambda_m)=e_j(\lambda_1P_1+\cdots+\lambda_mP_m)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\bb(k)$ be the vector of Theorem~\ref{thm:main}, and let $f(k)=\mu_2(\bb(k))$ and $g(k)=e_2(\X_{20}(\bb(k)))$. By (5),
+\[
+  \X_{20}(\bb(k))-\one=(\mathrm{PF}_{20}-\one)+k\,(I_{13,20}+I_{7,20}).
+\]
+By Lemma~\ref{lem:quadratic} with $m=1$, $e_1$ is affine in $k$, and $g$ is a polynomial of degree at most two whose $k^2$ coefficient is $q=e_2(I_{13,20}+I_{7,20})$. By Lemma~\ref{lem:basis}, $f$ is also a polynomial of degree at most two with $k^2$ coefficient $q$. Take $u=(0^7,1^6,2^7)$, whose $k'$ largest entries sum to $\min(k',13)+\min(k',7)$. Propositions 5.24 and 7.2 of \cite{LT} give $I_{13,20}+I_{7,20}=\mathrm{PF}(u)$, the set of $y\ge0$ that satisfy one bound for each $k'$. The bound says that the $k'$ largest coordinates sum to at most $\min(k',13)+\min(k',7)$. These bounds are integers with $C_0=0$ and nonnegative, nonincreasing increments, so Lemma~\ref{lem:recurrence} applies with $C_{k'}=t(\min(k',13)+\min(k',7))$. Counting for $t=0,\dots,20$ and interpolating gives
+\[
+  q=e_2(I_{13,20}+I_{7,20})=-\frac{921733126997069}{15437822400}<0 .
+\]
+Route 1 gives the same number as $\tfrac12\bigl(f(2)-2f(1)+f(0)\bigr)$ and as $\tfrac12\bigl(g(2)-2g(1)+g(0)\bigr)$. So $f$ and $g$ are concave. At $k=0$, the polytope is $\mathrm{PF}_{20}$, with $f(0)=137655/4>0$ and $g(0)=158555/4>0$. At $k=1$, both are negative by Sections~\ref{sec:route1} and~\ref{sec:route2}. For $k\ge1$, concavity gives $f(k)\le k\,f(1)-(k-1)\,f(0)<0$, and the same inequality holds for $g$.
+\end{proof}
+
+The same argument describes $\mu_2$ for every $\bb$. Write $x=\bb-\one$ and $P(x)=\sum_ix_iI_{n-i+1,n}$. By (5), $\X_n(\bb)-\one=(\mathrm{PF}_n-\one)+P(x)$, so Lemma~\ref{lem:quadratic} with $m=n$ shows that the homogeneous quadratic part of $\mu_2$ in $x$ is $e_2(P(x))$. Li and St.~Dizier found the same sign phenomenon for hypersimplices $\Delta_{r,n}=\{x\in[0,1]^n:\sum_ix_i=r\}$. In their work, $\Delta_{7,14}+\Delta_{3,14}$ has a negative $t^2$ coefficient and disproves Ehrhart positivity of Schubitopes \cite[pp.~4--5]{LS}.
+
+\section{Proof of Theorem~\ref{thm:small}}\label{sec:small}
+By Lemma~\ref{lem:low}, $e_1=\sum_ah_aw_a$ and $e_2=\sum_{a,c}M_{ac}w_aw_c$, where $h_a=\binom naH_a$ and, for each ordered pair $(a,c)$, $M_{ac}$ is $\tfrac12$ times the inner sum over $h$ in (4), with its binomial and $\kappa$ factors. Then $M_{ac}=M_{ca}$, and for $a\ne c$ the monomial $w_aw_c$ has coefficient $2M_{ac}$ in (4). For example, $n=2$ gives $M_{12}=1$. Each $w_a$ is affine in $\bb$. Write $x=\bb-\one\in\ZZ_{\ge0}^n$ and $w_a=w_a(\one)+\sum_iT_{ai}x_i$, where $T_{ai}=w_a(\one+\mathbf e_i)-w_a(\one)$. Substituting into Lemma~\ref{lem:basis} gives
+\[
+  \mu_2=c+\sum_{i=1}^{n}g_ix_i+\sum_{i,j=1}^{n}Q_{ij}x_ix_j,\qquad
+  Q_{ij}=\sum_{a,c}M_{ac}T_{ai}T_{cj}=Q_{ji},
+\]
+with $c=\mu_2(\one)$ and $g_i=2\sum_{a,c}M_{ac}w_a(\one)T_{ci}-(n-1)\sum_ah_aT_{ai}$. A mixed monomial $x_ix_j$ with $i\ne j$ therefore has coefficient $2Q_{ij}$. Table~\ref{tab:coeff} lists the exact values that decide the sign.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & $c$ & $\min_ig_i$ & $\min_{i\le j}Q_{ij}$\\
+\midrule
+3 & $3/2$ & $7/3$ & $1$\\
+4 & $51/4$ & $37/4$ & $35/24$\\
+5 & $195/4$ & $313/15$ & $15/8$\\
+6 & $525/4$ & $301/8$ & $203/90$\\
+7 & $1155/4$ & $16763/280$ & $469/180$\\
+8 & $1113/2$ & $703/8$ & $29531/10080$\\
+9 & $1953/2$ & $38393/315$ & $6515/2016$\\
+10 & $3195/2$ & $90773/560$ & $177133/50400$\\
+11 & $2475$ & $2313967/11088$ & $190553/50400$\\
+12 & $14685/4$ & $329909/1260$ & $1676701/415800$\\
+13 & $21021/4$ & $1103951/3432$ & $186173/92400^{\dagger}$\\
+\bottomrule
+\end{tabular}
+\caption{Exact coefficients of $\mu_2$ in $x=\bb-\one$. $^{\dagger}$For $n=13$, the minimum is over $i\le j$ with $(i,j)\ne(6,10)$ and is attained at $(7,11)$. The pair $(6,10)$ is the only pair with $i\le j$ and $Q_{ij}<0$.}
+\label{tab:coeff}
+\end{table}
+
+For $3\le n\le12$, every entry of the table is positive. So $c>0$, every $g_i>0$ and every $Q_{ij}>0$, and for $x\ge0$ each term is nonnegative. Hence $\mu_2\ge c>0$.
+
+For $n=13$, the only negative coefficient is $Q_{6,10}$, and
+\[
+  Q_{6,6}=\frac{9383387}{138600},\qquad Q_{6,10}=-\frac{842231}{138600},\qquad Q_{10,10}=\frac{1243723}{34650},
+\]
+\[
+  Q_{6,6}Q_{10,10}-Q_{6,10}^2=\frac{45971983861843}{19209960000}>0.
+\]
+So $Q_{6,6}x_6^2+2Q_{6,10}x_6x_{10}+Q_{10,10}x_{10}^2\ge0$, because this binary quadratic form is positive definite. All other terms are nonnegative, so again $\mu_2\ge c>0$.
+
+We verify these three entries by Route 2. Apply Lemma~\ref{lem:quadratic} with $P_0=\mathrm{PF}_{13}-\one$, $P_1=I_{8,13}$ and $P_2=I_{4,13}$, the summands that $x_6$ and $x_{10}$ scale in (5), and set all other $x_i$ to $0$. Lemma~\ref{lem:quadratic} makes $e_1$ and $e_2$ polynomials in $(x_6,x_{10})$ of total degree at most one and two, without using Route 1. By Lemma~\ref{lem:basis}, the restriction $F(x_6,x_{10})$ of $\mu_2$ has total degree at most two. Its values at the six points $(0,0),(1,0),(2,0),(0,1),(0,2),(1,1)$ therefore determine $c$, $g_6$, $g_{10}$, $Q_{6,6}$, $Q_{10,10}$ and $Q_{6,10}$. For instance,
+\[
+  Q_{6,6}=\tfrac12\bigl(F(2,0)-2F(1,0)+F(0,0)\bigr),\qquad 2Q_{6,10}=F(1,1)-F(1,0)-F(0,1)+F(0,0),
+\]
+and $Q_{10,10}$ is the same second difference along the other axis. Each value comes from Lemma~\ref{lem:recurrence} at $t=0,\dots,13$ followed by interpolation. The six coefficients agree with Route 1.
+
+For $n=14$, the same six-point computation with $P_1=I_{9,14}$ and $P_2=I_{5,14}$ and all other $x_i=0$ gives, on the plane of $x_6$ and $x_{10}$,
+\[
+  \mu_2=\frac{29211}{4}+\frac{4675327}{3080}x_6+\frac{13052033}{11088}x_{10}+\frac{1364174419}{16816800}x_6^2-2\cdot\frac{109013957}{1552320}x_6x_{10}+\frac{100519943}{2018016}x_{10}^2 .
+\]
+At $(x_6,x_{10})=(181,229)$ this equals $-15146619883/50450400$, in agreement with Route 1. This proves Theorem~\ref{thm:small}.
+
+Two further facts about $\mu_2<0$ follow from exhaustive computation with Route 1. They concern $\mu_2$ only.
+\begin{itemize}
+\item For $\bb\in\{1,2\}^n$ and $3\le n\le18$, $\mu_2>0$. Theorem~\ref{thm:small} covers $n\le13$. For $n=14,\dots,18$, we evaluate all $2^n$ vectors, and the minima are $29211/4$, $39585/4$, $13125$, $17085$ and $7361917/3880800$. For $n=18$, the minimum is attained when $b_i=2$ exactly for $i\in\{5,7,9,11,13,15\}$.
+\item For $n=19$, a vector in $\{1,2\}^{19}$ with $\mu_2<0$ has at least four entries equal to $2$. The minimum of $\mu_2$ over the $1+19+\binom{19}2+\binom{19}3=1160$ vectors with at most three entries equal to $2$ is $319085526954463/146659312800>0$, attained when $b_i=2$ exactly for $i\in\{8,12,14\}$. The vector with $b_7=b_9=b_{13}=b_{15}=2$ and all other entries equal to $1$ gives $\mu_2=-390308796837593/16295479200$. For $n=20$, two entries equal to $2$ suffice, by Theorem~\ref{thm:main}.
+\end{itemize}
+We have not tested $\mu_j$ for $j\ge3$ when $n\le13$.
+
+\section{What the computer does, and how to recompute it}\label{sec:computation}
+All arithmetic is exact, with integers and rationals. We do not sample or round anything.
+\begin{enumerate}
+\item \emph{Route 1 values.} For a given $\bb$, (3) and (4) are finite sums over $1\le a,c\le n$ and the admissible $h$. This gives $e_1$, $e_2$ and, by Lemma~\ref{lem:basis}, $\mu_2$.
+\item \emph{Route 2 values.} For a given $\bb$ and $t$, the recurrence of Lemma~\ref{lem:recurrence} has at most $(C_1+2)(n+1)(C_n+1)$ states. Running it for $t=0,\dots,n$ and interpolating gives all of $\ehr$. For $n=20$ this takes about 20 seconds.
+\item \emph{Theorem~\ref{thm:main}.} Both routes give $e_1$, $e_2$ and $\mu_2$ at $k=1$. Route 2 gives $e_2(I_{13,20}+I_{7,20})$, and Route 1 at $k=0,1,2$ gives the same number twice. Concavity then covers every $k\ge1$.
+\item \emph{Theorem~\ref{thm:small}.} For each $3\le n\le13$, Route 1 gives the finitely many coefficients $c$, $g_i$, $Q_{ij}$ by the formulas of Section~\ref{sec:small}. The sign argument then covers every $\bb\in\ZZ_{>0}^n$ at once. Route 2 verifies the block of $n=13$ and the plane used for $n=14$.
+\item \emph{The search in $\{1,2\}^n$.} We use Route 1 only, over all $2^n$ vectors for $14\le n\le18$ and over the 1160 vectors described above for $n=19$.
+\end{enumerate}
+A reader can recompute without our code. Implement (3), (4) and Lemma~\ref{lem:basis} in any computer algebra system and compare with Table~\ref{tab:coeff}, or run the recurrence of Lemma~\ref{lem:recurrence} and compare with Table~\ref{tab:diff}. The script \texttt{scripts/verify.py} in the \href{https://github.com/oscar030406/math-conjecture-blitz/tree/main/parking-polytope-magic-positivity}{repository} implements both routes with the Python standard library and recomputes every number in this note in about 40 seconds. With the option \texttt{-{}-differences}, it prints Table~\ref{tab:diff}.
+
+\appendix
+\section{Forward differences for the example of Theorem~\ref{thm:main}}
+Table~\ref{tab:diff} lists $d_j=\Delta^j\ehr(0)$ for $n=20$, $b_8=b_{14}=2$ and all other entries equal to $1$. Route 2 computes $\ehr(0),\dots,\ehr(20)$ by Lemma~\ref{lem:recurrence}, and these numbers follow by repeated differencing. In particular $\ehr(1)=d_0+d_1$.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}rr@{}}
+\toprule
+$j$ & $d_j$\\
+\midrule
+0 & 1\\
+1 & 267400338971938072668319777\\
+2 & 185410244306682223810438237509271\\
+3 & 535503448471382432918791116783763822\\
+4 & 155415777309499885899613532369144382639\\
+5 & 12317231849604395974195488599272699962195\\
+6 & 411964257287919717021919241995925688891189\\
+7 & 7293556391852448378157459875985835633059692\\
+8 & 78011376655693677383724506821653265000235442\\
+9 & 547699757148830255337675163931493716442341496\\
+10 & 2664910998446384344354452236827666266623967844\\
+11 & 9315860678709038597277904383720575590655150338\\
+12 & 23946933316451803735609408971560097075059200402\\
+13 & 45872100353642232680571804958846372784693941902\\
+14 & 65787644075221590500576080390237724398821589828\\
+15 & 70348696481772604996625566752674643627968111058\\
+16 & 55278481011396817466552366421950899237576746458\\
+17 & 30992140099124637167697828451611765311817179390\\
+18 & 11735221155283236239491883409690753063745921526\\
+19 & 2689664210261336838024275774100369281942783452\\
+20 & 281853401689109433667002101692342842963959532\\
+\bottomrule
+\end{tabular}
+\caption{Forward differences $d_j=\Delta^j\ehr(0)$ for the vector of Theorem~\ref{thm:main} with $k=1$.}
+\label{tab:diff}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{HLTV} C.~Hill, A.~Luo, V.~Trinh and A.~R.~Vindas-Mel\'endez, \emph{Lattice slices, Ehrhart polynomials, and magic positivity of generalized parking-function polytopes}, \href{https://arxiv.org/abs/2607.15503v1}{arXiv:2607.15503v1}, 2026.
+\bibitem{LT} F.~Liu and W.~Thawinrak, \emph{Parking function polytopes}, \href{https://arxiv.org/abs/2512.14199v1}{arXiv:2512.14199v1}, 2025.
+\bibitem{LS} Y.~Li and A.~St.~Dizier, \emph{Schubitopes are not Ehrhart positive}, \href{https://arxiv.org/abs/2608.00377v2}{arXiv:2608.00377v2}, 2026.
+\bibitem{HJST} C.~Haase, M.~Juhnke-Kubitzke, R.~Sanyal and T.~Theobald, \emph{Mixed Ehrhart polynomials}, \href{https://arxiv.org/abs/1509.02254v2}{arXiv:1509.02254v2}, 2017.
+\bibitem{McM} P.~McMullen, Valuations and Euler-type relations on certain classes of convex polytopes, \emph{Proc. London Math. Soc.} (3) 35 (1977), 113--135, \href{https://doi.org/10.1112/plms/s3-35.1.113}{doi:10.1112/plms/s3-35.1.113}.
+\end{thebibliography}
+
+\end{document}

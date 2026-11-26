@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\setCJKmainfont[BoldFont=Microsoft YaHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{SimSun}
+\definecolor{link}{HTML}{125866}
+\hypersetup{colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdftitle={广义停车函数多面体 magic positivity 猜想的反例}}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\theoremstyle{definition}
+\newtheorem*{example}{贯穿例}
+\renewcommand{\proofname}{证明}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\tablename}{表}
+\newcommand{\X}{\mathfrak X}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ehr}{\operatorname{ehr}}
+\title{广义停车函数多面体 magic positivity 猜想的反例}
+\author{GPT-6.2 Astra \and Claude Opus 5.5 \and Zexin Lin}
+\date{2026 年 11 月 27 日}
+\begin{document}
+\maketitle
+
+\noindent 本文是英文正式版 \texttt{counterexample.pdf} 的中文副本，两版内容一致。
+
+\begin{abstract}
+Hill、Luo、Trinh 与 Vindas-Mel\'endez 猜想，每个 $n\ge3$ 的 $\bb$-停车函数多面体 $\X_n(\bb)$ 都是 magic positive。本文证明，取 $n=20$、$b_8=b_{14}=2$、其余分量为 $1$ 时，猜想不成立。对这个向量，第二个 magic 系数为负，Ehrhart 多项式的 $t^2$ 系数也为负。第二个 magic 系数是 $\bb$ 的至多二次的多项式。它的二次部分等于若干均匀拟阵独立集多面体的 Minkowski 组合的 $t^2$ 系数，而 $I_{13,20}+I_{7,20}$ 的这个系数为负。本文还证明，$3\le n\le13$ 时第二个 magic 系数对每个 $\bb$ 都为正。$n=14$ 时它可以为负。全部算术都是精确的。两种独立的方法分别算出了下面四组数：$n=20$、$b_8=b_{14}=2$ 处的值，这条直线上的二次系数，$n=13$ 的那一块例外系数，以及 $n=14$ 的例子。$n\le13$ 的其余系数只用一种方法算出。
+\end{abstract}
+
+\section{猜想与结果}
+设 $\bb=(b_1,\dots,b_n)\in\ZZ_{>0}^n$。一个正整数向量的坐标按非降序排成 $p'_1\le\cdots\le p'_n$。若对每个 $i$ 都有 $p'_i\le b_1+\cdots+b_i$，这个向量就叫 $\bb$-停车函数。多面体 $\X_n(\bb)\subset\mathbb R^n$ 是全部 $\bb$-停车函数的凸包。对格点多面体 $P\subset\mathbb R^n$ 和整数 $t\ge0$，记 $\ehr_P(t)=\#(tP\cap\ZZ^n)$，并记 $e_j(P)=[t^j]\ehr_P(t)$。若 $P$ 的维数是 $d$，则 $\ehr_P$ 是 $d$ 次多项式。把它写成
+\[
+  \ehr_P(t)=\sum_{j=0}^{d}\mu_j\,t^j(1+t)^{d-j},
+\]
+若所有 $\mu_j$ 都非负，$P$ 就叫 magic positive \cite[定义 7.1，第 21 页]{HLTV}。本文把 $\mu_0,\dots,\mu_d$ 叫作 $P$ 的 magic 系数，并记 $\mu_j(\bb)=\mu_j(\X_n(\bb))$。按 \cite[\S2.2，第 5 页]{HLTV} 的约定，若所有 $e_j(P)$ 都非负，$P$ 就叫 Ehrhart 正的。有些作者要求严格为正 \cite{LS}。定理 \ref{thm:main} 给出一个严格为负的系数，所以它在两种约定下都成立。Hill、Luo、Trinh 与 Vindas-Mel\'endez 提出了下面的猜想。
+
+\begin{quote}
+\textbf{猜想 8.1} \cite[第 27 页]{HLTV}。对每个 $n\ge3$ 和每个 $\bb\in\ZZ_{>0}^n$，多面体 $\X_n(\bb)$ 都是 magic positive。
+\end{quote}
+
+记 $\one=(1,\dots,1)$，记 $\mathbf e_i$ 为第 $i$ 个单位向量。当 $n\ge2$ 时，$\one$ 和 $\one+\mathbf e_1,\dots,\one+\mathbf e_n$ 是仿射无关的 $\bb$-停车函数，所以 $\X_n(\bb)$ 的维数是 $n$。下文总有 $d=n$。原作者对 $\bb=(a,c,\dots,c)$ 证明了猜想 \cite[定理 7.2，第 21 页]{HLTV}，并对全部 $\bb\in\{1,2,3,4\}^3$ 做了数值验证 \cite[第 27 页]{HLTV}。在二维，只有 $\bb=(1,1)$ 不是 magic positive。
+
+\begin{theorem}\label{thm:main}
+取 $n=20$，设 $k\ge0$ 为整数，令 $b_8=b_{14}=1+k$，其余分量为 $1$。当 $k=1$ 时，
+\[
+  \mu_2(\bb)=-\frac{260316261282989}{15437822400},\qquad
+  e_2\bigl(\X_{20}(\bb)\bigr)=-\frac{10007742397957}{908107200}.
+\]
+对每个整数 $k\ge1$，$\mu_2(\bb)$ 和 $e_2(\X_{20}(\bb))$ 都为负。所以猜想 8.1 不成立，而且这些多面体都不是 Ehrhart 正的。
+\end{theorem}
+
+\begin{theorem}\label{thm:small}
+若 $3\le n\le13$，则每个 $\bb\in\ZZ_{>0}^n$ 都有 $\mu_2(\bb)>0$。取 $n=14$，令 $b_6=182$，$b_{10}=230$，其余分量为 $1$，则 $\mu_2(\bb)=-15146619883/50450400$。
+\end{theorem}
+
+主要思路是：$\mu_2$ 只依赖两个最低的非常数 Ehrhart 系数 $e_1$ 和 $e_2$，而它们都有 $\bb$ 的闭式。增大 $b_i$ 相当于给 $\X_n(\bb)$ 添一个 Minkowski 加项。$\mu_2$ 的二次部分等于所添加项的 $e_2$，本文例子里这个数为负。
+
+\paragraph{证明路线。}
+\begin{enumerate}
+\item 第 \ref{sec:setup} 节：$e_1$ 和 $e_2$ 确定 $\mu_2$（引理 \ref{lem:basis}）。
+\item 第 \ref{sec:route1} 节（路线 1）：\cite{HLTV} 的定理 5.9 给出 $e_1$ 和 $e_2$ 的闭式（引理 \ref{lem:low}）。代入后得到定理 \ref{thm:main} 中 $k=1$ 的两个值。
+\item 第 \ref{sec:route2} 节（路线 2）：独立地数格点（引理 \ref{lem:sorted} 和引理 \ref{lem:recurrence}），得到同样的 $e_1$ 和 $e_2$。
+\item 第 \ref{sec:mechanism} 节：Minkowski 分解和 McMullen 定理说明，$\mu_2$ 和 $e_2$ 都是 $k$ 的至多二次的多项式，且 $k^2$ 系数为负（引理 \ref{lem:quadratic}）。二者在 $k=0$ 处为正，在 $k=1$ 处为负，所以凹性证明了定理 \ref{thm:main} 对所有 $k\ge1$ 成立。
+\item 第 \ref{sec:small} 节：一张 $\mu_2$ 精确系数表证明定理 \ref{thm:small}。
+\item 第 \ref{sec:computation} 节：计算机算了什么，为什么覆盖全部情形，怎样复算。
+\end{enumerate}
+第 \ref{sec:setup} 至 \ref{sec:mechanism} 节用同一个小例子贯穿：$n=2$，$\bb=(1,1)$，即二维的那个例外。
+
+\section{记号与换基}\label{sec:setup}
+下文记 $S_i=b_1+\cdots+b_i$，$[n]=\{1,\dots,n\}$，$\ehr=\ehr_{\X_n(\bb)}$，$e_i=e_i(\X_n(\bb))$。由 \cite[定理 2.2，第 4 页]{HLTV}，
+\begin{equation}
+  \X_n(\bb)=\Bigl\{x\in\mathbb R^n:\ \text{对所有}\ i\ \text{有}\ x_i\ge1,\ \ \text{对每个非空}\ I\subseteq[n]\ \text{有}\ \sum_{i\in I}x_i\le\sum_{i=n-|I|+1}^{n}S_i\Bigr\}. \tag{1}
+\end{equation}
+它的顶点是 $(1,\dots,1,S_{k+1},\dots,S_n)$（$0\le k\le n$）的全部排列 \cite[第 4 页]{HLTV}。这些顶点都是整点，所以由 Ehrhart 定理 \cite[\S2.2，第 5 页]{HLTV}，$\ehr$ 是 $n$ 次多项式，且 $e_0=1$。
+
+\begin{lemma}\label{lem:basis}
+$\mu_0=1$，$\mu_1=e_1-n$，$\mu_2=e_2-(n-1)e_1+\binom n2$。
+\end{lemma}
+\begin{proof}
+展开 $t^j(1+t)^{n-j}$ 并比较系数。常数项给出 $\mu_0=e_0=1$。$t$ 的系数给出 $n\mu_0+\mu_1=e_1$。$t^2$ 的系数给出 $\binom n2\mu_0+(n-1)\mu_1+\mu_2=e_2$。把前两式代入第三式即可。
+\end{proof}
+
+\begin{example}
+当 $\bb=(1,1)$ 时，式 (1) 为 $x_1,x_2\ge1$，$x_1,x_2\le2$，$x_1+x_2\le3$。这是以 $(1,1),(1,2),(2,1)$ 为顶点的三角形，$\ehr(t)=(t+1)(t+2)/2$。所以 $e_1=3/2$，$e_2=1/2$，引理 \ref{lem:basis} 给出 $\mu_1=-1/2$，$\mu_2=0$。
+\end{example}
+
+\section{路线 1：定理 5.9 的低次项}\label{sec:route1}
+按 \cite[式 (3)，第 14 页]{HLTV}，定义
+\[
+  w_1=b_1-1,\qquad w_a=\sum_{\ell=0}^{a-2}(-1)^\ell\binom{a-2}{\ell}b_{a-\ell}\quad(2\le a\le n).
+\]
+记 $H_m=\sum_{i=1}^m1/i$，$H_0=0$。对整数 $a,c,u\ge1$，令 $\kappa(a,c,u)$ 为 $1/(ij)$ 在全部满足 $1\le i\le a$、$1\le j\le c$、$i+j\le u$ 的整数对上的和。空和为 $0$，所以 $\kappa(a,c,1)=0$。
+
+重数向量 $\alpha$ 给每个非空子集 $A\subseteq[n]$ 一个整数 $\alpha_A\ge0$。令 $D(n)$ 为满足下面条件的 $\alpha$ 的集合：对 $[n]$ 的非空子集组成的每个非空族 $\mathcal E$，都有 $\sum_{A\in\mathcal E}\alpha_A\le\bigl|\bigcup_{A\in\mathcal E}A\bigr|$。由 \cite[定理 5.9，第 14 页]{HLTV}，
+\begin{equation}
+  \ehr(t)=\sum_{\alpha\in D(n)}\ \prod_{\emptyset\ne A\subseteq[n]}\binom{w_{|A|}t+\alpha_A-1}{\alpha_A}. \tag{2}
+\end{equation}
+每个因子是 $y=w_{|A|}t$ 的多项式 $y(y+1)\cdots(y+m-1)/m!$，其中 $m=\alpha_A$。$m=0$ 时因子为 $1$。族 $\{A\}$ 给出 $\alpha_A\le|A|$，所以 $D(n)$ 是有限集，式 (2) 是 $t$ 的多项式的有限和。
+
+\begin{lemma}\label{lem:low}
+\begin{align}
+  e_1&=\sum_{a=1}^{n}\binom na H_a\,w_a, \tag{3}\\
+  e_2&=\frac12\sum_{a=1}^{n}\sum_{c=1}^{n}\ \sum_{h=\max(0,a+c-n)}^{\min(a,c)}\binom na\binom ah\binom{n-a}{c-h}\,\kappa(a,c,a+c-h)\,w_aw_c . \tag{4}
+\end{align}
+\end{lemma}
+\begin{proof}
+当 $m\ge1$ 时，式 (2) 中的因子为
+\[
+  \binom{y+m-1}{m}=\frac{y}{m}\prod_{i=1}^{m-1}\Bigl(1+\frac yi\Bigr)=\frac ym+\frac{H_{m-1}}{m}\,y^2+O(y^3).
+\]
+每个 $\alpha_A\ge1$ 的因子都含因子 $t$。所以，若式 (2) 的某一项中有 $r$ 个子集带正重数，这一项就能被 $t^r$ 整除。因此 $e_1$ 只来自支撑在一个集合上的 $\alpha$，$e_2$ 来自支撑在一个或两个集合上的 $\alpha$。对这样的 $\alpha$，条件 $\alpha\in D(n)$ 只需检查由支撑集合组成的族。往族里添一个 $\alpha_A=0$ 的集合，左边不变，并集只会变大。
+
+\emph{一个集合。}若只有 $A$ 带重数 $\alpha_A=m\ge1$，则 $\alpha\in D(n)$ 当且仅当 $m\le|A|$。这一项给 $e_1$ 贡献 $w_{|A|}/m$，给 $e_2$ 贡献 $w_{|A|}^2H_{m-1}/m$。对 $m\le a$ 求 $1/m$ 的和得 $H_a$，大小为 $a$ 的集合有 $\binom na$ 个。这证明了式 (3)。
+
+\emph{两个集合。}若只有 $A\ne B$ 带重数 $i,j\ge1$，则族 $\{A\}$、$\{B\}$、$\{A,B\}$ 恰好给出条件 $i\le|A|$、$j\le|B|$、$i+j\le|A\cup B|$。这一项给 $e_2$ 贡献 $w_{|A|}w_{|B|}/(ij)$。令 $a=|A|$，$c=|B|$，$h=|A\cap B|$，则 $|A\cup B|=a+c-h$。固定 $(a,c,h)$ 时，有序对 $(A,B)$ 共 $\binom na\binom ah\binom{n-a}{c-h}$ 个。式 (4) 对所有有序的 $(a,c)$ 求和，所以它把每个无序对 $\{A,B\}$ 计了两次：一次作为 $(A,B)$，一次作为 $(B,A)$，后者出现在交换 $a$ 与 $c$ 的那一项里。因子 $\tfrac12$ 消去这次重复计数。这些是式 (4) 中 $(a,c,h)\ne(a,a,a)$ 的项。
+
+\emph{对角项。}式 (4) 中 $h=a=c$ 的项对应 $A=B$，每个集合只有一个有序对。此时 $\tfrac12\kappa(a,a,a)=\tfrac12\sum_{m=2}^{a}\sum_{i=1}^{m-1}\frac1{i(m-i)}=\sum_{m=2}^{a}\frac{H_{m-1}}m$，因为 $\frac1{i(m-i)}=\frac1m\bigl(\frac1i+\frac1{m-i}\bigr)$。这正是上面一个集合对 $e_2$ 的贡献。
+\end{proof}
+
+\begin{example}
+当 $\bb=(1,1)$ 时，$w_1=0$，$w_2=1$。式 (3) 给出 $e_1=\binom22H_2=3/2$。式 (4) 中只剩 $a=c=h=2$ 一项，其中 $\binom22\binom22\binom00=1$，$\kappa(2,2,2)=1$（只有 $i=j=1$），所以 $e_2=1/2$。两者都与第 \ref{sec:setup} 节一致。
+\end{example}
+
+对定理 \ref{thm:main} 中 $k=1$ 的向量，$\bb-\one$ 只在第 8 和第 14 个坐标为 $1$，其余为 $0$。在 $w_a$ 的定义式中，$b_8$ 出现在 $\ell=a-8$ 处，$b_{14}$ 出现在 $\ell=a-14$ 处。当 $a\ge3$ 时 $\sum_\ell(-1)^\ell\binom{a-2}{\ell}=0$，所以 $w_1=0$，且当 $a\ge2$ 时
+\[
+  w_a=[a=2]+(-1)^a\Bigl(\binom{a-2}{6}+\binom{a-2}{12}\Bigr).
+\]
+这里 $a=2$ 时 $[a=2]=1$，否则为 $0$。当 $j>m\ge0$ 时约定 $\binom mj=0$。例如 $w_8=1$，$w_9=-7$，$w_{14}=925$，$w_{20}=37128$。式 (3) 和式 (4) 都是有理数的有限和，代入得
+\[
+  e_1=\frac{36951518561}{116396280},\qquad e_2=-\frac{10007742397957}{908107200}.
+\]
+再由引理 \ref{lem:basis} 得到定理 \ref{thm:main} 中的 $\mu_2$。
+
+\section{路线 2：直接数格点}\label{sec:route2}
+这条路线只用式 (1) 和 Ehrhart 定理。下文的 $t,v,k,s$ 都是整数。固定 $t\ge0$，把 $t\X_n(\bb)$ 平移格点向量 $-t\one$，格点数不变。由式 (1)，平移后的多面体是满足 $y\ge0$ 且对所有非空 $I$ 有 $\sum_{i\in I}y_i\le C_{|I|}$ 的 $y\in\mathbb R^n$ 的集合，其中
+\[
+  C_0=0,\qquad C_k=t\sum_{i=n-k+1}^{n}(S_i-1)\quad(1\le k\le n).
+\]
+增量 $C_k-C_{k-1}=t(S_{n-k+1}-1)$ 非负，且随 $k$ 不增，因为 $S_i$ 随 $i$ 增大。引理 \ref{lem:sorted} 和引理 \ref{lem:recurrence} 只用到这两条性质。所以下面对任意整数 $C_0=0,C_1,\dots,C_n$ 陈述它们，只要求增量非负且不增。
+
+\begin{lemma}\label{lem:sorted}
+设 $y\ge0$，把它的坐标降序排成 $y_{(1)}\ge\cdots\ge y_{(n)}$。则对所有非空 $I$ 有 $\sum_{i\in I}y_i\le C_{|I|}$，当且仅当对 $k=1,\dots,n$ 有 $y_{(1)}+\cdots+y_{(k)}\le C_k$。
+\end{lemma}
+\begin{proof}
+大小为 $k$ 的子集中，最大的 $k$ 个坐标之和最大。
+\end{proof}
+
+对 $v\ge0$、$0\le k\le n$ 和 $s\ge0$，令 $F_v(k,s)$ 为满足下面条件的对 $(L,f)$ 的个数：$L\subseteq[n]$，$|L|=k$，$f:L\to\{v,v+1,\dots\}$，$\sum f=s$，且 $f$ 的值降序排列后，各前缀和依次不超过 $C_1,C_2,\dots,C_k$。可以把 $L$ 看作已经填好的坐标，它们的值都至少是 $v$。当 $s<0$ 时令 $F_v(k,s)=0$。
+
+\begin{lemma}\label{lem:recurrence}
+当 $k=s=0$ 时 $F_{C_1+1}(k,s)=1$，否则为 $0$。当 $0\le v\le C_1$ 时，
+\[
+  F_v(k,s)=\begin{cases}\displaystyle\sum_{r=0}^{k}\binom{n-k+r}{r}F_{v+1}(k-r,\,s-rv) & s\le C_k,\\[1ex] 0 & s>C_k.\end{cases}
+\]
+满足 $y\in\ZZ_{\ge0}^n$ 且对所有非空 $I$ 有 $\sum_{i\in I}y_i\le C_{|I|}$ 的向量个数等于 $\sum_{s=0}^{C_n}F_0(n,s)$。对由 $\bb$ 和 $t$ 定义的 $C_k$，这就是 $t\X_n(\bb)$ 的格点数。
+\end{lemma}
+\begin{proof}
+任何坐标都不超过 $C_1$，这给出初值。把 $F_v(k,s)$ 计数的对 $(L,f)$ 按取值恰为 $v$ 的坐标个数 $r$ 分类。这些坐标是最小的 $r$ 个值。其余 $k-r$ 个坐标构成一个由 $F_{v+1}(k-r,s-rv)$ 计数的对。它们用掉的标号之外还剩 $n-k+r$ 个，从中选 $r$ 个给新坐标。
+
+还要验证位置 $j=k-r+1,\dots,k$ 处的前缀条件。在这些位置，前缀和为 $(s-rv)+(j-k+r)v$。函数 $j\mapsto C_j-\bigl[(s-rv)+(j-k+r)v\bigr]$ 的增量不增，因为方括号里是 $j$ 的线性函数。所以它在 $[k-r,k]$ 中的整数上于端点取最小值。在 $j=k-r$ 处，条件由归纳成立。在 $j=k$ 处，条件就是 $s\le C_k$。最后，由引理 \ref{lem:sorted}，对某个 $s$ 由 $F_0(n,s)$ 计数的向量，恰好就是引理中的 $y$。对由 $\bb$ 和 $t$ 定义的 $C_k$，它们就是平移后多面体的格点。
+\end{proof}
+
+\begin{example}
+当 $\bb=(1,1)$、$t=1$ 时，$C_1=C_2=1$。在 $v=1$：$F_1(0,0)=1$，$F_1(1,1)=\binom21=2$，$F_1(2,2)=0$，因为 $2>C_2$。在 $v=0$：$F_0(2,0)=\binom22F_1(0,0)=1$，$F_0(2,1)=\binom11F_1(1,1)=2$。所以格点数为 $3=\ehr(1)$。同一递推给出 $\ehr(0)=1$ 和 $\ehr(2)=6$。
+\end{example}
+
+因为 $\ehr$ 是 $n$ 次多项式，它在 $t=0,1,\dots,n$ 处的值通过 Newton 前向差分公式确定它：
+\[
+  \ehr(t)=\sum_{j=0}^{n}\Delta^j\ehr(0)\binom tj,\qquad \Delta f(t)=f(t+1)-f(t).
+\]
+把 $\binom tj$ 按 $t$ 的幂展开，就得到 $e_1$ 和 $e_2$。在贯穿例中，$\Delta\ehr(0)=2$，$\Delta^2\ehr(0)=1$，所以 $\ehr(t)=1+2t+\tfrac12t(t-1)=1+\tfrac32t+\tfrac12t^2$。对定理 \ref{thm:main} 中 $k=1$ 的向量，本文对 $t=0,\dots,20$ 运行这个递推。例如 $\ehr(1)=267400338971938072668319778$。附录的表 \ref{tab:diff} 列出全部 $d_j=\Delta^j\ehr(0)$。因为 $[t]\binom tj=(-1)^{j-1}/j$，$[t^2]\binom tj=(-1)^jH_{j-1}/j$，所以
+\[
+  e_1=\sum_{j=1}^{20}\frac{(-1)^{j-1}}{j}\,d_j,\qquad e_2=\sum_{j=2}^{20}\frac{(-1)^jH_{j-1}}{j}\,d_j ,
+\]
+这两个值与第 \ref{sec:route1} 节一致。
+
+\section{$\mu_2$ 和 $e_2$ 沿一条直线的符号}\label{sec:mechanism}
+令 $I_{r,n}=\{x\in[0,1]^n:\sum_ix_i\le r\}$，即 $n$ 个元素上秩为 $r$ 的均匀拟阵的独立集多面体。令 $\mathrm{PF}_n=\X_n(\one)$ 为经典停车函数多面体。Liu 与 Thawinrak 用的是另一种停车函数 \cite[第 1 页]{LT}。设 $u\in\mathbb R^n_{\ge0}$ 非降且 $u\ne0$。若 $a\in\mathbb R^n_{\ge0}$ 的非降重排 $a'$ 对所有 $i$ 满足 $a'_i\le u_i$，就称 $a$ 为 $u$-停车函数。$\mathrm{PF}(u)$ 是这些向量的凸包。他们的命题 5.24 \cite[第 30 页]{LT} 说明，$\mathrm{PF}(u)$ 是满足下面条件的 $y\ge0$ 的集合：对每个 $k$，最大的 $k$ 个坐标之和不超过 $u_n+u_{n-1}+\cdots+u_{n-k+1}$。记 $0^p1^q$ 为 $p$ 个 $0$ 后接 $q$ 个 $1$。当 $u=0^{n-r}1^r$、$1\le r\le n$ 时，$k$ 对应的上界是 $\min(k,r)$。$k=1$ 和 $k=n$ 的上界就是 $y_i\le1$ 和 $\sum_iy_i\le r$，它们推出其余上界。所以 $\mathrm{PF}(0^{n-r}1^r)=I_{r,n}$。他们的命题 7.2 \cite[第 36 页]{LT} 为
+\[
+  \mathrm{PF}(u)=u_1\,\mathrm{PF}(1^n)+\sum_{i=2}^{n}(u_i-u_{i-1})\,\mathrm{PF}(0^{i-1}1^{n-i+1}).
+\]
+取 $u_i=S_i-1$。因为 $u_n\ge n-1\ge1$，所以 $u\ne0$。与式 (1) 比较得 $\X_n(\bb)-\one=\mathrm{PF}(u)$。因为 $u_1=b_1-1$，且 $i\ge2$ 时 $u_i-u_{i-1}=b_i$，所以
+\begin{equation}
+  \X_n(\bb)-\one=(b_1-1)\,I_{n,n}+\sum_{i=2}^{n}b_i\,I_{n-i+1,n}. \tag{5}
+\end{equation}
+当 $\bb=(1,1)$ 时，式 (5) 给出 $\X_2(1,1)-\one=I_{1,2}$，即以 $0$、$(1,0)$、$(0,1)$ 为顶点的三角形。
+
+\begin{lemma}\label{lem:quadratic}
+设 $P_0,P_1,\dots,P_m$ 是 $\mathbb R^n$ 中的格点多面体，$j\ge0$。在 $\lambda\in\ZZ_{\ge0}^{m}$ 上，函数 $\lambda\mapsto e_j(P_0+\lambda_1P_1+\cdots+\lambda_mP_m)$ 是总次数至多为 $j$ 的多项式，它的 $j$ 次齐次部分是 $e_j(\lambda_1P_1+\cdots+\lambda_mP_m)$。
+\end{lemma}
+\begin{proof}
+由 Bernstein 与 McMullen 的定理 \cite{McM}（采用 \cite[定理 2.3]{HJST} 的表述），函数 $G(\lambda_0,\dots,\lambda_m)=\#\bigl((\lambda_0P_0+\cdots+\lambda_mP_m)\cap\ZZ^n\bigr)$ 在 $\ZZ_{\ge0}^{m+1}$ 上与一个多项式相等。把 $G$ 写成 $\sum_jG_j$，其中 $G_j$ 是 $j$ 次齐次多项式。则 $\ehr_{\lambda_0P_0+\cdots+\lambda_mP_m}(t)=G(t\lambda)=\sum_jt^jG_j(\lambda)$，所以 $e_j(\lambda_0P_0+\cdots+\lambda_mP_m)=G_j(\lambda)$。令 $\lambda_0=1$。则 $G_j(1,\lambda_1,\dots,\lambda_m)$ 的总次数至多为 $j$，它的 $j$ 次部分是 $G_j(0,\lambda_1,\dots,\lambda_m)=e_j(\lambda_1P_1+\cdots+\lambda_mP_m)$。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:main} 的证明]
+记 $\bb(k)$ 为定理 \ref{thm:main} 中的向量，令 $f(k)=\mu_2(\bb(k))$，$g(k)=e_2(\X_{20}(\bb(k)))$。由式 (5)，
+\[
+  \X_{20}(\bb(k))-\one=(\mathrm{PF}_{20}-\one)+k\,(I_{13,20}+I_{7,20}).
+\]
+由引理 \ref{lem:quadratic}（取 $m=1$），$e_1$ 是 $k$ 的一次式，$g$ 是至多二次的多项式，其 $k^2$ 系数为 $q=e_2(I_{13,20}+I_{7,20})$。由引理 \ref{lem:basis}，$f$ 也是至多二次的多项式，$k^2$ 系数也是 $q$。取 $u=(0^7,1^6,2^7)$，它最大的 $k'$ 个分量之和为 $\min(k',13)+\min(k',7)$。由 \cite{LT} 的命题 5.24 和命题 7.2，$I_{13,20}+I_{7,20}=\mathrm{PF}(u)$。它是对每个 $k'$ 满足一条上界的 $y\ge0$ 的集合。这条上界是：最大的 $k'$ 个坐标之和不超过 $\min(k',13)+\min(k',7)$。这些上界都是整数，$C_0=0$，增量非负且不增，所以引理 \ref{lem:recurrence} 适用，取 $C_{k'}=t(\min(k',13)+\min(k',7))$。对 $t=0,\dots,20$ 计数并插值，得到
+\[
+  q=e_2(I_{13,20}+I_{7,20})=-\frac{921733126997069}{15437822400}<0 .
+\]
+路线 1 由 $\tfrac12\bigl(f(2)-2f(1)+f(0)\bigr)$ 和 $\tfrac12\bigl(g(2)-2g(1)+g(0)\bigr)$ 两次得到同一个数。所以 $f$ 和 $g$ 都是凹函数。$k=0$ 时多面体是 $\mathrm{PF}_{20}$，$f(0)=137655/4>0$，$g(0)=158555/4>0$。由第 \ref{sec:route1}、\ref{sec:route2} 节，$k=1$ 时二者都为负。当 $k\ge1$ 时，凹性给出 $f(k)\le k\,f(1)-(k-1)\,f(0)<0$，$g$ 同理。
+\end{proof}
+
+同样的论证适用于每个 $\bb$。记 $x=\bb-\one$，$P(x)=\sum_ix_iI_{n-i+1,n}$。由式 (5)，$\X_n(\bb)-\one=(\mathrm{PF}_n-\one)+P(x)$。所以由引理 \ref{lem:quadratic}（取 $m=n$），$\mu_2$ 关于 $x$ 的二次齐次部分是 $e_2(P(x))$。Li 与 St.~Dizier 在超单纯形 $\Delta_{r,n}=\{x\in[0,1]^n:\sum_ix_i=r\}$ 上发现了同样的符号现象。在他们的工作中，$\Delta_{7,14}+\Delta_{3,14}$ 的 $t^2$ 系数为负，推翻了 Schubitope 的 Ehrhart 正性 \cite[第 4--5 页]{LS}。
+
+\section{定理 \ref{thm:small} 的证明}\label{sec:small}
+由引理 \ref{lem:low}，$e_1=\sum_ah_aw_a$，$e_2=\sum_{a,c}M_{ac}w_aw_c$，其中 $h_a=\binom naH_a$。对每个有序对 $(a,c)$，$M_{ac}$ 是式 (4) 中对 $h$ 的内层和（连同其中的二项式系数和 $\kappa$）的 $\tfrac12$。于是 $M_{ac}=M_{ca}$，而当 $a\ne c$ 时，单项式 $w_aw_c$ 在式 (4) 中的系数是 $2M_{ac}$。例如 $n=2$ 时 $M_{12}=1$。每个 $w_a$ 都是 $\bb$ 的仿射函数。记 $x=\bb-\one\in\ZZ_{\ge0}^n$，写 $w_a=w_a(\one)+\sum_iT_{ai}x_i$，其中 $T_{ai}=w_a(\one+\mathbf e_i)-w_a(\one)$。代入引理 \ref{lem:basis} 得
+\[
+  \mu_2=c+\sum_{i=1}^{n}g_ix_i+\sum_{i,j=1}^{n}Q_{ij}x_ix_j,\qquad
+  Q_{ij}=\sum_{a,c}M_{ac}T_{ai}T_{cj}=Q_{ji},
+\]
+其中 $c=\mu_2(\one)$，$g_i=2\sum_{a,c}M_{ac}w_a(\one)T_{ci}-(n-1)\sum_ah_aT_{ai}$。所以当 $i\ne j$ 时，交叉项 $x_ix_j$ 的系数是 $2Q_{ij}$。表 \ref{tab:coeff} 列出决定符号的精确值。
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & $c$ & $\min_ig_i$ & $\min_{i\le j}Q_{ij}$\\
+\midrule
+3 & $3/2$ & $7/3$ & $1$\\
+4 & $51/4$ & $37/4$ & $35/24$\\
+5 & $195/4$ & $313/15$ & $15/8$\\
+6 & $525/4$ & $301/8$ & $203/90$\\
+7 & $1155/4$ & $16763/280$ & $469/180$\\
+8 & $1113/2$ & $703/8$ & $29531/10080$\\
+9 & $1953/2$ & $38393/315$ & $6515/2016$\\
+10 & $3195/2$ & $90773/560$ & $177133/50400$\\
+11 & $2475$ & $2313967/11088$ & $190553/50400$\\
+12 & $14685/4$ & $329909/1260$ & $1676701/415800$\\
+13 & $21021/4$ & $1103951/3432$ & $186173/92400^{\dagger}$\\
+\bottomrule
+\end{tabular}
+\caption{$\mu_2$ 关于 $x=\bb-\one$ 的精确系数。$^{\dagger}n=13$ 时，最小值取自 $i\le j$ 且 $(i,j)\ne(6,10)$ 的系数，在 $(7,11)$ 处取到。在 $i\le j$ 的对中，只有 $(6,10)$ 使 $Q_{ij}<0$。}
+\label{tab:coeff}
+\end{table}
+
+当 $3\le n\le12$ 时，表中每一项都为正。所以 $c>0$，每个 $g_i>0$，每个 $Q_{ij}>0$。对 $x\ge0$，每一项都非负，因此 $\mu_2\ge c>0$。
+
+当 $n=13$ 时，唯一的负系数是 $Q_{6,10}$，且
+\[
+  Q_{6,6}=\frac{9383387}{138600},\qquad Q_{6,10}=-\frac{842231}{138600},\qquad Q_{10,10}=\frac{1243723}{34650},
+\]
+\[
+  Q_{6,6}Q_{10,10}-Q_{6,10}^2=\frac{45971983861843}{19209960000}>0.
+\]
+所以 $Q_{6,6}x_6^2+2Q_{6,10}x_6x_{10}+Q_{10,10}x_{10}^2\ge0$，因为这个二元二次型正定。其余各项都非负，所以仍有 $\mu_2\ge c>0$。
+
+本文用路线 2 验证这三个系数。对 $P_0=\mathrm{PF}_{13}-\one$、$P_1=I_{8,13}$、$P_2=I_{4,13}$ 用引理 \ref{lem:quadratic}，其中 $P_1$、$P_2$ 是式 (5) 中 $x_6$、$x_{10}$ 所伸缩的加项，其余 $x_i$ 都取 $0$。引理 \ref{lem:quadratic} 说明，$e_1$ 和 $e_2$ 是 $(x_6,x_{10})$ 的多项式，总次数分别至多为一和二，这一步不用路线 1。由引理 \ref{lem:basis}，$\mu_2$ 的限制 $F(x_6,x_{10})$ 的总次数至多为二。所以 $F$ 在 $(0,0),(1,0),(2,0),(0,1),(0,2),(1,1)$ 这六点的值确定 $c$、$g_6$、$g_{10}$、$Q_{6,6}$、$Q_{10,10}$ 和 $Q_{6,10}$。例如
+\[
+  Q_{6,6}=\tfrac12\bigl(F(2,0)-2F(1,0)+F(0,0)\bigr),\qquad 2Q_{6,10}=F(1,1)-F(1,0)-F(0,1)+F(0,0),
+\]
+$Q_{10,10}$ 是沿另一条轴的同样的二阶差分。每个值都由引理 \ref{lem:recurrence} 在 $t=0,\dots,13$ 处计数再插值得到。这六个系数与路线 1 一致。
+
+当 $n=14$ 时，取 $P_1=I_{9,14}$、$P_2=I_{5,14}$，其余 $x_i$ 取 $0$，做同样的六点计算，在 $x_6$、$x_{10}$ 所在的平面上得到
+\[
+  \mu_2=\frac{29211}{4}+\frac{4675327}{3080}x_6+\frac{13052033}{11088}x_{10}+\frac{1364174419}{16816800}x_6^2-2\cdot\frac{109013957}{1552320}x_6x_{10}+\frac{100519943}{2018016}x_{10}^2 .
+\]
+在 $(x_6,x_{10})=(181,229)$ 处，它等于 $-15146619883/50450400$，与路线 1 一致。这证明了定理 \ref{thm:small}。
+
+关于 $\mu_2<0$，用路线 1 穷举计算还得到两个事实。它们只涉及 $\mu_2$。
+\begin{itemize}
+\item 对 $\bb\in\{1,2\}^n$ 和 $3\le n\le18$，$\mu_2>0$。定理 \ref{thm:small} 覆盖 $n\le13$。对 $n=14,\dots,18$，本文计算了全部 $2^n$ 个向量，最小值依次为 $29211/4$、$39585/4$、$13125$、$17085$ 和 $7361917/3880800$。$n=18$ 的最小值在 $b_i=2$ 恰对 $i\in\{5,7,9,11,13,15\}$ 成立时取到。
+\item 当 $n=19$ 时，$\{1,2\}^{19}$ 中使 $\mu_2<0$ 的向量至少有四个分量等于 $2$。在至多三个分量等于 $2$ 的 $1+19+\binom{19}2+\binom{19}3=1160$ 个向量上，$\mu_2$ 的最小值为 $319085526954463/146659312800>0$，在 $b_i=2$ 恰对 $i\in\{8,12,14\}$ 成立时取到。取 $b_7=b_9=b_{13}=b_{15}=2$、其余分量为 $1$，得 $\mu_2=-390308796837593/16295479200$。由定理 \ref{thm:main}，$n=20$ 时两个分量等于 $2$ 就够。
+\end{itemize}
+当 $n\le13$ 时，本文没有检查 $j\ge3$ 的 $\mu_j$。
+
+\section{计算机算了什么，怎样复算}\label{sec:computation}
+全部算术都用整数和有理数精确进行，不抽样，也不舍入。
+\begin{enumerate}
+\item \emph{路线 1 的值。}对给定的 $\bb$，式 (3) 和式 (4) 是对 $1\le a,c\le n$ 和可取的 $h$ 的有限和。它们给出 $e_1$、$e_2$，再由引理 \ref{lem:basis} 给出 $\mu_2$。
+\item \emph{路线 2 的值。}对给定的 $\bb$ 和 $t$，引理 \ref{lem:recurrence} 的递推至多有 $(C_1+2)(n+1)(C_n+1)$ 个状态。对 $t=0,\dots,n$ 运行并插值，得到整个 $\ehr$。$n=20$ 时约需 20 秒。
+\item \emph{定理 \ref{thm:main}。}两条路线都给出 $k=1$ 时的 $e_1$、$e_2$ 和 $\mu_2$。路线 2 给出 $e_2(I_{13,20}+I_{7,20})$，路线 1 在 $k=0,1,2$ 处两次给出同一个数。凹性随后覆盖每个 $k\ge1$。
+\item \emph{定理 \ref{thm:small}。}对每个 $3\le n\le13$，路线 1 按第 \ref{sec:small} 节的公式给出有限多个系数 $c$、$g_i$、$Q_{ij}$。符号论证随后一次覆盖每个 $\bb\in\ZZ_{>0}^n$。路线 2 验证 $n=13$ 的那一块系数和 $n=14$ 用到的平面。
+\item \emph{在 $\{1,2\}^n$ 中的搜索。}只用路线 1：$14\le n\le18$ 时计算全部 $2^n$ 个向量，$n=19$ 时计算上面所说的 1160 个向量。
+\end{enumerate}
+读者不用本文的代码也能复算。可以在任何计算机代数系统中实现式 (3)、式 (4) 和引理 \ref{lem:basis}，与表 \ref{tab:coeff} 比较。也可以运行引理 \ref{lem:recurrence} 的递推，与表 \ref{tab:diff} 比较。\href{https://github.com/oscar030406/math-conjecture-blitz/tree/main/parking-polytope-magic-positivity}{仓库}中的 \texttt{scripts/verify.py} 只用 Python 标准库实现两条路线，约 40 秒复算本文的全部数字。加选项 \texttt{-{}-differences} 时，它输出表 \ref{tab:diff}。
+
+\appendix
+\renewcommand{\appendixname}{附录}
+\section{定理 \ref{thm:main} 例子的前向差分}
+表 \ref{tab:diff} 列出 $n=20$、$b_8=b_{14}=2$、其余分量为 $1$ 时的 $d_j=\Delta^j\ehr(0)$。路线 2 由引理 \ref{lem:recurrence} 算出 $\ehr(0),\dots,\ehr(20)$，反复差分即得这些数。特别地，$\ehr(1)=d_0+d_1$。
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}rr@{}}
+\toprule
+$j$ & $d_j$\\
+\midrule
+0 & 1\\
+1 & 267400338971938072668319777\\
+2 & 185410244306682223810438237509271\\
+3 & 535503448471382432918791116783763822\\
+4 & 155415777309499885899613532369144382639\\
+5 & 12317231849604395974195488599272699962195\\
+6 & 411964257287919717021919241995925688891189\\
+7 & 7293556391852448378157459875985835633059692\\
+8 & 78011376655693677383724506821653265000235442\\
+9 & 547699757148830255337675163931493716442341496\\
+10 & 2664910998446384344354452236827666266623967844\\
+11 & 9315860678709038597277904383720575590655150338\\
+12 & 23946933316451803735609408971560097075059200402\\
+13 & 45872100353642232680571804958846372784693941902\\
+14 & 65787644075221590500576080390237724398821589828\\
+15 & 70348696481772604996625566752674643627968111058\\
+16 & 55278481011396817466552366421950899237576746458\\
+17 & 30992140099124637167697828451611765311817179390\\
+18 & 11735221155283236239491883409690753063745921526\\
+19 & 2689664210261336838024275774100369281942783452\\
+20 & 281853401689109433667002101692342842963959532\\
+\bottomrule
+\end{tabular}
+\caption{定理~\ref{thm:main} 中 $k=1$ 的向量的前向差分 $d_j=\Delta^j\ehr(0)$。}
+\label{tab:diff}
+\end{table}
+\clearpage
+
+\begin{thebibliography}{9}
+\bibitem{HLTV} C.~Hill, A.~Luo, V.~Trinh and A.~R.~Vindas-Mel\'endez, \emph{Lattice slices, Ehrhart polynomials, and magic positivity of generalized parking-function polytopes}, \href{https://arxiv.org/abs/2607.15503v1}{arXiv:2607.15503v1}, 2026.
+\bibitem{LT} F.~Liu and W.~Thawinrak, \emph{Parking function polytopes}, \href{https://arxiv.org/abs/2512.14199v1}{arXiv:2512.14199v1}, 2025.
+\bibitem{LS} Y.~Li and A.~St.~Dizier, \emph{Schubitopes are not Ehrhart positive}, \href{https://arxiv.org/abs/2608.00377v2}{arXiv:2608.00377v2}, 2026.
+\bibitem{HJST} C.~Haase, M.~Juhnke-Kubitzke, R.~Sanyal and T.~Theobald, \emph{Mixed Ehrhart polynomials}, \href{https://arxiv.org/abs/1509.02254v2}{arXiv:1509.02254v2}, 2017.
+\bibitem{McM} P.~McMullen, Valuations and Euler-type relations on certain classes of convex polytopes, \emph{Proc. London Math. Soc.} (3) 35 (1977), 113--135, \href{https://doi.org/10.1112/plms/s3-35.1.113}{doi:10.1112/plms/s3-35.1.113}.
+\end{thebibliography}
+
+\end{document}
