@@ -1,0 +1,23 @@
+name = "MathConjectureBlitz"
+defaultTargets = ["StackConjectureOne"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc4"
+
+# Zhan–Bie Conjecture 1
+[[lean_lib]]
+name = "StackConjectureOne"
+srcDir = "zhan-bie-conjecture-1/lean"
+globs = [
+  "StackConjectureOne", "StackStatement", "StackMachine", "StackAvoidance", "StackSkeleton",
+  "StackGroups", "StackLayouts", "StackInputEquiv",
+  "StackSlotLabels", "StackSlotRuns", "StackSlotHeads",
+  "StackMarkedShape", "StackSingleGroupEquiv", "StackEmptySlots",
+  "StackPlaneEquiv", "StackDecorations", "StackSchroeder"
+]
+
+[[lean_lib]]
+name = "CyclicStack"
+srcDir = "zhan-bie-conjecture-1/lean"

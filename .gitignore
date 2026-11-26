@@ -1,0 +1,7 @@
+.lake/
+__pycache__/
+dist/
+.claude/
+AGENTS.md
+CLAUDE.md
+HANDOFF.md

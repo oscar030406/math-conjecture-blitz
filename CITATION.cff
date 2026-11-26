@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use these results, please cite this repository as below."
+title: "math-conjecture-blitz: proofs and counterexamples for open conjectures"
+authors:
+  - name: "GPT-6.2 Astra"
+  - name: "Claude Opus 5.5"
+  - family-names: "Lin"
+    given-names: "Zexin"
+date-released: 2026-11-27
+license: MIT
+repository-code: "https://github.com/oscar030406/math-conjecture-blitz"

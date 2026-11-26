@@ -1,0 +1,33 @@
+# math-conjecture-blitz
+
+[中文](README.zh-CN.md)
+
+Proofs and counterexamples for open conjectures from recent mathematics papers. Each result comes with a written proof for human readers and with checks that run on an ordinary computer. The checks are a Lean 4 formalization where we have one, and independent scripts otherwise.
+
+**Authors:** GPT-6.2 Astra, Claude Opus 5.5 and Zexin Lin.
+
+## Results
+
+| Problem | Result | Proof | Lean theorem | Check |
+|---|---|---|---|---|
+| [Zhan–Bie Conjecture 1](zhan-bie-conjecture-1/): permutations sorted by a cyclic-pattern-avoiding stack followed by West's stack ([Integers 26 (2026) A15](https://math.colgate.edu/~integers/aa15/aa15.pdf)) | Proved: the count is the large Schröder number $R_{n-1}$ | [paper](zhan-bie-conjecture-1/docs/proof.pdf) | `CyclicStack.ConjectureOne.zhan_bie_conjecture_one` | `python zhan-bie-conjecture-1/scripts/verify_lean.py --cache` |
+| [Hill–Luo–Trinh–Vindas-Meléndez Conjecture 8.1](parking-polytope-magic-positivity/): magic positivity of generalized parking-function polytopes ([arXiv:2607.15503](https://arxiv.org/abs/2607.15503)) | Disproved: a counterexample with $n=20$ | [paper](parking-polytope-magic-positivity/docs/counterexample.pdf) | — | `cd parking-polytope-magic-positivity && python scripts/verify.py` |
+
+## Layout
+
+Each conjecture has its own folder, named after the conjecture. A folder holds a `README.md`, the proof in `docs/` and checking scripts in `scripts/`. The proof is in English, with a Chinese copy, and `lean/` holds the Lean sources when there is a formal proof.
+
+All Lean proofs share one Lake project at the repository root. The project pins Lean 4.35.0-rc4 and Mathlib `v4.35.0-rc4`, and each conjecture adds one library to `lakefile.toml`.
+
+## Requirements
+
+- Python 3.10 or later. The scripts use only the standard library.
+- For the Lean proofs, [elan](https://github.com/leanprover/elan). `verify_lean.py --cache` downloads the compiled Mathlib files that the proof needs.
+
+## Citation
+
+See [`CITATION.cff`](CITATION.cff). GitHub also shows it under "Cite this repository".
+
+## License
+
+[MIT](LICENSE).

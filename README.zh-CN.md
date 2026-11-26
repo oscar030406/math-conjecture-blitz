@@ -1,0 +1,33 @@
+# math-conjecture-blitz
+
+[English](README.md)
+
+这里收录近期数学论文中公开猜想的证明和反例。每个结果都附一份写给人读的证明，以及能在普通电脑上运行的检查：有形式化证明的给出 Lean 4 代码，其余给出独立的验证脚本。
+
+**作者：** GPT-6.2 Astra、Claude Opus 5.5、Zexin Lin。
+
+## 结果
+
+| 问题 | 结果 | 证明 | Lean 定理 | 检查 |
+|---|---|---|---|---|
+| [Zhan–Bie 猜想 1](zhan-bie-conjecture-1/README.zh-CN.md)：循环避型栈接 West 栈能排好的排列（[Integers 26 (2026) A15](https://math.colgate.edu/~integers/aa15/aa15.pdf)） | 已证明：个数是大 Schröder 数 $R_{n-1}$ | [论文](zhan-bie-conjecture-1/docs/proof.zh-CN.pdf) | `CyclicStack.ConjectureOne.zhan_bie_conjecture_one` | `python zhan-bie-conjecture-1/scripts/verify_lean.py --cache` |
+| [Hill–Luo–Trinh–Vindas-Meléndez 猜想 8.1](parking-polytope-magic-positivity/README.zh-CN.md)：广义停车函数多面体的 magic positivity（[arXiv:2607.15503](https://arxiv.org/abs/2607.15503)） | 已推翻：$n=20$ 时有反例 | [论文](parking-polytope-magic-positivity/docs/counterexample-zh.pdf) | — | `cd parking-polytope-magic-positivity && python scripts/verify.py` |
+
+## 目录结构
+
+每个猜想一个文件夹，用猜想命名。文件夹里有 `README.md`、`docs/` 下的证明（英文为主，附中文副本）、`scripts/` 下的检查脚本，有形式化证明时另有 `lean/` 下的 Lean 源码。
+
+所有 Lean 证明共用仓库根目录的一个 Lake 工程，锁定 Lean 4.35.0-rc4 和 Mathlib `v4.35.0-rc4`。每个猜想在 `lakefile.toml` 里加一个库。
+
+## 运行环境
+
+- Python 3.10 或更高版本。脚本只用标准库。
+- Lean 证明需要安装 [elan](https://github.com/leanprover/elan)。`verify_lean.py --cache` 会下载证明所需的已编译 Mathlib 文件。
+
+## 引用
+
+见 [`CITATION.cff`](CITATION.cff)。GitHub 页面的 "Cite this repository" 也会显示它。
+
+## 许可证
+
+[MIT](LICENSE)。
