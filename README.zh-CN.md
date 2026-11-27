@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24593180.svg)](https://doi.org/10.5281/zenodo.24593180)
+
 这里收录近期数学论文中公开猜想的证明和反例。每个结果都附有能在普通电脑上运行的检查：有形式化证明的给出 Lean 4 代码，其余给出独立的验证脚本。
 
 **作者：** Zexin Lin。数学工作由语言模型 GPT-6.2 Astra（OpenAI）和 Claude Opus 5.5（Anthropic）完成。每篇论文末尾写明了它们的用途，提交记录把两个模型列为共同作者。

@@ -2,6 +2,8 @@
 
 [中文](README.zh-CN.md)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24593180.svg)](https://doi.org/10.5281/zenodo.24593180)
+
 Proofs and counterexamples for open conjectures from recent mathematics papers. Each result comes with checks that run on an ordinary computer. The checks are a Lean 4 formalization where we have one, and independent scripts otherwise.
 
 **Author:** Zexin Lin. The language models GPT-6.2 Astra (OpenAI) and Claude Opus 5.5 (Anthropic) did the mathematical work. Each paper ends with a statement of how they were used, and the commits list both models as co-authors.
