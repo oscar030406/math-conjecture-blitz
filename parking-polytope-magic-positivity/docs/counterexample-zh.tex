@@ -29,7 +29,7 @@
 \noindent 本文是英文正式版 \texttt{counterexample.pdf} 的中文副本，两版内容一致。
 
 \begin{abstract}
-Hill、Luo、Trinh 与 Vindas-Mel\'endez 猜想，每个 $n\ge3$ 的 $\bb$-停车函数多面体 $\X_n(\bb)$ 都是 magic positive。Chan 用 $n=14$ 的例子推翻了这个猜想。本文研究第二个 magic 系数 $\mu_2$，它只依赖两个最低的 Ehrhart 系数。本文证明，$3\le n\le13$ 时 $\mu_2$ 对每个 $\bb$ 都为正，而 $n=14$ 时 $\mu_2$ 可以为负。取 $n=20$、$b_8=b_{14}=1+k$、其余分量为 $1$，本文证明对每个整数 $k\ge1$，$\mu_2$ 和 Ehrhart 多项式的 $t^2$ 系数都为负。Chan 的论文也含有 $k=1$ 的情形。第二个 magic 系数是 $\bb$ 的至多二次的多项式。它的二次部分等于若干均匀拟阵独立集多面体的 Minkowski 组合的 $t^2$ 系数，而 $I_{13,20}+I_{7,20}$ 的这个系数为负。全部算术都是精确的。两种独立的方法分别算出了下面四组数：$n=20$、$b_8=b_{14}=2$ 处的值，这条直线上的二次系数，$n=13$ 的那一块例外系数，以及 $n=14$ 的例子。$n\le13$ 的其余系数只用一种方法算出。
+Hill、Luo、Trinh 与 Vindas-Mel\'endez 猜想，每个 $n\ge3$ 的 $\bb$-停车函数多面体 $\X_n(\bb)$ 都是 magic positive。Chan 用 $n=14$ 的例子推翻了这个猜想。之后 Schubr 证明猜想在 $3\le n\le13$ 时成立，并证明 $n=14$ 的每个反例都有一个分量不小于 $228$。本文对这些结果中关于第二个 magic 系数 $\mu_2$ 的部分，给出第二种独立的精确计算。$\mu_2$ 只依赖两个最低的 Ehrhart 系数。本文证明，$3\le n\le13$ 时 $\mu_2$ 对每个 $\bb$ 都为正，而 $n=14$ 时 $\mu_2$ 可以为负。取 $n=20$、$b_8=b_{14}=1+k$、其余分量为 $1$，本文证明对每个整数 $k\ge1$，$\mu_2$ 和 Ehrhart 多项式的 $t^2$ 系数都为负。Chan 的论文也含有 $k=1$ 的情形。对 $\bb\in\{1,2\}^n$，$n\le18$ 时 $\mu_2$ 为正，$n=19$ 时 $\mu_2$ 可以为负。第二个 magic 系数是 $\bb$ 的至多二次的多项式。它的二次部分等于若干均匀拟阵独立集多面体的 Minkowski 组合的 $t^2$ 系数，而 $I_{13,20}+I_{7,20}$ 的这个系数为负。全部算术都是精确的。两种独立的方法分别算出了下面四组数：$n=20$、$b_8=b_{14}=2$ 处的值，这条直线上的二次系数，$n=13$ 的那一块例外系数，以及 $n=14$ 的例子。$n\le13$ 的其余系数只用一种方法算出。
 \end{abstract}
 
 \section{猜想与结果}
@@ -54,13 +54,13 @@ Hill、Luo、Trinh 与 Vindas-Mel\'endez 猜想，每个 $n\ge3$ 的 $\bb$-停�
 对每个整数 $k\ge1$，$\mu_2(\bb)$ 和 $e_2(\X_{20}(\bb))$ 都为负。所以猜想 8.1 不成立，而且这些多面体都不是 Ehrhart 正的。
 \end{theorem}
 
-\begin{theorem}\label{thm:small}
+\begin{theorem}[{\cite[Theorem 1.1]{Schubr}} 的 $\mu_2$ 情形]\label{thm:small}
 若 $3\le n\le13$，则每个 $\bb\in\ZZ_{>0}^n$ 都有 $\mu_2(\bb)>0$。取 $n=14$，令 $b_6=182$，$b_{10}=230$，其余分量为 $1$，则 $\mu_2(\bb)=-15146619883/50450400$。
 \end{theorem}
 
 主要思路是：$\mu_2$ 只依赖两个最低的非常数 Ehrhart 系数 $e_1$ 和 $e_2$，而它们都有 $\bb$ 的闭式。增大 $b_i$ 相当于给 $\X_n(\bb)$ 添一个 Minkowski 加项。$\mu_2$ 的二次部分等于所添加项的 $e_2$，本文例子里这个数为负。
 
-\paragraph{与 Chan 论文的关系。}Chan \cite{Chan} 最先推翻了猜想 8.1。该文第 1 版的时间是 2026 年 11 月 26 日 11:19 UTC，早于本文公开。它给出了 $n=14$ 时 $\mu_2<0$ 和 $e_2<0$ 的例子，它的表 1 含有定理 \ref{thm:main} 中 $k=1$ 的情形，两个值与本文相同。本文的例子是独立找到的。本文的路线 1 复算了 Chan 表 1 的全部六行，结果一致。在 $b_6=1+a$、$b_{10}=1+c$、其余分量为 $1$ 的族里，Chan 证明 $\mu_2<0$ 要求最大分量至少为 $228$。定理 \ref{thm:small} 中例子的最大分量是 $230$。对 $n=13$，Chan 给出 $\mu_2$ 中 $x_6x_{10}$ 的系数 $-842231/69300$，它等于第 \ref{sec:small} 节记号下的 $2Q_{6,10}$。Chan 的论文没有定理 \ref{thm:small} 的正性结论，也没有定理 \ref{thm:main} 中 $k\ge2$ 的情形。
+\paragraph{与 Chan 和 Schubr 论文的关系。}Chan \cite{Chan} 最先推翻了猜想 8.1。该文第 1 版的时间是 2026 年 11 月 26 日 11:19 UTC，早于本文公开。它给出了 $n=14$ 时 $\mu_2<0$ 和 $e_2<0$ 的例子，它的表 1 含有定理 \ref{thm:main} 中 $k=1$ 的情形，两个值与本文相同。本文的例子是独立找到的。本文的路线 1 复算了 Chan 表 1 的全部六行，结果一致。在 $b_6=1+a$、$b_{10}=1+c$、其余分量为 $1$ 的族里，Chan 证明 $\mu_2<0$ 要求最大分量至少为 $228$。定理 \ref{thm:small} 中例子的最大分量是 $230$。对 $n=13$，Chan 给出 $\mu_2$ 中 $x_6x_{10}$ 的系数 $-842231/69300$，它等于第 \ref{sec:small} 节记号下的 $2Q_{6,10}$。Schubr \cite{Schubr} 在 2026 年 11 月 27 日 02:50 UTC 发布了其论文第 1 版，比本文公开早约两小时。他的定理 1.1 说，$3\le n\le13$ 时全部 magic 系数都为正，唯一的例外是 $n=3$、$\bb=(1,1,1)$ 时 $\mu_3=0$。所以定理 \ref{thm:small} 的前半部分是他定理 1.1 中 $j=2$ 的情形，本文不把它当作新结果。本文是独立得到它的。本文的证明和他的结构相同：$\mu_2$ 作为 $\bb-\one$ 的多项式，除 $n=13$ 时的一个正定二元二次型外，系数都非负，而他给出的二次型与本文相同。他的定理 1.2 证明，在整个 $\ZZ_{>0}^{14}$ 上，使 $\mu_2<0$ 的向量的最大分量至少为 $228$，使 $e_2<0$ 的至少为 $253$。路线 1 在他的两个例子上给出相同的 $e_2$ 和 $\mu_2$。本文增加了三点。第一，对 $\mu_2$ 部分做了第二种精确计算，其中路线 2 不用 \cite{HLTV} 的定理 5.9 就能核对关键的数值。第二，给出定理 \ref{thm:main} 中 $k\ge2$ 的情形。第三，给出第 \ref{sec:small} 节中关于 $\bb\in\{1,2\}^n$ 的结果。两篇论文都没有后两点。
 
 \paragraph{证明路线。}
 \begin{enumerate}
@@ -272,7 +272,7 @@ $Q_{10,10}$ 是沿另一条轴的同样的二阶差分。每个值都由引理 \
 \item 对 $\bb\in\{1,2\}^n$ 和 $3\le n\le18$，$\mu_2>0$。定理 \ref{thm:small} 覆盖 $n\le13$。对 $n=14,\dots,18$，本文计算了全部 $2^n$ 个向量，最小值依次为 $29211/4$、$39585/4$、$13125$、$17085$ 和 $7361917/3880800$。$n=18$ 的最小值在 $b_i=2$ 恰对 $i\in\{5,7,9,11,13,15\}$ 成立时取到。
 \item 当 $n=19$ 时，$\{1,2\}^{19}$ 中使 $\mu_2<0$ 的向量至少有四个分量等于 $2$。在至多三个分量等于 $2$ 的 $1+19+\binom{19}2+\binom{19}3=1160$ 个向量上，$\mu_2$ 的最小值为 $319085526954463/146659312800>0$，在 $b_i=2$ 恰对 $i\in\{8,12,14\}$ 成立时取到。取 $b_7=b_9=b_{13}=b_{15}=2$、其余分量为 $1$，得 $\mu_2=-390308796837593/16295479200$。由定理 \ref{thm:main}，$n=20$ 时两个分量等于 $2$ 就够。
 \end{itemize}
-当 $n\le13$ 时，本文没有检查 $j\ge3$ 的 $\mu_j$。
+当 $n\le13$ 时，本文没有检查 $j\ge3$ 的 $\mu_j$。Schubr 的定理 1.1 覆盖了它们 \cite{Schubr}。
 
 \section{计算机算了什么，怎样复算}\label{sec:computation}
 全部算术都用整数和有理数精确进行，不抽样，也不舍入。
@@ -330,6 +330,7 @@ $j$ & $d_j$\\
 
 \begin{thebibliography}{9}
 \bibitem{Chan} E.~Chan, \emph{Counterexamples to magic positivity and Ehrhart positivity of generalized parking-function polytopes}, \href{https://aixiv.online/abs/2611.03093}{aiXiv:2611.03093}, v1 and v2, 26 November 2026, 11:19 and 13:37 UTC.
+\bibitem{Schubr} S.~Schubr, \emph{Magic positivity of generalized parking-function polytopes: the first failing dimension and a coordinate-simplex criterion}, Luminary Research Archive, edition 1, 27 November 2026, 02:50 UTC, \href{https://doi.org/10.5281/zenodo.24575627}{doi:10.5281/zenodo.24575627}.
 \bibitem{HLTV} C.~Hill, A.~Luo, V.~Trinh and A.~R.~Vindas-Mel\'endez, \emph{Lattice slices, Ehrhart polynomials, and magic positivity of generalized parking-function polytopes}, \href{https://arxiv.org/abs/2607.15503v1}{arXiv:2607.15503v1}, 2026.
 \bibitem{LT} F.~Liu and W.~Thawinrak, \emph{Parking function polytopes}, \href{https://arxiv.org/abs/2512.14199v1}{arXiv:2512.14199v1}, 2025.
 \bibitem{LS} Y.~Li and A.~St.~Dizier, \emph{Schubitopes are not Ehrhart positive}, \href{https://arxiv.org/abs/2608.00377v2}{arXiv:2608.00377v2}, 2026.
