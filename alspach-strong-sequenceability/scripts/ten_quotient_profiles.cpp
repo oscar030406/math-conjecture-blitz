@@ -1,22 +1,30 @@
-// Enumerate generating ten-element label profiles for the 18 quotient groups.
+// Enumerate generating label profiles for the ten- and eleven-element proofs.
 // OPEN rows are inputs to the remaining proofs. An invariant violation is fatal.
 #include <algorithm>
 #include <array>
 #include <cstdint>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
 
-constexpr int length = 10;
-constexpr int max_order = 19;
+#ifndef SEQUENCING_LENGTH
+#define SEQUENCING_LENGTH 10
+#endif
+constexpr int length = SEQUENCING_LENGTH;
+constexpr int max_order = 31;
 using Count = std::uint64_t;
-using Mask = unsigned;
+using Mask = std::uint32_t;
 using Word = std::vector<int>;
 using Row = std::array<unsigned char, max_order>;
 
-static Mask bit(int i) { return 1u << i; }
+static_assert(length == 10 || length == 11);
+static_assert(max_order < std::numeric_limits<Mask>::digits);
+static_assert(length * (length - 1) / 2 - 1 < std::numeric_limits<Count>::digits);
+
+static Mask bit(int i) { return Mask(1) << i; }
 static int size(Mask mask) { return __builtin_popcount(mask); }
 static int first(Mask mask) { return __builtin_ctz(mask); }
 
@@ -324,8 +332,7 @@ static void verify_assignment(const Group& g, const Row& counts, const Word& w,
 
 // Keep the two deterministic word streams used to construct the certificates.
 // When all distinct words fit the budget they are tried in lexicographic order.
-static bool find_assignment(const Group& g, const Row& counts, bool use_fiber_totals) {
-    const int budget = use_fiber_totals ? 800 : 32;
+static bool find_assignment(const Group& g, const Row& counts, bool use_fiber_totals, int budget) {
     Count state = use_fiber_totals ? 123456789ULL : 0x9e3779b97f4a7c15ULL;
     Count permutations = 1;
     Word sorted;
@@ -382,11 +389,14 @@ struct Scan {
         if (g.automorphisms.size() % stabilizer) throw std::logic_error("invalid orbit size");
         ++representatives;
         weight += g.automorphisms.size() / stabilizer;
+        const bool extra_round = length == 11 && g.order >= 9;
         if (outside <= 2) ++small;
         else if (find_path(g, counts, 1000)) ++path;
-        else if (find_assignment(g, counts, false)) ++greedy;
+        else if (find_assignment(g, counts, false, 32)) ++greedy;
         else if (find_path(g, counts, 120000)) ++deep_path;
-        else if (find_assignment(g, counts, true)) ++fibers;
+        else if (find_assignment(g, counts, true, 800)) ++fibers;
+        else if (extra_round && find_path(g, counts, 10000000)) ++deep_path;
+        else if (extra_round && find_assignment(g, counts, true, 500000)) ++fibers;
         else {
             ++open;
             std::cout << "OPEN H=" << name << " counts="
@@ -430,9 +440,15 @@ struct Scan {
 
 int main() {
     try {
-        for (const Word& factors : std::vector<Word>{
-                 {2}, {3}, {4}, {2,2}, {6}, {5}, {7}, {11}, {13}, {17}, {19},
-                 {8}, {2,4}, {2,2,2}, {9}, {3,3}, {12}, {2,6}}) {
+        const std::vector<Word> quotients = length == 10 ? std::vector<Word>{
+            {2}, {3}, {4}, {2,2}, {6}, {5}, {7}, {11}, {13}, {17}, {19},
+            {8}, {2,4}, {2,2,2}, {9}, {3,3}, {12}, {2,6}
+        } : std::vector<Word>{
+            {3}, {4}, {2,2}, {6}, {8}, {2,4}, {2,2,2}, {5}, {7}, {9}, {3,3},
+            {11}, {12}, {2,6}, {13}, {16}, {2,8}, {4,4}, {2,2,4}, {2,2,2,2},
+            {17}, {19}, {23}, {29}, {31}
+        };
+        for (const Word& factors : quotients) {
             Group g(factors);
             Scan(g).run();
         }

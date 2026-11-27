@@ -10,7 +10,9 @@ A sequencing is an ordering of A in which no block of consecutive terms sums to 
 
 ## Unpublished results, 28 November 2026
 
-Every set of ten distinct nonzero elements in a finite abelian group has a strong ordering. Every zero-sum set of eleven does as well. The proof starts with the nine-element theorem of Alspach and Liversidge. It checks 1,274,774 distributions up to automorphisms in eighteen quotient groups, with integer coefficients for the final 43. This gives an independent proof at these sizes within the range claimed by Costa et al. The conjecture at all sizes remains open. [Ten-element proof](docs/ten-element-sets.md) · [Fiber assignment and a worked example](docs/fiber-choices.md) · [Verification record](docs/verification-subgroup-extensions.md)
+Every set of at most eleven distinct nonzero elements in a finite abelian group has a strong ordering. So does every zero-sum set of twelve. Starting from Alspach and Liversidge's nine-element theorem, the ten-element calculation uses eighteen quotients. At eleven, 25 quotients give 178,763,288 distributions up to automorphisms. Integer coefficients cover the final 70. These proofs are independent of the larger bounds reported by Costa et al. The conjecture at all sizes remains open. [Eleven-element proof](docs/eleven-element-sets.md) · [Ten-element proof](docs/ten-element-sets.md) · [Verification record](docs/verification-eleven.md)
+
+If deleting at most three elements leaves a set with no nonempty zero-sum subset, the original set has a strong ordering at every size. After deleting $h$ elements it suffices that at least $2h^2+2h+1$ elements remain and form such a set. A local exchange lets a path avoid a specified vertex. [Proof, worked example and sharp two-target bound](docs/forbidden-prefixes.md)
 
 If at least three elements lie in a subgroup and have a strong ordering there, three further elements outside it always extend to a strong ordering of the whole set. Four outside elements also work unless their images are four copies of a single nonzero element of order two. The quotient and the size of the subset inside the subgroup are unrestricted. [Three and four outside elements](docs/few-outside.md)
 
@@ -114,7 +116,7 @@ The C++ programs and the rebuilt certificates go to a new temporary directory, s
    uv run --with numpy python scripts/replay.py --source $sourceFile
    ```
 
-7. Build the Lean library and replay the ten theorem exports in Nanoda. The verifier checks the eleven statement files first. It uses Lean 4.35.0-rc4 and the matching Mathlib release. Nanoda allows only the axioms `propext`, `Classical.choice` and `Quot.sound`. A fresh clone can fetch the compiled dependencies with `--cache`.
+7. Build the Lean library and replay the eleven theorem exports in Nanoda. The verifier checks the twelve statement files first. It uses Lean 4.35.0-rc4 and the matching Mathlib release. Nanoda allows only the axioms `propext`, `Classical.choice` and `Quot.sound`. A fresh clone can fetch the compiled dependencies with `--cache`.
 
    ```sh
    python scripts/verify_lean.py
@@ -186,7 +188,15 @@ The three new Lean theorems count possible prefix sets, justify appending the mi
     python -B scripts/check_ten_sets.py --binary "$out/ten"
     ```
 
-Lean checks the finite choice step for assigning elements to positions. The group-order reduction, the quotient classifications and the integer coefficients use the written proof and check 15. [Scope of the Lean statement](docs/fiber-choices.md)
+16. Check the universal eleven-element result on one CPU core. The same two programs now cover 5,117,787,240 labelled distributions. The check takes about twelve minutes and ends with `PASS: 25 quotients, 70 residual profiles, 72 integer coefficients`.
+
+    ```sh
+    out=$(mktemp -d)
+    g++ -std=c++17 -O3 -march=native -DSEQUENCING_LENGTH=11 scripts/ten_quotient_profiles.cpp -o "$out/eleven"
+    python -B scripts/check_ten_sets.py --size 11 --binary "$out/eleven"
+    ```
+
+Lean checks the finite choice step for assigning elements to positions and the adjacent swap that avoids one vertex. The group-order reductions, the quotient classifications and the integer coefficients use the proofs and checks 15 and 16. The bounds for avoiding several vertices use the written proof. [Fiber assignment](docs/fiber-choices.md) · [Adjacent swap statement](lean/GroupSequencing/AvoidVertexStatement.lean)
 
 ## Files
 

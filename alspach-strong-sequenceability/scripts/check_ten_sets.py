@@ -1,4 +1,4 @@
-"""Check the quotient coverage and all remaining integer coefficients for ten elements."""
+"""Check quotient coverage and the residual coefficients for ten or eleven elements."""
 
 import argparse
 import math
@@ -11,29 +11,15 @@ from pathlib import Path
 from index_two_coefficients import coefficient, slots
 from primary_coefficients import coefficients as primary_coefficients
 
-QUOTIENTS = (
-    (2,),
-    (3,),
-    (4,),
-    (2, 2),
-    (5,),
-    (6,),
-    (7,),
-    (8,),
-    (2, 4),
-    (2, 2, 2),
-    (9,),
-    (3, 3),
-    (11,),
-    (12,),
-    (2, 6),
-    (13,),
-    (17,),
-    (19,),
-)
-DATA = (
-    Path(__file__).resolve().parents[1] / "certificates" / "ten-fiber-coefficients.txt"
-)
+SMALL = ((2,), (3,), (4,), (2, 2), (6,), (8,), (2, 4), (2, 2, 2))
+PRIME_KERNEL_QUOTIENTS = {10: SMALL[:5], 11: SMALL[1:]}
+COMMON = ((5,), (7,), (9,), (3, 3), (11,), (12,), (2, 6), (13,), (17,), (19,))
+EXTRA = {
+    10: SMALL[5:],
+    11: ((16,), (2, 8), (4, 4), (2, 2, 4), (2, 2, 2, 2), (23,), (29,), (31,)),
+}
+CERTIFICATES = Path(__file__).resolve().parents[1] / "certificates"
+uncolored = cache(primary_coefficients)
 GROUP = r"([1-9]\d*(?:,[1-9]\d*)*)"
 OPEN = re.compile(rf"OPEN H={GROUP} counts=(\d+(?:,\d+)*)")
 COVERED = re.compile(
@@ -61,8 +47,8 @@ def addition_table(group):
     return tuple(tuple(add(a, b) for b in points) for a in points)
 
 
-def generating_count(group):
-    """Count size-ten multisets generating H, before identifying automorphism orbits."""
+def generating_count(group, size):
+    """Count multisets generating H before identifying automorphism orbits."""
     add = addition_table(group)
     subgroups = {frozenset({0})}
     for generator in range(1, len(add)):
@@ -77,16 +63,17 @@ def generating_count(group):
         )
     counts = {}
     for subgroup in sorted(subgroups, key=len):
-        counts[subgroup] = math.comb(len(subgroup) + 9, 10) - sum(
+        counts[subgroup] = math.comb(len(subgroup) + size - 1, size) - sum(
             n for smaller, n in counts.items() if smaller < subgroup
         )
     return counts[frozenset(range(len(add)))]
 
 
-def scan(binary):
+def scan(binary, size):
     run = subprocess.run(
         [str(binary.resolve())], check=True, stdout=subprocess.PIPE, text=True
     )
+    quotients = PRIME_KERNEL_QUOTIENTS[size] + COMMON + EXTRA[size]
     open_profiles = set()
     covered = {}
     for line in run.stdout.splitlines():
@@ -94,9 +81,9 @@ def scan(binary):
             group, profile = map(integers, match.groups())
             key = group, profile
             if (
-                group not in QUOTIENTS
+                group not in PRIME_KERNEL_QUOTIENTS[size]
                 or len(profile) != math.prod(group)
-                or sum(profile) != 10
+                or sum(profile) != size
                 or key in open_profiles
             ):
                 raise ValueError(f"invalid or duplicate OPEN line: {line}")
@@ -105,11 +92,11 @@ def scan(binary):
             group = integers(match[1])
             representatives, weight, *categories = map(int, match.groups()[1:])
             if (
-                group not in QUOTIENTS
+                group not in quotients
                 or group in covered
                 or representatives != sum(categories)
                 or not 0 < representatives <= weight
-                or weight != generating_count(group)
+                or weight != generating_count(group, size)
             ):
                 raise ValueError(f"invalid quotient coverage: {line}")
             covered[group] = categories[-1]
@@ -117,21 +104,21 @@ def scan(binary):
         else:
             raise ValueError(f"unrecognized scanner output: {line}")
     residual_counts = Counter(group for group, _ in open_profiles)
-    if set(covered) != set(QUOTIENTS) or any(
+    if set(covered) != set(quotients) or any(
         n != residual_counts[h] for h, n in covered.items()
     ):
         raise ValueError("incomplete COVERED summaries or inconsistent OPEN counts")
     return open_profiles
 
 
-@cache
-def uncolored_ten():
-    return primary_coefficients(10)
-
-
-def check_coefficients(open_profiles):
+def check_coefficients(open_profiles, size):
+    if size == 10:
+        name, least_prime, group_bound = "ten", 23, 521
+    else:
+        name, least_prime, group_bound = "eleven", 37, 1458
     values = defaultdict(list)
-    for line in DATA.read_text(encoding="utf8").splitlines():
+    data = CERTIFICATES / f"{name}-fiber-coefficients.txt"
+    for line in data.read_text(encoding="utf8").splitlines():
         if not line or line.startswith("#"):
             continue
         (
@@ -148,18 +135,18 @@ def check_coefficients(open_profiles):
         fixed, multiplier = slots(fixed_text), slots(multiplier_text)
         if (
             len(set(fixed)) != len(fixed)
-            or any(i >= 10 for i in fixed + multiplier)
+            or any(i >= size for i in fixed + multiplier)
             or set(fixed).intersection(multiplier)
         ):
             raise ValueError(f"invalid fixed slots or multiplier: {line}")
         if word_text == "uncolored":
-            if max(counts) != 10 or fixed or len(multiplier) != 1:
+            if max(counts) != size or fixed or len(multiplier) != 1:
                 raise ValueError(f"invalid one-fiber certificate: {line}")
-            value = uncolored_ten()[multiplier[0]]
+            value = uncolored(size)[multiplier[0]]
         else:
             word = tuple(map(int, word_text))
             if (
-                len(word) != 10
+                len(word) != size
                 or tuple(word.count(h) for h in range(len(counts))) != counts
             ):
                 raise ValueError(f"word has the wrong multiplicities: {line}")
@@ -171,23 +158,19 @@ def check_coefficients(open_profiles):
         if value == 0 or value != int(coefficient_text):
             raise ArithmeticError(f"computed {value} for {line}")
         values[group, counts].append(value)
-    if (
-        set(values) != open_profiles
-        or len(values) != 43
-        or sum(len(row) for row in values.values()) != 51
-    ):
-        raise ValueError(
-            "the table must cover all 43 residual profiles with 51 coefficients"
-        )
+    if set(values) != open_profiles:
+        raise ValueError("the coefficient table does not cover the scanner residuals")
     for (group, counts), row in values.items():
         divisor = math.gcd(*row)
-        for p in range(23, 521 // math.prod(group) + 1):
+        for p in range(least_prime, group_bound // math.prod(group) + 1):
             if all(p % q for q in range(2, math.isqrt(p) + 1)) and divisor % p == 0:
                 raise ArithmeticError(f"H={group}, counts={counts}, no unit modulo {p}")
+    return sum(map(len, values.values()))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--size", type=int, choices=(10, 11), default=10)
     parser.add_argument(
         "--binary",
         type=Path,
@@ -195,5 +178,11 @@ if __name__ == "__main__":
         help="compiled ten_quotient_profiles executable",
     )
     args = parser.parse_args()
-    check_coefficients(scan(args.binary))
-    print("PASS: 18 quotients, 43 residual profiles, 51 integer coefficients")
+    residuals = scan(args.binary, args.size)
+    n = check_coefficients(residuals, args.size)
+    expected = {10: (43, 51), 11: (70, 72)}
+    if (len(residuals), n) != expected[args.size]:
+        raise ValueError("unexpected number of residuals or coefficient certificates")
+    q = len(PRIME_KERNEL_QUOTIENTS[args.size] + COMMON + EXTRA[args.size])
+    print(f"PASS: {q} quotients, {len(residuals)} residual profiles, "
+          f"{n} integer coefficients")
