@@ -1,6 +1,6 @@
-"""Build the Lean library GroupSequencing and replay its three main theorems in Nanoda.
+"""Build the Lean library GroupSequencing and replay its main theorems in Nanoda.
 
-The script first checks that the five statement files are the audited statements.
+The script first checks that its statement files are the audited statements.
 It then checks in each kernel export that the theorem proves exactly its statement.
 """
 import argparse
@@ -28,6 +28,12 @@ STATEMENTS = {
         "37b49ef07d6308ea682de992627e336708ef3f993a6ac7108aba0a46df7db61f",
     "GroupSequencing/CosetStatement.lean":
         "111b3da1f26c6cc1c746b85ea67af91d69da5f3d6c99a9a281ec257d6c9cca55",
+    "GroupSequencing/CosetShortCheckStatement.lean":
+        "40a2fe14ccd7398a8e2f247684703744f7f54b6a9ee011c95408b7eafa4d76ce",
+    "GroupSequencing/AppendPrefixStatement.lean":
+        "077592fc2cce5038599124a9bfe4acd7db1237cdcbbfe60307110963fb622736",
+    "GroupSequencing/LocalPrefixesStatement.lean":
+        "1737bf927a6176f5b564a4256c0630637b7cf2cb88d1e5dc58dfdee88ed25ff0",
     "GroupSequencing/BinaryFiveStatement.lean":
         "f1b48804195667c01f3b96e8b49a49b9f381784b71b6f12b628a0e92488d442f",
 }
@@ -37,6 +43,12 @@ THEOREMS = (
      "GroupSequencing.DeleteAtCutStatement"),
     ("GroupSequencing.Coset", "GroupSequencing.cosetSequencing",
      "GroupSequencing.CosetStatement"),
+    ("GroupSequencing.CosetShortCheck", "GroupSequencing.cosetShortCheck",
+     "GroupSequencing.CosetShortCheckStatement"),
+    ("GroupSequencing.AppendPrefix", "GroupSequencing.appendDistinctPrefixSums",
+     "GroupSequencing.AppendPrefixStatement"),
+    ("GroupSequencing.LocalPrefixes", "GroupSequencing.card_reachablePrefixes",
+     "GroupSequencing.LocalPrefixesStatement"),
     ("GroupSequencing.BinaryFive", "BinaryFive.sequenceableByExtensions",
      "BinaryFive.SequenceableByExtensionsStatement"),
 )

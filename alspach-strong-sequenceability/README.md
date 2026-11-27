@@ -5,8 +5,16 @@
 Author: Zexin Lin. Date: 27 November 2026.
 
 Ollis records Alspach's conjecture as follows ([Electron. J. Combin. 32(1) (2025), #DS10v3, Conjecture 38, p. 31](https://doi.org/10.37236/30)): "Every finite abelian group is strongly sequenceable."
-A finite abelian group G is strongly sequenceable if every subset A of G \ {0} has a sequencing.
+A finite abelian group G is strongly sequenceable if every subset A of $G\setminus\{0\}$ has a sequencing.
 A sequencing is an ordering of A in which no block of consecutive terms sums to 0, except possibly the whole ordering.
+
+## Unpublished results, 27 November 2026
+
+Every sufficiently large subset has a strong sequencing. This includes nonzero total $s$ with $-s$ in the subset. The proof strengthens the local exchanges and the dense-subgroup construction of Nguyen, Tran and Vu. It uses the prescribed-endpoint construction in Appendix A of Bedert et al. The numerical threshold remains open. [Proof, Sections 1–3](docs/large-set-notes.md)
+
+The finite search extends the group-order bound from 32 to 39. Every subset of at most $2q+1$ elements in a single coset of order $q\ge2$ has a strong sequencing. Any counterexample of size $k$ also occurs in a group of order at most $(3k^{k/2})^k$. The conjecture for all sizes remains open. [Proof, Sections 4–6](docs/large-set-notes.md) · [Checks and contributions](docs/verification-2026-11-27.md)
+
+## The earlier paper
 
 The proofs are in [docs/strong-sequencings.pdf](docs/strong-sequencings.pdf).
 The Chinese copy [docs/strong-sequencings-zh.pdf](docs/strong-sequencings-zh.pdf) has the same content.
@@ -14,16 +22,12 @@ The English paper is also on aiXiv as [aiXiv:2611.03107](https://aixiv.online/ab
 
 ## Results
 
-- **Theorem A.** Every abelian group of order at most 32 is strongly sequenceable. For each of the 55 groups G, all 2^(n−1) subsets of G \ {0} have a sequencing. The survey of Ollis lists complete checks only for abelian groups of order at most 21. A computer search proves the theorem. For F₂⁵, the group that needs the most search steps, a second proof uses 686 representatives under GL(5,2) and a certificate.
-- **Theorem B.** Let H be a subgroup of G, and let the coset c + H have order q in G/H. Suppose that A ⊆ (H \ {0}) ∪ (c + H) and that A has m elements in c + H, with 1 ≤ m < q. Suppose also that A has fewer than 15·2^(m−1) elements in H. Then A has an ordering in which every block, including the whole ordering, has a nonzero sum. The m coset elements can appear in any prescribed order.
-- **Theorem C.** Let an ordering with sum 0 have pairwise distinct nonempty partial sums. Delete any one term, and rotate the rest so that the term after the deleted one comes first. Then no block of the result sums to 0. So a set with sum s ≠ 0 and −s ∉ A reduces to the zero-sum set A ∪ {−s}.
+- **Theorem A.** Every abelian group of order at most 32 is strongly sequenceable. For each of the 55 groups G, all 2^(n−1) subsets of $G\setminus\{0\}$ have a sequencing. The survey of Ollis lists complete checks only for abelian groups of order at most 21. A computer search proves the theorem. For F₂⁵, the group that needs the most search steps, a second proof uses 686 representatives under GL(5,2) and a certificate.
+- **Theorem B.** Let H be a subgroup of G, and let the coset c + H have order q in G/H. Suppose that $A\subseteq (H\setminus\{0\})\cup(c+H)$ and that A has m elements in c + H, with 1 ≤ m < q. Suppose also that A has fewer than 15·2^(m−1) elements in H. Then A has an ordering in which every block, including the whole ordering, has a nonzero sum. The m coset elements can appear in any prescribed order.
+- **Theorem C.** Let an ordering with sum 0 have pairwise distinct nonempty partial sums. Delete any one term, and rotate the rest so that the term after the deleted one comes first. Then no block of the result sums to 0. So a set with sum s ≠ 0 and $-s\notin A$ reduces to the zero-sum set $A\cup\{-s\}$.
 - **Section 7 of the PDF.** The public search code of Costa, Della Fiore, Fontana and Vena ([arXiv:2603.20961](https://arxiv.org/abs/2603.20961), Zenodo record 18997905) has four gaps. Each gap has an explicit witness. We did not check their bounds 20, 22 and 23 a second time.
 
-The general conjecture stays open.
-Nguyen, Tran and Vu ([arXiv:2610.40712](https://arxiv.org/abs/2610.40712)) and Kuang and Wang ([arXiv:2610.34424](https://arxiv.org/abs/2610.34424)) independently treat sets of size at least an absolute constant.
-Each such set has an ordering with pairwise distinct nonempty partial sums.
-In such an ordering a partial sum before the last one can be 0, so these results do not settle the conjecture for large sets.
-With Theorem C, they leave only the large sets with s ≠ 0 and −s ∈ A.
+The paper left the large sets with nonzero sum s and −s in A as an open case. The two preprints it cites give distinct nonempty partial sums for large sets. Kuang and Wang also give strong sequencings under a lower bound on additive dimension. [Nguyen, Tran and Vu](https://arxiv.org/abs/2610.40712) · [Kuang and Wang](https://arxiv.org/abs/2610.34424)
 
 | Result | Proof | Check |
 |---|---|---|
@@ -47,7 +51,7 @@ The C++ programs and the rebuilt certificates go to a new temporary directory, s
    python scripts/replay.py
    ```
 
-2. Prove Theorem A: search every subset of G \ {0} in each of the 55 abelian groups of order at most 32. The search takes about 5 minutes with 24 hardware threads. First, the script compares the program with a Python reference (about 25 seconds). It compares the list of groups, and the number of sequencings of every subset in the 9 groups of order 8 to 12. Each command ends with a line that starts with `PASS`. Apart from the seconds, the output of the search equals `certificates/brute-force.txt`.
+2. Prove Theorem A: search every subset of $G\setminus\{0\}$ in each of the 55 abelian groups of order at most 32. The search takes about 5 minutes with 24 hardware threads. First, the script compares the program with a Python reference (about 25 seconds). It compares the list of groups, and the number of sequencings of every subset in the 9 groups of order 8 to 12. Each command ends with a line that starts with `PASS`. Apart from the seconds, the output of the search equals `certificates/brute-force.txt`.
 
    ```sh
    out=$(mktemp -d)
@@ -90,11 +94,32 @@ The C++ programs and the rebuilt certificates go to a new temporary directory, s
    uv run --with numpy python scripts/replay.py --source $sourceFile
    ```
 
-7. Build the Lean library in the Lake project at the repository root, and replay the three main theorems in the independent checker Nanoda. The script first checks that the five statement files match their recorded hashes and that each theorem proves exactly its statement. It uses Lean 4.35.0-rc4 and Mathlib `v4.35.0-rc4`, and it accepts only the axioms `propext`, `Classical.choice` and `Quot.sound`. On a fresh clone, add `--cache` to download the compiled Mathlib files first.
+7. Build the Lean library in the Lake project at the repository root, and replay the six main theorems in the independent checker Nanoda. The script first checks that the eight statement files match their recorded hashes and that each theorem proves exactly its statement. It uses Lean 4.35.0-rc4 and Mathlib `v4.35.0-rc4`, and it accepts only the axioms `propext`, `Classical.choice` and `Quot.sound`. On a fresh clone, add `--cache` to download the compiled Mathlib files first.
 
    ```sh
    python scripts/verify_lean.py
    ```
+
+8. Check the proof examples with Python 3.13 in less than one second. The bounded exchanges give 48/120. The coset check gives 66 cases for $q=5$.
+
+   ```sh
+   python -B scripts/check_proof_examples.py
+   ```
+
+9. Check all ten abelian groups of orders 33 through 39 on a CPU. The Python reference counts the orbits by Burnside's lemma. Every group gives a `PASS` line. The ten searches took about four minutes with 12 threads. For a quick check of the stored counts, run `python -B scripts/check_group_orbits_reference.py --log certificates/group-orbits.txt`.
+
+   ```sh
+   out=$(mktemp -d)
+   g++ -std=c++17 -O3 -march=native -pthread scripts/check_group_orbits.cpp -o "$out/groups"
+   python -B scripts/check_group_orbits_reference.py --binary "$out/groups"
+   "$out/groups" 33 39 12 > "$out/groups.txt"
+   for factors in 2,18 3,12 6,6; do
+     "$out/groups" --group "$factors" 12 >> "$out/groups.txt" || exit 1
+   done
+   python -B scripts/check_group_orbits_reference.py --log "$out/groups.txt"
+   ```
+
+The three new Lean theorems count possible prefix sets, justify appending the missing colour, and reduce the coset check to length $q$ when $m\le2q$. The probability estimates, the $2q+1$ case, the group-order bound and the finite searches use the written proofs or the scripts. [Verification record](docs/verification-2026-11-27.md)
 
 ## Files
 

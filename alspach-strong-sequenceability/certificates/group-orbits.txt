@@ -1,0 +1,57 @@
+C33 sum=0 sums_in_orbit=1 representatives=6522554 covered=130150588
+C33 sum=1 sums_in_orbit=20 representatives=65075199 covered=65075199
+C33 sum=3 sums_in_orbit=10 representatives=32585308 covered=65075292
+C33 sum=11 sums_in_orbit=2 representatives=6509720 covered=65075200
+PASS C33 subsets=4294967296 representatives=110692781 direct=2212557888 reduced=2082409408 seconds=1.38
+C34 sum=0 sums_in_orbit=1 representatives=15794455 covered=252645136
+C34 sum=1 sums_in_orbit=16 representatives=126322567 covered=126322567
+C34 sum=2 sums_in_orbit=16 representatives=126322567 covered=126322567
+C34 sum=17 sums_in_orbit=1 representatives=7899295 covered=126322576
+PASS C34 subsets=8589934592 representatives=276338884 direct=4421289856 reduced=4168644736 seconds=3.49
+C35 sum=0 sums_in_orbit=1 representatives=20468803 covered=490853416
+C35 sum=1 sums_in_orbit=24 representatives=245426695 covered=245426695
+C35 sum=5 sums_in_orbit=6 representatives=61375692 covered=245426704
+C35 sum=7 sums_in_orbit=4 representatives=40913749 covered=245426698
+PASS C35 subsets=17179869184 representatives=368184939 direct=8835361112 reduced=8344508072 seconds=5.34
+C36 sum=0 sums_in_orbit=1 representatives=79876886 covered=954437292
+C36 sum=1 sums_in_orbit=12 representatives=477218474 covered=477218474
+C36 sum=2 sums_in_orbit=6 representatives=239541290 covered=477218474
+C36 sum=3 sums_in_orbit=4 representatives=159087444 covered=477218644
+C36 sum=4 sums_in_orbit=6 representatives=239541290 covered=477218474
+C36 sum=6 sums_in_orbit=2 representatives=79854868 covered=477218644
+C36 sum=9 sums_in_orbit=2 representatives=79554731 covered=477218646
+C36 sum=12 sums_in_orbit=2 representatives=79854868 covered=477218644
+C36 sum=18 sums_in_orbit=1 representatives=39943950 covered=477218652
+PASS C36 subsets=34359738368 representatives=1474473801 direct=17657085764 reduced=16702652604 seconds=20.56
+C37 sum=0 sums_in_orbit=1 representatives=51598745 covered=1857283156
+C37 sum=1 sums_in_orbit=36 representatives=928641577 covered=928641577
+PASS C37 subsets=68719476736 representatives=980240322 direct=35288379928 reduced=33431096808 seconds=14.62
+C38 sum=0 sums_in_orbit=1 representatives=200949175 covered=3616814566
+C38 sum=1 sums_in_orbit=18 representatives=1808407282 covered=1808407282
+C38 sum=2 sums_in_orbit=18 representatives=1808407282 covered=1808407282
+C38 sum=19 sums_in_orbit=1 representatives=100481874 covered=1808407292
+PASS C38 subsets=137438953472 representatives=3918245613 direct=70527884010 reduced=66911069462 seconds=60.54
+C39 sum=0 sums_in_orbit=1 representatives=293817838 covered=7048151672
+C39 sum=1 sums_in_orbit=24 representatives=3524075519 covered=3524075519
+C39 sum=3 sums_in_orbit=12 representatives=1762683194 covered=3524075834
+C39 sum=13 sums_in_orbit=2 representatives=293687576 covered=3524075520
+PASS C39 subsets=274877906944 representatives=5874264127 direct=140963025176 reduced=133914881768 seconds=94.94
+C2xC18 sum=0 sums_in_orbit=1 representatives=26841580 covered=954437292
+C2xC18 sum=1 sums_in_orbit=3 representatives=39938443 covered=477218646
+C2xC18 sum=2 sums_in_orbit=18 representatives=239541290 covered=477218474
+C2xC18 sum=4 sums_in_orbit=6 representatives=80470740 covered=477218474
+C2xC18 sum=6 sums_in_orbit=6 representatives=79854868 covered=477218644
+C2xC18 sum=12 sums_in_orbit=2 representatives=26826856 covered=477218644
+PASS C2xC18 subsets=34359738368 representatives=493473777 direct=17657085758 reduced=16702652610 seconds=14.92
+C3xC12 sum=0 sums_in_orbit=1 representatives=10096920 covered=954437632
+C3xC12 sum=1 sums_in_orbit=8 representatives=40036544 covered=477218304
+C3xC12 sum=3 sums_in_orbit=16 representatives=79718304 covered=477218304
+C3xC12 sum=6 sums_in_orbit=8 representatives=40036544 covered=477218304
+C3xC12 sum=9 sums_in_orbit=2 representatives=10034556 covered=477218816
+C3xC12 sum=18 sums_in_orbit=1 representatives=5049204 covered=477218816
+PASS C3xC12 subsets=34359738368 representatives=184972072 direct=17657079808 reduced=16702658560 seconds=7.20
+C6xC6 sum=0 sums_in_orbit=1 representatives=3407634 covered=954437632
+C6xC6 sum=1 sums_in_orbit=24 representatives=40036544 covered=477218304
+C6xC6 sum=2 sums_in_orbit=8 representatives=13464160 covered=477218304
+C6xC6 sum=3 sums_in_orbit=3 representatives=5048460 covered=477218816
+PASS C6xC6 subsets=34359738368 representatives=61956798 direct=17657079808 reduced=16702658560 seconds=3.32

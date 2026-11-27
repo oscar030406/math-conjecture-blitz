@@ -1,3 +1,6 @@
 import GroupSequencing.Rotation
 import GroupSequencing.Coset
+import GroupSequencing.CosetShortCheck
+import GroupSequencing.AppendPrefix
+import GroupSequencing.LocalPrefixes
 import GroupSequencing.BinaryFive
