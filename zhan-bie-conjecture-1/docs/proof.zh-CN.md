@@ -276,7 +276,7 @@ Mathlib 用定理 1 中的递推定义 `Nat.largeSchroder`。同一文件还核�
 
 三个只用标准库的 Python 程序独立于 Lean 核查结果。`scripts/check_stacks.py` 对长度不超过 10 的每个排列按原规则运行两只栈，长度 10 的 $10!$ 个排列中有 206,098 个可排序。它还按首字母、两只栈的内容和未读字母集合做动态规划计数，把 $n\le12$ 的全部 78 个细分计数与定理 2 中三次方程的系数比较。$n=12$ 的总数为 5,293,446。`scripts/stack_bijection.py` 对长度不超过 8 的每个可排序排列正向运行第 2–6 节的双射，并从每棵一元二元树逆向重建；`scripts/stack_slots.py` 实现命题 4.1。推论 6.3 在长度不超过 8 的全部 10,879 个可排序排列上核对过。代码和证明见 <https://github.com/oscar030406/math-conjecture-blitz>。
 
-**AI 使用说明。** GPT-6.2 Astra（OpenAI）找到了证明，并写了 Lean 4 形式化和 Python 检查脚本。Claude Opus 5.5（Anthropic）核对了证明，重跑了全部检查，并写了英文论文和这份中文副本。之后 GPT-6.2 Astra 精简了 Lean 文件。我选定问题，协调两个系统，核对结果，并对论文负责。
+**AI 使用说明。** GPT-6.2 Astra（OpenAI）找到了证明，并写了 Lean 4 形式化和 Python 检查脚本。Astra 调度的两个 GPT-6.2 Sol（OpenAI）子代理独立核对了计数论证，第三个子代理核对了 Lean 陈述与猜想一致。Claude Opus 5.5（Anthropic）核对了证明，重跑了全部检查，并写了英文论文和这份中文副本。之后一个 GPT-6.2 Sol 会话精简了 Lean 文件。我选定问题，协调这些模型，核对结果，并对论文负责。
 
 ## 参考文献
 
