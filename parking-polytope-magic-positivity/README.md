@@ -1,31 +1,28 @@
-# Magic positivity of generalized parking-function polytopes
-
 [中文说明](README.zh-CN.md)
+
+# Magic positivity of generalized parking-function polytopes
 
 Author: Zexin Lin
 
 Hill, Luo, Trinh and Vindas-Meléndez conjectured that every generalized parking-function polytope $\mathfrak X_n(\mathbf b)$ with $n\ge3$ is magic positive. [Original conjecture, p. 27](https://arxiv.org/abs/2607.15503v1)
 
-Edwin Chan disproved the conjecture first, with examples in dimension 14: [aiXiv:2611.03093](https://aixiv.online/abs/2611.03093), v1 on 2026-11-26 at 11:19 UTC and v2 at 13:37 UTC. We found our examples independently and later.
+Write the Ehrhart polynomial as $L_{\mathbf b}(t)=\sum_j\mu_jt^j(1+t)^{n-j}$ and let $e_2=[t^2]L_{\mathbf b}(t)$. Edwin Chan first disproved the conjecture with examples in dimension 14. His v1 appeared on 26 November 2026 at 11:19 UTC and v2 at 13:37 UTC. [Chan, aiXiv:2611.03093](https://aixiv.online/abs/2611.03093)
 
-Write the Ehrhart polynomial as $\sum_j\mu_jt^j(1+t)^{n-j}$. The note proves two results about the second magic coefficient $\mu_2$.
+Scott Schubr proved magic positivity for every positive integer vector in dimensions 3 through 13. All magic coefficients are strictly positive except $\mu_3(1,1,1)=0$ in dimension 3. In dimension 14, over all positive integer vectors, the least possible $\max_i b_i$ is 228 for $\mu_2<0$ and 253 for $e_2<0$. His Theorem 1.3 shows that only the second coefficient in either basis can be negative in that dimension. Edition 1 appeared in the Luminary Research Archive on 27 November 2026 at 02:50 UTC. [Schubr, Theorems 1.1–1.3](https://doi.org/10.5281/zenodo.24575627)
 
-1. If $3\le n\le13$, then $\mu_2>0$ for every $\mathbf b$. For $n=14$, $\mu_2$ can be negative, for example with $b_6=182$, $b_{10}=230$ and $b_i=1$ otherwise. Chan's paper does not contain the positivity statement.
-2. Take $n=20$, $b_8=b_{14}=1+k$ and $b_i=1$ otherwise. For every integer $k\ge1$, both $\mu_2$ and $[t^2]\operatorname{ehr}(t)$ are negative, so none of these polytopes is magic positive or Ehrhart positive. For $k=1$,
+This note contributes three results. [Lin, aiXiv:2611.03108v4](https://aixiv.online/abs/2611.03108v4)
 
-$$
-\mu_2=-\frac{260316261282989}{15437822400},\qquad [t^2]\operatorname{ehr}(t)=-\frac{10007742397957}{908107200}.
-$$
-
-   Chan's Table 1 lists the case $k=1$ with the same two values.
+1. A second, independent exact computation gives $\mu_2>0$ for $3\le n\le13$. Two methods agree on the exceptional quadratic form in dimension 13 and on a two-parameter family in dimension 14. Route 1 also gives Schubr's two witness values below.
+2. For $n=20$, take $b_8=b_{14}=1+k$ and $b_i=1$ otherwise. Theorem 1 extends Chan's case $k=1$ to every integer $k\ge2$. Both $\mu_2$ and $e_2$ are negative throughout this family for $k\ge1$.
+3. For $\mathbf b\in\{1,2\}^n$, the second magic coefficient is positive in dimensions 3 through 18. In dimension 19 it can be negative. Four entries equal to 2 are necessary and suffice for an example. In dimension 20 two entries equal to 2 suffice.
 
 The negative sign comes from $I_{13,20}+I_{7,20}$, the Minkowski sum of two uniform-matroid independence polytopes, whose $t^2$ coefficient is already negative.
 
 | File | Content |
 |---|---|
-| [docs/counterexample.pdf](docs/counterexample.pdf) | Proof (English, 9 pages) |
+| [docs/counterexample.pdf](docs/counterexample.pdf) | Proof in English |
 | [docs/counterexample-zh.pdf](docs/counterexample-zh.pdf) | Chinese copy of the proof |
-| [scripts/verify.py](scripts/verify.py) | Recomputes every number in the proof |
+| [scripts/verify.py](scripts/verify.py) | Implements the two exact computations |
 
 ## Reproduce
 
@@ -58,15 +55,13 @@ n=14 plane x_6, x_10: c = 29211/4, g = (4675327/3080, 13052033/11088), Q_6,6 = 1
 b in {1,2}^n, minimum of mu_2 for n = 14..18: 29211/4, 39585/4, 13125, 17085, 7361917/3880800
 n=19: minimum over at most three 2s is 319085526954463/146659312800; b_7=b_9=b_13=b_15=2 gives -390308796837593/16295479200
 aiXiv:2611.03093, Table 1: all six rows of e_2 and mu_2 agree with Route 1
+Schubr, Route 1: (b_6, b_10) = (188, 228), mu_2 = -15899536567/50450400
+Schubr, Route 1: (b_6, b_10) = (209, 253), e_2 = -516371122/525525
 ```
 
-On small cases, the script first tests every subset inequality of Theorem 2.2 point by point. It also reproduces Theorem 7.2 and the example in Section 8 of the original paper. It then computes $\mu_2$ by two routes. Route 1 reads $e_1$ and $e_2$ off Theorem 5.9. Route 2 counts the lattice points of $t\mathfrak X_n(\mathbf b)$ for $t=0,\dots,n$ and interpolates. Both routes give the same fractions digit for digit. `python scripts/verify.py --differences` prints the forward differences of the $n=20$ example, which Table 2 of the proof lists.
+Route 1 extracts the first two nonconstant coefficients, $e_1$ and $e_2$, from Theorem 5.9 of the original paper. Route 2 counts the lattice points allowed by Theorem 2.2 for $t=0,\ldots,n$ and interpolates. Both routes give the dimension-20 values, the exceptional block in dimension 13 and the dimension-14 plane. Route 1 alone supplies the other entries of the $\mu_2$ table, the search over $\{1,2\}^n$ and the two printed comparisons with Schubr. In both witnesses every unlisted entry is 1. Schubr proves that the thresholds hold over the entire parameter space.
 
-## Scope
-
-Route 1 uses Theorem 5.9 of the original paper. Route 2 uses Theorem 2.2 and Ehrhart's theorem. The two routes share only the change of basis $\mu_2=e_2-(n-1)e_1+\binom n2$. Both routes give the values for $n=20$, the $n=13$ block and the $n=14$ plane. The remaining coefficients in the table and the search over $\{1,2\}^n$ use Route 1 only. The note does not test $\mu_j$ for $j\ge3$ when $n\le13$, so the smallest dimension of a counterexample to the conjecture lies between 3 and 14.
-
-On 2026-11-27, Semantic Scholar and OpenAlex list four papers citing the original paper. None of them discusses Conjecture 8.1. [Liu and Zhang](https://arxiv.org/abs/2609.03327) · [Braun et al.](https://arxiv.org/abs/2607.15886) · [Konoike](https://arxiv.org/abs/2609.28417) · [Liu](https://arxiv.org/abs/2610.06338). These indexes do not cover aiXiv, where [Chan](https://aixiv.online/abs/2611.03093) posted the first disproof. The script recomputes all six rows of Chan's Table 1 with Route 1.
+The small controls test the original subset inequalities by enumeration. They also recover Theorem 7.2, Example 5.12 and the example in Section 8. For the forward differences in Table 2 of this note, run `python scripts/verify.py --differences`.
 
 ## Rebuild the PDFs
 

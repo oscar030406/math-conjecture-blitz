@@ -252,6 +252,14 @@ def main():
     assert all(low_terms(vector(n, e))[1:] == (e2, mu2) for n, e, e2, mu2 in CHAN_TABLE)
     print('aiXiv:2611.03093, Table 1: all six rows of e_2 and mu_2 agree with Route 1')
 
+    # Schubr, Theorem 1.2: the two witnesses for the dimension-14 thresholds.
+    mu2 = low_terms(vector(14, {6: 188, 10: 228}))[2]
+    e2 = low_terms(vector(14, {6: 209, 10: 253}))[1]
+    assert mu2 == Fraction(-15899536567, 50450400)
+    assert e2 == Fraction(-516371122, 525525)
+    print(f'Schubr, Route 1: (b_6, b_10) = (188, 228), mu_2 = {mu2}')
+    print(f'Schubr, Route 1: (b_6, b_10) = (209, 253), e_2 = {e2}')
+
 
 if __name__ == '__main__':
     main()
