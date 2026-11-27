@@ -855,15 +855,18 @@ A search can also omit an interval if it proves that this interval gives a contr
 \end{enumerate}
 
 \paragraph{AI use.}
-GPT-6.2 Astra (OpenAI) found the certificate proof for $\F_2^5$, the coset construction of Theorem~\ref{thm:coset} with the bound $t<2^{m+2}$, and the deletion lemma.
-It also wrote the Lean formalization and the Python checks, and it found the four gaps in the code of Costa et al.\ (Section~\ref{sec:audit}).
+GPT-6.2 Astra (OpenAI) led the first attack.
+It found the coset construction of Theorem~\ref{thm:coset} with the bound $t<2^{m+2}$ and the deletion lemma, and it wrote their Lean proofs and Python checks.
+Two GPT-6.2 Sol (OpenAI) sub-agents worked under Astra.
+One built the certificate proof for $\F_2^5$ with its Python checks and its Lean file.
+The other found the four gaps in the code of Costa et al.\ (Section~\ref{sec:audit}).
 Claude Opus 5.5 (Anthropic) checked these results and ran every check again.
 It strengthened two Lean statements so that they state everything the text claims, and it wrote this paper and its Chinese copy.
 GPT-6.2 Astra then read the paper twice as a referee, each time in an empty folder that held only the two PDFs.
 The first review noted that the argument of Theorem~\ref{thm:coset} covers more cases.
 Claude Opus 5.5 then proved the larger bounds stated here and replaced two examples of the audit.
 Claude Opus 5.5 also wrote the search over all abelian groups of order at most $32$ and its Python reference, which prove Theorem~\ref{thm:small}.
-I set the task, coordinated the two systems and checked the results, and I am responsible for the paper.
+I set the task, coordinated the models and checked the results, and I am responsible for the paper.
 
 \begin{thebibliography}{9}
 \bibitem{AL20} B.~Alspach and G.~Liversidge, On strongly sequenceable abelian groups, \emph{Art Discrete Appl.\ Math.} \textbf{3} (2020), \#P1.02. \url{https://doi.org/10.26493/2590-9770.1291.c54}
