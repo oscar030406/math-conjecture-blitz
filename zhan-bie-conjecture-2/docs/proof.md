@@ -93,7 +93,7 @@ where each $w_r$ is either empty or a single low letter. For even $n$ all $w_r$ 
 
 The script `scripts/check_prefix.py` runs the stack on all $n!$ permutations for $3\le n\le10$. For each $n$ it checks that the largest value of $\operatorname{pre}$ is $m$, that $y_n$ is the only output with this value, and that the inputs of $y_n$ are exactly the words of Theorem 2. The run takes about 10 seconds. The code and this paper are available at <https://github.com/oscar030406/math-conjecture-blitz>.
 
-**AI use.** A GPT-6.2 model (OpenAI) found the argument of Lemma 3.1 and the order argument of Section 4, and checked them by computer for $n\le9$. Claude Opus 5.5 (Anthropic) checked the proof, completed the case analysis of Lemmas 3.1 and 4.1, wrote the check script, and wrote this paper and its Chinese copy. I set the task, coordinated the models and checked the results, and I am responsible for the paper.
+**AI use.** GPT-6.2 Astra (OpenAI) found the argument of Lemma 3.1 and the order argument of Section 4, and checked them by computer for $n\le9$. Claude Opus 5.5 (Anthropic) checked the proof, completed the case analysis of Lemmas 3.1 and 4.1, wrote the check script, and wrote this paper and its Chinese copy. I set the task, coordinated the models and checked the results, and I am responsible for the paper.
 
 ## References
 
