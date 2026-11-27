@@ -19,6 +19,10 @@ The Chinese copy [docs/strong-sequencings-zh.pdf](docs/strong-sequencings-zh.pdf
 - **Section 7 of the PDF.** The public search code of Costa, Della Fiore, Fontana and Vena ([arXiv:2603.20961](https://arxiv.org/abs/2603.20961), Zenodo record 18997905) has four gaps. Each gap has an explicit witness. We did not check their bounds 20, 22 and 23 a second time.
 
 The general conjecture stays open.
+Nguyen, Tran and Vu ([arXiv:2610.40712](https://arxiv.org/abs/2610.40712)) and Kuang and Wang ([arXiv:2610.34424](https://arxiv.org/abs/2610.34424)) independently treat sets of size at least an absolute constant.
+Each such set has an ordering with pairwise distinct nonempty partial sums.
+In such an ordering a partial sum before the last one can be 0, so these results do not settle the conjecture for large sets.
+With Theorem C, they leave only the large sets with s ≠ 0 and −s ∈ A.
 
 | Result | Proof | Check |
 |---|---|---|

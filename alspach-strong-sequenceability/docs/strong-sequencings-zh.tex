@@ -99,9 +99,12 @@ Costa 等人对一般集合报告了 $|A|\le20$，对和为零的集合报告了
 这个条件也排除了 $2$ 阶元素。
 他们的证明依靠计算机搜索，第~\ref{sec:audit}~节讨论这个搜索。
 对大集合，Nguyen、Tran 和 Vu 证明，大小至少为某个绝对常数 $C$ 的集合都有有效排列 \cite[定理~1.5]{NTV26}。
+Kuang 和 Wang 独立证明了同一个命题 \cite[定理~1.6]{KW26}。
+他们把 Alspach 和 Liversidge 的问题表述为有效排列的存在性 \cite[猜想~1.3]{KW26}。
+有效排列不一定是序列化排列，因为最后一项之前的某个部分和可以是 $0$。
 如果集合 $D$ 的各个子集和两两不同，就称 $D$ 是\emph{分离的}（dissociated）。
 Kuang 和 Wang 用一个绝对常数 $c$ 给出了一个充分条件 \cite[定理~1.8]{KW26}。
-如果 $A$ 含有大小至少为 $c(\log k)^2/\log\log k$ 的分离子集，那么 $A$ 可序列化。
+如果 $k\ge3$，且 $A$ 含有大小至少为 $c(\log k)^2/\log\log k$ 的分离子集，那么 $A$ 可序列化。
 Bedert、Buci\'c、Kravitz、Montgomery 和 M\"uyesser 处理了 $\F_2^n\setminus\{0\}$ 中大小至少为某个绝对常数的子集 \cite{BBKMM25}。
 Nguyen、Tran 和 Vu 把这个结果表述为有效排列的存在性 \cite[定理~1.4]{NTV26}。
 Costa、Della Fiore、Feng 和 Liu 把小的强可序列化群用作输入 \cite[推论~1.6]{CDFL26}。
@@ -561,7 +564,7 @@ Lean 定理 \code{GroupSequencing.cosetSequencing} 证明了这个版本，包�
 \item Alspach 和 Liversidge 对 $|A|\le9$ 证明了引理~\ref{lem:small} 的结论 \cite[推论~5.2]{AL20}。
 用他们的结果，推论~\ref{cor:two} 的证明对 $|X|\le18$ 成立：把 $7$ 换成 $9$，$x$ 有 $10$ 个候选。
 于是定理~\ref{thm:coset} 的证明给出界 $t<19\cdot2^{m-1}$。
-\item Nguyen、Tran 和 Vu 证明了一个关于大集合的结果 \cite[定理~1.5]{NTV26}。
+\item Nguyen、Tran 和 Vu 证明了一个关于大集合的结果 \cite[定理~1.5]{NTV26}，Kuang 和 Wang 独立证明了它 \cite[定理~1.6]{KW26}。
 存在绝对常数 $C$，使有限交换群中大小至少为 $C$ 的子集都有有效排列。
 设 $(h_1,\dots,h_t)$ 是 $K$ 的有效排列。
 那么 $(h_1)$ 和 $(h_2,\dots,h_t)$ 都是路序列，因为第二段的每个区间和都是某个 $p_j-p_i$，其中 $1\le i<j\le t$。
@@ -644,7 +647,7 @@ $B$ 的排列 $(1,2,4)$ 的部分和为 $1,3,0$，所以它是有效排列。
 这些结论依赖被引用的定理，我们没有检验那些定理。
 第~\ref{sec:audit}~节指出，\cite[定理~1.5 和~1.6]{CDFV26} 的计算机证明有缺口。
 \begin{enumerate}
-\item 结合 \cite[定理~1.5]{NTV26}，每个满足 $s\ne0$、$-s\notin A$、$k+1\ge C$ 的 $A$ 都有线性序列化排列。
+\item 结合 \cite[定理~1.5]{NTV26} 或 \cite[定理~1.6]{KW26}，每个满足 $s\ne0$、$-s\notin A$、$k+1\ge C$ 的 $A$ 都有线性序列化排列。
 如果 $s=0$ 且 $k\ge C$，$A$ 的有效排列已经是序列化排列，因为 $p_k=0$ 而 $p_1,\dots,p_k$ 两两不同。
 \item 结合 \cite[定理~1.5]{CDFV26}（元素不超过 $22$ 个、和为零的集合），推论~\ref{cor:reduce} 覆盖 $k=21$ 时 $s\ne0$、$-s\notin A$ 这一类。
 \item 结合 \cite[定理~1.6]{CDFV26}，当对每个 $x\in G$ 都有 $\{x,-x\}\not\subseteq B$ 时，推论~\ref{cor:reduce} 还覆盖 $k=22$。
@@ -838,10 +841,11 @@ python scripts/brute_force_reference.py ./brute-force
 \begin{enumerate}
 \item Alspach 猜想对一般有限交换群仍未解决。
 定理~\ref{thm:small} 之外的第一个阶是 $33$。
+对 $k\ge C$，\cite{KW26,NTV26} 的结果和推论~\ref{cor:reduce} 只留下 $s\ne0$ 且 $-s\in A$ 的集合。
 对第~\ref{sec:brute}~节的直接搜索，阶每增加一，子集个数就加倍。
 一个 $39$ 阶群有 $2^{38}$ 个子集要搜索，是一个 $32$ 阶群的 $128$ 倍。
 程序把含 $0$ 在内的元素集合存成 $32$ 位整数，所以大于 $32$ 的阶需要更宽的整数。
-\item 一般情形下，不用 \cite{NTV26} 时，定理~\ref{thm:coset} 的族在 $t\ge19\cdot2^{m-1}$ 时仍未解决。用上它时，在 $19\cdot2^{m-1}\le t<C$ 时仍未解决。
+\item 一般情形下，不用 \cite{KW26,NTV26} 时，定理~\ref{thm:coset} 的族在 $t\ge19\cdot2^{m-1}$ 时仍未解决。用上它时，在 $19\cdot2^{m-1}\le t<C$ 时仍未解决。
 推论~\ref{cor:plusone} 解决了 $m=1$ 且 $|H|\le32$ 的情形。
 \item \cite{CDFV26} 的上界 $20$、$22$ 和 $23$ 的证明需要一个完备的搜索。
 一种这样的搜索在每个真区间上分支，并且只用整数证书关闭分支。
