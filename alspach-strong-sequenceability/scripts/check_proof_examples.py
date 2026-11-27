@@ -1,4 +1,4 @@
-"""Check finite examples of the prefix, last-edge and coset arguments in the notes."""
+"""Check the prefix, coset and three-block estimates in the research notes."""
 
 from fractions import Fraction
 from itertools import combinations, permutations
@@ -58,3 +58,7 @@ def critical_cosets():
 if __name__ == "__main__":
     local_exchanges()
     critical_cosets()
+    shallow = 24 * sum(Fraction(j, comb(29, j)) for j in range(1, 5))
+    tail = Fraction(3 * 29 * (29 + 10), comb(29, 5))
+    assert shallow + tail == Fraction(39511, 39585) < 1
+    print(f"Three independent blocks: collision probability at most {shallow + tail}.")

@@ -2,11 +2,21 @@
 
 [English](README.md)
 
-作者：Zexin Lin。日期：2026 年 11 月 27 日。
+作者 Zexin Lin。更新于 2026 年 11 月 28 日。
 
 Ollis 这样记录 Alspach 猜想（[Electron. J. Combin. 32(1) (2025), #DS10v3，猜想 38，第 31 页](https://doi.org/10.37236/30)）：“每个有限交换群都是强可序列化的。”
 如果有限交换群 G 的每个子集 $A\subseteq G\setminus\{0\}$ 都有序列化排列，就称 G 是强可序列化的。
 序列化排列是 A 的这样一个排列：除整个排列外，任何一段连续项的和都不为 0。
+
+## 2026 年 11 月 28 日的后续结果
+
+设 $D_k$ 是 $k$ 阶零一矩阵的行列式绝对值的最大值。任一大小为 $k$ 的极小反例，在原群内生成的子群的阶至多为 $D_k$。任何能在每个排序中命中一个真连续段的零和子集族，其指示向量都在有理数上满秩。证明用到 Kravitz 的整数坐标构造。[子群阶数界](docs/minimal-obstructions.zh-CN.md)
+
+若两个互不相交的块各自具有不同的子集和，则它们的并有强排序。在向量空间中，若至少 87 个向量能分成三个线性无关块，它们也有强排序。三个块的大小可以不同。[分块构造与极小反例的秩](docs/independent-blocks.zh-CN.md)
+
+$\mathbb F_2^6$ 的 63 个非零向量的每个子集都有强排序。在任意维数，这一结论对至多 53 个互异非零二元向量成立。沿有限交换 $2$ 群的倍增子群逐层应用此定理，还能给大小无界的一族集合排序。另一份证书在给定零和关系条件下，给出 21 个向量的随机排序失败的概率上界。[二元群的插入构造](docs/binary-lift.zh-CN.md) · [概率证书](docs/binary-intervals.zh-CN.md) · [复算记录](docs/verification-2026-11-28.md)
+
+Jared Wilder 已于 2026 年 9 月 11 日 18:47:28 UTC 报告了 $C_{29}$ 中大小 21 至 28、$C_{31}$ 中大小 21 至 30、$C_{37}$ 中大小 21 至 36，以及 $C_{41}$ 中大小 21 至 40 的计算。他将这些结果与已发表的 20 元一般界结合。本目录的计算独立覆盖前三个群的所有大小。[Wilder 的原始记录，提交 5b1d424](https://github.com/jaredwilder/graham-alspach-z53-z71/blob/5b1d4244f810c40d6658e2fed0875d0d34fb523a/README.md)
 
 ## 2026 年 11 月 27 日的后续结果
 
@@ -94,13 +104,13 @@ C++ 程序和重建的证书都放进一个新建的临时目录，所以这些�
    uv run --with numpy python scripts/replay.py --source $sourceFile
    ```
 
-7. 在仓库根目录的 Lake 工程里编译 Lean 库，并在独立检查器 Nanoda 中重放六个主定理。脚本先检查八个命题文件没有改动，并检查每个定理恰好证明它的命题。脚本使用 Lean 4.35.0-rc4 和 Mathlib `v4.35.0-rc4`，只接受 `propext`、`Classical.choice` 和 `Quot.sound` 三个公理。在新克隆的仓库上，加 `--cache` 先下载编译好的 Mathlib 文件。
+7. 编译 Lean 库并用 Nanoda 独立重放九个导出的定理。验证器先核对十个命题文件。它使用 Lean 4.35.0-rc4 和同版本 Mathlib，允许的公理为 `propext`、`Classical.choice`、`Quot.sound`。新克隆的仓库可加 `--cache` 获取编译好的依赖。
 
    ```sh
    python scripts/verify_lean.py
    ```
 
-8. 用 Python 3.13 复算证明例子，全程不到一秒。局部交换例子输出 48/120，$q=5$ 时输出 66 例。
+8. 用 Python 3.13 复算证明例子，全程不到一秒。局部交换例子输出 48/120，$q=5$ 时输出 66 例，三个独立块的概率界为 39511/39585。
 
    ```sh
    python -B scripts/check_proof_examples.py
@@ -120,6 +130,23 @@ C++ 程序和重建的证书都放进一个新建的临时目录，所以这些�
    ```
 
 本轮新增的三条 Lean 定理分别核对局部交换能产生的前缀位置集数、最后一条边的添加条件，以及 $m\le2q$ 时只需检查长度 $q$ 的连续段。概率估计、$2q+1$ 的端点情形、群阶界和有限枚举分别见手工证明与检验程序。[复算记录](docs/verification-2026-11-27.md)
+
+10. 用 Python 3.13 复算概率证书，耗时不到一秒。末行是 `PASS: all five binary interval bounds`。Lean 还验证了关系码维数至多为 10 时所用的二项式不等式。
+
+    ```sh
+    python -B scripts/check_binary_intervals.py
+    ```
+
+11. 复现六维二元向量空间的两次计算。Python 驱动从五维证书提取路径。两次有限搜索都检查生成的见证。两次搜索合计约 16 秒。缺失 19 项的最后一层有 366180 个代表。Burnside 检查独立计算各层的轨道数。新的 Lean 证明覆盖贪心选边以及每对元素的两种顺序。二元提升笔记给出由此构造强排序的证明。
+
+    ```sh
+    out=$(mktemp -d)
+    g++ -std=c++17 -O3 -march=native scripts/check_binary_lifts.cpp -o "$out/lifts"
+    python -B scripts/check_binary_lifts.py --exe "$out/lifts"
+    g++ -std=c++17 -O3 -march=native scripts/binary_six_orbits.cpp -o "$out/dense"
+    "$out/dense" 6 19 > "$out/dense.txt"
+    python -B scripts/binary_six_burnside.py "$out/dense.txt"
+    ```
 
 ## 文件
 

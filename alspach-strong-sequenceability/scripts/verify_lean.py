@@ -20,6 +20,10 @@ LIBRARY = "GroupSequencing"
 # SHA-256 of each statement file with LF line endings. Change a value only after a
 # new audit of that statement against the write-up.
 STATEMENTS = {
+    "GroupSequencing/BinaryLiftStatement.lean":
+        "00ff1dc2b8fbd0ab74b0dac7ae3f3692baf02148fcb678fa311f5896d49f22c0",
+    "GroupSequencing/BinaryIntervalBoundStatement.lean":
+        "a568d2e4da406fbd1b8a9f2cee51bf8bfafa68b940c45b2e38df6105aedf18ba",
     "GroupSequencing/RotationStatement.lean":
         "2bfa08332f68e27d48495bf94c9f4a914a30afc0933826324f2058139652c469",
     "GroupSequencing/KernelBlocksStatement.lean":
@@ -39,6 +43,13 @@ STATEMENTS = {
 }
 # Each theorem must have exactly the named statement as its type.
 THEOREMS = (
+    ("GroupSequencing.BinaryLift", "GroupSequencing.BinaryLift.disjointEdges",
+     "GroupSequencing.BinaryLift.DisjointEdgesStatement"),
+    ("GroupSequencing.BinaryLift", "GroupSequencing.BinaryLift.fiberPair",
+     "GroupSequencing.BinaryLift.FiberPairStatement"),
+    ("GroupSequencing.BinaryIntervalBound",
+     "GroupSequencing.BinaryIntervalBound.binaryIntervalBound",
+     "GroupSequencing.BinaryIntervalBound.BinaryIntervalBoundStatement"),
     ("GroupSequencing.Rotation", "GroupSequencing.deleteAtCut",
      "GroupSequencing.DeleteAtCutStatement"),
     ("GroupSequencing.Coset", "GroupSequencing.cosetSequencing",

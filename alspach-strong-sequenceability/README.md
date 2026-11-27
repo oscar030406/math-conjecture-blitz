@@ -2,11 +2,21 @@
 
 [中文版](README.zh-CN.md)
 
-Author: Zexin Lin. Date: 27 November 2026.
+Author: Zexin Lin. Updated 28 November 2026.
 
 Ollis records Alspach's conjecture as follows ([Electron. J. Combin. 32(1) (2025), #DS10v3, Conjecture 38, p. 31](https://doi.org/10.37236/30)): "Every finite abelian group is strongly sequenceable."
 A finite abelian group G is strongly sequenceable if every subset A of $G\setminus\{0\}$ has a sequencing.
 A sequencing is an ordering of A in which no block of consecutive terms sums to 0, except possibly the whole ordering.
+
+## Unpublished results, 28 November 2026
+
+An inclusion-minimal counterexample of size $k$ generates a subgroup of order at most $D_k$, the maximum absolute determinant of a $k$ by $k$ binary matrix. Every family of proper zero-sum subsets that contains an interval from every ordering has full rational rank. The proof uses the integer-coordinate construction of Kravitz. [Subgroup bound](docs/minimal-obstructions.md)
+
+Two disjoint sets with distinct subset sums inside each set always admit a strong ordering of their union. Three independent blocks suffice in a vector space when the set has at least 87 vectors. The three sizes may differ. [Block constructions and the rank of a minimal counterexample](docs/independent-blocks.md)
+
+Every subset of the 63 nonzero vectors of $\mathbb F_2^6$ has a strong ordering. In any dimension this holds for all sets of at most 53 distinct nonzero binary vectors. The lifting proof also orders sets in abelian 2-groups whose images satisfy the stated conditions at each level of the filtration by powers of two. A separate certificate bounds the failure probability of a random ordering of 21 vectors under a condition on their relations. [Binary lifting](docs/binary-lift.md) · [Probability certificate](docs/binary-intervals.md) · [Verification record](docs/verification-2026-11-28.md)
+
+Jared Wilder previously reported sizes 21–28 for $C_{29}$, 21–30 for $C_{31}$, 21–36 for $C_{37}$ and 21–40 for $C_{41}$. His record combines these rows with the published general bound of 20. Our calculations cover every size independently for the first three groups. Wilder's record dates to 11 September 2026 at 18:47:28 UTC. [Wilder's results at commit 5b1d424](https://github.com/jaredwilder/graham-alspach-z53-z71/blob/5b1d4244f810c40d6658e2fed0875d0d34fb523a/README.md)
 
 ## Unpublished results, 27 November 2026
 
@@ -94,13 +104,13 @@ The C++ programs and the rebuilt certificates go to a new temporary directory, s
    uv run --with numpy python scripts/replay.py --source $sourceFile
    ```
 
-7. Build the Lean library in the Lake project at the repository root, and replay the six main theorems in the independent checker Nanoda. The script first checks that the eight statement files match their recorded hashes and that each theorem proves exactly its statement. It uses Lean 4.35.0-rc4 and Mathlib `v4.35.0-rc4`, and it accepts only the axioms `propext`, `Classical.choice` and `Quot.sound`. On a fresh clone, add `--cache` to download the compiled Mathlib files first.
+7. Build the Lean library and replay the nine theorem exports in Nanoda. The verifier checks the ten statement files first. It uses Lean 4.35.0-rc4 and the matching Mathlib release. Nanoda allows only the axioms `propext`, `Classical.choice` and `Quot.sound`. A fresh clone can fetch the compiled dependencies with `--cache`.
 
    ```sh
    python scripts/verify_lean.py
    ```
 
-8. Check the proof examples with Python 3.13 in less than one second. The bounded exchanges give 48/120. The coset check gives 66 cases for $q=5$.
+8. Check the proof examples with Python 3.13 in less than one second. The bounded exchanges give 48/120. The coset check gives 66 cases for $q=5$. The three-block bound is 39511/39585.
 
    ```sh
    python -B scripts/check_proof_examples.py
@@ -120,6 +130,23 @@ The C++ programs and the rebuilt certificates go to a new temporary directory, s
    ```
 
 The three new Lean theorems count possible prefix sets, justify appending the missing colour, and reduce the coset check to length $q$ when $m\le2q$. The probability estimates, the $2q+1$ case, the group-order bound and the finite searches use the written proofs or the scripts. [Verification record](docs/verification-2026-11-27.md)
+
+10. Run the exact arithmetic for the probability bound in less than one second with Python 3.13. The last line reads `PASS: all five binary interval bounds`. Lean checks the binomial estimates for relation codes of dimension at most ten.
+
+    ```sh
+    python -B scripts/check_binary_intervals.py
+    ```
+
+11. Reproduce the two computations for the six-dimensional binary space. The Python driver uses the certified five-dimensional paths. Each finite search checks the witnesses it produces. The two searches take about 16 seconds in total. The final dense layer has 366180 representatives. The Burnside check counts the orbits independently. The new Lean proofs cover the greedy choice of edges and the two orientations of a pair. The proof that these operations give a strong ordering is in the binary lifting notes.
+
+    ```sh
+    out=$(mktemp -d)
+    g++ -std=c++17 -O3 -march=native scripts/check_binary_lifts.cpp -o "$out/lifts"
+    python -B scripts/check_binary_lifts.py --exe "$out/lifts"
+    g++ -std=c++17 -O3 -march=native scripts/binary_six_orbits.cpp -o "$out/dense"
+    "$out/dense" 6 19 > "$out/dense.txt"
+    python -B scripts/binary_six_burnside.py "$out/dense.txt"
+    ```
 
 ## Files
 
