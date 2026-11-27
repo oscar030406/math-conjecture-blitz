@@ -87,6 +87,8 @@ In Example 3124 we have $a=3$ and $4\prec_31\prec_32$. The tree $T_3(124)$ has r
 
 **Corollary 2.5.** *The permutation $\pi=aw$ is sortable if and only if $\operatorname{post}(T_a(w))\,a$ avoids $231$. The map $\pi\mapsto T_a(w)$ is a bijection between the permutations of $[n]$ with first letter $a$ and the labelled binary trees on $[n]\setminus\{a\}$ in which every node precedes its descendants for $\prec_a$. Its inverse is $T\mapsto a\cdot\operatorname{in}(T)$.*
 
+*Proof.* By Lemma 2.3, West's stack receives $\operatorname{post}(T_a(w))\,a$, and by Lemma 2.4 it sorts this word exactly when the word avoids $231$. The bijection is the correspondence between words and Cartesian trees described before Lemma 2.3. $\square$
+
 ## 3 High letters, slots and groups
 
 Fix $a$ and a tree $T=T_a(w)$. Call the letters larger than $a$ *high* and those smaller than $a$ *low*, and let $h=n-a$ and $\ell=a-1$ be their numbers. Every high letter precedes every low letter for $\prec_a$, so the parent of a high node is high. The high nodes therefore form a binary tree $K$ with $h$ nodes, the *skeleton*. Each of the $h+1$ gaps of $K$ is a *slot*, and it holds a binary tree of low nodes, possibly empty. Inside a slot $\prec_a$ is the natural order, so each low subtree is *increasing*: every node is smaller than its descendants.
