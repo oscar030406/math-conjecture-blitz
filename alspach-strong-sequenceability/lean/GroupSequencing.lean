@@ -8,3 +8,4 @@ import GroupSequencing.BinaryIntervalBound
 import GroupSequencing.BinaryLift
 import GroupSequencing.FiberAssignment
 import GroupSequencing.AvoidVertex
+import GroupSequencing.TwoSubset

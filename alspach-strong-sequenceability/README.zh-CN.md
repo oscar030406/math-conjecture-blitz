@@ -1,6 +1,6 @@
-# Alspach 猜想：有限交换群中的强可序列化
-
 [English](README.md)
+
+# Alspach 猜想：有限交换群中的强可序列化
 
 作者 Zexin Lin。更新于 2026 年 11 月 28 日。
 
@@ -11,6 +11,12 @@ Ollis 这样记录 Alspach 猜想（[Electron. J. Combin. 32(1) (2025), #DS10v3�
 ## 2026 年 11 月 28 日的后续结果
 
 任意有限交换群中，至多含十二个互异非零元素的集合都有强排序。十三元零和集合也都有强排序。十二元证明用到了十三阶行列式谱、28 个商群中的路径或整数高度，以及最后 110 种分布的 117 个整数系数。证明以独立验证的十一元定理为起点。Costa 等人所报的一般界为 20。任意大小的猜想仍然开放。[十二元证明](docs/twelve-element-sets.zh-CN.md) · [检查记录](docs/verification-twelve.md) · [十一元证明](docs/eleven-element-sets.zh-CN.md)
+
+设 $q$ 为任意素数幂。在 $\mathbb F_q^2$ 中任选若干条过原点的直线，取出线上全部非零向量，所得集合都有强排序。当 $q>2$ 时，证明构造一条简单圈，其中每个指定向量恰好用作一步。[平面构造及七元域算例](docs/plane-line-orderings.zh-CN.md)
+
+若某个群同态将集合的全部 $n$ 个元素映到同一个 $q$ 阶元素，其中 $q\ge2$，则 $n\le\max\{2q+1,q(q^2-117)/320\}$ 时有强排序。取 $q=101$，此界为 3,182。当 $q\ge2^{100}$ 时，任意大小都成立。更一般地，根据可能的零和子集大小，将距离为其中一个大小的前缀时刻连边。只要任一时刻的邻点数至多为 $n/2^{100}$，集合就有强排序。[三次界](docs/zero-block-lengths.zh-CN.md) · [所有大小的度数判据](docs/sparse-length-forest.zh-CN.md)
+
+设群同态的核内、核外各有至少一个原集合元素。如果核内部分有弱序，核外元素的商像多重集也有弱序，则原集合有强排序。弱序只要求非空前缀和互异，核外元素的商像可以重复。若只有一个商像多出一份，只需去重后的商像集合有强排序。因此，任何与最小反例相交且没有包含它的子群，都要求核外元素的商像至少多出两份。[提升证明及模 25 的例子](docs/weak-kernel.zh-CN.md)
 
 若删去至多三个元素后，剩余集合的每个非空子集的和都非零，则原集合在任意大小下都有强排序。一般地，若删去 $h$ 个元素后剩余至少 $2h^2+2h+1$ 个元素，且剩余集合有上述性质，也能得到强排序。证明用相邻交换避开指定顶点。[证明、算例及两个禁点的最优界](docs/forbidden-prefixes.zh-CN.md)
 
@@ -24,7 +30,7 @@ Ollis 这样记录 Alspach 猜想（[Electron. J. Combin. 32(1) (2025), #DS10v3�
 
 设 $D_k$ 是 $k$ 阶零一矩阵的行列式绝对值的最大值。任一大小为 $k$ 的极小反例，在原群内生成的子群的阶至多为 $D_k$。任何能在每个排序中命中一个真连续段的零和子集族，其指示向量都在有理数上满秩。证明用到 Kravitz 的整数坐标构造。[子群阶数界](docs/minimal-obstructions.zh-CN.md)
 
-若两个互不相交的块各自具有不同的子集和，则它们的并有强排序。在向量空间中，若至少 87 个向量能分成三个线性无关块，它们也有强排序。三个块的大小可以不同。[分块构造与极小反例的秩](docs/independent-blocks.zh-CN.md)
+若两个互不相交的块各自具有不同的子集和，则它们的并有强排序。在向量空间中，若至少 42 个向量能分成三个线性无关块，它们在任意域上都有强排序。在二元向量空间中，只要集合中最多能选出四个两两不交的非空零和子集，它就有强排序，集合大小任意。[分块构造](docs/independent-blocks.zh-CN.md) · [三个块的界及二元证明](docs/binary-zero-packing.zh-CN.md)
 
 $\mathbb F_2^6$ 的 63 个非零向量的每个子集都有强排序。在任意维数，这一结论对至多 53 个互异非零二元向量成立。沿有限交换 $2$ 群的倍增子群逐层应用此定理，还能给大小无界的一族集合排序。另一份证书在给定零和关系条件下，给出 21 个向量的随机排序失败的概率上界。[二元群的插入构造](docs/binary-lift.zh-CN.md) · [概率证书](docs/binary-intervals.zh-CN.md) · [复算记录](docs/verification-2026-11-28.md)
 
@@ -116,7 +122,7 @@ C++ 程序和重建的证书都放进一个新建的临时目录，所以这些�
    uv run --with numpy python scripts/replay.py --source $sourceFile
    ```
 
-7. 编译 Lean 库并用 Nanoda 独立重放十一个导出的定理。验证器先核对十二个命题文件。它使用 Lean 4.35.0-rc4 和同版本 Mathlib，允许的公理为 `propext`、`Classical.choice`、`Quot.sound`。新克隆的仓库可加 `--cache` 获取编译好的依赖。
+7. 编译 Lean 库并用 Nanoda 独立重放十二个导出的定理。验证器先核对十三个命题文件。它使用 Lean 4.35.0-rc4 和同版本 Mathlib，允许的公理为 `propext`、`Classical.choice`、`Quot.sound`。新克隆的仓库可加 `--cache` 获取编译好的依赖。
 
    ```sh
    python scripts/verify_lean.py
@@ -212,7 +218,31 @@ C++ 程序和重建的证书都放进一个新建的临时目录，所以这些�
     "$out/large"
     ```
 
-Lean 验证了纤维元素的选择和避开一个顶点的相邻交换。群阶归约、商群分类、整数高度及系数见书面证明与检查 15 至 18。多个禁点的界由书面证明给出。[纤维元素的分配](docs/fiber-choices.zh-CN.md) · [交换引理](lean/GroupSequencing/AvoidVertexStatement.lean)
+19. 检查两个长度判据的整系数矩阵和端点情形。Python 约用半秒，核对 76,450 组两个方程和 273,003 组三个方程。末行是 `PASS: 312 distinct masks and the degree bound D <= n/2^100`。
+
+    ~~~sh
+    python -B scripts/check_zero_lengths.py
+    ~~~
+
+20. 重新计算二元证明中的精确概率和表中差值。Python 在一秒内输出 `PASS 40 margins, minimum 3`。
+
+    ~~~sh
+    python -B scripts/check_packing.py
+    ~~~
+
+21. 检查平面构造中需要有限计算的参数。较大的域已由不等式覆盖。Python 约两秒输出 `PASS 22 fields, 742 (q,t) pairs, 160106 gap profiles`。
+
+    ~~~sh
+    python -B scripts/plane_line_orderings.py
+    ~~~
+
+22. 在七个循环群的商中，把每对满足条件的弱排序代入提升构造。Python 在一秒内输出 `PASS: 9016 lifts over seven cyclic quotients and the C25 example`。
+
+    ~~~sh
+    python -B scripts/check_weak_lift.py
+    ~~~
+
+Lean 验证了纤维元素的选择、避开一个顶点的相邻交换，以及两个子集方程何时唯一确定两个未知元。群的归约、整数系数、概率估计和各结构定理见书面证明与复算程序。[纤维元素的分配](docs/fiber-choices.zh-CN.md) · [相邻交换](lean/GroupSequencing/AvoidVertexStatement.lean) · [两个子集方程](lean/GroupSequencing/TwoSubsetStatement.lean) · [检查 19 至 22 及输出](docs/verification-structures.md)
 
 ## 文件
 

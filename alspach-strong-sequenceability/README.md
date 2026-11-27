@@ -1,6 +1,6 @@
-# Alspach's conjecture: strong sequencings in finite abelian groups
-
 [中文版](README.zh-CN.md)
+
+# Alspach's conjecture: strong sequencings in finite abelian groups
 
 Author: Zexin Lin. Updated 28 November 2026.
 
@@ -11,6 +11,12 @@ A sequencing is an ordering of A in which no block of consecutive terms sums to 
 ## Unpublished results, 28 November 2026
 
 Every set of at most twelve distinct nonzero elements in a finite abelian group has a strong ordering. So does every zero-sum set of thirteen. The twelve-element proof uses the determinant spectrum in order 13, paths or integer heights in 28 quotients, and 117 integer coefficients for the last 110 distributions. It starts from the independent eleven-element proof. Costa et al. report the larger general bound of 20. The conjecture at all sizes remains open. [Twelve-element proof](docs/twelve-element-sets.md) · [Verification record](docs/verification-twelve.md) · [Eleven-element proof](docs/eleven-element-sets.md)
+
+Every union of punctured lines through the origin in $\mathbb F_q^2$ has a strong ordering, for every prime power $q$. For $q>2$ the proof constructs a cycle using every prescribed step once. [Plane construction and example over seven elements](docs/plane-line-orderings.md)
+
+Suppose a homomorphism maps all $n$ elements of a set to the same element of order $q\ge2$. The set has a strong ordering whenever $n\le\max\{2q+1,q(q^2-117)/320\}$. At $q=101$ the bound is 3,182. If $q\ge2^{100}$, every set in that coset has a strong ordering at every size. More generally the same conclusion holds if the possible zero-sum lengths join each prefix time to at most $n/2^{100}$ other times. [Cubic bound](docs/zero-block-lengths.md) · [All-size degree criterion](docs/sparse-length-forest.md)
+
+Let a homomorphism split the given set into a nonempty part inside its kernel and a nonempty part outside. A weak order of the kernel part and a weak order of the multiset of outside images together give a strong order of the original set. A weak order requires distinct nonempty prefix sums. Outside images may repeat. If there is just one extra copy of one image, a strong order of the distinct images suffices. Consequently every subgroup that meets a smallest counterexample and misses part of it must leave at least two extra copies among the outside images. [Proof and example modulo 25](docs/weak-kernel.md)
 
 If deleting at most three elements leaves a set with no nonempty zero-sum subset, the original set has a strong ordering at every size. After deleting $h$ elements it suffices that at least $2h^2+2h+1$ elements remain and form such a set. A local exchange lets a path avoid a specified vertex. [Proof, worked example and sharp two-target bound](docs/forbidden-prefixes.md)
 
@@ -24,7 +30,7 @@ Every ten-element subset of nonzero elements in a finite abelian $p$-group has a
 
 An inclusion-minimal counterexample of size $k$ generates a subgroup of order at most $D_k$, the maximum absolute determinant of a $k$ by $k$ binary matrix. Every family of proper zero-sum subsets that contains an interval from every ordering has full rational rank. The proof uses the integer-coordinate construction of Kravitz. [Subgroup bound](docs/minimal-obstructions.md)
 
-Two disjoint sets with distinct subset sums inside each set always admit a strong ordering of their union. Three independent blocks suffice in a vector space when the set has at least 87 vectors. The three sizes may differ. [Block constructions and the rank of a minimal counterexample](docs/independent-blocks.md)
+Two disjoint sets with distinct subset sums inside each set always admit a strong ordering of their union. Three independent blocks suffice over any field for sets of at least 42 vectors. In any binary vector space there is a strong ordering at every size if at most four disjoint nonempty zero-sum subsets can be packed into the set. [Block constructions](docs/independent-blocks.md) · [Three-block bound and binary packing theorem](docs/binary-zero-packing.md)
 
 Every subset of the 63 nonzero vectors of $\mathbb F_2^6$ has a strong ordering. In any dimension this holds for all sets of at most 53 distinct nonzero binary vectors. The lifting proof also orders sets in abelian 2-groups whose images satisfy the stated conditions at each level of the filtration by powers of two. A separate certificate bounds the failure probability of a random ordering of 21 vectors under a condition on their relations. [Binary lifting](docs/binary-lift.md) · [Probability certificate](docs/binary-intervals.md) · [Verification record](docs/verification-2026-11-28.md)
 
@@ -116,7 +122,7 @@ The C++ programs and the rebuilt certificates go to a new temporary directory, s
    uv run --with numpy python scripts/replay.py --source $sourceFile
    ```
 
-7. Build the Lean library and replay the eleven theorem exports in Nanoda. The verifier checks the twelve statement files first. It uses Lean 4.35.0-rc4 and the matching Mathlib release. Nanoda allows only the axioms `propext`, `Classical.choice` and `Quot.sound`. A fresh clone can fetch the compiled dependencies with `--cache`.
+7. Build the Lean library and replay the twelve theorem exports in Nanoda. The verifier checks the thirteen statement files first. It uses Lean 4.35.0-rc4 and the matching Mathlib release. Nanoda allows only the axioms `propext`, `Classical.choice` and `Quot.sound`. A fresh clone can fetch the compiled dependencies with `--cache`.
 
    ```sh
    python scripts/verify_lean.py
@@ -212,7 +218,31 @@ The three new Lean theorems count possible prefix sets, justify appending the mi
     "$out/large"
     ```
 
-Lean checks the finite choice step for assigning elements to positions and the adjacent swap that avoids one vertex. The group-order reductions, quotient classifications, heights and integer coefficients use the written proofs and checks 15–18. The bounds for avoiding several vertices use the written proof. [Fiber assignment](docs/fiber-choices.md) · [Adjacent swap statement](lean/GroupSequencing/AvoidVertexStatement.lean)
+19. Check the integer matrices and boundaries in the two length criteria. Python takes about half a second. It tests 76,450 pairs of equations and 273,003 triples, then prints `PASS: 312 distinct masks and the degree bound D <= n/2^100`.
+
+    ~~~sh
+    python -B scripts/check_zero_lengths.py
+    ~~~
+
+20. Check the exact probability and the table in the binary packing argument. Python prints `PASS 40 margins, minimum 3` in under one second.
+
+    ~~~sh
+    python -B scripts/check_packing.py
+    ~~~
+
+21. Check the finite parameters of the plane construction. The analytic proof treats all larger fields. In about two seconds Python prints `PASS 22 fields, 742 (q,t) pairs, 160106 gap profiles`.
+
+    ~~~sh
+    python -B scripts/plane_line_orderings.py
+    ~~~
+
+22. Replay the weak kernel and quotient construction on every pair of admissible input words in seven cyclic quotients. Python prints `PASS: 9016 lifts over seven cyclic quotients and the C25 example` in under one second.
+
+    ~~~sh
+    python -B scripts/check_weak_lift.py
+    ~~~
+
+Lean checks the selection of elements within fibers, the adjacent swap that avoids a vertex, and uniqueness for the two unknown entries in a pair of subset equations. The notes and computations supply the group reductions, integer coefficients, probability estimates and structural arguments. [Fiber assignment](docs/fiber-choices.md) · [Adjacent swap](lean/GroupSequencing/AvoidVertexStatement.lean) · [Two subset equations](lean/GroupSequencing/TwoSubsetStatement.lean) · [Outputs of checks 19–22](docs/verification-structures.md)
 
 ## Files
 
