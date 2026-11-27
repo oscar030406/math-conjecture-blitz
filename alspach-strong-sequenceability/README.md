@@ -10,6 +10,8 @@ A sequencing is an ordering of A in which no block of consecutive terms sums to 
 
 ## Unpublished results, 28 November 2026
 
+In the additive group of a prime field, the union of any three cosets of a multiplicative subgroup has a strong ordering. Any number of cosets works if the subgroup has index $d\le7$ or the prime satisfies $p\ge8d^5$. Over any finite field of order $Q\ge8d^5$, the construction can also prescribe the vertex cosets for any $t\ge4$ distinct step cosets. For every prime and every $t\ge4$, a subgroup of order at least $8t^6$ suffices for any union of $t$ cosets. The two-orbit result applies more generally to a cyclic automorphism group acting freely on the nonzero elements of a finite abelian group. [One to three cosets](docs/prime-multiplicative-cosets.md) · [Prescribed vertex cosets and small indices](docs/coset-polygons.md)
+
 Every set of at most twelve distinct nonzero elements in a finite abelian group has a strong ordering. So does every zero-sum set of thirteen. The twelve-element proof uses the determinant spectrum in order 13, paths or integer heights in 28 quotients, and 117 integer coefficients for the last 110 distributions. It starts from the independent eleven-element proof. Costa et al. report the larger general bound of 20. The conjecture at all sizes remains open. [Twelve-element proof](docs/twelve-element-sets.md) · [Verification record](docs/verification-twelve.md) · [Eleven-element proof](docs/eleven-element-sets.md)
 
 Every union of punctured lines through the origin in $\mathbb F_q^2$ has a strong ordering, for every prime power $q$. For $q>2$ the proof constructs a cycle using every prescribed step once. [Plane construction and example over seven elements](docs/plane-line-orderings.md)
@@ -122,7 +124,7 @@ The C++ programs and the rebuilt certificates go to a new temporary directory, s
    uv run --with numpy python scripts/replay.py --source $sourceFile
    ```
 
-7. Build the Lean library and replay the twelve theorem exports in Nanoda. The verifier checks the thirteen statement files first. It uses Lean 4.35.0-rc4 and the matching Mathlib release. Nanoda allows only the axioms `propext`, `Classical.choice` and `Quot.sound`. A fresh clone can fetch the compiled dependencies with `--cache`.
+7. Build the Lean library and replay the thirteen theorem exports in Nanoda. The verifier checks the fourteen statement files first. It uses Lean 4.35.0-rc4 and the matching Mathlib release. Nanoda allows only the axioms `propext`, `Classical.choice` and `Quot.sound`. A fresh clone can fetch the compiled dependencies with `--cache`.
 
    ```sh
    python scripts/verify_lean.py
@@ -243,6 +245,18 @@ The three new Lean theorems count possible prefix sets, justify appending the mi
     ~~~
 
 Lean checks the selection of elements within fibers, the adjacent swap that avoids a vertex, and uniqueness for the two unknown entries in a pair of subset equations. The notes and computations supply the group reductions, integer coefficients, probability estimates and structural arguments. [Fiber assignment](docs/fiber-choices.md) · [Adjacent swap](lean/GroupSequencing/AvoidVertexStatement.lean) · [Two subset equations](lean/GroupSequencing/TwoSubsetStatement.lean) · [Outputs of checks 19–22](docs/verification-structures.md)
+
+23. Compute the cyclotomic remainders and coefficient gcds for subgroup orders 2 through 287. Python 3.13 takes under one second. The last line is `PASS: 286 subgroup orders and both C61 classes`.
+
+    ~~~sh
+    python -B scripts/check_multiplicative_cosets.py
+    ~~~
+
+24. Check the remaining prime-field cases at indices up to seven. Python 3.13 takes under one second and prints `PASS 7050 polygons and 4 direct words`. Lean checks that scaling nonzero vertices with distinct $m$-th powers gives distinct vertices throughout the cycle. The character estimates and the integer calculation are proved in the notes. [Formal statement](lean/GroupSequencing/ScalarPolygonStatement.lean) · [Certificate table](docs/coset-polygons.md#numerical-bounds-and-small-indices)
+
+    ~~~sh
+    python -B scripts/check_coset_patterns.py
+    ~~~
 
 ## Files
 

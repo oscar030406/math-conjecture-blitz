@@ -10,6 +10,8 @@ Ollis 这样记录 Alspach 猜想（[Electron. J. Combin. 32(1) (2025), #DS10v3�
 
 ## 2026 年 11 月 28 日的后续结果
 
+在素数域的加法群中，任一乘法子群的三个不同陪集的并都有强排序。若子群指数 $d\le7$ 或素数满足 $p\ge8d^5$，则陪集数不限。对大小 $Q\ge8d^5$ 的任意有限域，给定 $t\ge4$ 个不同的步长陪集后，还可指定各步的起点在哪些顶点陪集中。任意素数下，只要子群阶至少为 $8t^6$，任取 $t\ge4$ 个陪集的并也都有强排序。两轨道结论适用于一般有限交换群上在非零元素中自由作用的循环自同构群。[一至三个陪集的证明](docs/prime-multiplicative-cosets.zh-CN.md) · [指定顶点陪集和小指数证明](docs/coset-polygons.zh-CN.md)
+
 任意有限交换群中，至多含十二个互异非零元素的集合都有强排序。十三元零和集合也都有强排序。十二元证明用到了十三阶行列式谱、28 个商群中的路径或整数高度，以及最后 110 种分布的 117 个整数系数。证明以独立验证的十一元定理为起点。Costa 等人所报的一般界为 20。任意大小的猜想仍然开放。[十二元证明](docs/twelve-element-sets.zh-CN.md) · [检查记录](docs/verification-twelve.md) · [十一元证明](docs/eleven-element-sets.zh-CN.md)
 
 设 $q$ 为任意素数幂。在 $\mathbb F_q^2$ 中任选若干条过原点的直线，取出线上全部非零向量，所得集合都有强排序。当 $q>2$ 时，证明构造一条简单圈，其中每个指定向量恰好用作一步。[平面构造及七元域算例](docs/plane-line-orderings.zh-CN.md)
@@ -122,7 +124,7 @@ C++ 程序和重建的证书都放进一个新建的临时目录，所以这些�
    uv run --with numpy python scripts/replay.py --source $sourceFile
    ```
 
-7. 编译 Lean 库并用 Nanoda 独立重放十二个导出的定理。验证器先核对十三个命题文件。它使用 Lean 4.35.0-rc4 和同版本 Mathlib，允许的公理为 `propext`、`Classical.choice`、`Quot.sound`。新克隆的仓库可加 `--cache` 获取编译好的依赖。
+7. 编译 Lean 库并用 Nanoda 独立重放十三个导出的定理。验证器先核对十四个命题文件。它使用 Lean 4.35.0-rc4 和同版本 Mathlib，允许的公理为 `propext`、`Classical.choice`、`Quot.sound`。新克隆的仓库可加 `--cache` 获取编译好的依赖。
 
    ```sh
    python scripts/verify_lean.py
@@ -243,6 +245,18 @@ C++ 程序和重建的证书都放进一个新建的临时目录，所以这些�
     ~~~
 
 Lean 验证了纤维元素的选择、避开一个顶点的相邻交换，以及两个子集方程何时唯一确定两个未知元。群的归约、整数系数、概率估计和各结构定理见书面证明与复算程序。[纤维元素的分配](docs/fiber-choices.zh-CN.md) · [相邻交换](lean/GroupSequencing/AvoidVertexStatement.lean) · [两个子集方程](lean/GroupSequencing/TwoSubsetStatement.lean) · [检查 19 至 22 及输出](docs/verification-structures.md)
+
+23. 对 2 至 287 的子群阶计算模分圆多项式的余式和系数最大公约数。Python 3.13 在一秒内完成，末行为 `PASS: 286 subgroup orders and both C61 classes`。
+
+    ~~~sh
+    python -B scripts/check_multiplicative_cosets.py
+    ~~~
+
+24. 验证素数域中指数至多为七时余下的参数。Python 3.13 在一秒内输出 `PASS 7050 polygons and 4 direct words`。Lean 验证了各顶点非零且 $m$ 次幂互异时，整个标量倍循环中的顶点互异。特征和估计和整系数计算见证明。[形式命题](lean/GroupSequencing/ScalarPolygonStatement.lean) · [证书数表](docs/coset-polygons.zh-CN.md)
+
+    ~~~sh
+    python -B scripts/check_coset_patterns.py
+    ~~~
 
 ## 文件
 
