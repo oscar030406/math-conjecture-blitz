@@ -12,6 +12,7 @@ Zhan 和 Bie 研究了机器 $SC_{[123]}$：排列先经过一只避开模式 $1
 |---|---|
 | [`docs/proof.zh-CN.pdf`](docs/proof.zh-CN.pdf)（[源文件](docs/proof.zh-CN.md)） | 中文版证明 |
 | [`docs/proof.pdf`](docs/proof.pdf)（[源文件](docs/proof.md)） | 英文版证明，为主版本 |
+| [aiXiv:2611.03105](https://aixiv.online/abs/2611.03105) | aiXiv 上的英文版证明，带时间戳和哈希 |
 | [`lean/StackStatement.lean`](lean/StackStatement.lean) | 形式化命题：两只栈、计数和 `conjectureOne`，不含别的内容 |
 | [`lean/StackConjectureOne.lean`](lean/StackConjectureOne.lean) | 主定理 `zhan_bie_conjecture_one` 和双射链 |
 | [`scripts/verify_lean.py`](scripts/verify_lean.py) | 构建 Lean 证明，并在独立内核中重放 |

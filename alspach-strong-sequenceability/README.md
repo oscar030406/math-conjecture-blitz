@@ -10,6 +10,7 @@ A sequencing is an ordering of A in which no block of consecutive terms sums to 
 
 The proofs are in [docs/strong-sequencings.pdf](docs/strong-sequencings.pdf).
 The Chinese copy [docs/strong-sequencings-zh.pdf](docs/strong-sequencings-zh.pdf) has the same content.
+The English paper is also on aiXiv as [aiXiv:2611.03107](https://aixiv.online/abs/2611.03107), with its timestamp and hash.
 
 ## Results
 

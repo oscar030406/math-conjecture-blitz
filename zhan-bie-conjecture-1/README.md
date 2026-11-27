@@ -12,6 +12,7 @@ Zhan and Bie studied the machine $SC_{[123]}$. It sends a permutation through a 
 |---|---|
 | [`docs/proof.pdf`](docs/proof.pdf) ([source](docs/proof.md)) | The proof, written for mathematicians |
 | [`docs/proof.zh-CN.pdf`](docs/proof.zh-CN.pdf) ([source](docs/proof.zh-CN.md)) | Chinese copy of the proof |
+| [aiXiv:2611.03105](https://aixiv.online/abs/2611.03105) | The proof on aiXiv, with its timestamp and hash |
 | [`lean/StackStatement.lean`](lean/StackStatement.lean) | The formal statement: both stacks, the count and `conjectureOne`, nothing else |
 | [`lean/StackConjectureOne.lean`](lean/StackConjectureOne.lean) | The main theorem `zhan_bie_conjecture_one` and the chain of bijections |
 | [`scripts/verify_lean.py`](scripts/verify_lean.py) | Builds the Lean proof and replays it in an independent kernel |

@@ -10,6 +10,7 @@ Ollis 这样记录 Alspach 猜想（[Electron. J. Combin. 32(1) (2025), #DS10v3�
 
 证明见 [docs/strong-sequencings.pdf](docs/strong-sequencings.pdf)（英文）。
 中文副本 [docs/strong-sequencings-zh.pdf](docs/strong-sequencings-zh.pdf) 内容相同。
+英文论文也发布在 aiXiv 上，编号 [aiXiv:2611.03107](https://aixiv.online/abs/2611.03107)，带时间戳和哈希。
 
 ## 结果
 
