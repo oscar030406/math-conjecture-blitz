@@ -6,7 +6,7 @@ Zhan 和 Bie 研究了连续循环栈 $\underline{s}_{[123]}$：当新来的字�
 
 **结果。** 猜想对每个 $n\ge1$ 成立。当 $n\ge3$ 时，每个输出至多以恒等排列的前 $m$ 个字母开头，只有 $y_n$ 达到 $m$。证明同时列出 $y_n$ 的全部输入：$n$ 为偶数时 $1$ 个，$n$ 为奇数时 $m+1$ 个。这两个计数是 Zhan–Bie 猜想 3 和 4，Omega Institute 已先在 [the-omega-institute/trureturing](https://github.com/the-omega-institute/trureturing) 中给出证明，并在 Lean 中形式化。
 
-2026 年 11 月 27 日的查新：aiXiv、arXiv、GitHub 和 Omega Institute 的仓库中都没有猜想 2 的证明。
+2026 年 11 月 27 日在 aiXiv、arXiv、Zenodo、GitHub、lit-watch 和网页搜索中查新：没有猜想 2 的证明。除 Omega Institute 的仓库外，[facebookresearch/atlas-lean](https://github.com/facebookresearch/atlas-lean) 形式化了 Zhan 和 Bie 的定理 3 和 4，它们不是猜想。
 
 ## 文件
 

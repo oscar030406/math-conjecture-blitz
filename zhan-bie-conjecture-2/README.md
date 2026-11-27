@@ -6,7 +6,7 @@ Zhan and Bie studied the consecutive cyclic stack $\underline{s}_{[123]}$. It po
 
 **Result.** The conjecture holds for every $n\ge1$. For $n\ge3$ every output begins with at most $m$ letters of the identity, and only $y_n$ reaches $m$. The proof also lists the inputs of $y_n$: one for even $n$, and $m+1$ for odd $n$. These counts are Zhan–Bie Conjectures 3 and 4, which the Omega Institute proved first, with a Lean proof, in [the-omega-institute/trureturing](https://github.com/the-omega-institute/trureturing).
 
-Status check on 27 November 2026: aiXiv, arXiv, GitHub and the Omega Institute repository contain no proof of Conjecture 2.
+Status check on 27 November 2026, in aiXiv, arXiv, Zenodo, GitHub, lit-watch and a web search: there is no proof of Conjecture 2. Besides the Omega Institute repository, [facebookresearch/atlas-lean](https://github.com/facebookresearch/atlas-lean) formalizes Theorems 3 and 4 of Zhan and Bie, which are not conjectures.
 
 ## Files
 
