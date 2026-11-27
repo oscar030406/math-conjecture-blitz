@@ -1,4 +1,4 @@
-// Enumerate generating label profiles for the ten- and eleven-element proofs.
+// Enumerate generating label profiles for the ten- through twelve-element proofs.
 // OPEN rows are inputs to the remaining proofs. An invariant violation is fatal.
 #include <algorithm>
 #include <array>
@@ -20,9 +20,8 @@ using Mask = std::uint32_t;
 using Word = std::vector<int>;
 using Row = std::array<unsigned char, max_order>;
 
-static_assert(length == 10 || length == 11);
+static_assert(length >= 10 && length <= 12);
 static_assert(max_order < std::numeric_limits<Mask>::digits);
-static_assert(length * (length - 1) / 2 - 1 < std::numeric_limits<Count>::digits);
 
 static Mask bit(int i) { return Mask(1) << i; }
 static int size(Mask mask) { return __builtin_popcount(mask); }
@@ -157,6 +156,7 @@ static bool find_path(const Group& g, const Row& counts, int limit) {
         ++nodes;
         for (int h = 1; h < g.order; ++h) if (left[h]) {
             int next = g.add[sum][h];
+            if (length == 12 && total && next == total && depth + 1 < outside) continue;
             if ((used & bit(next)) && !(depth + 1 == outside && next == 0)) continue;
             --left[h];
             path.push_back(h);
@@ -199,6 +199,7 @@ static std::vector<Mask> zero_intervals(const Group& g, const Word& w) {
 // The ordinary rule constructs priorities backwards. In forward assignment
 // order every newly determined zero-label interval forbids at most one value.
 static bool ordinary_choices(const std::vector<Mask>& intervals, const Word& w, Word& order) {
+    if (intervals.size() >= std::numeric_limits<Count>::digits) return false;
     std::array<Count, length> hit{};
     for (std::size_t j = 0; j < intervals.size(); ++j)
         for (Mask m = intervals[j]; m; m &= m - 1) hit[first(m)] |= Count(1) << j;
@@ -228,15 +229,11 @@ struct FiberChoices {
     std::array<int, 1 << length> known, next;
 
     bool prepare(const Word& w, const std::vector<Mask>& intervals) {
-        int capacity = 0;
         for (int i = 0; i < length; ++i) {
-            for (int j = 0; j < length; ++j) if (w[i] == w[j]) {
-                fiber[i] |= bit(j);
-                capacity += j < i;
-            }
+            for (int j = 0; j < length; ++j)
+                if (w[i] == w[j]) fiber[i] |= bit(j);
             if (size(fiber[i]) >= 2) varying |= bit(i);
         }
-        if (static_cast<int>(intervals.size()) > capacity) return false;
         for (Mask interval : intervals) {
             cuts.emplace_back();
             for (Mask m = varying; m;) {
@@ -333,6 +330,17 @@ static void verify_assignment(const Group& g, const Row& counts, const Word& w,
 // Keep the two deterministic word streams used to construct the certificates.
 // When all distinct words fit the budget they are tried in lexicographic order.
 static bool find_assignment(const Group& g, const Row& counts, bool use_fiber_totals, int budget) {
+    int capacity = 0;
+    for (int h = 0; h < g.order; ++h) capacity += counts[h] * (counts[h] - 1) / 2;
+    if (length == 12) {
+        int total = 0;
+        for (int h = 1; h < g.order; ++h)
+            for (int j = 0; j < counts[h]; ++j) total = g.add[total][h];
+        // Allocate the prefix vertices as evenly as possible among quotient vertices.
+        int base = (length + 1) / g.order, remainder = (length + 1) % g.order;
+        int lower = g.order * base * (base - 1) / 2 + remainder * base - counts[0] - (total == 0);
+        if (lower > capacity) return false;
+    }
     Count state = use_fiber_totals ? 123456789ULL : 0x9e3779b97f4a7c15ULL;
     Count permutations = 1;
     Word sorted;
@@ -358,6 +366,7 @@ static bool find_assignment(const Group& g, const Row& counts, bool use_fiber_to
             for (int i = length - 1; i > 0; --i) std::swap(w[i], w[random() % (i + 1)]);
         }
         auto intervals = zero_intervals(g, w);
+        if (static_cast<int>(intervals.size()) > capacity) continue;
         Word order;
         if (use_fiber_totals) {
             FiberChoices choices;
@@ -397,6 +406,9 @@ struct Scan {
         else if (find_assignment(g, counts, true, 800)) ++fibers;
         else if (extra_round && find_path(g, counts, 10000000)) ++deep_path;
         else if (extra_round && find_assignment(g, counts, true, 500000)) ++fibers;
+        else if (length == 12 && g.order >= 5 && find_assignment(g, counts, false, 200000)) ++greedy;
+        else if (length == 12 && g.order >= 5 && find_path(g, counts, 10000000)) ++deep_path;
+        else if (length == 12 && g.order >= 5 && find_assignment(g, counts, true, 1000000)) ++fibers;
         else {
             ++open;
             std::cout << "OPEN H=" << name << " counts="

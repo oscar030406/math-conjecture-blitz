@@ -10,7 +10,7 @@ Ollis 这样记录 Alspach 猜想（[Electron. J. Combin. 32(1) (2025), #DS10v3�
 
 ## 2026 年 11 月 28 日的后续结果
 
-任意有限交换群中，至多含十一个互异非零元素的集合都有强排序。十二元零和集合也都有强排序。证明从 Alspach 和 Liversidge 的九元定理出发，在十八个商群中处理十元情形。十一元情形用 25 个商群，按自同构归并后有 178,763,288 种分布，最后 70 种用整数系数处理。Costa 等人所报的更大范围已经包含这些大小，这里给出独立证明。任意大小的猜想仍然开放。[十一元证明](docs/eleven-element-sets.zh-CN.md) · [十元证明](docs/ten-element-sets.zh-CN.md) · [检查记录](docs/verification-eleven.md)
+任意有限交换群中，至多含十二个互异非零元素的集合都有强排序。十三元零和集合也都有强排序。十二元证明用到了十三阶行列式谱、28 个商群中的路径或整数高度，以及最后 110 种分布的 117 个整数系数。证明以独立验证的十一元定理为起点。Costa 等人所报的一般界为 20。任意大小的猜想仍然开放。[十二元证明](docs/twelve-element-sets.zh-CN.md) · [检查记录](docs/verification-twelve.md) · [十一元证明](docs/eleven-element-sets.zh-CN.md)
 
 若删去至多三个元素后，剩余集合的每个非空子集的和都非零，则原集合在任意大小下都有强排序。一般地，若删去 $h$ 个元素后剩余至少 $2h^2+2h+1$ 个元素，且剩余集合有上述性质，也能得到强排序。证明用相邻交换避开指定顶点。[证明、算例及两个禁点的最优界](docs/forbidden-prefixes.zh-CN.md)
 
@@ -196,7 +196,23 @@ C++ 程序和重建的证书都放进一个新建的临时目录，所以这些�
     python -B scripts/check_ten_sets.py --size 11 --binary "$out/eleven"
     ```
 
-Lean 验证了纤维元素的选择和避开一个顶点的相邻交换。子群阶数界、分布和系数见证明与检查 15、16。多个禁点的界由书面证明给出。[纤维元素的分配](docs/fiber-choices.zh-CN.md) · [交换引理](lean/GroupSequencing/AvoidVertexStatement.lean)
+17. 对十二元情形核对前 25 个商群和整数证书。轨道权重之和为 17,402,190,661。最后一行是 `PASS: 25 quotients, 110 residual profiles, 117 integer coefficients`。用单核 CPU 枚举商群约需六分钟。
+
+    ```sh
+    out=$(mktemp -d)
+    g++ -std=c++17 -O3 -march=native -DSEQUENCING_LENGTH=12 scripts/ten_quotient_profiles.cpp -o "$out/twelve"
+    python -B scripts/check_ten_sets.py --size 12 --binary "$out/twelve"
+    ```
+
+18. 核对十二元情形的另外三个素数阶商群。程序输出三行，每行以 `open=0` 结尾。每个素数各有 271 种重数类型，共覆盖 619,054,830,105 个带标号分布。用 C++17 编译后，在单核 CPU 上约需八分钟。
+
+    ```sh
+    out=$(mktemp -d)
+    g++ -std=c++17 -O3 -march=native scripts/twelve_large_quotients.cpp -o "$out/large"
+    "$out/large"
+    ```
+
+Lean 验证了纤维元素的选择和避开一个顶点的相邻交换。群阶归约、商群分类、整数高度及系数见书面证明与检查 15 至 18。多个禁点的界由书面证明给出。[纤维元素的分配](docs/fiber-choices.zh-CN.md) · [交换引理](lean/GroupSequencing/AvoidVertexStatement.lean)
 
 ## 文件
 

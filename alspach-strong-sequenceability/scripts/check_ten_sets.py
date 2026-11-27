@@ -1,4 +1,4 @@
-"""Check quotient coverage and the residual coefficients for ten or eleven elements."""
+"""Check quotient coverage and residual coefficients at sizes ten through twelve."""
 
 import argparse
 import math
@@ -12,12 +12,10 @@ from index_two_coefficients import coefficient, slots
 from primary_coefficients import coefficients as primary_coefficients
 
 SMALL = ((2,), (3,), (4,), (2, 2), (6,), (8,), (2, 4), (2, 2, 2))
-PRIME_KERNEL_QUOTIENTS = {10: SMALL[:5], 11: SMALL[1:]}
+PRIME_KERNEL_QUOTIENTS = {10: SMALL[:5], 11: SMALL[1:], 12: SMALL[1:]}
 COMMON = ((5,), (7,), (9,), (3, 3), (11,), (12,), (2, 6), (13,), (17,), (19,))
-EXTRA = {
-    10: SMALL[5:],
-    11: ((16,), (2, 8), (4, 4), (2, 2, 4), (2, 2, 2, 2), (23,), (29,), (31,)),
-}
+LARGER = ((16,), (2, 8), (4, 4), (2, 2, 4), (2, 2, 2, 2), (23,), (29,), (31,))
+EXTRA = {10: SMALL[5:], 11: LARGER, 12: LARGER}
 CERTIFICATES = Path(__file__).resolve().parents[1] / "certificates"
 uncolored = cache(primary_coefficients)
 GROUP = r"([1-9]\d*(?:,[1-9]\d*)*)"
@@ -114,8 +112,10 @@ def scan(binary, size):
 def check_coefficients(open_profiles, size):
     if size == 10:
         name, least_prime, group_bound = "ten", 23, 521
-    else:
+    elif size == 11:
         name, least_prime, group_bound = "eleven", 37, 1458
+    else:
+        name, least_prime, group_bound = "twelve", 47, 3645
     values = defaultdict(list)
     data = CERTIFICATES / f"{name}-fiber-coefficients.txt"
     for line in data.read_text(encoding="utf8").splitlines():
@@ -170,7 +170,7 @@ def check_coefficients(open_profiles, size):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--size", type=int, choices=(10, 11), default=10)
+    parser.add_argument("--size", type=int, choices=(10, 11, 12), default=10)
     parser.add_argument(
         "--binary",
         type=Path,
@@ -180,7 +180,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     residuals = scan(args.binary, args.size)
     n = check_coefficients(residuals, args.size)
-    expected = {10: (43, 51), 11: (70, 72)}
+    expected = {10: (43, 51), 11: (70, 72), 12: (110, 117)}
     if (len(residuals), n) != expected[args.size]:
         raise ValueError("unexpected number of residuals or coefficient certificates")
     q = len(PRIME_KERNEL_QUOTIENTS[args.size] + COMMON + EXTRA[args.size])

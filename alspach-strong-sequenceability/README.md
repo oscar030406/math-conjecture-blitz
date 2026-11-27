@@ -10,7 +10,7 @@ A sequencing is an ordering of A in which no block of consecutive terms sums to 
 
 ## Unpublished results, 28 November 2026
 
-Every set of at most eleven distinct nonzero elements in a finite abelian group has a strong ordering. So does every zero-sum set of twelve. Starting from Alspach and Liversidge's nine-element theorem, the ten-element calculation uses eighteen quotients. At eleven, 25 quotients give 178,763,288 distributions up to automorphisms. Integer coefficients cover the final 70. These proofs are independent of the larger bounds reported by Costa et al. The conjecture at all sizes remains open. [Eleven-element proof](docs/eleven-element-sets.md) · [Ten-element proof](docs/ten-element-sets.md) · [Verification record](docs/verification-eleven.md)
+Every set of at most twelve distinct nonzero elements in a finite abelian group has a strong ordering. So does every zero-sum set of thirteen. The twelve-element proof uses the determinant spectrum in order 13, paths or integer heights in 28 quotients, and 117 integer coefficients for the last 110 distributions. It starts from the independent eleven-element proof. Costa et al. report the larger general bound of 20. The conjecture at all sizes remains open. [Twelve-element proof](docs/twelve-element-sets.md) · [Verification record](docs/verification-twelve.md) · [Eleven-element proof](docs/eleven-element-sets.md)
 
 If deleting at most three elements leaves a set with no nonempty zero-sum subset, the original set has a strong ordering at every size. After deleting $h$ elements it suffices that at least $2h^2+2h+1$ elements remain and form such a set. A local exchange lets a path avoid a specified vertex. [Proof, worked example and sharp two-target bound](docs/forbidden-prefixes.md)
 
@@ -196,7 +196,23 @@ The three new Lean theorems count possible prefix sets, justify appending the mi
     python -B scripts/check_ten_sets.py --size 11 --binary "$out/eleven"
     ```
 
-Lean checks the finite choice step for assigning elements to positions and the adjacent swap that avoids one vertex. The group-order reductions, the quotient classifications and the integer coefficients use the proofs and checks 15 and 16. The bounds for avoiding several vertices use the written proof. [Fiber assignment](docs/fiber-choices.md) · [Adjacent swap statement](lean/GroupSequencing/AvoidVertexStatement.lean)
+17. Check the first 25 quotients and the integer certificates for twelve elements. The orbit weights sum to 17,402,190,661. The last line reads `PASS: 25 quotients, 110 residual profiles, 117 integer coefficients`. On one CPU core the quotient scan takes about six minutes.
+
+    ```sh
+    out=$(mktemp -d)
+    g++ -std=c++17 -O3 -march=native -DSEQUENCING_LENGTH=12 scripts/ten_quotient_profiles.cpp -o "$out/twelve"
+    python -B scripts/check_ten_sets.py --size 12 --binary "$out/twelve"
+    ```
+
+18. Check the remaining prime quotients for twelve elements. Each of the three output lines ends in `open=0`. The 271 multiplicity patterns at each prime account for 619,054,830,105 labelled profiles in total. The run takes about eight minutes on one core with a C++17 compiler.
+
+    ```sh
+    out=$(mktemp -d)
+    g++ -std=c++17 -O3 -march=native scripts/twelve_large_quotients.cpp -o "$out/large"
+    "$out/large"
+    ```
+
+Lean checks the finite choice step for assigning elements to positions and the adjacent swap that avoids one vertex. The group-order reductions, quotient classifications, heights and integer coefficients use the written proofs and checks 15–18. The bounds for avoiding several vertices use the written proof. [Fiber assignment](docs/fiber-choices.md) · [Adjacent swap statement](lean/GroupSequencing/AvoidVertexStatement.lean)
 
 ## Files
 
