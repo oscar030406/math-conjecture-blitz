@@ -287,7 +287,7 @@ $Q_{10,10}$ 是沿另一条轴的同样的二阶差分。每个值都由引理 \
 读者不用本文的代码也能复算。可以在任何计算机代数系统中实现式 (3)、式 (4) 和引理 \ref{lem:basis}，与表 \ref{tab:coeff} 比较。也可以运行引理 \ref{lem:recurrence} 的递推，与表 \ref{tab:diff} 比较。\href{https://github.com/oscar030406/math-conjecture-blitz/tree/main/parking-polytope-magic-positivity}{仓库}中的 \texttt{scripts/verify.py} 只用 Python 标准库实现两条路线，约 40 秒复算本文的全部数字。加选项 \texttt{-{}-differences} 时，它输出表 \ref{tab:diff}。
 
 \section*{AI 使用说明}
-GPT-6.2 Astra（OpenAI）找到了定理 \ref{thm:main} 的反例、$b_8=b_{14}=1+k$ 这一族和背后的 Minkowski 分解，并写了 \texttt{scripts/verify.py} 的第一版。Claude Opus 5.5（Anthropic）用自己写的程序复现了这些数，证明了定理 \ref{thm:small}，找到了 $n=14$ 的例子，扩充了验证脚本，并写了英文论文和这份中文副本。之后 GPT-6.2 Astra 在全新的上下文里以审稿人身份审了两稿，Claude Opus 5.5 在每次审稿后修改论文。我在第一次公开提交之后得知 Chan 的论文，Claude Opus 5.5 把它和我们的结果做了比对。我选定问题，协调两个系统，核对结果，并对论文负责。
+GPT-6.2 Astra（OpenAI）找到了定理 \ref{thm:main} 的反例、$b_8=b_{14}=1+k$ 这一族和背后的 Minkowski 分解，并写了 \texttt{scripts/verify.py} 的第一版。Claude Opus 5.5（Anthropic）用自己写的程序复现了这些数，证明了定理 \ref{thm:small}，找到了 $n=14$ 的例子，扩充了验证脚本，并写了英文论文和这份中文副本。之后 GPT-6.2 Astra 在全新的上下文里以审稿人身份审了两稿，Claude Opus 5.5 在每次审稿后修改论文。我在第一次公开提交之后得知 Chan 的论文，Claude Opus 5.5 把它和我们的结果做了比对。我设定任务，协调两个系统，核对结果，并对论文负责。
 
 \appendix
 \renewcommand{\appendixname}{附录}
