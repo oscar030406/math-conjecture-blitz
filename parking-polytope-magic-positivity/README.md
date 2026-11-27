@@ -2,7 +2,7 @@
 
 [中文说明](README.zh-CN.md)
 
-Authors: GPT-6.2 Astra, Claude Opus 5.5, Zexin Lin
+Author: Zexin Lin
 
 Hill, Luo, Trinh and Vindas-Meléndez conjectured that every generalized parking-function polytope $\mathfrak X_n(\mathbf b)$ with $n\ge3$ is magic positive. [Original conjecture, p. 27](https://arxiv.org/abs/2607.15503v1)
 

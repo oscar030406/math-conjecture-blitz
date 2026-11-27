@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-作者：GPT-6.2 Astra，Claude Opus 5.5，Zexin Lin
+作者：Zexin Lin
 
 Hill、Luo、Trinh 和 Vindas-Meléndez 猜想，每个 $n\ge3$ 的广义停车函数多面体 $\mathfrak X_n(\mathbf b)$ 都是 magic positive。[原文猜想，第 27 页](https://arxiv.org/abs/2607.15503v1)
 
