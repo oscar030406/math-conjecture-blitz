@@ -6,7 +6,7 @@
 \setCJKmonofont{SimSun}
 \definecolor{link}{HTML}{125866}
 \hypersetup{colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
-  pdftitle={广义停车函数多面体 magic positivity 猜想的反例}}
+  pdftitle={广义停车函数多面体的第二个 magic 系数}}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
 \theoremstyle{definition}
@@ -20,7 +20,7 @@
 \newcommand{\one}{\mathbf 1}
 \newcommand{\ZZ}{\mathbb Z}
 \newcommand{\ehr}{\operatorname{ehr}}
-\title{广义停车函数多面体 magic positivity 猜想的反例}
+\title{广义停车函数多面体的第二个 magic 系数}
 \author{GPT-6.2 Astra \and Claude Opus 5.5 \and Zexin Lin}
 \date{2026 年 11 月 27 日}
 \begin{document}
@@ -29,7 +29,7 @@
 \noindent 本文是英文正式版 \texttt{counterexample.pdf} 的中文副本，两版内容一致。
 
 \begin{abstract}
-Hill、Luo、Trinh 与 Vindas-Mel\'endez 猜想，每个 $n\ge3$ 的 $\bb$-停车函数多面体 $\X_n(\bb)$ 都是 magic positive。本文证明，取 $n=20$、$b_8=b_{14}=2$、其余分量为 $1$ 时，猜想不成立。对这个向量，第二个 magic 系数为负，Ehrhart 多项式的 $t^2$ 系数也为负。第二个 magic 系数是 $\bb$ 的至多二次的多项式。它的二次部分等于若干均匀拟阵独立集多面体的 Minkowski 组合的 $t^2$ 系数，而 $I_{13,20}+I_{7,20}$ 的这个系数为负。本文还证明，$3\le n\le13$ 时第二个 magic 系数对每个 $\bb$ 都为正。$n=14$ 时它可以为负。全部算术都是精确的。两种独立的方法分别算出了下面四组数：$n=20$、$b_8=b_{14}=2$ 处的值，这条直线上的二次系数，$n=13$ 的那一块例外系数，以及 $n=14$ 的例子。$n\le13$ 的其余系数只用一种方法算出。
+Hill、Luo、Trinh 与 Vindas-Mel\'endez 猜想，每个 $n\ge3$ 的 $\bb$-停车函数多面体 $\X_n(\bb)$ 都是 magic positive。Chan 用 $n=14$ 的例子推翻了这个猜想。本文研究第二个 magic 系数 $\mu_2$，它只依赖两个最低的 Ehrhart 系数。本文证明，$3\le n\le13$ 时 $\mu_2$ 对每个 $\bb$ 都为正，而 $n=14$ 时 $\mu_2$ 可以为负。取 $n=20$、$b_8=b_{14}=1+k$、其余分量为 $1$，本文证明对每个整数 $k\ge1$，$\mu_2$ 和 Ehrhart 多项式的 $t^2$ 系数都为负。Chan 的论文也含有 $k=1$ 的情形。第二个 magic 系数是 $\bb$ 的至多二次的多项式。它的二次部分等于若干均匀拟阵独立集多面体的 Minkowski 组合的 $t^2$ 系数，而 $I_{13,20}+I_{7,20}$ 的这个系数为负。全部算术都是精确的。两种独立的方法分别算出了下面四组数：$n=20$、$b_8=b_{14}=2$ 处的值，这条直线上的二次系数，$n=13$ 的那一块例外系数，以及 $n=14$ 的例子。$n\le13$ 的其余系数只用一种方法算出。
 \end{abstract}
 
 \section{猜想与结果}
@@ -59,6 +59,8 @@ Hill、Luo、Trinh 与 Vindas-Mel\'endez 猜想，每个 $n\ge3$ 的 $\bb$-停�
 \end{theorem}
 
 主要思路是：$\mu_2$ 只依赖两个最低的非常数 Ehrhart 系数 $e_1$ 和 $e_2$，而它们都有 $\bb$ 的闭式。增大 $b_i$ 相当于给 $\X_n(\bb)$ 添一个 Minkowski 加项。$\mu_2$ 的二次部分等于所添加项的 $e_2$，本文例子里这个数为负。
+
+\paragraph{与 Chan 论文的关系。}Chan \cite{Chan} 最先推翻了猜想 8.1。该文第 1 版的时间是 2026 年 11 月 26 日 11:19 UTC，早于本文公开。它给出了 $n=14$ 时 $\mu_2<0$ 和 $e_2<0$ 的例子，它的表 1 含有定理 \ref{thm:main} 中 $k=1$ 的情形，两个值与本文相同。本文的例子是独立找到的。本文的路线 1 复算了 Chan 表 1 的全部六行，结果一致。在 $b_6=1+a$、$b_{10}=1+c$、其余分量为 $1$ 的族里，Chan 证明 $\mu_2<0$ 要求最大分量至少为 $228$。定理 \ref{thm:small} 中例子的最大分量是 $230$。对 $n=13$，Chan 给出 $\mu_2$ 中 $x_6x_{10}$ 的系数 $-842231/69300$，它等于第 \ref{sec:small} 节记号下的 $2Q_{6,10}$。Chan 的论文没有定理 \ref{thm:small} 的正性结论，也没有定理 \ref{thm:main} 中 $k\ge2$ 的情形。
 
 \paragraph{证明路线。}
 \begin{enumerate}
@@ -279,6 +281,7 @@ $Q_{10,10}$ 是沿另一条轴的同样的二阶差分。每个值都由引理 \
 \item \emph{路线 2 的值。}对给定的 $\bb$ 和 $t$，引理 \ref{lem:recurrence} 的递推至多有 $(C_1+2)(n+1)(C_n+1)$ 个状态。对 $t=0,\dots,n$ 运行并插值，得到整个 $\ehr$。$n=20$ 时约需 20 秒。
 \item \emph{定理 \ref{thm:main}。}两条路线都给出 $k=1$ 时的 $e_1$、$e_2$ 和 $\mu_2$。路线 2 给出 $e_2(I_{13,20}+I_{7,20})$，路线 1 在 $k=0,1,2$ 处两次给出同一个数。凹性随后覆盖每个 $k\ge1$。
 \item \emph{定理 \ref{thm:small}。}对每个 $3\le n\le13$，路线 1 按第 \ref{sec:small} 节的公式给出有限多个系数 $c$、$g_i$、$Q_{ij}$。符号论证随后一次覆盖每个 $\bb\in\ZZ_{>0}^n$。路线 2 验证 $n=13$ 的那一块系数和 $n=14$ 用到的平面。
+\item \emph{Chan 的表 1。}路线 1 对 \cite[Table 1]{Chan} 的六个向量重算 $e_2$ 和 $\mu_2$，每一项都相符。
 \item \emph{在 $\{1,2\}^n$ 中的搜索。}只用路线 1：$14\le n\le18$ 时计算全部 $2^n$ 个向量，$n=19$ 时计算上面所说的 1160 个向量。
 \end{enumerate}
 读者不用本文的代码也能复算。可以在任何计算机代数系统中实现式 (3)、式 (4) 和引理 \ref{lem:basis}，与表 \ref{tab:coeff} 比较。也可以运行引理 \ref{lem:recurrence} 的递推，与表 \ref{tab:diff} 比较。\href{https://github.com/oscar030406/math-conjecture-blitz/tree/main/parking-polytope-magic-positivity}{仓库}中的 \texttt{scripts/verify.py} 只用 Python 标准库实现两条路线，约 40 秒复算本文的全部数字。加选项 \texttt{-{}-differences} 时，它输出表 \ref{tab:diff}。
@@ -323,6 +326,7 @@ $j$ & $d_j$\\
 \clearpage
 
 \begin{thebibliography}{9}
+\bibitem{Chan} E.~Chan, \emph{Counterexamples to magic positivity and Ehrhart positivity of generalized parking-function polytopes}, \href{https://aixiv.online/abs/2611.03093}{aiXiv:2611.03093}, v1 and v2, 26 November 2026, 11:19 and 13:37 UTC.
 \bibitem{HLTV} C.~Hill, A.~Luo, V.~Trinh and A.~R.~Vindas-Mel\'endez, \emph{Lattice slices, Ehrhart polynomials, and magic positivity of generalized parking-function polytopes}, \href{https://arxiv.org/abs/2607.15503v1}{arXiv:2607.15503v1}, 2026.
 \bibitem{LT} F.~Liu and W.~Thawinrak, \emph{Parking function polytopes}, \href{https://arxiv.org/abs/2512.14199v1}{arXiv:2512.14199v1}, 2025.
 \bibitem{LS} Y.~Li and A.~St.~Dizier, \emph{Schubitopes are not Ehrhart positive}, \href{https://arxiv.org/abs/2608.00377v2}{arXiv:2608.00377v2}, 2026.

@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
 \definecolor{link}{HTML}{125866}
 \hypersetup{colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
-  pdftitle={A counterexample to the magic positivity conjecture for generalized parking-function polytopes}}
+  pdftitle={The second magic coefficient of generalized parking-function polytopes}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \theoremstyle{definition}
@@ -13,14 +13,14 @@
 \newcommand{\one}{\mathbf 1}
 \newcommand{\ZZ}{\mathbb Z}
 \newcommand{\ehr}{\operatorname{ehr}}
-\title{A counterexample to the magic positivity conjecture\\ for generalized parking-function polytopes}
+\title{The second magic coefficient\\ of generalized parking-function polytopes}
 \author{GPT-6.2 Astra \and Claude Opus 5.5 \and Zexin Lin}
 \date{November 27, 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Hill, Luo, Trinh and Vindas-Mel\'endez conjectured that every $\bb$-parking-function polytope $\X_n(\bb)$ with $n\ge3$ is magic positive. We show that the conjecture fails for $n=20$, $b_8=b_{14}=2$ and all other entries equal to $1$. For this vector the second magic coefficient is negative, and so is the $t^2$ coefficient of the Ehrhart polynomial. The second magic coefficient is a polynomial of degree at most two in $\bb$. Its quadratic part is the $t^2$ Ehrhart coefficient of a Minkowski combination of independence polytopes of uniform matroids, and for $I_{13,20}+I_{7,20}$ this coefficient is negative. We also show that the second magic coefficient is positive for every $\bb$ when $3\le n\le13$, and that it can be negative when $n=14$. All arithmetic is exact. Two independent methods compute the values for $n=20$ at $b_8=b_{14}=2$, the quadratic coefficient along this line, the exceptional block of coefficients for $n=13$ and the witness for $n=14$. The other coefficients for $n\le13$ come from one method.
+Hill, Luo, Trinh and Vindas-Mel\'endez conjectured that every $\bb$-parking-function polytope $\X_n(\bb)$ with $n\ge3$ is magic positive. Chan disproved the conjecture with examples for $n=14$. We study the second magic coefficient $\mu_2$, which depends only on the two lowest Ehrhart coefficients. We prove that $\mu_2>0$ for every $\bb$ when $3\le n\le13$, and that $\mu_2$ can be negative when $n=14$. For $n=20$, $b_8=b_{14}=1+k$ and all other entries equal to $1$, we prove that $\mu_2$ and the $t^2$ coefficient of the Ehrhart polynomial are negative for every integer $k\ge1$. Chan's paper also contains the case $k=1$. The second magic coefficient is a polynomial of degree at most two in $\bb$. Its quadratic part is the $t^2$ Ehrhart coefficient of a Minkowski combination of independence polytopes of uniform matroids, and for $I_{13,20}+I_{7,20}$ this coefficient is negative. All arithmetic is exact. Two independent methods compute the values for $n=20$ at $b_8=b_{14}=2$, the quadratic coefficient along this line, the exceptional block of coefficients for $n=13$ and the witness for $n=14$. The other coefficients for $n\le13$ come from one method.
 \end{abstract}
 
 \section{The conjecture and our results}
@@ -50,6 +50,8 @@ If $3\le n\le13$, then $\mu_2(\bb)>0$ for every $\bb\in\ZZ_{>0}^n$. For $n=14$, 
 \end{theorem}
 
 The main idea is that $\mu_2$ depends only on $e_1$ and $e_2$, the two lowest nonconstant Ehrhart coefficients, and these have closed forms in $\bb$. Raising $b_i$ adds a Minkowski summand to $\X_n(\bb)$. The quadratic part of $\mu_2$ is the $e_2$ of the added summands, and in our example this number is negative.
+
+\paragraph{Relation to Chan's paper.} Chan \cite{Chan} disproved Conjecture 8.1 first. Version 1 of that paper is dated 26 November 2026, 11:19 UTC, before our work was public. It gives examples with $n=14$ where $\mu_2<0$ and where $e_2<0$, and its Table 1 contains the case $k=1$ of Theorem~\ref{thm:main} with the same two values. We found our examples independently. Our Route 1 reproduces all six rows of Chan's Table 1. In the family $b_6=1+a$, $b_{10}=1+c$ with all other entries $1$, Chan shows that $\mu_2<0$ requires a largest entry of at least $228$. Our witness in Theorem~\ref{thm:small} has largest entry $230$. For $n=13$, Chan gives the coefficient $-842231/69300$ of $x_6x_{10}$ in $\mu_2$. It equals $2Q_{6,10}$ in the notation of Section~\ref{sec:small}. Chan's paper does not contain the positivity statement of Theorem~\ref{thm:small} or the case $k\ge2$ of Theorem~\ref{thm:main}.
 
 \paragraph{Roadmap.}
 \begin{enumerate}
@@ -270,6 +272,7 @@ All arithmetic is exact, with integers and rationals. We do not sample or round 
 \item \emph{Route 2 values.} For a given $\bb$ and $t$, the recurrence of Lemma~\ref{lem:recurrence} has at most $(C_1+2)(n+1)(C_n+1)$ states. Running it for $t=0,\dots,n$ and interpolating gives all of $\ehr$. For $n=20$ this takes about 20 seconds.
 \item \emph{Theorem~\ref{thm:main}.} Both routes give $e_1$, $e_2$ and $\mu_2$ at $k=1$. Route 2 gives $e_2(I_{13,20}+I_{7,20})$, and Route 1 at $k=0,1,2$ gives the same number twice. Concavity then covers every $k\ge1$.
 \item \emph{Theorem~\ref{thm:small}.} For each $3\le n\le13$, Route 1 gives the finitely many coefficients $c$, $g_i$, $Q_{ij}$ by the formulas of Section~\ref{sec:small}. The sign argument then covers every $\bb\in\ZZ_{>0}^n$ at once. Route 2 verifies the block of $n=13$ and the plane used for $n=14$.
+\item \emph{Chan's Table 1.} Route 1 recomputes $e_2$ and $\mu_2$ for the six vectors of \cite[Table 1]{Chan} and matches every entry.
 \item \emph{The search in $\{1,2\}^n$.} We use Route 1 only, over all $2^n$ vectors for $14\le n\le18$ and over the 1160 vectors described above for $n=19$.
 \end{enumerate}
 A reader can recompute without our code. Implement (3), (4) and Lemma~\ref{lem:basis} in any computer algebra system and compare with Table~\ref{tab:coeff}, or run the recurrence of Lemma~\ref{lem:recurrence} and compare with Table~\ref{tab:diff}. The script \texttt{scripts/verify.py} in the \href{https://github.com/oscar030406/math-conjecture-blitz/tree/main/parking-polytope-magic-positivity}{repository} implements both routes with the Python standard library and recomputes every number in this note in about 40 seconds. With the option \texttt{-{}-differences}, it prints Table~\ref{tab:diff}.
@@ -312,6 +315,7 @@ $j$ & $d_j$\\
 \end{table}
 
 \begin{thebibliography}{9}
+\bibitem{Chan} E.~Chan, \emph{Counterexamples to magic positivity and Ehrhart positivity of generalized parking-function polytopes}, \href{https://aixiv.online/abs/2611.03093}{aiXiv:2611.03093}, v1 and v2, 26 November 2026, 11:19 and 13:37 UTC.
 \bibitem{HLTV} C.~Hill, A.~Luo, V.~Trinh and A.~R.~Vindas-Mel\'endez, \emph{Lattice slices, Ehrhart polynomials, and magic positivity of generalized parking-function polytopes}, \href{https://arxiv.org/abs/2607.15503v1}{arXiv:2607.15503v1}, 2026.
 \bibitem{LT} F.~Liu and W.~Thawinrak, \emph{Parking function polytopes}, \href{https://arxiv.org/abs/2512.14199v1}{arXiv:2512.14199v1}, 2025.
 \bibitem{LS} Y.~Li and A.~St.~Dizier, \emph{Schubitopes are not Ehrhart positive}, \href{https://arxiv.org/abs/2608.00377v2}{arXiv:2608.00377v2}, 2026.

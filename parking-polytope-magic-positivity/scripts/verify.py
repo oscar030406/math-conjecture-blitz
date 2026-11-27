@@ -14,6 +14,15 @@ from math import comb, lcm
 MU2_20 = Fraction(-260316261282989, 15437822400)
 E2_20 = Fraction(-10007742397957, 908107200)
 E2_SUM = Fraction(-921733126997069, 15437822400)  # e_2 of I_{13,20} + I_{7,20}
+# Table 1 of Chan, aiXiv:2611.03093: (n, {i: b_i}, e_2, mu_2), all other b_i = 1.
+CHAN_TABLE = (
+    (14, {6: 287, 10: 287}, Fraction(3753767953, 44100), Fraction(-8337823, 11025)),
+    (14, {6: 318, 10: 318}, Fraction(-777669659, 3880800), Fraction(-11195736263, 117600)),
+    (14, {6: 187, 10: 228}, Fraction(3101451036227, 50450400), Fraction(-10491632153, 50450400)),
+    (14, {6: 208, 10: 253}, Fraction(-5255462383, 5605600), Fraction(-35322635893, 509600)),
+    (18, {7: 3, 13: 3}, Fraction(22435315633, 6306300), Fraction(-3708081001, 3153150)),
+    (20, {8: 2, 14: 2}, E2_20, MU2_20),
+)
 
 
 def vector(n, entries):
@@ -206,8 +215,6 @@ def main():
     print(f'e_2(I_13,20 + I_7,20) = {e2_sum}; for b_8 = b_14 = 1 + k, mu_2 and [t^2] ehr '
           f'are negative for every k >= 1 (k = 0: mu_2 = {m0}, [t^2] ehr = {f0})')
 
-    # Below dimension 14, every coefficient of mu_2 in x is positive, except Q_{6,10} for n = 13,
-    # which the positive definite block on x_6, x_10 absorbs.
     # Theorem 2: every coefficient of mu_2 in x is positive or zero, except Q_{6,10} for n = 13,
     # which the positive definite block on x_6, x_10 absorbs.
     print('n, c, min g_i, min Q_ij (n=13: without Q_6,10)')
@@ -241,6 +248,9 @@ def main():
     print('b in {1,2}^n, minimum of mu_2 for n = 14..18: ' + ', '.join(map(str, minima.values())))
     print(f'n=19: minimum over at most three 2s is {small}; b_7=b_9=b_13=b_15=2 gives '
           f'{twos(19, (7, 9, 13, 15))}')
+
+    assert all(low_terms(vector(n, e))[1:] == (e2, mu2) for n, e, e2, mu2 in CHAN_TABLE)
+    print('aiXiv:2611.03093, Table 1: all six rows of e_2 and mu_2 agree with Route 1')
 
 
 if __name__ == '__main__':
