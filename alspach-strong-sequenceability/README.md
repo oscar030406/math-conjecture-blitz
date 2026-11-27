@@ -10,6 +10,12 @@ A sequencing is an ordering of A in which no block of consecutive terms sums to 
 
 ## Unpublished results, 28 November 2026
 
+Every set of ten distinct nonzero elements in a finite abelian group has a strong ordering. Every zero-sum set of eleven does as well. The proof starts with the nine-element theorem of Alspach and Liversidge. It checks 1,274,774 distributions up to automorphisms in eighteen quotient groups, with integer coefficients for the final 43. This gives an independent proof at these sizes within the range claimed by Costa et al. The conjecture at all sizes remains open. [Ten-element proof](docs/ten-element-sets.md) · [Fiber assignment and a worked example](docs/fiber-choices.md) · [Verification record](docs/verification-subgroup-extensions.md)
+
+If at least three elements lie in a subgroup and have a strong ordering there, three further elements outside it always extend to a strong ordering of the whole set. Four outside elements also work unless their images are four copies of a single nonzero element of order two. The quotient and the size of the subset inside the subgroup are unrestricted. [Three and four outside elements](docs/few-outside.md)
+
+For every finite abelian group $P$ of odd prime-power order, all sets of 10, 11 or 12 distinct nonzero elements of $P\times C_2$ have strong orderings. Two constructions and 54 integer coefficients cover every distribution between the two cosets. [Index-two proof](docs/index-two-orders.md)
+
 Every set of at most 22 nonzero vectors in $\mathbb F_3^r$ has a strong ordering in every dimension. In dimension four, the computation verifies orders of 13,622,716 projected multisets. Higher dimensions use a counting argument and an explicit ordering for a repeated pair. [Ternary proof](docs/ternary-orders.md)
 
 Every ten-element subset of nonzero elements in a finite abelian $p$-group has a strong ordering. The result also holds at sizes 11 and 12 for every odd prime $p$. An integer coefficient test applies to every rank and exponent. These proofs are independent of the universal size bounds claimed in the 2026 search paper. [Coefficient proof](docs/primary-coefficients.md) · [Checks and their outputs](docs/verification-ternary-primary.md)
@@ -108,7 +114,7 @@ The C++ programs and the rebuilt certificates go to a new temporary directory, s
    uv run --with numpy python scripts/replay.py --source $sourceFile
    ```
 
-7. Build the Lean library and replay the nine theorem exports in Nanoda. The verifier checks the ten statement files first. It uses Lean 4.35.0-rc4 and the matching Mathlib release. Nanoda allows only the axioms `propext`, `Classical.choice` and `Quot.sound`. A fresh clone can fetch the compiled dependencies with `--cache`.
+7. Build the Lean library and replay the ten theorem exports in Nanoda. The verifier checks the eleven statement files first. It uses Lean 4.35.0-rc4 and the matching Mathlib release. Nanoda allows only the axioms `propext`, `Classical.choice` and `Quot.sound`. A fresh clone can fetch the compiled dependencies with `--cache`.
 
    ```sh
    python scripts/verify_lean.py
@@ -165,6 +171,22 @@ The three new Lean theorems count possible prefix sets, justify appending the mi
     ```sh
     python -B scripts/primary_coefficients.py
     ```
+
+14. Recompute the 54 index-two coefficients with Python 3.13. The script also multiplies one polynomial directly and gives $-263$. It takes about three seconds. Its last line reads `PASS: 54 coefficients in 27 profiles`.
+
+    ```sh
+    python -B scripts/index_two_coefficients.py
+    ```
+
+15. Check the universal ten-element result on a CPU. The C++17 program counts generating multisets in eighteen quotient groups and checks each ordering or assignment it finds. The Python driver recomputes the integer coefficients for the remaining 43 distributions. The orbit weights add up to 20,114,359 labelled distributions. With Python 3.13 the check takes about six seconds after compilation and ends with `PASS: 18 quotients, 43 residual profiles, 51 integer coefficients`.
+
+    ```sh
+    out=$(mktemp -d)
+    g++ -std=c++17 -O3 -march=native scripts/ten_quotient_profiles.cpp -o "$out/ten"
+    python -B scripts/check_ten_sets.py --binary "$out/ten"
+    ```
+
+Lean checks the finite choice step for assigning elements to positions. The group-order reduction, the quotient classifications and the integer coefficients use the written proof and check 15. [Scope of the Lean statement](docs/fiber-choices.md)
 
 ## Files
 

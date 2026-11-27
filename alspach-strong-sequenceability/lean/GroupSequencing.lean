@@ -6,3 +6,4 @@ import GroupSequencing.LocalPrefixes
 import GroupSequencing.BinaryFive
 import GroupSequencing.BinaryIntervalBound
 import GroupSequencing.BinaryLift
+import GroupSequencing.FiberAssignment

@@ -20,6 +20,8 @@ LIBRARY = "GroupSequencing"
 # SHA-256 of each statement file with LF line endings. Change a value only after a
 # new audit of that statement against the write-up.
 STATEMENTS = {
+    "GroupSequencing/FiberAssignmentStatement.lean":
+        "f7295a5f85b082f7952dbf608902cb79ab2d4baa189959a8bb72195616793c07",
     "GroupSequencing/BinaryLiftStatement.lean":
         "00ff1dc2b8fbd0ab74b0dac7ae3f3692baf02148fcb678fa311f5896d49f22c0",
     "GroupSequencing/BinaryIntervalBoundStatement.lean":
@@ -43,6 +45,8 @@ STATEMENTS = {
 }
 # Each theorem must have exactly the named statement as its type.
 THEOREMS = (
+    ("GroupSequencing.FiberAssignment", "GroupSequencing.fiberAssignment",
+     "GroupSequencing.FiberAssignmentStatement"),
     ("GroupSequencing.BinaryLift", "GroupSequencing.BinaryLift.disjointEdges",
      "GroupSequencing.BinaryLift.DisjointEdgesStatement"),
     ("GroupSequencing.BinaryLift", "GroupSequencing.BinaryLift.fiberPair",

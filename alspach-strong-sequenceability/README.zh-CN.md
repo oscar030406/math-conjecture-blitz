@@ -10,6 +10,12 @@ Ollis 这样记录 Alspach 猜想（[Electron. J. Combin. 32(1) (2025), #DS10v3�
 
 ## 2026 年 11 月 28 日的后续结果
 
+任意有限交换群中的十个互异非零元素都有强排序。十一元零和集合也都有强排序。证明从 Alspach 和 Liversidge 的九元定理出发，在十八个商群中按自同构归并得到 1,274,774 种分布，最后的 43 种用整数系数处理。Costa 等人所报的范围已经包含这两个大小，这里给出独立证明。任意大小的猜想仍然开放。[十元证明](docs/ten-element-sets.zh-CN.md) · [逐个选取纤维元素的判据与算例](docs/fiber-choices.zh-CN.md) · [检查记录](docs/verification-subgroup-extensions.md)
+
+若落在子群内的元素至少有三个，且已有强排序，则再加入任意三个子群外元素，整个集合都有强排序。对四个外元，结论也成立，唯一留下的商像类型是同一个非零二阶元素出现四次。商群及子群内的元素个数都没有上界。[三个和四个外元的证明](docs/few-outside.zh-CN.md)
+
+设 $P$ 是任意奇素数幂阶的有限交换群。$P\times C_2$ 中每个由 10、11 或 12 个互异非零元素组成的集合都有强排序。两个分块构造和 54 个整系数覆盖了两个陪集的全部元素数分布。[指数二情形](docs/index-two-orders.zh-CN.md)
+
 任意维数的 $\mathbb F_3^r$ 中，每个至多含 22 个互异非零向量的集合都有强排序。四维的计算验证了 13,622,716 个商群多重集的排序。更高维数只需计数并处理一对落在同一纤维中的元素。[三元证明](docs/ternary-orders.zh-CN.md)
 
 任意有限交换 $p$ 群中的十个互异非零元素都有强排序。对任意奇素数 $p$，十一元、十二元集合也有强排序。整系数判据适用于任意秩和指数。这两份证明均独立于 2026 年搜索论文所报的一般大小界。[系数证明](docs/primary-coefficients.zh-CN.md) · [检查命令与输出](docs/verification-ternary-primary.md)
@@ -108,7 +114,7 @@ C++ 程序和重建的证书都放进一个新建的临时目录，所以这些�
    uv run --with numpy python scripts/replay.py --source $sourceFile
    ```
 
-7. 编译 Lean 库并用 Nanoda 独立重放九个导出的定理。验证器先核对十个命题文件。它使用 Lean 4.35.0-rc4 和同版本 Mathlib，允许的公理为 `propext`、`Classical.choice`、`Quot.sound`。新克隆的仓库可加 `--cache` 获取编译好的依赖。
+7. 编译 Lean 库并用 Nanoda 独立重放十个导出的定理。验证器先核对十一个命题文件。它使用 Lean 4.35.0-rc4 和同版本 Mathlib，允许的公理为 `propext`、`Classical.choice`、`Quot.sound`。新克隆的仓库可加 `--cache` 获取编译好的依赖。
 
    ```sh
    python scripts/verify_lean.py
@@ -165,6 +171,22 @@ C++ 程序和重建的证书都放进一个新建的临时目录，所以这些�
     ```sh
     python -B scripts/primary_coefficients.py
     ```
+
+14. 用 Python 3.13 复算指数二情形的 54 个整数系数。程序还直接展开一个多项式，得到 $-263$。普通 CPU 约需三秒。最后一行是 `PASS: 54 coefficients in 27 profiles`。
+
+    ```sh
+    python -B scripts/index_two_coefficients.py
+    ```
+
+15. 在普通 CPU 上验证一般十元定理。C++17 程序在十八个商群中计算生成多重集的数量，逐个验证得到的排序或位置分配。Python 程序复算剩余 43 种分布的整数系数。按轨道大小加权，共有 20,114,359 个带标签分布。编译后用 Python 3.13 运行约需六秒，末行为 `PASS: 18 quotients, 43 residual profiles, 51 integer coefficients`。
+
+    ```sh
+    out=$(mktemp -d)
+    g++ -std=c++17 -O3 -march=native scripts/ten_quotient_profiles.cpp -o "$out/ten"
+    python -B scripts/check_ten_sets.py --binary "$out/ten"
+    ```
+
+Lean 验证了逐个分配纤维元素所用的有限选择步骤。生成子群的阶数界、商群分布分类和整数系数见证明与检查 15。[Lean 定理的范围](docs/fiber-choices.zh-CN.md)
 
 ## 文件
 
