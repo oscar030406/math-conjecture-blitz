@@ -6,7 +6,7 @@ Author: Zexin Lin
 
 Hill, Luo, Trinh and Vindas-Meléndez conjectured that every generalized parking-function polytope $\mathfrak X_n(\mathbf b)$ with $n\ge3$ is magic positive. [Original conjecture, p. 27](https://arxiv.org/abs/2607.15503v1)
 
-Edwin Chan disproved the conjecture first, with examples in dimension 14: [aiXiv:2611.03093](https://aixiv.online/abs/2611.03093), v1 on 2026-11-26 at 11:19 UTC and v2 at 13:37 UTC. We found our examples independently and later. Our first public commit is from 15:12 UTC on the same day.
+Edwin Chan disproved the conjecture first, with examples in dimension 14: [aiXiv:2611.03093](https://aixiv.online/abs/2611.03093), v1 on 2026-11-26 at 11:19 UTC and v2 at 13:37 UTC. We found our examples independently and later.
 
 Write the Ehrhart polynomial as $\sum_j\mu_jt^j(1+t)^{n-j}$. The note proves two results about the second magic coefficient $\mu_2$.
 

@@ -6,7 +6,7 @@
 
 Hill、Luo、Trinh 和 Vindas-Meléndez 猜想，每个 $n\ge3$ 的广义停车函数多面体 $\mathfrak X_n(\mathbf b)$ 都是 magic positive。[原文猜想，第 27 页](https://arxiv.org/abs/2607.15503v1)
 
-Edwin Chan 最先推翻了这个猜想，例子在 14 维：[aiXiv:2611.03093](https://aixiv.online/abs/2611.03093)，第 1 版发于 2026-11-26 11:19 UTC，第 2 版发于 13:37 UTC。我们的例子是独立找到的，时间更晚。我们的第一个公开提交是同日 15:12 UTC。
+Edwin Chan 最先推翻了这个猜想，例子在 14 维：[aiXiv:2611.03093](https://aixiv.online/abs/2611.03093)，第 1 版发于 2026-11-26 11:19 UTC，第 2 版发于 13:37 UTC。我们的例子是独立找到的，时间更晚。
 
 把 Ehrhart 多项式写成 $\sum_j\mu_jt^j(1+t)^{n-j}$。本文证明了关于第二个 magic 系数 $\mu_2$ 的两个结果。
 
