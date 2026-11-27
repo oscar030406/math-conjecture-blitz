@@ -852,6 +852,16 @@ python scripts/brute_force_reference.py ./brute-force
 搜索也可以略去一个区间，只要它证明这个区间导致矛盾，就像引理~\ref{lem:small} 证明中的情形~1。
 \end{enumerate}
 
+\paragraph{AI 使用说明。}
+GPT-6.2 Astra（OpenAI）找到了 $\F_2^5$ 的证书证明、定理~\ref{thm:coset} 的陪集构造（当时的界是 $t<2^{m+2}$）和删项引理。
+它还写了 Lean 形式化和 Python 检查脚本，并找出了 Costa 等人代码中的四处缺口（第~\ref{sec:audit}~节）。
+Claude Opus 5.5（Anthropic）核对了这些结果，重跑了全部检查。
+它加强了两条 Lean 陈述，使它们完整表达正文的论断，并写了英文论文和这份中文副本。
+之后 GPT-6.2 Astra 以审稿人身份读了两遍论文，每次都在只放两份 PDF 的空文件夹里读。
+第一次审稿指出定理~\ref{thm:coset} 的论证能覆盖更多情形。之后 Claude Opus 5.5 证明了文中更大的界，并替换了审计中的两个例子。
+Claude Opus 5.5 还写了对阶不超过 $32$ 的全部交换群的搜索和它的 Python 参考实现，它们证明了定理~\ref{thm:small}。
+我设定任务，协调两个系统，核对结果，并对论文负责。
+
 \begin{thebibliography}{9}
 \bibitem{AL20} B.~Alspach and G.~Liversidge, On strongly sequenceable abelian groups, \emph{Art Discrete Appl.\ Math.} \textbf{3} (2020), \#P1.02. \url{https://doi.org/10.26493/2590-9770.1291.c54}
 \bibitem{BBKMM25} B.~Bedert, M.~Buci\'c, N.~Kravitz, R.~Montgomery and A.~M\"uyesser, On Graham's rearrangement conjecture over $\mathbb{F}_2^n$, arXiv:2508.18254v1 (2025). \url{https://arxiv.org/abs/2508.18254}

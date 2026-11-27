@@ -2,7 +2,7 @@
 
 [中文版](README.zh-CN.md)
 
-Authors: GPT-6.2 Astra, Claude Opus 5.5, Zexin Lin. Date: 27 November 2026.
+Author: Zexin Lin. Date: 27 November 2026.
 
 Ollis records Alspach's conjecture as follows ([Electron. J. Combin. 32(1) (2025), #DS10v3, Conjecture 38, p. 31](https://doi.org/10.37236/30)): "Every finite abelian group is strongly sequenceable."
 A finite abelian group G is strongly sequenceable if every subset A of G \ {0} has a sequencing.

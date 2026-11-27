@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-作者：GPT-6.2 Astra、Claude Opus 5.5、Zexin Lin。日期：2026 年 11 月 27 日。
+作者：Zexin Lin。日期：2026 年 11 月 27 日。
 
 Ollis 这样记录 Alspach 猜想（[Electron. J. Combin. 32(1) (2025), #DS10v3，猜想 38，第 31 页](https://doi.org/10.37236/30)）：“每个有限交换群都是强可序列化的。”
 如果有限交换群 G 的每个子集 A ⊆ G \ {0} 都有序列化排列，就称 G 是强可序列化的。

@@ -854,6 +854,17 @@ One such search branches on every proper interval and closes branches only by in
 A search can also omit an interval if it proves that this interval gives a contradiction, as in case~1 of the proof of Lemma~\ref{lem:small}.
 \end{enumerate}
 
+\paragraph{AI use.}
+GPT-6.2 Astra (OpenAI) found the certificate proof for $\F_2^5$, the coset construction of Theorem~\ref{thm:coset} with the bound $t<2^{m+2}$, and the deletion lemma.
+It also wrote the Lean formalization and the Python checks, and it found the four gaps in the code of Costa et al.\ (Section~\ref{sec:audit}).
+Claude Opus 5.5 (Anthropic) checked these results and ran every check again.
+It strengthened two Lean statements so that they state everything the text claims, and it wrote this paper and its Chinese copy.
+GPT-6.2 Astra then read the paper twice as a referee, each time in an empty folder that held only the two PDFs.
+The first review noted that the argument of Theorem~\ref{thm:coset} covers more cases.
+Claude Opus 5.5 then proved the larger bounds stated here and replaced two examples of the audit.
+Claude Opus 5.5 also wrote the search over all abelian groups of order at most $32$ and its Python reference, which prove Theorem~\ref{thm:small}.
+I set the task, coordinated the two systems and checked the results, and I am responsible for the paper.
+
 \begin{thebibliography}{9}
 \bibitem{AL20} B.~Alspach and G.~Liversidge, On strongly sequenceable abelian groups, \emph{Art Discrete Appl.\ Math.} \textbf{3} (2020), \#P1.02. \url{https://doi.org/10.26493/2590-9770.1291.c54}
 \bibitem{BBKMM25} B.~Bedert, M.~Buci\'c, N.~Kravitz, R.~Montgomery and A.~M\"uyesser, On Graham's rearrangement conjecture over $\mathbb{F}_2^n$, arXiv:2508.18254v1 (2025). \url{https://arxiv.org/abs/2508.18254}
