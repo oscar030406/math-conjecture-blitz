@@ -10,6 +10,10 @@ A sequencing is an ordering of A in which no block of consecutive terms sums to 
 
 ## Unpublished results, 28 November 2026
 
+Every set of at most 22 nonzero vectors in $\mathbb F_3^r$ has a strong ordering in every dimension. In dimension four, the computation verifies orders of 13,622,716 projected multisets. Higher dimensions use a counting argument and an explicit ordering for a repeated pair. [Ternary proof](docs/ternary-orders.md)
+
+Every ten-element subset of nonzero elements in a finite abelian $p$-group has a strong ordering. The result also holds at sizes 11 and 12 for every odd prime $p$. An integer coefficient test applies to every rank and exponent. These proofs are independent of the universal size bounds claimed in the 2026 search paper. [Coefficient proof](docs/primary-coefficients.md) · [Checks and their outputs](docs/verification-ternary-primary.md)
+
 An inclusion-minimal counterexample of size $k$ generates a subgroup of order at most $D_k$, the maximum absolute determinant of a $k$ by $k$ binary matrix. Every family of proper zero-sum subsets that contains an interval from every ordering has full rational rank. The proof uses the integer-coordinate construction of Kravitz. [Subgroup bound](docs/minimal-obstructions.md)
 
 Two disjoint sets with distinct subset sums inside each set always admit a strong ordering of their union. Three independent blocks suffice in a vector space when the set has at least 87 vectors. The three sizes may differ. [Block constructions and the rank of a minimal counterexample](docs/independent-blocks.md)
@@ -146,6 +150,20 @@ The three new Lean theorems count possible prefix sets, justify appending the mi
     g++ -std=c++17 -O3 -march=native scripts/binary_six_orbits.cpp -o "$out/dense"
     "$out/dense" 6 19 > "$out/dense.txt"
     python -B scripts/binary_six_burnside.py "$out/dense.txt"
+    ```
+
+12. Check the rank-four ternary calculation with a C++17 compiler that supports 128-bit unsigned integers. The CPU run takes about 30 seconds. The final line reports `distinct_full_rank_orders=13622716 distinct_lower_rank_profiles=1`. The program checks both independent counts for every size, pair count and kernel size.
+
+    ```sh
+    out=$(mktemp -d)
+    g++ -std=c++17 -O3 -march=native scripts/ternary_orders.cpp -o "$out/ternary"
+    "$out/ternary" 10 22
+    ```
+
+13. Recompute the integer coefficients on one CPU core with Python 3.13. The calculation takes about one minute. It prints each coefficient and ends with `PASS: coefficient gcds 1, 4, 8`. The proof notes give the ternary argument and the formal group argument. Check 7 lists the statements covered by Lean.
+
+    ```sh
+    python -B scripts/primary_coefficients.py
     ```
 
 ## Files

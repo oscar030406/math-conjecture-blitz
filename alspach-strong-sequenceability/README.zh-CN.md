@@ -10,6 +10,10 @@ Ollis 这样记录 Alspach 猜想（[Electron. J. Combin. 32(1) (2025), #DS10v3�
 
 ## 2026 年 11 月 28 日的后续结果
 
+任意维数的 $\mathbb F_3^r$ 中，每个至多含 22 个互异非零向量的集合都有强排序。四维的计算验证了 13,622,716 个商群多重集的排序。更高维数只需计数并处理一对落在同一纤维中的元素。[三元证明](docs/ternary-orders.zh-CN.md)
+
+任意有限交换 $p$ 群中的十个互异非零元素都有强排序。对任意奇素数 $p$，十一元、十二元集合也有强排序。整系数判据适用于任意秩和指数。这两份证明均独立于 2026 年搜索论文所报的一般大小界。[系数证明](docs/primary-coefficients.zh-CN.md) · [检查命令与输出](docs/verification-ternary-primary.md)
+
 设 $D_k$ 是 $k$ 阶零一矩阵的行列式绝对值的最大值。任一大小为 $k$ 的极小反例，在原群内生成的子群的阶至多为 $D_k$。任何能在每个排序中命中一个真连续段的零和子集族，其指示向量都在有理数上满秩。证明用到 Kravitz 的整数坐标构造。[子群阶数界](docs/minimal-obstructions.zh-CN.md)
 
 若两个互不相交的块各自具有不同的子集和，则它们的并有强排序。在向量空间中，若至少 87 个向量能分成三个线性无关块，它们也有强排序。三个块的大小可以不同。[分块构造与极小反例的秩](docs/independent-blocks.zh-CN.md)
@@ -146,6 +150,20 @@ C++ 程序和重建的证书都放进一个新建的临时目录，所以这些�
     g++ -std=c++17 -O3 -march=native scripts/binary_six_orbits.cpp -o "$out/dense"
     "$out/dense" 6 19 > "$out/dense.txt"
     python -B scripts/binary_six_burnside.py "$out/dense.txt"
+    ```
+
+12. 用支持 128 位无符号整数的 C++17 编译器复算四维三元群。普通 CPU 约需 30 秒。最后一行含 `distinct_full_rank_orders=13622716 distinct_lower_rank_profiles=1`。程序按集合大小、同纤维对数及核中元素数，逐项核对两种独立计数。
+
+    ```sh
+    out=$(mktemp -d)
+    g++ -std=c++17 -O3 -march=native scripts/ternary_orders.cpp -o "$out/ternary"
+    "$out/ternary" 10 22
+    ```
+
+13. 用 Python 3.13 在单个 CPU 核上复算全部整系数，约需一分钟。程序打印每个系数，最后一行是 `PASS: coefficient gcds 1, 4, 8`。三元情形和形式群论证各有书面证明。Lean 已验的命题见命令 7。
+
+    ```sh
+    python -B scripts/primary_coefficients.py
     ```
 
 ## 文件
