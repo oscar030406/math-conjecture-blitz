@@ -10,7 +10,7 @@ Write the Ehrhart polynomial as $L_{\mathbf b}(t)=\sum_j\mu_jt^j(1+t)^{n-j}$ and
 
 Scott Schubr proved magic positivity for every positive integer vector in dimensions 3 through 13. All magic coefficients are strictly positive except $\mu_3(1,1,1)=0$ in dimension 3. In dimension 14, over all positive integer vectors, the least possible $\max_i b_i$ is 228 for $\mu_2<0$ and 253 for $e_2<0$. His Theorem 1.3 shows that only the second coefficient in either basis can be negative in that dimension. Edition 1 appeared in the Luminary Research Archive on 27 November 2026 at 02:50 UTC. [Schubr, Theorems 1.1–1.3](https://doi.org/10.5281/zenodo.24575627)
 
-This note contributes three results. [Lin, aiXiv:2611.03108v4](https://aixiv.online/abs/2611.03108v4)
+This note contributes three results. [Lin, aiXiv:2611.03108](https://aixiv.online/abs/2611.03108)
 
 1. A second, independent exact computation gives $\mu_2>0$ for $3\le n\le13$. Two methods agree on the exceptional quadratic form in dimension 13 and on a two-parameter family in dimension 14. Route 1 also gives Schubr's two witness values below.
 2. For $n=20$, take $b_8=b_{14}=1+k$ and $b_i=1$ otherwise. Theorem 1 extends Chan's case $k=1$ to every integer $k\ge2$. Both $\mu_2$ and $e_2$ are negative throughout this family for $k\ge1$.

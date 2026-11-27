@@ -14,6 +14,7 @@ Zhan 和 Bie 研究了连续循环栈 $\underline{s}_{[123]}$：当新来的字�
 |---|---|
 | [`docs/proof.zh-CN.pdf`](docs/proof.zh-CN.pdf)（[源文件](docs/proof.zh-CN.md)） | 中文版证明 |
 | [`docs/proof.pdf`](docs/proof.pdf)（[源文件](docs/proof.md)） | 英文版证明，为主版本（4 页） |
+| [aiXiv:2611.03167](https://aixiv.online/abs/2611.03167) | aiXiv 上的英文版证明，带时间戳和哈希 |
 | [`scripts/check_prefix.py`](scripts/check_prefix.py) | 对 $3\le n\le10$ 穷举检验定理 1 和 2 |
 | [`docs/render.py`](docs/render.py) | 重新生成两份 PDF |
 

@@ -14,6 +14,7 @@ Status check on 27 November 2026, in aiXiv, arXiv, Zenodo, GitHub, lit-watch and
 |---|---|
 | [`docs/proof.pdf`](docs/proof.pdf) ([source](docs/proof.md)) | The proof, written for mathematicians (4 pages) |
 | [`docs/proof.zh-CN.pdf`](docs/proof.zh-CN.pdf) ([source](docs/proof.zh-CN.md)) | Chinese copy of the proof |
+| [aiXiv:2611.03167](https://aixiv.online/abs/2611.03167) | The proof on aiXiv, with its timestamp and hash |
 | [`scripts/check_prefix.py`](scripts/check_prefix.py) | Exhaustive check of Theorems 1 and 2 for $3\le n\le10$ |
 | [`docs/render.py`](docs/render.py) | Rebuilds both PDFs |
 
