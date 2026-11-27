@@ -17,7 +17,7 @@ Zhan 和 Bie 研究了机器 $SC_{[123]}$：排列先经过一只避开模式 $1
 | [`lean/StackConjectureOne.lean`](lean/StackConjectureOne.lean) | 主定理 `zhan_bie_conjecture_one` 和双射链 |
 | [`scripts/verify_lean.py`](scripts/verify_lean.py) | 构建 Lean 证明，并在独立内核中重放 |
 | [`scripts/check_stacks.py`](scripts/check_stacks.py) | 按原规则运行两只栈，并把细分计数和生成函数比较 |
-| [`scripts/stack_bijection.py`](scripts/stack_bijection.py)、[`scripts/stack_slots.py`](scripts/stack_slots.py) | 双射的正向和逆向 Python 实现 |
+| [`scripts/stack_bijection.py`](scripts/stack_bijection.py)、[`scripts/stack_slots.py`](scripts/stack_slots.py) | 双射的正向和逆向 Python 实现，以及命题 7.1 的对合 |
 
 ## 检查结果
 
@@ -34,9 +34,10 @@ Python 检查只用标准库：
 ```sh
 python zhan-bie-conjecture-1/scripts/check_stacks.py --max-n 12 --literal-through 8
 python zhan-bie-conjecture-1/scripts/stack_bijection.py --max-n 8
+python zhan-bie-conjecture-1/scripts/stack_bijection.py --symmetry --max-n 10
 ```
 
-第一条命令把 $n\le12$ 的细分计数和生成函数比较（$n=12$ 的总数为 5,293,446），并对长度不超过 8 的每个排列运行两只栈。第二条命令把长度不超过 8 的每个可排序排列转换成树，再从独立生成的树逆向重建（长度 8 有 8,558 对）。
+第一条命令把 $n\le12$ 的细分计数和生成函数比较（$n=12$ 的总数为 5,293,446），并对长度不超过 8 的每个排列运行两只栈。第二条命令把长度不超过 8 的每个可排序排列转换成树，再从独立生成的树逆向重建（长度 8 有 8,558 对）。第三条命令在长度不超过 10 的每个可排序排列上核对命题 7.1 的对合，它把首字母 $a$ 变成 $n+1-a$。末行是 `n=10  206,098 sortable permutations and coloured trees, by first letter [4862, 12870, 21879, 29535, 33903, 33903, 29535, 21879, 12870, 4862]`，用 Python 3.13 约需一分钟。
 
 ## 重新生成 PDF
 

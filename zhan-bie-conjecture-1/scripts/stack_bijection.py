@@ -4,6 +4,7 @@ of 1,...,n and unary/binary Schröder trees with n-1 nonterminal nodes.
 A Schröder tree is () for a tip, (t,) for a unary node or (s,t) for a
 binary node. encode rejects unsortable inputs. decode accepts every tree.
 The command-line check compares both maps with the two literal stacks.
+With --symmetry it checks the colour-swap involution of Proposition 7.1.
 """
 import argparse
 from dataclasses import dataclass
@@ -203,15 +204,19 @@ def permutation_from_plane(root):
     return (pivot, *inorder(tree))
 
 
-def encode(permutation):
-    """A structural recognition algorithm and the forward bijection."""
+def root_code(permutation):
+    """A structural recognition algorithm and the encoding of Proposition 5.2."""
     n = len(permutation)
     if n == 0 or sorted(permutation) != list(range(1, n+1)):
         raise ValueError("expected a nonempty permutation of 1,...,n")
     pivot = permutation[0]
     tree = cartesian(permutation[1:], pivot, n)
     groups = groups_from_tree(tree, pivot, n)
-    return tree_from_code(code_from_plane(plane_from_groups(groups, pivot < n)))
+    return code_from_plane(plane_from_groups(groups, pivot < n))
+
+
+def encode(permutation):
+    return tree_from_code(root_code(permutation))
 
 
 def decode(tree):
@@ -227,6 +232,72 @@ def trees(n):
     binary = ((s, t) for k in range(n)
               for s in trees(k) for t in trees(n-1-k))
     return (*unary, *binary)
+
+
+# A coloured tree is () for a node without children or (colour, child, ...).
+def coloured(g):
+    """The map Psi of Proposition 7.1."""
+    sides, buds = split(g)
+    if not buds:
+        return ("w", *map(coloured, sides)) if sides else ()
+    first, *rest = buds
+    return ("b", coloured(join(sides, tuple(rest))), *map(coloured, first))
+
+
+def uncoloured(t):
+    if not t:
+        return Leaf(())
+    colour, first, *rest = t
+    if colour == "w":
+        return join(tuple(map(uncoloured, t[1:])), ())
+    sides, buds = split(uncoloured(first))
+    return join(sides, (tuple(map(uncoloured, rest)),) + buds)
+
+
+def swap(t):
+    return t and ({"w": "b", "b": "w"}[t[0]], *map(swap, t[1:]))
+
+
+def edges(t):
+    """The numbers of edges below white nodes and below black nodes."""
+    if not t:
+        return 0, 0
+    counts = [len(t) - 1, 0] if t[0] == "w" else [0, len(t) - 1]
+    for child in t[1:]:
+        counts = [c + d for c, d in zip(counts, edges(child))]
+    return tuple(counts)
+
+
+@cache
+def forests(e):
+    """Sequences of coloured trees with e edges in all, counting each root's edge."""
+    return ((),) if not e else tuple(
+        (t,) + f for i in range(1, e+1) for t in coloured_trees(i-1)
+        for f in forests(e-i))
+
+
+@cache
+def coloured_trees(e):
+    return ((),) if not e else tuple((c,) + f for c in "wb" for f in forests(e))
+
+
+def check_symmetry(max_n):
+    for n in range(1, max_n+1):
+        ordered = list(range(1, n+1))
+        sortable = {p for p in permutations(ordered)
+                    if west_sort(first_stack_literal(p)) == ordered}
+        images, counts = set(), [0] * n
+        for p in sortable:
+            g = root_code(p)
+            t = coloured(g)
+            assert uncoloured(t) == g and edges(t) == (p[0]-1, n-p[0]), p
+            q = permutation_from_plane(plane_from_code(uncoloured(swap(t))))
+            assert q in sortable and q[0] == n+1-p[0] and t not in images, (p, q)
+            images.add(t)
+            counts[p[0]-1] += 1
+        assert images == set(coloured_trees(n-1)), n
+        print(f"n={n:2d}  {len(images):,} sortable permutations and coloured "
+              f"trees, by first letter {counts}", flush=True)
 
 
 def check(max_n):
@@ -253,7 +324,8 @@ def check(max_n):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-n", type=int, default=7)
+    parser.add_argument("--symmetry", action="store_true")
     args = parser.parse_args()
     if args.max_n < 1:
         parser.error("use max-n >= 1")
-    check(args.max_n)
+    (check_symmetry if args.symmetry else check)(args.max_n)

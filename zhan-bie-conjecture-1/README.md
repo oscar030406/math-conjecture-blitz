@@ -17,7 +17,7 @@ Zhan and Bie studied the machine $SC_{[123]}$. It sends a permutation through a 
 | [`lean/StackConjectureOne.lean`](lean/StackConjectureOne.lean) | The main theorem `zhan_bie_conjecture_one` and the chain of bijections |
 | [`scripts/verify_lean.py`](scripts/verify_lean.py) | Builds the Lean proof and replays it in an independent kernel |
 | [`scripts/check_stacks.py`](scripts/check_stacks.py) | Runs both stacks literally and compares the refined counts with the generating function |
-| [`scripts/stack_bijection.py`](scripts/stack_bijection.py), [`scripts/stack_slots.py`](scripts/stack_slots.py) | The bijection, forwards and backwards, in Python |
+| [`scripts/stack_bijection.py`](scripts/stack_bijection.py), [`scripts/stack_slots.py`](scripts/stack_slots.py) | The bijection, forwards and backwards, and the involution of Proposition 7.1, in Python |
 
 ## Checking the result
 
@@ -34,9 +34,10 @@ The Python checks use only the standard library:
 ```sh
 python zhan-bie-conjecture-1/scripts/check_stacks.py --max-n 12 --literal-through 8
 python zhan-bie-conjecture-1/scripts/stack_bijection.py --max-n 8
+python zhan-bie-conjecture-1/scripts/stack_bijection.py --symmetry --max-n 10
 ```
 
-The first command compares the refined counts with the generating function up to $n=12$, where the total is 5,293,446. It also runs both stacks on every permutation of length at most 8. The second command converts every sortable permutation of length at most 8 into a tree. It also rebuilds the permutations from independently generated trees, which gives 8,558 pairs for length 8.
+The first command compares the refined counts with the generating function up to $n=12$, where the total is 5,293,446. It also runs both stacks on every permutation of length at most 8. The second command converts every sortable permutation of length at most 8 into a tree. It also rebuilds the permutations from independently generated trees, which gives 8,558 pairs for length 8. The third command checks the involution of Proposition 7.1, which sends first letter $a$ to $n+1-a$, on every sortable permutation of length at most 10. Its last line is `n=10  206,098 sortable permutations and coloured trees, by first letter [4862, 12870, 21879, 29535, 33903, 33903, 29535, 21879, 12870, 4862]`, and it takes about one minute with Python 3.13.
 
 ## Rebuilding the PDFs
 
