@@ -2,7 +2,7 @@
 
 # Lifting a fixed quotient word through a kernel of order three
 
-Let $\pi:G\to Q$ be an epimorphism of finite abelian groups with kernel $H=\mathbb F_3$. We first decide whether a given projected cyclic word lifts. We then prove a sufficient condition for some word to lift. The fixed-order parity obstruction in the [full-fiber theorem](full-fiber-cycles.md) accounts for one choice of word.
+Let $\pi:G\to Q$ be an epimorphism of finite abelian groups with kernel $H=\mathbb F_3$. We first decide whether a given projected cyclic word lifts. We then prove a sufficient condition for some word to lift. The paragraph on the limit of using only two cuts records a parity limit: for odd $t$, two of three laps that start over zero cannot use the same order.
 
 ## An exact test for a prescribed word
 
@@ -86,7 +86,7 @@ $$
 $$
 Its edge differences are distinct. Its vertex set is $\{0,1,3\}\times C_3$, whose translation stabilizer is $\{0\}\times C_3$. Three distinct cuts give identical translated vertex sets only if their positions are one of $(0,1,3),(2,4,7),(5,6,8)$. All have sum $1\bmod3$. No such choice lifts. The very same nine colors do admit a lift to $Q\times C_3$ at cuts $(0,1,2)$. In row order the initial heights of its edges are $020222001,\ 211210210,\ 121220000$. Reading the quotient edges from the three cuts and adjoining these heights gives a 27-vertex cycle.
 
-Run the independent check from this file's directory:
+Run the independent check from the folder `alspach-strong-sequenceability`. It also checks the table of the $C_{10}$ example and the 27 heights above against their definitions:
 
 ~~~sh
 python -B scripts/check_three_translated_cycles.py

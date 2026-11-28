@@ -118,6 +118,12 @@ def check():
         base = [(b,) + (0,) * (len(q) - 1) for b in vals]
         assert lift(q, laps(base, (0, 1, 2))) is not None
         assert lift(q, laps(base, (0, 0, 1))) is None
+    # The three rows of the C10 example, read in row order, form one cycle in C10 x C3.
+    rows = [(0, 0), (1, 0), (3, 0), (6, 0), (5, 1), (0, 1), (2, 2), (5, 0), (4, 2), (9, 1),
+            (0, 2), (3, 1), (2, 1), (7, 2), (8, 1)]
+    colors = [((b[0] - a[0]) % 10, (b[1] - a[1]) % 3) for a, b in zip(rows, rows[1:] + rows[:1])]
+    assert len(set(rows)) == 15
+    assert sorted(colors) == sorted((b, h) for b in (1, 2, 3, 9, 5) for h in range(3))
     vertices = [(0, 0), (0, 1), (1, 0), (0, 2), (1, 2), (3, 0), (3, 2), (1, 1), (3, 1)]
     edges = [((b[0] - a[0]) % 11, (b[1] - a[1]) % 3, 0)
              for a, b in zip(vertices, vertices[1:] + vertices[:1])]
@@ -129,6 +135,7 @@ def check():
         assert lift(q, laps(edges, cuts)) is None
         assert lift(q, laps(edges, cuts[::-1])) is None
     assert lift(q, laps(edges, (0, 1, 2))) is not None
+    check_heights(q, laps(edges, (0, 1, 2)), "020222001211210210121220000")
     exceptional = [(2, 0, 0), (0, 1, 0), (1, 0, 0), (2, 1, 0), (3, 0, 0)]
     check_heights((4, 2, 1), laps(exceptional, (0, 1, 2)), "012122200211011")
     word = laps([(1, 0), (1, 1), (1, 2), (0, 1), (0, 2)], (1, 2, 4))

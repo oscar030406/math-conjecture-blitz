@@ -1,4 +1,4 @@
-# An asymptotically sharp bound for anchored Sidon differences
+# A bound of optimal order for anchored Sidon differences
 
 [简体中文](binary-sidon-near-linear.zh-CN.md)
 

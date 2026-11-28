@@ -9,7 +9,7 @@ $$
 $$
 A strong ordering has distinct vertices from the initial zero through the final sum, with the possible equality of the first and last vertices. Using every integer rather than powers of two in the density argument gives the further sufficient bound $d>(\ln 2)(\log_2 n)^2+O(\log n\log\log n)$. Section 5 gives a family showing the limitations of this particular probability estimate.
 
-Kuang and Wang prove a stronger asymptotic result for individual sets. Their result numbered 1.8 requires dissociated dimension at least $C(\log n)^2/\log\log n$ for an unspecified absolute $C$ and gives a strong path or cycle. Lifting a basis of a prime-field quotient gives a dissociated subset, so their parameter is at least $d$. The purpose here is an explicit finite threshold and a sufficient condition for a quotient with repeated labels. Their closing note also records an asymptotically sharp refinement whose proof is outside that version. [Kuang and Wang, §1.2 and acknowledgments](https://arxiv.org/html/2610.34424v1)
+Kuang and Wang prove a stronger asymptotic result for individual sets. Their result numbered 1.8 requires dissociated dimension at least $C(\log n)^2/\log\log n$ for an unspecified absolute $C$ and gives a strong path or cycle. Lifting a basis of a prime-field quotient gives a dissociated subset, so their parameter is at least $d$. The purpose here is an explicit finite threshold and a sufficient condition for a quotient with repeated labels. Their AI declaration also records an asymptotically sharp refinement whose proof is outside that version. [Kuang and Wang, §1.2 and the AI declaration](https://arxiv.org/html/2610.34424v1)
 
 ## 1. Balanced independent blocks in a quotient
 

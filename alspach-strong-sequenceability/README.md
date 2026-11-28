@@ -337,7 +337,7 @@ Lean checks the selection of elements within fibers, the adjacent swap that avoi
     python -B scripts/check_dense_binary.py
     ~~~
 
-33. Check the 33-anchor matching theorem in six binary dimensions. The C++17 checker constructs each matching and verifies its endpoints and differences. The five tests cover 3,842, 7,912, 145, 15,865 and 15,236 profiles. Python 3.13 and GCC took about 100 seconds after compilation. The last line reports size 64. The Sidon bound uses a separate hand proof. [Finite reduction and results](docs/binary-anchored-pairs.md) · [Sidon differences](docs/binary-sidon-near-linear.md)
+33. Check the 33-anchor matching theorem in six binary dimensions. The C++17 checker constructs each matching and verifies its endpoints and differences. The five tests cover 3,842, 7,912, 145, 15,865 and 15,236 profiles. Python 3.13 and GCC took about 100 seconds after compilation. The last line reports size 64. The driver reads the five-dimensional orbit representatives from `certificates/binary_five.json`, whose completeness item 4 verifies. The Sidon bound uses a separate hand proof. [Finite reduction and results](docs/binary-anchored-pairs.md) · [Sidon differences](docs/binary-sidon-near-linear.md)
 
     ~~~sh
     out=$(mktemp -d)
@@ -345,28 +345,28 @@ Lean checks the selection of elements within fibers, the adjacent swap that avoi
     python -B scripts/check_binary_anchors.py --through 64 --binary "$out/anchors"
     ~~~
 
-34. Check the logarithmic dimension estimate, the construction with a weakly ordered remainder and the rank criterion. The first program checks 22,577 proper intervals after cutting a 51-color weak word. The second checks 3,754 interval types and the 18,435-color rank example. Together they take under a second. [Dimension bound](docs/logarithmic-obstruction.md) · [Rank example](docs/high-rank-block-review.md)
+34. Check the logarithmic dimension estimate, the construction with a weakly ordered remainder and the rank criterion. The first program checks 22,577 proper intervals after cutting a 51-color weak word. The second checks the 3,754 proper intervals of sample block layouts and the 18,435-color rank example. Together they take under a second. [Dimension bound](docs/logarithmic-obstruction.md) · [Rank example](docs/high-rank-block-review.md)
 
     ~~~sh
     python -B scripts/check_logarithmic_obstruction.py
     python -B scripts/check_high_rank_blocks.py
     ~~~
 
-35. Check both odd-kernel lifts in under one second. The closed examples have 15 and 21 colors. The open examples include a nonsplit prime layer and a nine-color obstruction checked against all 33 balanced transition triples. Check 7 verifies the reflection identity in Lean. All group orderings use the written proofs. [Closed case](docs/full-fiber-cycles.md) · [Open case](docs/open-full-fibers.md) · [Lean statement](lean/GroupSequencing/ReflectionHeightStatement.lean)
+35. Check both odd-kernel lifts in under one second. The closed examples have 15 and 21 colors. The open examples include a nonsplit prime layer and a nine-color obstruction checked against all 33 balanced transition triples. One full lift each passes through the two kinds of nine-element layer and the cyclic layer, and three single-coset insertions follow. Check 7 verifies the reflection identity in Lean. All group orderings use the written proofs. [Closed case](docs/full-fiber-cycles.md) · [Open case](docs/open-full-fibers.md) · [Lean statement](lean/GroupSequencing/ReflectionHeightStatement.lean)
 
     ~~~sh
     python -B scripts/check_reflection_fibers.py
     python -B scripts/check_open_full_fibers.py
     ~~~
 
-36. Rebuild the ternary complement examples in under one second. The first command checks 658 pair counts and two 299-interval examples. The second classifies 243 supports of rank two and checks all 252 and 2,774 proper intervals of the two constructed words. [Structure near ternary equality](docs/ternary-extremal-dimension.md) · [Two relations and direct sums](docs/ternary-nullity-two.md)
+36. Rebuild the ternary complement examples in under one second. The first command checks 658 pair counts and two 299-interval examples. The second classifies 243 supports of rank two and checks all proper intervals of the three constructed words: 252, 2,774 and 2,774. The third word exchanges the join at a closed kernel ordering, and the script also checks that the direct append fails. [Structure near ternary equality](docs/ternary-extremal-dimension.md) · [Two relations and direct sums](docs/ternary-nullity-two.md)
 
     ~~~sh
     python -B scripts/check_ternary_extremal.py
     python -B scripts/check_ternary_nullity_two.py
     ~~~
 
-37. Check the cycle splice, the exact three-element-kernel test for a prescribed projection, and the two opposite steps in a quotient. The splice has 21 successful cuts on the cycle and 18 on the path. The next two scripts include a 27-step lift and two 90-insertion obstructions in the group of order 45. The commands take about two seconds. [Cut count](docs/two-block-fiber-cycles.md) · [Fixed projection](docs/three-translated-cycles.md) · [Opposite steps](docs/two-opposite-steps.md)
+37. Check the cycle splice, the exact three-element-kernel test for a prescribed projection, and the two opposite steps in a quotient. The splice has 21 successful cuts on the cycle and 18 on the path. The next two scripts check the 15-vertex table and the 27-step heights of the fixed-projection note, and two 90-insertion obstructions in the group of order 45. The commands take about two seconds. [Cut count](docs/two-block-fiber-cycles.md) · [Fixed projection](docs/three-translated-cycles.md) · [Opposite steps](docs/two-opposite-steps.md)
 
     ~~~sh
     python -B scripts/check_cycle_splice.py
@@ -381,7 +381,7 @@ Lean checks the selection of elements within fibers, the adjacent swap that avoi
     python -B scripts/check_quotient_expansions.py
     ~~~
 
-39. Check Cartesian lifts, the deletion of one label from zero-sum subsets, and cycles in several fibers of a cyclic kernel. The first command checks a 32-step product cycle and the seven-label example of weight 2/21. The last command includes a 17-step open path. Together they take under one second. [Cartesian products](docs/cartesian-amplification.md) · [One deletion](docs/packing-one-shadows.md) · [Cyclic kernels](docs/cyclic-kernel-fibers.md)
+39. Check Cartesian lifts, the deletion of one label from zero-sum subsets, and cycles in several fibers of a cyclic kernel. For the Cartesian note the first command checks a 32-step product cycle and the reflected splice with capacities two through ten in $C_7$. For the one-deletion note it checks the midpoint obstruction and the seven-label example of weight 2/21. The last command includes a 17-step open path. Together they take under one second. [Cartesian products](docs/cartesian-amplification.md) · [One deletion](docs/packing-one-shadows.md) · [Cyclic kernels](docs/cyclic-kernel-fibers.md)
 
     ~~~sh
     python -B scripts/check_amplification_descent.py

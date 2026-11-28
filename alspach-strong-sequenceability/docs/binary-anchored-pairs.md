@@ -4,7 +4,7 @@
 
 **Theorem.** Every subset of at most 64 distinct nonzero vectors of a finite binary vector space has a strong sequencing. This extends the [previous bound of 53](binary-lift.md). The proof establishes that any 33 points of $\mathbb F_2^6$ can serve as anchors for any fifteen distinct nonzero differences. An edge of difference $v$ is a pair $\{x,x+v\}$. It is anchored if at least one endpoint belongs to the 33 points.
 
-The last two sections prove the fifteen-difference matching statement by reducing it to three finite checks. The table below records all five checks.
+The last two sections reduce the fifteen-difference matching statement to three finite checks on fifteen differences. Its induction also uses the two checks for thirteen and fourteen differences and the ten-difference case of Lemma 5. The table below records all five checks.
 
 ## Matching thirteen and fourteen prescribed differences
 

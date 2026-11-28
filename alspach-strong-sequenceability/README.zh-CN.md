@@ -337,7 +337,7 @@ Lean 验证了纤维元素的选择、避开一个顶点的相邻交换，以及
     python -B scripts/check_dense_binary.py
     ~~~
 
-33. 检验六维二元空间中 33 个锚点的配对定理。C++17 程序构造匹配，检查所有端点和指定差。五组检验分别覆盖 3,842、7,912、145、15,865 和 15,236 个分布。用 Python 3.13 与 GCC 编译后运行约 100 秒。末行报告规模 64。Sidon 差集的界另有手工证明。[有限归约及结果](docs/binary-anchored-pairs.zh-CN.md) · [Sidon 差集](docs/binary-sidon-near-linear.zh-CN.md)
+33. 检验六维二元空间中 33 个锚点的配对定理。C++17 程序构造匹配，检查所有端点和指定差。五组检验分别覆盖 3,842、7,912、145、15,865 和 15,236 个分布。用 Python 3.13 与 GCC 编译后运行约 100 秒。末行报告规模 64。驱动程序从 `certificates/binary_five.json` 读取五维轨道代表元，其完备性由第 4 项检验。Sidon 差集的界另有手工证明。[有限归约及结果](docs/binary-anchored-pairs.zh-CN.md) · [Sidon 差集](docs/binary-sidon-near-linear.zh-CN.md)
 
     ~~~sh
     out=$(mktemp -d)
@@ -345,28 +345,28 @@ Lean 验证了纤维元素的选择、避开一个顶点的相邻交换，以及
     python -B scripts/check_binary_anchors.py --through 64 --binary "$out/anchors"
     ~~~
 
-34. 核对对数维数界、从一个弱排序余集出发的构造及秩判据。第一条命令切开一个 51 步的弱排序，再检查 22,577 个非空真区间。第二条命令检查 3,754 个区间和一个 18,435 步的秩算例。两条合计不到一秒。[维数界](docs/logarithmic-obstruction.zh-CN.md) · [秩算例](docs/high-rank-block-review.zh-CN.md)
+34. 核对对数维数界、从一个弱排序余集出发的构造及秩判据。第一条命令切开一个 51 步的弱排序，再检查 22,577 个非空真区间。第二条命令检查样例分块布局的 3,754 个真区间和一个 18,435 步的秩算例。两条合计不到一秒。[维数界](docs/logarithmic-obstruction.zh-CN.md) · [秩算例](docs/high-rank-block-review.zh-CN.md)
 
     ~~~sh
     python -B scripts/check_logarithmic_obstruction.py
     python -B scripts/check_high_rank_blocks.py
     ~~~
 
-35. 检验奇阶核上两类提升，合计不到一秒。闭路例子分别有 15 和 21 步，开路例子包括非分裂素数阶提升及一个九步障碍。程序检查后者全部 33 组符合重数的转移。第 7 条命令用 Lean 验证反射截面等式。群中的排序见书面证明。[闭路](docs/full-fiber-cycles.zh-CN.md) · [开路](docs/open-full-fibers.zh-CN.md) · [Lean 命题](lean/GroupSequencing/ReflectionHeightStatement.lean)
+35. 检验奇阶核上两类提升，合计不到一秒。闭路例子分别有 15 和 21 步，开路例子包括非分裂素数阶提升及一个九步障碍。程序检查后者全部 33 组符合重数的转移。另有经过两种九阶层和循环核层的完整提升各一个，以及三处单陪集插入。第 7 条命令用 Lean 验证反射截面等式。群中的排序见书面证明。[闭路](docs/full-fiber-cycles.zh-CN.md) · [开路](docs/open-full-fibers.zh-CN.md) · [Lean 命题](lean/GroupSequencing/ReflectionHeightStatement.lean)
 
     ~~~sh
     python -B scripts/check_reflection_fibers.py
     python -B scripts/check_open_full_fibers.py
     ~~~
 
-36. 重构三元补集的排序例子，两条命令合计不到一秒。第一条命令核对 658 个点对计数以及两个各含 299 个真区间的例子。第二条命令给 243 个秩二支撑集分类，检查两个构造词的全部 252 和 2,774 个真区间。[三元极值附近的结构](docs/ternary-extremal-dimension.zh-CN.md) · [两个关系和直和](docs/ternary-nullity-two.zh-CN.md)
+36. 重构三元补集的排序例子，两条命令合计不到一秒。第一条命令核对 658 个点对计数以及两个各含 299 个真区间的例子。第二条命令给 243 个秩二支撑集分类，检查三个构造词的全部真区间，分别为 252、2,774 和 2,774 个。第三个词在闭核排序处交换接点，程序还核对直接拼接会失败。[三元极值附近的结构](docs/ternary-extremal-dimension.zh-CN.md) · [两个关系和直和](docs/ternary-nullity-two.zh-CN.md)
 
     ~~~sh
     python -B scripts/check_ternary_extremal.py
     python -B scripts/check_ternary_nullity_two.py
     ~~~
 
-37. 核对环的拼接、三阶核上指定投影次序的精确判据，以及商中两步互为相反数的构造。拼接在闭路和开路上分别有 21 和 18 对有效切点。后两条命令包括一个 27 步提升，以及 45 阶群中两次遍历 90 种插入的障碍。合计约两秒。[切点计数](docs/two-block-fiber-cycles.zh-CN.md) · [固定投影](docs/three-translated-cycles.zh-CN.md) · [互为相反数的两步](docs/two-opposite-steps.zh-CN.md)
+37. 核对环的拼接、三阶核上指定投影次序的精确判据，以及商中两步互为相反数的构造。拼接在闭路和开路上分别有 21 和 18 对有效切点。后两条命令核对固定投影笔记中的 15 点表和 27 步高度串，以及 45 阶群中两次遍历 90 种插入的障碍。合计约两秒。[切点计数](docs/two-block-fiber-cycles.zh-CN.md) · [固定投影](docs/three-translated-cycles.zh-CN.md) · [互为相反数的两步](docs/two-opposite-steps.zh-CN.md)
 
     ~~~sh
     python -B scripts/check_cycle_splice.py
@@ -381,7 +381,7 @@ Lean 验证了纤维元素的选择、避开一个顶点的相邻交换，以及
     python -B scripts/check_quotient_expansions.py
     ~~~
 
-39. 核对笛卡尔积提升、从零和子集删一项的计数以及循环核上多个陪集的拼接。第一条命令检查一个 32 步积空间环与一个权重为 2/21 的七元素例子。末条命令包含一条 17 步开路径。合计不到一秒。[笛卡尔积](docs/cartesian-amplification.zh-CN.md) · [删一项](docs/packing-one-shadows.zh-CN.md) · [循环核](docs/cyclic-kernel-fibers.zh-CN.md)
+39. 核对笛卡尔积提升、从零和子集删一项的计数以及循环核上多个陪集的拼接。第一条命令为笛卡尔积笔记检查一个 32 步积空间环，以及 $C_7$ 中容量二到十的反射拼接。它再为删一项笔记检查中点障碍和一个权重为 2/21 的七元素例子。末条命令包含一条 17 步开路径。合计不到一秒。[笛卡尔积](docs/cartesian-amplification.zh-CN.md) · [删一项](docs/packing-one-shadows.zh-CN.md) · [循环核](docs/cyclic-kernel-fibers.zh-CN.md)
 
     ~~~sh
     python -B scripts/check_amplification_descent.py
