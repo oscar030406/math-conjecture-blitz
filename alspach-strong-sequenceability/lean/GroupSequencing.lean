@@ -10,3 +10,4 @@ import GroupSequencing.FiberAssignment
 import GroupSequencing.AvoidVertex
 import GroupSequencing.TwoSubset
 import GroupSequencing.ScalarPolygon
+import GroupSequencing.ReflectedPath

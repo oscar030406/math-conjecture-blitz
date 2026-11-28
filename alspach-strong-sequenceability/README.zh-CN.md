@@ -10,6 +10,12 @@ Ollis 这样记录 Alspach 猜想（[Electron. J. Combin. 32(1) (2025), #DS10v3�
 
 ## 2026 年 11 月 28 日的后续结果
 
+每个阶数至多为 43 的有限交换群都强可序列化。40 至 43 阶的计算覆盖全部六个群，包括 $C_2\times C_2\times C_{10}$。另一份实现用 Burnside 引理独立计算了所有轨道数。[各群计数及证明](docs/orders40-43.zh-CN.md)
+
+循环群的每个逆闭子集都有强排序。在奇素数阶循环群中，至多两个元素在集合里没有负元时，结论也成立。恰有三个这样的元素时，总和在集合外或三者成等差数列，均足以给出强排序。零和集合可以有四个未配对元素。任意交换群中，若逆闭集合落在循环子群的两个互为负元的陪集中，也可构造强排序。[逆元对](docs/inverse-pairs.zh-CN.md) · [三个和四个未配对元素](docs/three-unpaired.zh-CN.md) · [两个陪集](docs/inverse-coset-lifts.zh-CN.md)
+
+对 $C_N$ 的一个集合，乘以任意一个单位后，计算最小正代表的整数和。只要这个和至多为 $2N$，集合就有强排序。若和为 $2N+s$ 且 $0<s<N$，只要所有不超过 $s$ 的代表的和至多为 $s$，结论也成立。另一条判据允许任意大的总和，其条件是真非空子集能够达到的 $N$ 的倍数只有 $N$。[两圈证明和有符号情形](docs/cyclic-two-turns.zh-CN.md) · [一个可能的倍数](docs/one-target-circle.zh-CN.md) · [总和为 $2N+s$ 时的小步](docs/three-turn-minimum.zh-CN.md)
+
 在素数域的加法群中，任一乘法子群的三个不同陪集的并都有强排序。若子群指数 $d\le7$ 或素数满足 $p\ge8d^5$，则陪集数不限。对大小 $Q\ge8d^5$ 的任意有限域，给定 $t\ge4$ 个不同的步长陪集后，还可指定各步的起点在哪些顶点陪集中。任意素数下，只要子群阶至少为 $8t^6$，任取 $t\ge4$ 个陪集的并也都有强排序。两轨道结论适用于一般有限交换群上在非零元素中自由作用的循环自同构群。[一至三个陪集的证明](docs/prime-multiplicative-cosets.zh-CN.md) · [指定顶点陪集和小指数证明](docs/coset-polygons.zh-CN.md)
 
 任意有限交换群中，至多含十二个互异非零元素的集合都有强排序。十三元零和集合也都有强排序。十二元证明用到了十三阶行列式谱、28 个商群中的路径或整数高度，以及最后 110 种分布的 117 个整数系数。证明以独立验证的十一元定理为起点。Costa 等人所报的一般界为 20。任意大小的猜想仍然开放。[十二元证明](docs/twelve-element-sets.zh-CN.md) · [检查记录](docs/verification-twelve.md) · [十一元证明](docs/eleven-element-sets.zh-CN.md)
@@ -36,7 +42,7 @@ Ollis 这样记录 Alspach 猜想（[Electron. J. Combin. 32(1) (2025), #DS10v3�
 
 $\mathbb F_2^6$ 的 63 个非零向量的每个子集都有强排序。在任意维数，这一结论对至多 53 个互异非零二元向量成立。沿有限交换 $2$ 群的倍增子群逐层应用此定理，还能给大小无界的一族集合排序。另一份证书在给定零和关系条件下，给出 21 个向量的随机排序失败的概率上界。[二元群的插入构造](docs/binary-lift.zh-CN.md) · [概率证书](docs/binary-intervals.zh-CN.md) · [复算记录](docs/verification-2026-11-28.md)
 
-Jared Wilder 已于 2026 年 9 月 11 日 18:47:28 UTC 报告了 $C_{29}$ 中大小 21 至 28、$C_{31}$ 中大小 21 至 30、$C_{37}$ 中大小 21 至 36，以及 $C_{41}$ 中大小 21 至 40 的计算。他将这些结果与已发表的 20 元一般界结合。本目录的计算独立覆盖前三个群的所有大小。[Wilder 的原始记录，提交 5b1d424](https://github.com/jaredwilder/graham-alspach-z53-z71/blob/5b1d4244f810c40d6658e2fed0875d0d34fb523a/README.md)
+Jared Wilder 已于 2026 年 9 月 11 日 18:47:28 UTC 报告了 $C_{29}$ 中大小 21 至 28、$C_{31}$ 中大小 21 至 30、$C_{37}$ 中大小 21 至 36、$C_{41}$ 中大小 21 至 40 和 $C_{43}$ 中大小 30 至 42 的计算。他将这些结果与已发表的 20 元一般界结合。本目录的计算独立覆盖这五个群的所有大小。[Wilder 的原始记录，提交 5b1d424](https://github.com/jaredwilder/graham-alspach-z53-z71/blob/5b1d4244f810c40d6658e2fed0875d0d34fb523a/README.md)
 
 ## 2026 年 11 月 27 日的后续结果
 
@@ -124,7 +130,7 @@ C++ 程序和重建的证书都放进一个新建的临时目录，所以这些�
    uv run --with numpy python scripts/replay.py --source $sourceFile
    ```
 
-7. 编译 Lean 库并用 Nanoda 独立重放十三个导出的定理。验证器先核对十四个命题文件。它使用 Lean 4.35.0-rc4 和同版本 Mathlib，允许的公理为 `propext`、`Classical.choice`、`Quot.sound`。新克隆的仓库可加 `--cache` 获取编译好的依赖。
+7. 编译 Lean 库并用 Nanoda 独立重放十四个导出的定理。验证器先核对十五个命题文件。它使用 Lean 4.35.0-rc4 和同版本 Mathlib，允许的公理为 `propext`、`Classical.choice`、`Quot.sound`。新克隆的仓库可加 `--cache` 获取编译好的依赖。
 
    ```sh
    python scripts/verify_lean.py
@@ -256,6 +262,30 @@ Lean 验证了纤维元素的选择、避开一个顶点的相邻交换，以及
 
     ~~~sh
     python -B scripts/check_coset_patterns.py
+    ~~~
+
+25. 构造逆元对集合的排序，逐一核对每个输出排列的所有非空真连续段。模数 2 至 19 的前四项计数是 2,026、11,780、1,590 和 33,414。模 7、11、13 时最后四项计数为 1,144、510、116 和 348，各判据允许重叠。Python 3.13 耗时不到一秒。Lean 证明反射所得的两组顶点各自互异且彼此不交。步的符号、缺项的位置和删步结论见书面证明。[形式命题](lean/GroupSequencing/ReflectedPathStatement.lean) · [构造](docs/inverse-pairs.zh-CN.md)
+
+    ~~~sh
+    python -B scripts/check_inverse_pairs.py
+    ~~~
+
+26. 用普通 CPU 核对循环群中的整数和判据。Python 遍历 $N\le14$ 的 3,015 个符合条件的正代表集合，以及 $N\le11$ 的 4,297 对有符号列表。随后检验 $N\le15$ 时只有一个可能倍数和小步总和受限的情形。两类计数分别为 2,417 和 2,327。最后一行给出 704 个间距构造和 939 个拆步例子。Python 3.13 耗时不到一秒。[证明和样例](docs/three-turn-minimum.zh-CN.md)
+
+    ~~~sh
+    python -B scripts/check_two_turns.py
+    ~~~
+
+27. 使用 C++17 编译器和 Python 3.13 检查 40 至 43 阶的全部六个交换群。程序直接检验每个代表排列的前缀和。最后的 Python 命令给出六个相符的 Burnside 轨道计数。使用 16 个 CPU 线程时共耗时约 48 分钟。只核对已保存的轨道计数时，把最后一条命令的日志路径改为 `certificates/group-orbits-40-43.txt`。[各群结果](docs/orders40-43.zh-CN.md)
+
+    ~~~sh
+    out=$(mktemp -d)
+    g++ -std=c++17 -O3 -march=native -pthread scripts/check_group_orbits.cpp -o "$out/groups"
+    "$out/groups" 40 43 16 > "$out/orders.txt" || exit 1
+    for factors in 2,20 2,2,10; do
+      "$out/groups" --group "$factors" 16 >> "$out/orders.txt" || exit 1
+    done
+    python -B scripts/check_group_orbits_reference.py --log "$out/orders.txt" --min-order 40 --max-order 43
     ~~~
 
 ## 文件

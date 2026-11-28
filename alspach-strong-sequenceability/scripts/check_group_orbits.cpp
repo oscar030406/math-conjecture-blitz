@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <charconv>
 #include <chrono>
 #include <cinttypes>
 #include <cstdio>
@@ -11,7 +12,8 @@
 #include <vector>
 
 using Mask = uint64_t;
-constexpr int max_order = 40;
+constexpr int max_order = 43;
+static_assert(max_order < 64);
 using Counts = std::array<uint64_t, max_order>;
 using Permutation = std::array<int, max_order>;
 
@@ -27,8 +29,11 @@ struct PermutedMasks {
         for (int j = 0; j < bytes; ++j) {
             auto& row = table[j];
             row[0] = 0;
-            for (int m = 1; m < 256; ++m)
-                row[m] = row[m & (m - 1)] | bit(permutation[8 * j + first(m)]);
+            for (int m = 1; m < 256; ++m) {
+                const int position = 8 * j + first(m);
+                row[m] = row[m & (m - 1)];
+                if (position < max_order) row[m] |= bit(permutation[position]);
+            }
         }
     }
 
@@ -40,19 +45,30 @@ struct PermutedMasks {
 };
 
 struct Group {
-    int a, b, n;
+    std::vector<int> factors;
+    int n;
     Mask elements;
     int add[max_order][max_order];
     int neg[max_order];
     std::vector<PermutedMasks> subtract;
 
-    Group(int a, int b) : a(a), b(b), n(a * b), elements(bit(n) - 1) {
+    explicit Group(const std::vector<int>& cyclic_factors)
+        : factors(cyclic_factors), n(1), elements(0) {
+        for (int factor : factors) n *= factor;
+        elements = bit(n) - 1;
         for (int x = 0; x < n; ++x) {
-            neg[x] = (a - x % a) % a + a * ((b - x / a) % b);
-            for (int y = 0; y < n; ++y)
-                add[x][y] = (x % a + y % a) % a + a * ((x / a + y / a) % b);
+            neg[x] = 0;
+            std::fill_n(add[x], n, 0);
+            int place = 1;
+            for (int factor : factors) {
+                const int digit = (x / place) % factor;
+                neg[x] += place * ((factor - digit) % factor);
+                for (int y = 0; y < n; ++y)
+                    add[x][y] += place * ((digit + y / place) % factor);
+                place *= factor;
+            }
         }
-        if (a > 1) {
+        if (factors.size() > 1) {
             for (int x = 0; x < n; ++x) {
                 Permutation translation{};
                 for (int y = 0; y < n; ++y) translation[y] = add[neg[x]][y];
@@ -62,38 +78,51 @@ struct Group {
     }
 
     std::string name() const {
-        if (a == 1) return "C" + std::to_string(b);
-        return "C" + std::to_string(a) + "xC" + std::to_string(b);
+        std::string result;
+        for (int factor : factors) {
+            if (!result.empty()) result += "x";
+            result += "C" + std::to_string(factor);
+        }
+        return result;
     }
 
     std::vector<Permutation> automorphisms() const {
         int multiples[max_order][max_order + 1];
         for (int x = 0; x < n; ++x) {
             multiples[x][0] = 0;
-            for (int k = 1; k <= b; ++k) multiples[x][k] = add[multiples[x][k - 1]][x];
+            for (int k = 1; k <= factors.back(); ++k) multiples[x][k] = add[multiples[x][k - 1]][x];
         }
 
-        // The images of the two generators give a homomorphism if a*x = b*y = 0.
-        // Omit the identity, which the orbit and stabilizer computations include separately.
+        // Extend the image of the first j cyclic factors by one generator at a time.
+        // An automorphism is injective on every such subgroup.
         std::vector<Permutation> result;
-        for (int x = 0; x < n; ++x) {
-            if (multiples[x][a] != 0) continue;
-            for (int y = 0; y < n; ++y) {
-                if (multiples[y][b] != 0 || (x == 1 % a && y == a)) continue;
-                Permutation image{};
-                Mask reached = 0;
-                for (int z = 0; z < n; ++z) {
-                    image[z] = add[multiples[x][z % a]][multiples[y][z / a]];
-                    reached |= bit(image[z]);
-                }
-                if (reached == elements) result.push_back(image);
+        Permutation image{};
+        auto extend = [&](auto&& self, size_t j, int stride, bool identity) -> void {
+            if (j == factors.size()) {
+                if (!identity) result.push_back(image);
+                return;
             }
-        }
+            const int factor = factors[j];
+            for (int x = 0; x < n; ++x) {
+                if (multiples[x][factor] != 0) continue;
+                Mask reached = 0;
+                for (int k = 0; k < factor; ++k) {
+                    for (int z = 0; z < stride; ++z) {
+                        const int value = add[image[z]][multiples[x][k]];
+                        image[z + stride * k] = value;
+                        reached |= bit(value);
+                    }
+                }
+                if (size(reached) == stride * factor)
+                    self(self, j + 1, stride * factor, identity && x == stride);
+            }
+        };
+        extend(extend, 0, 1, true);
         return result;
     }
 };
 
-template <bool cyclic>
+template <int rank>
 struct Search {
     const Group& group;
     int start;
@@ -113,7 +142,7 @@ struct Search {
 
         // Translate the forbidden sums by -p to obtain forbidden next elements.
         Mask forbidden;
-        if constexpr (cyclic)
+        if constexpr (rank == 1)
             forbidden = ((used >> p) | (used << (group.n - p))) & group.elements;
         else
             forbidden = group.subtract[p](used);
@@ -132,18 +161,28 @@ struct Search {
 
     bool valid(Mask subset, int k) const {
         Mask seen = 0;
-        int p0 = 0, p1 = 0;
+        int sum = 0, p0 = 0, p1 = 0;
         for (int i = 0; i < k; ++i) {
             const int a = order[i];
             if (a < 1 || a >= group.n || !(subset & bit(a))) return false;
             subset ^= bit(a);
-            if constexpr (cyclic) {
-                p1 = (p1 + a) % group.n;
+            if constexpr (rank == 1) {
+                sum = (sum + a) % group.n;
+            } else if constexpr (rank == 2) {
+                const int d = group.factors[0], e = group.factors[1];
+                p0 = (p0 + a % d) % d;
+                p1 = (p1 + a / d) % e;
+                sum = p0 + d * p1;
             } else {
-                p0 = (p0 + a % group.a) % group.a;
-                p1 = (p1 + a / group.a) % group.b;
+                int old = sum, step = a, place = 1;
+                sum = 0;
+                for (int d : group.factors) {
+                    sum += ((old % d + step % d) % d) * place;
+                    old /= d;
+                    step /= d;
+                    place *= d;
+                }
             }
-            const int sum = p0 + group.a * p1;
             if ((seen & bit(sum)) || (sum == 0 && i + 1 < k)) return false;
             seen |= bit(sum);
         }
@@ -187,7 +226,7 @@ static uint64_t total(const Counts& counts_by_size) {
     return std::accumulate(counts_by_size.begin(), counts_by_size.end(), uint64_t{0});
 }
 
-template <bool cyclic>
+template <int rank>
 static void verify(const Group& group, int threads) {
     const auto beginning = std::chrono::steady_clock::now();
     const int n = group.n;
@@ -220,7 +259,7 @@ static void verify(const Group& group, int threads) {
         auto worker = [&](int thread) {
             Counts covered{};
             uint64_t reps = 0;
-            Search<cyclic> search{group, 0, 0, false, {}};
+            Search<rank> search{group, 0, 0, false, {}};
             constexpr size_t chunk = 64;
             for (;;) {
                 const size_t begin = next.fetch_add(chunk, std::memory_order_relaxed);
@@ -300,20 +339,35 @@ static void verify(const Group& group, int threads) {
 int main(int argc, char** argv) {
     if (argc != 4) {
         std::fprintf(stderr, "usage: check_group_orbits MIN_ORDER MAX_ORDER THREADS\n"
-                             "       check_group_orbits --group FIRST,SECOND THREADS\n");
+                             "       check_group_orbits --group FACTOR,FACTOR[,FACTOR...] THREADS\n");
         return 1;
     }
     const int threads = std::atoi(argv[3]);
     if (threads < 1) return 1;
     if (std::string(argv[1]) == "--group") {
-        int a, b;
-        char trailing;
-        if (std::sscanf(argv[2], "%d,%d%c", &a, &b, &trailing) != 2 ||
-            a < 2 || b < a || b > max_order / a) return 1;
-        verify<false>(Group(a, b), threads);
+        const std::string argument(argv[2]);
+        const char* current = argument.data();
+        const char* end = current + argument.size();
+        std::vector<int> factors;
+        int order = 1;
+        for (;;) {
+            int d;
+            const auto parsed = std::from_chars(current, end, d);
+            if (parsed.ec != std::errc{} || d < 2 || d > max_order / order ||
+                (!factors.empty() && d < factors.back())) return 1;
+            factors.push_back(d);
+            order *= d;
+            if (parsed.ptr == end) break;
+            if (*parsed.ptr != ',') return 1;
+            current = parsed.ptr + 1;
+        }
+        if (factors.size() < 2) return 1;
+        const Group group(factors);
+        if (factors.size() == 2) verify<2>(group, threads);
+        else verify<3>(group, threads);
     } else {
         const int min = std::atoi(argv[1]), max = std::atoi(argv[2]);
         if (min < 2 || max < min || max > max_order) return 1;
-        for (int n = min; n <= max; ++n) verify<true>(Group(1, n), threads);
+        for (int n = min; n <= max; ++n) verify<1>(Group({n}), threads);
     }
 }

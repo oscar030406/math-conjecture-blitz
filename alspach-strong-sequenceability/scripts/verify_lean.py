@@ -20,6 +20,8 @@ LIBRARY = "GroupSequencing"
 # SHA-256 of each statement file with LF line endings. Change a value only after a
 # new audit of that statement against the write-up.
 STATEMENTS = {
+    "GroupSequencing/ReflectedPathStatement.lean":
+        "1449975fe650086f0827b41c4f7baff47bedbd5840ef6f1bd3faa8ab4bc398f7",
     "GroupSequencing/ScalarPolygonStatement.lean":
         "b402a2ddabc6513a4cfb7cdf3e030c5f3e6fc7cfdc250917d14c234846be5a55",
     "GroupSequencing/TwoSubsetStatement.lean":
@@ -51,6 +53,8 @@ STATEMENTS = {
 }
 # Each theorem must have exactly the named statement as its type.
 THEOREMS = (
+    ("GroupSequencing.ReflectedPath", "GroupSequencing.reflectedPath",
+     "GroupSequencing.ReflectedPathStatement"),
     ("GroupSequencing.ScalarPolygon", "GroupSequencing.scalarPolygon",
      "GroupSequencing.ScalarPolygonStatement"),
     ("GroupSequencing.TwoSubset", "GroupSequencing.twoSubset",

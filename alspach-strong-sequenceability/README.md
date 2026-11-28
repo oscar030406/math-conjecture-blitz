@@ -10,6 +10,12 @@ A sequencing is an ordering of A in which no block of consecutive terms sums to 
 
 ## Unpublished results, 28 November 2026
 
+Every abelian group of order at most 43 is strongly sequenceable. For orders 40 through 43 the computation covers all six group types, including $C_2\times C_2\times C_{10}$. A second implementation counts every orbit by Burnside's lemma. [Counts and proof](docs/orders40-43.md)
+
+Every inverse-closed subset of a cyclic group has a strong ordering. Over an odd prime the same holds with at most two unpaired elements. With three, it suffices that the total lies outside the set or the unpaired elements form an arithmetic progression. A zero-sum set may have four unpaired elements. The two-coset construction also orders any inverse-closed set contained in two opposite cosets of a cyclic subgroup of an abelian group. [Inverse pairs](docs/inverse-pairs.md) · [Three and four unpaired elements](docs/three-unpaired.md) · [Two opposite cosets](docs/inverse-coset-lifts.md)
+
+In $C_N$, multiply the set by any unit and add its least positive representatives as integers. If the sum is at most $2N$, there is a strong ordering. For sum $2N+s$ with $0<s<N$, it suffices that the representatives at most $s$ have sum at most $s$. An additional criterion covers arbitrarily large sums when the only multiple of $N$ attained by a nonempty proper subset is $N$. [Two-turn proof and signed version](docs/cyclic-two-turns.md) · [One attainable multiple](docs/one-target-circle.md) · [Small steps at total $2N+s$](docs/three-turn-minimum.md)
+
 In the additive group of a prime field, the union of any three cosets of a multiplicative subgroup has a strong ordering. Any number of cosets works if the subgroup has index $d\le7$ or the prime satisfies $p\ge8d^5$. Over any finite field of order $Q\ge8d^5$, the construction can also prescribe the vertex cosets for any $t\ge4$ distinct step cosets. For every prime and every $t\ge4$, a subgroup of order at least $8t^6$ suffices for any union of $t$ cosets. The two-orbit result applies more generally to a cyclic automorphism group acting freely on the nonzero elements of a finite abelian group. [One to three cosets](docs/prime-multiplicative-cosets.md) · [Prescribed vertex cosets and small indices](docs/coset-polygons.md)
 
 Every set of at most twelve distinct nonzero elements in a finite abelian group has a strong ordering. So does every zero-sum set of thirteen. The twelve-element proof uses the determinant spectrum in order 13, paths or integer heights in 28 quotients, and 117 integer coefficients for the last 110 distributions. It starts from the independent eleven-element proof. Costa et al. report the larger general bound of 20. The conjecture at all sizes remains open. [Twelve-element proof](docs/twelve-element-sets.md) · [Verification record](docs/verification-twelve.md) · [Eleven-element proof](docs/eleven-element-sets.md)
@@ -36,7 +42,7 @@ Two disjoint sets with distinct subset sums inside each set always admit a stron
 
 Every subset of the 63 nonzero vectors of $\mathbb F_2^6$ has a strong ordering. In any dimension this holds for all sets of at most 53 distinct nonzero binary vectors. The lifting proof also orders sets in abelian 2-groups whose images satisfy the stated conditions at each level of the filtration by powers of two. A separate certificate bounds the failure probability of a random ordering of 21 vectors under a condition on their relations. [Binary lifting](docs/binary-lift.md) · [Probability certificate](docs/binary-intervals.md) · [Verification record](docs/verification-2026-11-28.md)
 
-Jared Wilder previously reported sizes 21–28 for $C_{29}$, 21–30 for $C_{31}$, 21–36 for $C_{37}$ and 21–40 for $C_{41}$. His record combines these rows with the published general bound of 20. Our calculations cover every size independently for the first three groups. Wilder's record dates to 11 September 2026 at 18:47:28 UTC. [Wilder's results at commit 5b1d424](https://github.com/jaredwilder/graham-alspach-z53-z71/blob/5b1d4244f810c40d6658e2fed0875d0d34fb523a/README.md)
+Jared Wilder previously reported sizes 21–28 for $C_{29}$, 21–30 for $C_{31}$, 21–36 for $C_{37}$, 21–40 for $C_{41}$ and 30–42 for $C_{43}$. His record combines these rows with the published general bound of 20. Our calculations cover every size independently for all five groups. Wilder's record dates to 11 September 2026 at 18:47:28 UTC. [Wilder's results at commit 5b1d424](https://github.com/jaredwilder/graham-alspach-z53-z71/blob/5b1d4244f810c40d6658e2fed0875d0d34fb523a/README.md)
 
 ## Unpublished results, 27 November 2026
 
@@ -124,7 +130,7 @@ The C++ programs and the rebuilt certificates go to a new temporary directory, s
    uv run --with numpy python scripts/replay.py --source $sourceFile
    ```
 
-7. Build the Lean library and replay the thirteen theorem exports in Nanoda. The verifier checks the fourteen statement files first. It uses Lean 4.35.0-rc4 and the matching Mathlib release. Nanoda allows only the axioms `propext`, `Classical.choice` and `Quot.sound`. A fresh clone can fetch the compiled dependencies with `--cache`.
+7. Build the Lean library and replay the fourteen theorem exports in Nanoda. The verifier checks the fifteen statement files first. It uses Lean 4.35.0-rc4 and the matching Mathlib release. Nanoda allows only the axioms `propext`, `Classical.choice` and `Quot.sound`. A fresh clone can fetch the compiled dependencies with `--cache`.
 
    ```sh
    python scripts/verify_lean.py
@@ -256,6 +262,30 @@ Lean checks the selection of elements within fibers, the adjacent swap that avoi
 
     ~~~sh
     python -B scripts/check_coset_patterns.py
+    ~~~
+
+25. Run the constructors for inverse pairs. The script checks every proper interval of each output word. The first four counts for moduli 2 through 19 are 2,026, 11,780, 1,590 and 33,414. For primes 7, 11 and 13 the last four counts are 1,144, 510, 116 and 348, with overlap between criteria. Python 3.13 takes under one second. Lean proves that the two lists of reflected vertices are disjoint and have no repetitions. The signs, placements of missing steps and final deletions are proved in the notes. [Formal statement](lean/GroupSequencing/ReflectedPathStatement.lean) · [Construction](docs/inverse-pairs.md)
+
+    ~~~sh
+    python -B scripts/check_inverse_pairs.py
+    ~~~
+
+26. Check the cyclic sum criteria on a CPU. Python tests all 3,015 eligible positive sets for $N\le14$ and all 4,297 signed pairs for $N\le11$, then checks the one-target and small-step cases for $N\le15$. These give 2,417 one-target cases and 2,327 small-step cases. The final line counts 704 gap constructions and 939 expansions. Python 3.13 takes under one second. [Proof and examples](docs/three-turn-minimum.md)
+
+    ~~~sh
+    python -B scripts/check_two_turns.py
+    ~~~
+
+27. Check the six abelian groups of orders 40 through 43 with a C++17 compiler and Python 3.13. Each checked representative has an ordering whose prefix sums are tested directly. The Python command prints six matching Burnside counts. The run took 48 minutes using 16 CPU threads. To check the recorded counts alone, give the last command the file `certificates/group-orbits-40-43.txt`. [Count for each group](docs/orders40-43.md)
+
+    ~~~sh
+    out=$(mktemp -d)
+    g++ -std=c++17 -O3 -march=native -pthread scripts/check_group_orbits.cpp -o "$out/groups"
+    "$out/groups" 40 43 16 > "$out/orders.txt" || exit 1
+    for factors in 2,20 2,2,10; do
+      "$out/groups" --group "$factors" 16 >> "$out/orders.txt" || exit 1
+    done
+    python -B scripts/check_group_orbits_reference.py --log "$out/orders.txt" --min-order 40 --max-order 43
     ~~~
 
 ## Files

@@ -1,4 +1,4 @@
-"""Check the small groups by definition, or a complete order 33–39 log by Burnside's lemma."""
+"""Check the small groups by definition, or a complete log for a range of orders by Burnside's lemma."""
 
 import argparse
 from collections import defaultdict
@@ -20,9 +20,9 @@ def add(x, y, factors):
 
 
 def automorphisms(elements, factors):
-    for generators in product(elements, repeat=len(factors)):
-        if any(any(d * x % m for x, m in zip(g, factors)) for d, g in zip(factors, generators)):
-            continue
+    choices = [[g for g in elements if all(d * x % m == 0 for x, m in zip(g, factors))]
+               for d in factors]
+    for generators in product(*choices):
         images = [tuple(sum(c * g[j] for c, g in zip(a, generators)) % d
                         for j, d in enumerate(factors)) for a in elements]
         if len(set(images)) == len(elements):
@@ -105,7 +105,7 @@ def has_sequencing(subset, factors):
 
 def verify_small_groups(binary):
     output = []
-    groups = [g for n in range(2, 13) for g in abelian_groups(n) if len(g) <= 2]
+    groups = [g for n in range(2, 13) for g in abelian_groups(n)]
     for factors in groups:
         n = prod(factors)
         elements = [decode(i, factors) for i in range(1, n)]
@@ -121,12 +121,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--binary', type=Path, help='compare the compiled program with direct small-group checks')
-    source.add_argument('--log', type=Path, help='check counts in the complete order 33–39 log')
+    source.add_argument('--log', type=Path, help='check counts in the complete log for the selected orders')
+    parser.add_argument('--min-order', type=int, default=33, help='first order in the log (default 33)')
+    parser.add_argument('--max-order', type=int, default=39, help='last order in the log (default 39)')
     args = parser.parse_args()
     if args.binary:
         verify_small_groups(args.binary.resolve())
     else:
-        groups = [g for n in range(33, 40) for g in abelian_groups(n)]
+        if not 2 <= args.min_order <= args.max_order:
+            parser.error('the log range must satisfy 2 <= min-order <= max-order')
+        groups = [g for n in range(args.min_order, args.max_order + 1) for g in abelian_groups(n)]
         verify_log(args.log.read_text(encoding='utf-8-sig'), groups)
 
 
