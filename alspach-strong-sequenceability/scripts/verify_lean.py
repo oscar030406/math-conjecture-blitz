@@ -20,26 +20,10 @@ LIBRARY = "GroupSequencing"
 # SHA-256 of each statement file with LF line endings. Change a value only after a
 # new audit of that statement against the write-up.
 STATEMENTS = {
-    "GroupSequencing/OppositeIntersectionsStatement.lean":
-        "db862919549febf9eaabd5cfd6c1eb6663331f7507d63a30e680a7d3c2dee9aa",
-    "GroupSequencing/ReflectionHeightStatement.lean":
-        "6f00c9d2c20a88875d27ec5de3f34e4b70c755f189318f2820513031bfe65a6f",
-    "GroupSequencing/PairExchangeStatement.lean":
-        "0634f469489427b571e94924386e2f453a1962b4fa53fa677466204d0fbea61d",
-    "GroupSequencing/ReflectedPathStatement.lean":
-        "1449975fe650086f0827b41c4f7baff47bedbd5840ef6f1bd3faa8ab4bc398f7",
-    "GroupSequencing/ScalarPolygonStatement.lean":
-        "b402a2ddabc6513a4cfb7cdf3e030c5f3e6fc7cfdc250917d14c234846be5a55",
-    "GroupSequencing/TwoSubsetStatement.lean":
-        "6b4278d6857bfcc87fbe92e0134018eef37b889c17a1b93c91218515ec80f458",
-    "GroupSequencing/AvoidVertexStatement.lean":
-        "d79146a65cfc951db50018c57f910308ab3edc92dc5519acc8f27939a8e4f5b0",
     "GroupSequencing/FiberAssignmentStatement.lean":
         "f7295a5f85b082f7952dbf608902cb79ab2d4baa189959a8bb72195616793c07",
     "GroupSequencing/BinaryLiftStatement.lean":
         "00ff1dc2b8fbd0ab74b0dac7ae3f3692baf02148fcb678fa311f5896d49f22c0",
-    "GroupSequencing/BinaryIntervalBoundStatement.lean":
-        "a568d2e4da406fbd1b8a9f2cee51bf8bfafa68b940c45b2e38df6105aedf18ba",
     "GroupSequencing/RotationStatement.lean":
         "2bfa08332f68e27d48495bf94c9f4a914a30afc0933826324f2058139652c469",
     "GroupSequencing/OpenPath.lean":
@@ -72,18 +56,9 @@ THEOREMS = {
     "GroupSequencing.card_reachablePrefixes": "GroupSequencing.LocalPrefixesStatement",
     "BinaryFive.sequenceableByExtensions": "BinaryFive.SequenceableByExtensionsStatement",
     "BinaryFive.binaryFiveGroup": "BinaryFive.BinaryFiveGroupStatement",
-    "GroupSequencing.oppositeIntersections": "GroupSequencing.OppositeIntersectionsStatement",
-    "GroupSequencing.reflectionHeight": "GroupSequencing.ReflectionHeightStatement",
-    "GroupSequencing.pairExchange": "GroupSequencing.PairExchangeStatement",
-    "GroupSequencing.reflectedPath": "GroupSequencing.ReflectedPathStatement",
-    "GroupSequencing.scalarPolygon": "GroupSequencing.ScalarPolygonStatement",
-    "GroupSequencing.twoSubset": "GroupSequencing.TwoSubsetStatement",
-    "GroupSequencing.avoidVertex": "GroupSequencing.AvoidVertexStatement",
     "GroupSequencing.fiberAssignment": "GroupSequencing.FiberAssignmentStatement",
     "GroupSequencing.BinaryLift.disjointEdges": "GroupSequencing.BinaryLift.DisjointEdgesStatement",
     "GroupSequencing.BinaryLift.fiberPair": "GroupSequencing.BinaryLift.FiberPairStatement",
-    "GroupSequencing.BinaryIntervalBound.binaryIntervalBound":
-        "GroupSequencing.BinaryIntervalBound.BinaryIntervalBoundStatement",
 }
 
 

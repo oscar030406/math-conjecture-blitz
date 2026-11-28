@@ -10,14 +10,29 @@ Alspach 和 Liversidge 发表了这个问题的原始形式 \cite[定义~1.1 和
 如果有限交换群 $G$ 的每个子集 $A\subseteq G\setminus\{0\}$ 都有序列化排列，就称 $G$ 是强可序列化的。
 序列化排列是这样的排列：除整个排列外，任何一段连续项的和都不为 $0$（定义~\ref{def:seq}）。
 
-本文证明五个结果和一个命题。
+本文证明八个定理和一个命题。
 一般情形的猜想仍未解决。
 \begin{enumerate}
-\item 定理~\ref{thm:small}：阶不超过 $39$ 的每个交换群都是强可序列化的。
+\item 定理~\ref{thm:small}：阶不超过 $43$ 的每个交换群都是强可序列化的。
 Ollis 的综述只对阶不超过 $21$ 的交换群列出了完整验证 \cite[定理~39(10)]{Ollis25}。
-定理~\ref{thm:small} 把这种对全部子集的检验从阶 $21$ 推进到阶 $39$，新增覆盖 $33$ 个群。
+阶 $22$ 到 $43$ 的交换群共有 $39$ 个。
+在本文之前，Simnitt 已用计算机检验了阶 $22$ 到 $41$ 的 $20$ 个循环群 \cite{Sim26}，Rao 也检验了阶 $22$ 到 $31$ 的循环群 \cite{Rao26}。
+对其余 $19$ 个群，即 $17$ 个非循环群和阶为 $42$ 和 $43$ 的两个循环群，以往的记录只在部分大小上完整覆盖子集（第~\ref{sec:orbits}~节）。
 \item 定理~\ref{thm:large}：存在绝对常数 $N_0$，使每个满足 $|A|\ge N_0$ 的集合 $A\subseteq G\setminus\{0\}$ 都可序列化。
-这包括 $s\ne0$ 且 $-s\in A$ 的集合，以往关于大集合的结果没有解决这类集合。
+这包括和 $s$ 满足 $s\ne0$ 且 $-s\in A$ 的集合 $A$。
+以往关于大集合的结果只覆盖这类集合中的一部分。
+这个证明只差一个引用的引理：Bedert 等人给出的引理~A.1\ \cite{BBKMM25}，它是 M\"uyesser 和 Pokrovskiy 的引理~6.22 \cite{MP25} 的一部分。
+我们按他们证明定理~A.2 时的形式使用这个引理，没有核对它的证明。
+\item 定理~\ref{thm:twelve}：交换群中每个至多含 $12$ 个非零元素的集合都可序列化，每个含 $13$ 个非零元素且和为 $0$ 的集合也都可序列化。
+Alspach 和 Liversidge 对至多含 $9$ 个元素的集合证明了第一条结论 \cite[推论~5.2]{AL20}，我们的证明用到他们对 $8$ 元和 $9$ 元集合的结果。
+对 $12$ 元集合，证明还用到 Brent、Orrick、Osborn 和 Zimmermann 借助计算机证明的一个定理，该定理给出了 $13$ 阶 $\pm1$ 矩阵的行列式取值 \cite[定理~5]{BOOZ11}。
+Costa 等人给出上界 $20$ \cite[定理~1.4]{CDFV26}，第~\ref{sec:audit}~节记录了他们的搜索代码中的缺口。
+\item 定理~\ref{thm:binary}：群 $\F_2^6$ 是强可序列化的，$\F_2$ 上的向量空间中每个至多含 $53$ 个互异非零向量的集合都可序列化。
+第~\ref{sec:further}~节列出的一篇笔记用更大的计算机检查把第二条结论推广到 $64$ 个向量，本文没有收入那个证明。
+\item 定理~\ref{thm:ternary}：$\F_3$ 上的向量空间中，每个至多含 $22$ 个互异非零向量的集合都可序列化。
+我们的证明不依赖 Costa 等人给出的界 \cite[定理~1.4 至~1.6]{CDFV26}。
+结合推论~\ref{cor:reduce}，这些界覆盖满足 $s\ne0$ 且 $-s\notin A$、含 $21$ 个向量的集合，以及一部分满足 $s\ne0$、含 $22$ 个向量的集合。
+对其余含 $21$ 或 $22$ 个向量且和非零的集合，定理~\ref{thm:ternary} 超出了他们的结论。
 \item 定理~\ref{thm:coset}：设 $H$ 是有限交换群 $G$ 的子群，陪集 $c+H$ 在 $G/H$ 中的阶是 $q$。
 设 $A\subseteq(H\setminus\{0\})\cup(c+H)$，$A$ 有 $m$ 个元素落在 $c+H$ 中，且 $1\le m<q$。
 再设 $A$ 落在 $H$ 中的元素少于 $15\cdot2^{m-1}$ 个。
@@ -28,27 +43,31 @@ Ollis 的综述只对阶不超过 $21$ 的交换群列出了完整验证 \cite[�
 结果中没有任何一段连续项的和为 $0$。
 这把和 $s\ne 0$ 且 $-s\notin A$ 的集合归结为和为 $0$ 的集合。
 \item 定理~\ref{thm:onecoset}：如果一个同态把 $A$ 的每个元素都映到同一个阶为 $q\ge2$ 的元素，并且 $|A|\le2q+1$，那么 $A$ 可序列化。
-\item 命题~\ref{prop:order}：如果某个 $k$ 元集合是反例，那么某个阶不超过 $(3k^{k/2})^k$ 的交换群含有一个 $k$ 元反例。
-所以每个固定大小 $k$ 的反例只需有限次搜索。
+\item 命题~\ref{prop:order}：如果由 $k$ 个非零元素组成的集合 $A$ 没有序列化排列，那么 $A$ 中有一个没有序列化排列的子集，它生成的子群的阶至多为 $(k+1)^{(k+1)/2}/2^k$。
+所以要判断至多含 $k$ 个元素的集合是否都可序列化，只需一次有限搜索。
 结合定理~\ref{thm:large}，只剩 $k<N_0$ 的大小，但 $N_0$ 没有显式值。
 \end{enumerate}
 每个证明的主要想法可以用一句话说清。
 对定理~\ref{thm:small}，计算机搜索在阶不超过 $32$ 的 $55$ 个群中为 $G\setminus\{0\}$ 的每个子集找到序列化排列。
-对阶 $33$ 到 $39$ 的 $10$ 个群，第二个搜索限于两类集合，在自同构群作用下的每个轨道中处理一个集合，定理~\ref{thm:delete} 把其余集合归结为和为 $0$ 的集合。
+对阶 $33$ 到 $43$ 的 $16$ 个群，第二个搜索限于两类集合，在自同构群作用下的每个轨道中处理一个集合，定理~\ref{thm:delete} 把其余集合归结为和为 $0$ 的集合。
 另一个校验函数逐一检查这些排列。
-对 $32$ 阶初等交换群 $G=\F_2^5$，第二个证明用可逆线性映射把 $2^{31}$ 个子集归结为 $686$ 个代表及其补集，一个 Lean 证明检验这份证书。
-对定理~\ref{thm:large}，我们修改 Nguyen、Tran 和 Vu 的两个构造 \cite{NTV26}：我们控制他们的局部交换（local exchange）可能产生的和为零的前缀，并在他们的彩虹路（rainbow path）中预留终点 $s$。
+群 $\F_2^5$ 是 $32$ 阶初等交换群。
+对 $G=\F_2^5$，第二个证明用可逆线性映射把 $2^{31}$ 个子集归结为 $686$ 个代表及其补集，一个 Lean 证明检验这份证书。
+对定理~\ref{thm:large}，我们修改 Nguyen、Tran 和 Vu 的两个构造 \cite{NTV26}，给出他们的局部交换产生零和前缀的概率的上界，并在他们的彩虹路中预留终点 $s$。
+对定理~\ref{thm:twelve}，极小反例生成的群的阶整除一个元素为 $0$ 或 $1$ 的矩阵的行列式，再在余下各群的商群中计算，就得到序列化排列。
+对定理~\ref{thm:binary}，以一维子空间 $\langle d\rangle$ 为核的商映射把每对 $\{x,x+d\}\subseteq A$ 映到同一点，再利用商集的序列化排列在各部分和处两两不交的边，把各对元素插回排列。
+对定理~\ref{thm:ternary}，以一维子空间为核的商映射把 $A$ 映为较低维空间中的一个多重集，计算机搜索为三维空间中所有这样的多重集给出排列。
 对定理~\ref{thm:coset}，商映射 $G\to G/H$ 把陪集元素分隔开，子群元素组成的贪心段填进它们之间的空位。
-对定理~\ref{thm:delete}，我们把和为 $0$ 的排列看成一个圈，并在删去的项处剪开这个圈。
+对定理~\ref{thm:delete}，我们把零和排列看成一个圈，并在删去的项处剪开这个圈。
 对定理~\ref{thm:onecoset}，在一个随机排列中，长为 $q$、和为 $0$ 的窗口平均至多有一个，再用一个有两个这样窗口的排列，就说明某个排列没有这样的窗口。
 当 $|A|=2q+1$ 时，放在中间的元素同时控制两个长为 $2q$ 的窗口。
-对命题~\ref{prop:order}，反例的零和关系定义 $\Z^k$ 的一个阶有界的商群，这个商群含有一个反例。
+对命题~\ref{prop:order}，极小反例的零和子集满足 $k$ 个线性无关的关系，Hadamard 不等式给出这些关系所成矩阵的行列式的上界。
 第~\ref{sec:audit}~节记录了 Costa、Della Fiore、Fontana 和 Vena 公开的搜索代码中的四处缺口 \cite{CDFV26}。
 我们没有重新检验他们的上界 $20$、$22$ 和 $23$。
 
 \section{定义与记号}\label{sec:defs}
 
-全文中，$G$ 是有限交换群，用加法记号。
+除非另作说明，$G$ 是有限交换群，用加法记号。
 我们用 $\Z_n=\Z/n\Z$ 表示 $n$ 阶循环群。
 集合 $A\subseteq G\setminus\{0\}$ 有 $k$ 个元素，$s=\sum_{a\in A}a$ 是它的和。
 $A$ 的一个\emph{排列}是把 $A$ 的每个元素恰好列出一次的序列 $(a_1,\dots,a_k)$。
@@ -106,11 +125,13 @@ $\GL(5,2)$ 表示 $\F_2^5$ 的可逆线性映射组成的群。
 Ollis 的综述对阶不超过 $21$ 的全部交换群列出了完整验证 \cite[定理~39(10)]{Ollis25}。
 对和为 $0$ 的集合，它列出的完整验证到阶 $23$，对循环群到阶 $25$ \cite[定理~39(10) 和~(11)]{Ollis25}。
 对大小有界的集合，Alspach 和 Liversidge 在任意交换群中对 $|A|\le9$ 证明了猜想 \cite[推论~5.2]{AL20}。
+在循环群 $\Z_{mt}$ 中，当 $m$ 是素数或 $m$ 的每个素因子都大于 $k!/2$ 时，Costa、Della Fiore、Ollis 和 Rovner-Frydman 在 $t\le5$ 时处理了含 $k\le11$ 个元素的集合，在 $t\le4$ 时处理了含 $k=12$ 个元素的集合 \cite{CDORF22}。
+Rao 和 Simnitt 分别用计算机检验了阶不超过 $31$ 和不超过 $41$ 的循环群中的全部子集 \cite{Rao26,Sim26}。
 Costa 等人对一般集合报告了 $|A|\le20$，对和为零的集合报告了 $|A|\le22$ \cite[定理~1.4 和~1.5]{CDFV26}。
 对和为零、并且对每个 $x\in G$ 都有 $\{x,-x\}\not\subseteq A$ 的集合 $A$，他们报告了 $|A|\le23$ \cite[定理~1.6]{CDFV26}。
 这个条件也排除了 $2$ 阶元素。
 他们的证明依靠计算机搜索，第~\ref{sec:audit}~节讨论这个搜索。
-对大集合，Nguyen、Tran 和 Vu 证明，大小至少为某个绝对常数 $C$ 的集合都有有效排列 \cite[定理~1.5]{NTV26}。
+对大集合，Nguyen、Tran 和 Vu 证明，$G\setminus\{0\}$ 中大小至少为某个绝对常数 $C$ 的子集都有有效排列 \cite[定理~1.5]{NTV26}。
 Kuang 和 Wang 独立证明了同一个命题 \cite[定理~1.6]{KW26}。
 他们把 Alspach 和 Liversidge 的问题表述为有效排列的存在性 \cite[猜想~1.3]{KW26}。
 有效排列不一定是序列化排列，因为最后一项之前的某个部分和可以是 $0$。
@@ -128,12 +149,12 @@ Costa、Della Fiore、Feng 和 Liu 把小的强可序列化群用作输入 \cite
 \section{结果与证明路线}\label{sec:roadmap}
 
 \begin{theorem}\label{thm:small}
-阶不超过 $39$ 的每个交换群都是强可序列化的。
+阶不超过 $43$ 的每个交换群都是强可序列化的。
 \end{theorem}
 
 定理~\ref{thm:small} 的证明用两次计算机搜索。
 对阶不超过 $32$ 的 $55$ 个交换群 $G$ 中的每一个，一个程序为 $G\setminus\{0\}$ 的每个子集找到序列化排列（第~\ref{sec:brute}~节）。
-对阶 $33$ 到 $39$ 的 $10$ 个交换群，第二个程序限于两类集合，为自同构群作用下的每个轨道中的一个集合找到序列化排列，推论~\ref{cor:reduce} 处理 $s\ne0$ 且 $-s\notin A$ 的集合（第~\ref{sec:orbits}~节）。
+对阶 $33$ 到 $43$ 的 $16$ 个交换群，第二个程序限于两类集合，为自同构群作用下的每个轨道中的一个集合找到序列化排列，推论~\ref{cor:reduce} 处理 $s\ne0$ 且 $-s\notin A$ 的集合（第~\ref{sec:orbits}~节）。
 另一个校验函数按定义逐一检查这些排列。
 
 对 $G=\F_2^5$，我们另给一个不用这次搜索的证明（第~\ref{sec:cover}~节和第~\ref{sec:certificate}~节）。
@@ -173,9 +194,15 @@ Costa、Della Fiore、Feng 和 Liu 把小的强可序列化群用作输入 \cite
 推论~\ref{cor:reduce} 把这个定理用于 $s\ne0$ 且 $-s\notin A$ 的集合。
 
 \begin{theorem}\label{thm:large}
-存在一个绝对常数 $N_0$，它具有以下性质。
+假设 \cite{BBKMM25} 的引理~A.1 以 \cite[定理~A.2]{BBKMM25} 的证明所用的形式成立（第~\ref{sec:reserved}~节）。
+这个引理是 \cite[引理~6.22]{MP25} 的一部分。
+那么存在一个绝对常数 $N_0$，它具有以下性质。
 如果 $G$ 是有限交换群，并且 $A\subseteq G\setminus\{0\}$ 至少有 $N_0$ 个元素，那么 $A$ 可序列化。
 \end{theorem}
+
+这个假设是文献中的一个引理，我们按其作者的用法使用它，没有核对它的证明。
+这个证明还用到 Nguyen、Tran 和 Vu \cite{NTV26} 以及 Bedert 等人 \cite{BBKMM25} 的一些结果的证明，而不只是它们的陈述。
+第~\ref{sec:large}~节写出我们用到的这些证明中的每条性质及其在原文中的位置，并证明每一处修改。
 
 定理~\ref{thm:large} 的证明沿用 Nguyen、Tran 和 Vu 的分情形 \cite{NTV26}（第~\ref{sec:large}~节）。
 \begin{enumerate}
@@ -195,11 +222,60 @@ Costa、Della Fiore、Feng 和 Liu 把小的强可序列化群用作输入 \cite
 它的证明在随机排列中数长为 $q$、和为 $0$ 的窗口（第~\ref{sec:order}~节）。
 
 \begin{proposition}\label{prop:order}
-设 $k\ge1$。
-如果某个交换群含有一个由 $k$ 个非零元素组成、没有序列化排列的集合，那么某个阶不超过 $(3k^{k/2})^k$ 的交换群也含有这样的集合。
+设 $A\subseteq G\setminus\{0\}$ 有 $k\ge1$ 个元素，且没有序列化排列。
+那么 $A$ 中有一个没有序列化排列的子集，它生成的子群的阶至多为 $(k+1)^{(k+1)/2}/2^k$。
 \end{proposition}
 
-它的证明用零和关系和 $\Z^k$ 的一个倍数作商，在 $\Z^k$ 的这个商群中构造反例（第~\ref{sec:order}~节）。
+证明中取一个没有序列化排列的子集 $A'\subseteq A$，使 $A'$ 的每个真子集都有序列化排列（第~\ref{sec:mo}~节）。
+$A'$ 的零和子集给出线性无关的整系数关系，所以所生成群的阶整除一个矩阵的行列式，该矩阵的每个元素都是 $0$ 或 $1$。
+Hadamard 不等式给出这个行列式的上界。
+
+\begin{theorem}\label{thm:twelve}
+交换群中每个至多含 $12$ 个非零元素的集合都可序列化。
+交换群中每个含 $13$ 个非零元素且和为 $0$ 的集合都可序列化。
+\end{theorem}
+
+这里的群也可以是无限群。
+证明用到 Alspach 和 Liversidge 对 $8$ 元和 $9$ 元集合的结果 \cite[推论~5.2]{AL20}（注~\ref{rem:sm-base}）。
+对 $12$ 元集合，证明还用到 Brent 等人列出的 $13$ 阶 $\pm1$ 矩阵的行列式取值 \cite[定理~5]{BOOZ11}（引理~\ref{lem:mo-spectrum}）。
+证明分四步（第~\ref{sec:mo}~节至第~\ref{sec:sm}~节）。
+\begin{enumerate}
+\item 有 $10$、$11$ 或 $12$ 个元素的极小反例所生成的群，其阶分别至多为 $521$、$1458$ 或 $3645$（引理~\ref{lem:mo-det} 和引理~\ref{lem:mo-spectrum}）。
+所以每个这样的群或者有一个商群属于一份简短的清单，或者本身就是 $p$ 群、群 $P\times\Z_2$（其中 $P$ 是某个奇素数 $p$ 的 $p$ 群），或 $H$ 为小阶群的群 $\Z_p\times H$。
+\item 对清单中的每个商群 $Q$，计算为 $k$ 个元素在核的各个陪集中的每种分布给出证书。
+证书可以是商群中非零标签按重数排成的一个排列，可用引理~\ref{lem:kernel-insertion} 的核内元素插入法将它提升，也可以是从各陪集中选取元素的填入顺序（引理~\ref{lem:qp-fiber}）。
+对三个素数阶的商群，整数高度也可以作为证书：它说明极小反例不可能有这种分布，而不需要排列或填入顺序（引理~\ref{lem:sm-primes}）。
+\item 对 $p$ 群、形如 $P\times\Z_2$ 的群以及 $\Z_p\times H$ 中余下的分布，一个不能被 $p$ 整除的多项式系数就能给出序列化排列（引理~\ref{lem:qp-coef}、引理~\ref{lem:qp-primary}、引理~\ref{lem:qp-index2} 和引理~\ref{lem:sm-coef}）。
+这个判据要求群是乘积 $G=P\times Q$，其中 $P$ 是 $p$ 群，并且它使用 $G$ 到 $Q$ 的投影。
+\item 对含 $13$ 个元素且和为 $0$ 的集合，结论由它的 $12$ 元子集推出（引理~\ref{lem:zero-sum}）。
+\end{enumerate}
+
+\begin{theorem}\label{thm:binary}
+群 $\F_2^6$ 是强可序列化的。
+$\F_2$ 上的向量空间中，每个至多含 $53$ 个互异非零向量的集合都可序列化。
+\end{theorem}
+
+证明用到以一维子空间 $\langle d\rangle$ 为核的商映射（第~\ref{sec:binary}~节）。
+\begin{enumerate}
+\item 商映射把每一对 $\{x,x+d\}\subseteq A$ 映到同一点。
+利用其余像的一个序列化排列及以其部分和为插入点的一族两两不交的边，可以提升得到 $A$ 的序列化排列（引理~\ref{lem:bin-pairs}）。
+\item 总能找到一个元素对较少的方向 $d$，再用贪心法选边，就能证明至多含 $25$ 个向量的集合可序列化（推论~\ref{cor:bin-25}）。
+\item 对 $\F_2^6$，从 $\F_2^5$ 的证书出发，检验 $22{,}413{,}388$ 种选边情形，再作提升，就得到含 $26$ 到 $43$ 个向量的集合的序列化排列。
+至少含 $44$ 个向量的集合的补集至多含 $19$ 个向量，$\GL(6,2)$ 作用下的 $650{,}793$ 个代表覆盖了这些补集（第~\ref{sec:bin-six}~节）。
+\item 在维数至少为 $7$ 的空间中，对九对和十对元素显式选边，就能证明至多含 $53$ 个向量的集合可序列化（引理~\ref{lem:bin-nine-ten}）。
+\end{enumerate}
+
+\begin{theorem}\label{thm:ternary}
+$\F_3$ 上的向量空间中，每个至多含 $22$ 个互异非零向量的集合都可序列化。
+\end{theorem}
+
+证明同样用到以一维子空间为核的商映射（第~\ref{sec:ternary}~节）。
+\begin{enumerate}
+\item 商映射把 $A$ 映为较低维空间中的一个多重集，这个多重集的序列化排列可以提升为 $A$ 的序列化排列（引理~\ref{lem:ter-multiset}）。
+\item 在维数至多为 $3$ 时，对 $\F_3^3$ 应用定理~\ref{thm:small} 即可。
+在维数为 $4$ 时，计算机搜索为 $\F_3^3$ 中多重集的 $13{,}622{,}716$ 个代表分别找到排列（第~\ref{sec:ter-four}~节）。
+\item 在维数至少为 $5$ 时，存在一个一维子空间，其对应的元素对至多有一对，引理~\ref{lem:ter-pair} 用商空间中的一个块替换这对元素。
+\end{enumerate}
 
 第~\ref{sec:status}~节列出每个结果的证明类型。
 它也给出检验该结果的 Lean 定理或程序。
@@ -225,6 +301,7 @@ Costa、Della Fiore、Feng 和 Liu 把小的强可序列化群用作输入 \cite
 由注~\ref{rem:partial}，这样的排列是序列化排列，并且每个序列化排列都以这种方式出现。
 对一个集合的第一次搜索在 $20{,}000$ 步后停止。
 达到上限的搜索不作任何判定，程序换一种候选元素的次序，把上限加倍，重新搜索。
+搜索一旦找到序列化排列就停止。
 在上限之前结束、又没有找到序列化排列的搜索已经试过所有选择，所以这个集合没有序列化排列。
 程序在这种情形下报告失败。
 对同一个集合的 $40$ 次搜索都达到上限时，程序也报告失败。
@@ -242,6 +319,8 @@ Costa、Della Fiore、Feng 和 Liu 把小的强可序列化群用作输入 \cite
 在有 $24$ 个硬件线程的计算机上，全部 $55$ 个群的运行约需五分钟。
 它没有报告任何失败。
 这就对不超过 $32$ 的阶证明了定理~\ref{thm:small}。
+在本文之前，Rao 检验了阶不超过 $31$ 的循环群 \cite{Rao26}，Simnitt 检验了阶不超过 $41$ 的循环群 \cite{Sim26}。
+我们不知道以往对阶 $22$ 到 $32$ 的 $12$ 个非循环群有完整的检验。
 
 表~\ref{tab:brute} 列出阶 $22$ 到 $32$ 的 $23$ 个群。
 阶不超过 $21$ 的 $32$ 个群合计用时不到一秒。
@@ -261,13 +340,13 @@ Costa、Della Fiore、Feng 和 Liu 把小的强可序列化群用作输入 \cite
 程序把同样的序列化排列数两次：一次用它的搜索，一次用那个校验函数检验全部 $k!$ 个排列。
 对全部 $6{,}528$ 个子集，三个计数都一致。
 
-\subsection{阶 33 到 39}\label{sec:orbits}
+\subsection{阶 33 到 43}\label{sec:orbits}
 
-本小节对阶 $33$ 到 $39$ 证明定理~\ref{thm:small}。
-对一个 $39$ 阶群，第~\ref{sec:brute}~节的直接搜索要处理 $2^{38}$ 个子集，所以我们从两个方面减少工作量。
-对 $33$ 到 $39$ 的每个阶 $n$，都有一个循环群。
-阶 $36$ 另有群 $\Z_2\times\Z_{18}$、$\Z_3\times\Z_{12}$ 和 $\Z_6\times\Z_6$。
-所以共有十个群。
+本小节对阶 $33$ 到 $43$ 证明定理~\ref{thm:small}。
+对 $43$ 阶群，第~\ref{sec:brute}~节的直接搜索要处理 $2^{42}$ 个子集，所以我们从两个方面减少工作量。
+对 $33$ 到 $43$ 的每个阶 $n$，都有一个循环群。
+阶 $36$ 另有群 $\Z_2\times\Z_{18}$、$\Z_3\times\Z_{12}$ 和 $\Z_6\times\Z_6$，阶 $40$ 另有 $\Z_2\times\Z_{20}$ 和 $\Z_2\times\Z_2\times\Z_{10}$。
+所以共有 $16$ 个群。
 
 第一，只需要搜索两类集合：$s=0$ 的集合，以及 $s\ne0$ 且 $-s\in A$ 的集合。
 设 $A$ 不属于这两类，即 $s\ne0$ 且 $-s\notin A$。
@@ -276,10 +355,14 @@ $B$ 的序列化排列是有效排列，推论~\ref{cor:reduce} 把它变成 $A$
 
 第二，自同构把序列化排列变成序列化排列（注~\ref{rem:hom}），并且保持这两类集合。
 所以只需在自同构群的每个轨道中为一个集合找到序列化排列。
-设 $G=\Z_a\times\Z_b$，其中 $a\mid b$，循环情形取 $a=1$。
+设 $G=\Z_{d_1}\times\dots\times\Z_{d_r}$，其中 $d_1\mid\dots\mid d_r$。
 程序 \code{scripts/check_group_orbits.cpp} 按以下方式列出 $G$ 的自同构。
-一个同态由两个生成元的像 $x,y$ 决定，其中 $ax=by=0$。
-程序保留使同态成为到 $G$ 的满射的那些对 $(x,y)$，这些对恰好给出全部自同构。
+一个同态由各坐标生成元的像 $x_1,\dots,x_r$ 决定，其中 $d_ix_i=0$。
+程序依次选取 $x_1,x_2,\dots$。
+只有当 $0\le c_j<d_j$ 的 $d_1\cdots d_i$ 个和 $c_1x_1+\dots+c_ix_i$ 两两不同时，程序才保留部分选择 $x_1,\dots,x_i$。
+通不过这项检验的部分选择不能扩充成单射。
+通过检验的每个完整选择都给出一个自同构，每个自同构恰好来自一个完整选择。
+例如在 $\Z_2\times\Z_2\times\Z_{10}$ 中，程序可以取 $x_1=(1,0,0)$，这时 $x_2=(1,0,0)$ 通不过检验，$x_2=(0,1,0)$ 能通过。
 
 然后，程序逐个处理可能的和 $s$，在自同构作用于 $G$ 的每个轨道中取一个 $s$。
 对固定的 $s$，程序把非零元素分成固定的两半。
@@ -299,11 +382,25 @@ $B$ 的序列化排列是有效排列，推论~\ref{cor:reduce} 把它变成 $A$
 对每个大小和每个代表和，两项计数都一致。
 脚本 \code{scripts/check_group_orbits_reference.py} 对每个和的稳定子用 Burnside 引理，再算一次轨道数。
 被一个自同构固定的集合是这个自同构的若干个圈的并，所以脚本按这些圈的和来数这样的集合。
-对这十个群，搜索为 $13{,}742{,}843{,}114$ 个代表找到了序列化排列。
-它们的轨道含有 $332{,}876{,}829{,}108$ 个集合，归结到第一类的论证覆盖 $648{,}540{,}061{,}696$ 个子集中其余的 $315{,}663{,}232{,}588$ 个。
-在小模式下，同一个脚本还在阶 $2$ 到 $12$、秩至多为 $2$ 的全部 $15$ 个群中，按定义检验每个子集。
+对这 $16$ 个群，搜索为 $202{,}117{,}375{,}004$ 个代表找到了序列化排列。
+它们的轨道含有 $5{,}117{,}144{,}683{,}678$ 个集合，归结到第一类的论证覆盖 $9{,}994{,}388{,}897{,}792$ 个子集中其余的 $4{,}877{,}244{,}214{,}114$ 个。
+阶 $40$ 到 $43$ 的六个群占其中 $188{,}374{,}531{,}890$ 个代表。
+在小模式下，同一个脚本还在阶 $2$ 到 $12$ 的全部 $16$ 个交换群中，按定义检验每个子集。
 每次搜索都没有报错就结束了。
-这就对阶 $33$ 到 $39$ 证明了定理~\ref{thm:small}。
+这就对阶 $33$ 到 $43$ 证明了定理~\ref{thm:small}。
+
+程序用单独的循环检查每个排列，但不把排列写入文件。
+Python 脚本检查计数，不检查排列。
+其中一些群已有研究。
+Simnitt 的公开记录用单位群作用下的轨道搜索检验了阶不超过 $41$ 的每个循环群 \cite{Sim26}。
+Wilder 的公开记录覆盖了 $\Z_{41}$ 中含 $21$ 到 $40$ 个元素的集合，以及 $\Z_{43}$ 中含 $30$ 到 $42$ 个元素的集合 \cite{Wilder26}。
+Costa 等人对所有集合给出上界 $20$ \cite[定理~1.4]{CDFV26}，第~\ref{sec:audit}~节记录了他们公开的搜索代码中的四处缺口。
+这些记录都没有完整覆盖 $\Z_{43}$ 中含 $23$ 到 $28$ 个元素的集合，也没有完整覆盖 $\Z_{42}$ 和阶为 $36$ 或 $40$ 的五个非循环群中至少含 $23$ 个元素的集合。
+在这七个群中大小为 $21$ 和 $22$ 的集合里，以及 $\Z_{43}$ 中大小为 $29$ 的集合里，它们只覆盖一部分。
+Costa 等人陈述的界覆盖了含 $21$ 或 $22$ 个元素的零和集合 \cite[定理~1.5]{CDFV26}，结合推论~\ref{cor:reduce}，还覆盖了满足 $s\ne0$ 和 $-s\notin A$ 的含 $21$ 个元素的集合。
+他们的定理~1.6 在这里不增加任何集合，因为在阶至多为 $43$ 的群中，每个含 $23$ 个非零元素的集合都含有一个 $2$ 阶元或一对 $\{x,-x\}$。
+结合推论~\ref{cor:reduce}，Wilder 的记录覆盖了 $\Z_{43}$ 中满足 $s\ne0$ 和 $-s\notin A$ 的含 $29$ 个元素的集合。
+轨道搜索和推论~\ref{cor:reduce} 合起来处理了全部 $16$ 个群中每种大小的集合，证明不依赖上述记录。
 
 \subsection{用扩展覆盖}\label{sec:cover}
 
@@ -415,7 +512,7 @@ Lean 内核在证书上计算这个函数，一个 Lean 证明说明被接受的
 \subsection{推论}\label{sec:consequences}
 
 \begin{corollary}\label{cor:pullback}
-设 $G'$ 是阶不超过 $39$ 的交换群，同态 $f\colon G\to G'$ 在 $A\cup\{0\}$ 上是单射。
+设 $G'$ 是阶不超过 $43$ 的交换群，同态 $f\colon G\to G'$ 在 $A\cup\{0\}$ 上是单射。
 那么 $A$ 可序列化。
 \end{corollary}
 
@@ -430,7 +527,7 @@ Lean 内核在证书上计算这个函数，一个 Lean 证明说明被接受的
 那么到 $\Z_{32}$ 的投影说明 $A$ 可序列化。
 
 \begin{corollary}\label{cor:plusone}
-设 $H$ 是 $G$ 的子群且阶不超过 $39$，$K\subseteq H\setminus\{0\}$，$x\in G\setminus H$。
+设 $H$ 是 $G$ 的子群且阶不超过 $43$，$K\subseteq H\setminus\{0\}$，$x\in G\setminus H$。
 那么 $K\cup\{x\}$ 有线性序列化排列。
 \end{corollary}
 
@@ -451,15 +548,16 @@ $63$ 个超平面和每个超平面外的 $32$ 个向量，给出 $63\cdot32=2{,
 检查器直接检查推论~\ref{cor:plusone} 给出的这 $2{,}016$ 个排列。
 
 \begin{remark}\label{rem:cdfl}
-对 $2\le t\le39$ 的每个 $t$，定理~\ref{thm:small} 都满足 \cite[推论~1.6]{CDFL26} 的条件（第~\ref{sec:known}~节）。
+对 $2\le t\le43$ 的每个 $t$，定理~\ref{thm:small} 都满足 \cite[推论~1.6]{CDFL26} 的条件（第~\ref{sec:known}~节）。
 这样的 $t$ 只有有限个，所以一个阈值 $p_0$ 对所有这些 $t$ 都适用。
-于是，对 $2\le t\le39$ 的每个 $t$ 和每个满足 $p\nmid t$ 的素数 $p\ge p_0$，$\Z_{tp}\setminus\{0\}$ 的每个子集都有有效排列。
+于是，对 $2\le t\le43$ 的每个 $t$ 和每个满足 $p\nmid t$ 的素数 $p\ge p_0$，$\Z_{tp}\setminus\{0\}$ 的每个子集都有有效排列。
 这个推论依赖 \cite{CDFL26}，我们没有检验它。
 \end{remark}
 
 \subsection{含有自身之和的集合}\label{sec:hard}
 
 $s\ne0$ 且 $-s\in A$ 的集合，正是下面的推论~\ref{cor:reduce} 不能归约的集合。
+下面的计数说明这一类集合的规模，定理~\ref{thm:small} 的证明不使用这些计数。
 在 $\F_2^5$ 中 $-s=s$，所以它们就是 $s\ne0$ 且 $s\in A$ 的集合。
 当 $k=21$ 时，$\binom{31}{21}=44{,}352{,}165$ 个子集中有 $29{,}138{,}109$ 个这样的集合。
 当 $21\le k\le31$ 时，$75{,}973{,}189$ 个子集中有 $51{,}354{,}507$ 个这样的集合。
@@ -561,7 +659,7 @@ $X\setminus F$ 中的 $|X|-d+1=8$ 个元素 $x$ 给出 $8$ 个两两不同的和
 \begin{lemma}[贪心减半]\label{lem:greedy}
 设 $X\subseteq G\setminus\{0\}$ 是有限集。
 那么 $X$ 是两个不交集合的并：一个集合 $W$ 有线性序列化排列，另一个集合 $R$ 满足 $|R|\le\lfloor|X|/2\rfloor$。
-因此，如果 $|X|<2^g$，那么 $X$ 有一个排列，它是至多 $g$ 个路序列的串联。
+因此，如果整数 $g\ge0$ 满足 $|X|<2^g$，那么 $X$ 有一个排列，它是至多 $g$ 个路序列的串联。
 \end{lemma}
 
 \begin{proof}
@@ -668,14 +766,24 @@ Lean 定理 \code{GroupSequencing.cosetSequencing} 证明了定理~\ref{thm:cose
 于是定理~\ref{thm:coset} 的证明给出界 $t<19\cdot2^{m-1}$。
 Lean 定理 \code{GroupSequencing.cosetSequencingNine} 假设至多含 $9$ 个非零元素的每个集合都可序列化，并在这个假设下证明了这个界。
 我们没有检验 \cite{AL20} 中的证明。
+定理~\ref{thm:twelve} 对 $|A|\le12$ 证明了引理~\ref{lem:small} 的结论，它的证明用到 \cite{AL20} 和 \cite{BOOZ11}。
+用这个定理，推论~\ref{cor:two} 的证明对 $|X|\le24$ 成立：把 $7$ 换成 $12$，$x$ 有 $13$ 个候选，于是定理~\ref{thm:coset} 的证明给出界 $t<25\cdot2^{m-1}$。
 \item Nguyen、Tran 和 Vu 证明了一个关于大集合的结果 \cite[定理~1.5]{NTV26}，Kuang 和 Wang 独立证明了它 \cite[定理~1.6]{KW26}。
-存在绝对常数 $C$，使有限交换群中大小至少为 $C$ 的子集都有有效排列。
-设 $(h_1,\dots,h_t)$ 是 $K$ 的有效排列。
-那么 $(h_1)$ 和 $(h_2,\dots,h_t)$ 都是路序列，因为第二段的每个区间和都是某个 $p_j-p_i$，其中 $1\le i<j\le t$。
-所以引理~\ref{lem:weave} 也覆盖 $t\ge C$。
-用上这个结果和第~(b)~条，按给定次序列出 $Y$ 的线性序列化排列只在 $19\cdot2^{m-1}\le t<C$ 时仍未解决。
-当 $t+m\ge N_0$ 时，定理~\ref{thm:large} 给出 $A$ 的序列化排列，但不保证 $Y$ 的给定次序。
-\item 如果 $H$ 是强可序列化的，例如 $|H|\le39$，那么定理~\ref{thm:coset} 对每个 $t$ 都成立。
+存在绝对常数 $C$，使 $G\setminus\{0\}$ 中每个至少含 $C$ 个元素的子集都有有效排列。
+用这个结果和定理~\ref{thm:large}，当 $t+m+1\ge C$ 或 $t+m\ge N_0$ 时，定理~\ref{thm:coset} 的结论也成立。
+首先，如果 $A$ 有序列化排列，那么它有按任一给定次序列出 $Y$ 的线性序列化排列。
+事实上，在这个序列化排列中，把 $Y$ 的元素在它们所占的位置之间重新排列。
+不含 $Y$ 的位置的区间不变。
+含 $j\ge1$ 个 $Y$ 的位置的区间，其和属于 $jc+H$，而因为 $1\le j\le m<q$，有 $jc+H\ne H$。
+所以新的排列仍是序列化排列，并且因为 $s\in mc+H$ 不是 $0$，它是线性的。
+如果 $t+m\ge N_0$，那么定理~\ref{thm:large} 给出 $A$ 的序列化排列。
+如果 $t+m+1\ge C$，取整数 $M>m+1$，在 $G\times\Z_M$ 中把每个 $x\in K$ 提升为 $(x,0)$，把每个 $y\in Y$ 提升为 $(y,1)$。
+提升后的集合 $A'$ 的和是 $s'=(s,m)$，并且因为 $-s'$ 的最后一个坐标 $-m$ 在 $\Z_M$ 中既不是 $0$ 也不是 $1$，有 $-s'\notin A'\cup\{0\}$。
+所以 $A'\cup\{-s'\}$ 有有效排列，推论~\ref{cor:reduce} 给出 $A'$ 的线性序列化排列。
+它在 $G$ 上的投影是 $A$ 的序列化排列。
+事实上，由 $K$ 的元素组成的区间的提升和为 $(\sigma,0)\ne0$，所以 $\sigma\ne0$，而其他每个区间在 $G/H$ 中的像都不是零。
+结合第~(b)~条，这些论证只留下满足 $25\cdot2^{m-1}\le t$、$t+m+1<C$ 和 $t+m<N_0$ 的集合，而当 $H$ 强可序列化时，第~(d)~条解决这些集合。
+\item 如果 $H$ 是强可序列化的，例如 $|H|\le43$ 或 $H\cong\F_2^6$，那么定理~\ref{thm:coset} 对每个 $t$ 都成立。
 设 $(h_1,\dots,h_t)$ 是非空集合 $K$ 的序列化排列。
 段 $(h_1)$ 和 $(h_2,\dots,h_t)$ 都是路序列，因为第二段的每个区间都是这个序列化排列的真区间。
 引理~\ref{lem:weave} 按任意给定的次序，把这两段和 $m-1$ 个空段放到 $y_1,\dots,y_m$ 周围。
@@ -752,9 +860,25 @@ $B$ 的排列 $(1,2,4)$ 的部分和为 $1,3,0$，所以它是有效排列。
 这是 $A$ 的线性序列化排列。
 \end{example}
 
+下面的引理把和为 $0$ 的集合归结为一个更小的、和非零的集合。
+第~\ref{sec:sm}~节、第~\ref{sec:binary}~节和第~\ref{sec:ternary}~节都用到这个引理，在无限交换群中也用到它。
+
+\begin{lemma}\label{lem:zero-sum}
+设 $A\subseteq G\setminus\{0\}$ 的和为 $0$，且 $a\in A$。
+如果 $A\setminus\{a\}$ 可序列化，那么 $A$ 也可序列化。
+\end{lemma}
+
+\begin{proof}
+集合 $A\setminus\{a\}$ 的和为 $-a\ne0$。
+由注~\ref{rem:partial}，它的序列化排列 $(a_1,\dots,a_{k-1})$ 是线性的，所以部分和 $p_0,\dots,p_{k-1}$ 两两不同。
+在末尾添上 $a$。
+新的部分和是 $p_k=0=p_0$。
+所以 $(a_1,\dots,a_{k-1},a)$ 的部分和除 $p_k=p_0$ 外两两不同。
+由注~\ref{rem:partial}，这个排列是 $A$ 的序列化排列。
+\end{proof}
 推论~\ref{cor:reduce} 与已发表的界结合，给出以下结论。
 这些结论依赖被引用的定理，我们没有检验那些定理。
-第~\ref{sec:audit}~节指出，\cite[定理~1.5 和~1.6]{CDFV26} 的计算机证明有缺口。
+第~\ref{sec:audit}~节说明，公开的搜索代码跑完一次，本身并不能证明 \cite[定理~1.5 和~1.6]{CDFV26}。
 \begin{enumerate}
 \item 结合 \cite[定理~1.5]{NTV26} 或 \cite[定理~1.6]{KW26}，每个满足 $s\ne0$、$-s\notin A$、$k+1\ge C$ 的 $A$ 都有线性序列化排列。
 如果 $s=0$ 且 $k\ge C$，$A$ 的有效排列已经是序列化排列，因为 $p_k=0$ 而 $p_1,\dots,p_k$ 两两不同。
@@ -763,12 +887,12 @@ $B$ 的排列 $(1,2,4)$ 的部分和为 $1,3,0$，所以它是有效排列。
 \end{enumerate}
 $s\ne0$ 且 $-s\in A$ 这一类不能这样归约，因为加入 $-s$ 会使元素重复。
 第~\ref{sec:hard}~节、例~\ref{ex:21} 和例~\ref{ex:onecoset} 讨论的正是这一类。
-定理~\ref{thm:large} 在 $k$ 足够大时处理这一类，第~\ref{sec:orbits}~节对阶 $33$ 到 $39$ 使用推论~\ref{cor:reduce}。
+定理~\ref{thm:large} 在 $k$ 足够大时处理这一类，第~\ref{sec:orbits}~节对阶 $33$ 到 $43$ 使用推论~\ref{cor:reduce}。
 
 \section{定理 D 的证明}\label{sec:large}
 
 本节证明定理~\ref{thm:large}：每个足够大的集合都可序列化。
-第~\ref{sec:order}~节的命题~\ref{prop:order} 把每个固定的大小 $k$ 归结为有限多个群，定理~\ref{thm:large} 只留下 $k<N_0$ 的大小。
+对每个 $k$，第~\ref{sec:mo}~节的命题~\ref{prop:order} 把至多 $k$ 个元素的全部集合是否都可序列化的问题归结为有限多个群，定理~\ref{thm:large} 只留下 $k<N_0$ 的大小。
 这个证明修改 Nguyen、Tran 和 Vu 的两个构造 \cite{NTV26}，这两个构造给出大集合的有效排列。
 我们不重复他们的证明。
 对他们构造中我们用到的每条性质，我们写出这条性质，并给出它在 \cite{NTV26} 或 \cite{BBKMM25} 中的位置。
@@ -822,23 +946,39 @@ Lean 定理 \code{GroupSequencing.card_reachablePrefixes} 证明了前缀的位�
 \end{example}
 
 我们现在把这个引理用于 \cite{NTV26} 的第一个构造。
-Nguyen、Tran 和 Vu 取定 $\varepsilon=10^{-5}$ 和 $D=400{,}000$，并把大集合分成四种情形 \cite[第~6~节和引理~3.3]{NTV26}。
-在情形~1、2(a) 和~2(b) 中，他们用一个量 $q=o(1)$ 证明了 \cite[命题~4.1]{NTV26} 的估计 (9) 和~(10)。
-当 $k\to\infty$ 时，这个量关于 $G$ 一致地趋于 $0$。
-把他们的估计~(9) 用于保留集等于 $A$、目标为 $0$ 的情形，得到
+这个构造的主要工具是 \cite[命题~4.1]{NTV26}，它的证明给出的结论比它的陈述略强。
+对有限集合 $A'$，设 $P_j$ 是 $A'$ 的均匀随机排列中长为 $j$ 的前缀和 \cite[定义~3.1]{NTV26}。
+对 $z\in G$、整数 $D$ 和 $z_1,\dots,z_D\in G$，\cite{NTV26} 中的和 (9) 与~(10) 是
 \[
-\sum_{j=1}^{k-1}\Pr\bigl(P_j(\sigma)=0\bigr)\le q,
+\sum_{j=1}^{|A'|-1}\Pr\bigl(P_j=z\bigr)
+\qquad\text{和}\qquad
+\sum_{1\le b_1<\dots<b_D<|A'|}\Pr\bigl(P_{b_i}=z_i\text{ 对所有 }i\bigr).
 \]
-其中 $\sigma$ 是均匀排列，$P_j$ 是前缀和 \cite[定义~3.1]{NTV26}。
-\cite[命题~4.1]{NTV26} 的证明给出一个概率大于 $1/2$ 的事件。
-在这个事件上，由满足 $x<y\le x+5D$ 的不交对换 $(x\ y)$ 组成的一个乘积把 $\sigma$ 变成有效排列。
-这样的乘积是 $5D$-局部的。
-因为 $D$ 是固定的，而 $q$ 关于 $G$ 一致地趋于 $0$，所以当 $k$ 足够大时，$2^{10D}q<1/2$。
-所以取 $b=5D$ 时，引理~\ref{lem:exchange} 把出现和为零的前缀的概率限制在 $2^{10D}q<1/2$ 以内。
-两个事件涉及同一个随机排列 $\sigma$。
-第一个事件的补事件与第二个事件的概率之和小于 $1$。
-所以某个 $\sigma$ 落在第一个事件中，而不落在第二个事件中。
-选定的对换把这个 $\sigma$ 变成一个没有长为 $j<k$、和为零的前缀的有效排列，它就是序列化排列。
+我们使用下面的陈述 \cite[命题~4.1 及其证明]{NTV26}。
+对每个整数 $D\ge6$，存在具有以下性质的 $c_D>0$。
+设 $A\subseteq G\setminus\{0\}$ 有 $k\ge50D+2$ 个元素，并设 $q,F\ge0$。
+假设对从 $A$ 中去掉至多 $20D+1$ 个元素得到的每个集合 $A'$，和~(9) 对每个 $z$ 至多为 $q$，和~(10) 对所有 $z_1,\dots,z_D$ 至多为 $F$。
+如果 $q+kF<c_D$，那么 $A$ 的均匀随机排列 $\sigma$ 以大于 $1/2$ 的概率具有以下性质：由满足 $x<y\le x+5D$ 的位置不交对换 $(x\ y)$ 组成的某个乘积把 $\sigma$ 变成有效排列。
+取 $A'=A$ 和 $z=0$ 时，和~(9) 给出
+\[
+\sum_{j=1}^{k-1}\Pr\bigl(P_j(\sigma)=0\bigr)\le q.
+\]
+
+Nguyen、Tran 和 Vu 取定 $\varepsilon=10^{-5}$、$D=400{,}000$ 和 $c=2^{-50}/(D+1)$，并令 $\tau=c/(\lceil k^\varepsilon\rceil+1)$ \cite[第~6~节]{NTV26}。
+由 \cite[引理~3.3]{NTV26}，下列情形之一成立。
+\begin{itemize}
+\item 情形~1：$A$ 含有 $\lceil k^\varepsilon\rceil$ 个元素，它们的每个固定大小的子集的和两两不同。
+\item 情形~2：存在子群 $H$ 和元素 $a$，使 $T=A\cap(a+H)$ 至少有 $(1-c)k$ 个元素，并且 $T-a$ 在 $H$ 中是 $\tau$-平衡的（balanced），即 $H$ 的每个真子群的每个陪集至多含 $T-a$ 的 $(1-\tau)|T|$ 个元素 \cite[第~2~节]{NTV26}。
+设 $d$ 是 $a+H$ 在 $G/H$ 中的阶。
+情形~2(a) 指 $d\ge k^\varepsilon$，情形~2(b) 指 $d<k^\varepsilon$ 且 $|H|>k^{1+\varepsilon}$，情形~2(c) 指 $d<k^\varepsilon$ 且 $|H|\le k^{1+\varepsilon}$。
+\end{itemize}
+在情形~1、2(a) 和~2(b) 中，他们对某些 $q$ 和 $F$ 证明了这两个上界，并且当 $k\to\infty$ 时 $q+kF$ 关于 $G$ 一致地趋于 $0$ \cite[第~6~节]{NTV26}。
+所以 $q+kF<c_D$，并且因为 $D$ 是固定的，当 $k$ 足够大时还有 $2^{10D}q<1/2$。
+第一个事件是某个这样的对换乘积给出有效排列，它的概率大于 $1/2$。
+第二个事件是某个 $5D$-局部的置换给出一个有长为 $j<k$、和为零的前缀的排列，取 $b=5D$ 时，引理~\ref{lem:exchange} 把它的概率限制在 $2^{10D}q<1/2$ 以内。
+两个事件涉及同一个随机排列 $\sigma$，所以某个 $\sigma$ 落在第一个事件中，而不落在第二个事件中。
+由满足 $x<y\le x+5D$ 的不交对换 $(x\ y)$ 组成的乘积是 $5D$-局部的。
+所以选定的对换把这个 $\sigma$ 变成一个没有长为 $j<k$、和为零的前缀的有效排列，它就是序列化排列。
 这就在情形~1、2(a) 和~2(b) 中证明了定理~\ref{thm:large}。
 
 \subsection{预留的终点}\label{sec:reserved}
@@ -891,68 +1031,117 @@ Lean 定理 \code{GroupSequencing.appendDistinctPrefixSums} 对交换群元素�
 在这个条件下，性质不成立的概率至多为 $\eta/\Pr(x\notin W)=\eta/(1-p)$。
 \end{proof}
 
-以任何与 $W$ 的选取独立的随机数据为条件，同样的论证都成立，例如下面的颜色数据。
+以任何与 $W$ 的选取独立的随机数据为条件，同样的论证都成立，例如下面的颜色选取。
 
 \paragraph{情形 2(c)：两个调色板或一个调色板}
 在情形~2(c) 中，Nguyen、Tran 和 Vu 找到一个子群 $K$，它满足 $|A\setminus K|\le2^{-30}|A\cap K|$。
 并且 $|A\cap K|\delta^{28500}$ 的增长至少是某个正常数乘 $k^{0.43}$，其中 $\delta=|A\cap K|/|K|$ \cite[第~6~节]{NTV26}。
 所以当 $k$ 足够大时，\cite[命题~5.18]{NTV26} 的条件成立。
-它的证明找到 $K$ 的一个子群 $H$。
-记 $h=|H|$，$a_0=|A\cap H|$。
+我们先用它的证明中的记号写出我们用到的内容，再描述我们的修改。
+
+\emph{设置。}
+这个证明找到 $K$ 的一个子群 $H$，并令 $A_0=A\cap H$、$a_0=|A_0|$、$J=A\setminus H$、$r=|J|$ 和 $h=|H|$。
 因为 $a_0\ge(1-2^{-35})|A\cap K|$ 且 $|A|\le(1+2^{-30})|A\cap K|$，我们有
 \[
 h\ge a_0\ge\frac{1-2^{-35}}{1+2^{-30}}\,k.
 \]
 所以 $h$ 和 $a_0$ 随 $k$ 趋于无穷，我们可以假设 $h\ge65{,}536$。
-然后这个证明分三种情形。
-如果 $A\subseteq H$ 且 $a_0>3h/4$，它使用 \cite[命题~5.16]{NTV26}，我们在下一段处理这种情形。
-在其他情形中，如果 $a_0>3h/4$，它把颜色分成两个调色板（palette）。
-否则它只用一个调色板。
+这个证明使用 $p=1/32$、$q'=29/32$、满足 $1\le\ell\le t$ 的整数 $t$ 和 $\ell$，以及满足 $2\mu q'h+1\le\ell$ 的数 $\mu>0$ \cite[(12)]{NTV26}。
+如果 $J=\varnothing$ 且 $a_0>3h/4$，它使用 \cite[命题~5.16]{NTV26}，我们在下一段处理这种情形。
+如果 $a_0\le3h/4$，它令 $A_1=A_0$ 和 $A_2=\varnothing$，我们称之为\emph{一个调色板的情形}。
+否则 $J\ne\varnothing$ 且 $a_0>3h/4$，它选取两个满足 $A_1\cup A_2=A_0$ 的随机调色板（palette）$A_1,A_2$。
+我们称之为\emph{两个调色板的情形}。
+它选取不交的随机颜色集合 $E,S'\subseteq A_1$。
+如果 $|E|\ge a_0/8$ 且 $|S'|\ge a_0/8$，并且在两个调色板的情形中，对 $i=1,2$ 有 $5a_0/8\le|A_i|\le5h/6$ 和 $|A_i|\ge17h/32$，我们就称这些颜色选取是\emph{好的} \cite[命题~5.18 的证明]{NTV26}。
+如果 $r>0$，它取定 $J$ 的一个排列 $x_1,\dots,x_r$，并令 $b=x_r$，否则它令 $b=0$。
+它与这些颜色选取独立地把 $G$ 的每个顶点分到四个不交集合 $V_A$、$V_R$、$V_M$ 和 $V_T$ 之一，概率分别为 $p$、$p$、$q'$ 和 $p$，不同顶点的分配相互独立。
+设 $\Sigma(J)$ 是 $J$ 的和，并令
+\[
+\mathcal C=\{H,\ \Sigma(J)+H,\ \Sigma(J)-b+H\},\qquad U=(\Sigma(J)+H)\cup(\Sigma(J)-b+H),
+\]
+\[
+D_1=(A_1\cap A_2)\cup E\cup S',\qquad D_2=(E\cup S')\cap A_2.
+\]
+如果 $r=0$，那么 $U=H$。
 
-Nguyen、Tran 和 Vu 先选取颜色数据：各个调色板、经过 $H$ 以外颜色的那条路所用的颜色 $E$，以及波形（waveform）的颜色。
-他们与这些选取独立地把 $G$ 的每个顶点分到四个不交集合 $V_A,V_R,V_M,V_T$ 之一，概率分别为 $p,p,q',p$，其中 $p=1/32$，$q'=29/32$，不同顶点的分配相互独立。
-设 $\mathcal C$ 是他们所取的、由至多三个 $H$ 的陪集组成的族，它含 $H$。
-他们证明，以下陈述同时成立的概率至少为 $1-52/h$ \cite[断言~5.19、断言~5.20 和断言~5.20 后面的一段]{NTV26}。
-\begin{enumerate}
-\item 主路：对每个调色板、每个陪集 $\Gamma\in\mathcal C$、所有不同的 $u,v\in\Gamma$ 和每个允许的禁用颜色集合，都有一条从 $u$ 到 $v$ 的彩虹路。
-它的所有内部顶点都在 $V_M\cap\Gamma$ 中，它使用调色板中除禁用颜色和至多少数几种其他颜色以外的全部颜色。
-\item $H$ 以外的颜色：对每个 $v\in H$，都有一条以 $v$ 为第一个顶点的彩虹路 $P_A$，它使用 $H$ 以外的颜色和 $E$ 中的一些颜色，其余顶点都在 $V_A$ 中 \cite[断言~5.20(i)]{NTV26}。
-\item 波形：$\mathcal C$ 中各陪集的每个顶点 $u$ 都是一个波形的第一个顶点，这个波形的其余顶点都在 $V_R$ 中。
-波形是一族短路，构造之后从中选出一条从 $u$ 到一个固定终点的彩虹路 $P_R$ \cite[断言~5.20(ii)]{NTV26}。
-\item 吸收器（absorber）：对 $\mathcal C$ 中各陪集的每个 $y$ 和剩余颜色的每个允许集合 $L$，都有一条彩虹路 $P_T$。
-它以 $y$ 为第一个顶点，其余顶点都在 $V_T$ 中，并且使用 $L$ 和波形的一个选定子族中的全部颜色，至多缺一种 \cite[断言~5.20(iii)]{NTV26}。
-在给定颜色数据时，由 \cite[引理~5.14]{NTV26}，这条陈述不成立的概率至多为 $(ha_0)^{-2}$，这个上界只用到 $V_T$ 的分布。
-\item 大小：$V_A\cap H\ne\varnothing$，并且对每个 $\Gamma\in\mathcal C$ 有 $|V_M\cap\Gamma|\ge2$ \cite[断言~5.20(iv)]{NTV26}。
+\emph{波形。}
+对 $g\in G$，\emph{$g$-对}是满足 $e+e'=g$ 的不同元素组成的有序对 $(e,e')$。
+对由 $g$-对组成的族 $\mathcal Q$，$\operatorname{col}(\mathcal Q)$ 是它的各对的分量组成的集合，$\operatorname{col}(P)$ 是路 $P$ 的边的颜色组成的集合。
+如果颜色选取是好的，这个证明只用这些颜色集合选取以下对象：一个元素 $g\in H\setminus\{0\}$、由 $3t+\ell$ 个两两不交且分量在 $S'$ 中的 $g$-对组成的族 $\mathcal P$、由其中 $t+\ell$ 对组成的子族 $\mathcal P_{\mathrm{flex}}$，以及族 $\mathcal P_1,\dots,\mathcal P_{3t}\subseteq\mathcal P$。
+它们具有以下吸收性质：对由 $\ell$ 对组成的每个子族 $\mathcal P'\subseteq\mathcal P_{\mathrm{flex}}$，可以在每个 $\mathcal P_i\setminus\mathcal P'$ 中各选一对，使所选的对两两不同 \cite[定义~5.3 和推论~5.10]{NTV26}。
+因为 $|\mathcal P\setminus\mathcal P'|=3t$，所选的对恰好是 $\mathcal P\setminus\mathcal P'$ 中的全部对。
+\emph{theta 图}（theta graph）$\Theta(v,\mathcal Q)$ 是对 $(e,e')\in\mathcal Q$ 的两边路 $v\to v+e\to v+g$ 之并。
+从 $u$ 出发的\emph{波形}（waveform）由两两顶点不交、避开 $u$ 的 theta 图 $\Theta(v_i,\mathcal P_i)$（$1\le i\le3t$）以及连接边 $u\to v_1$ 和 $v_i+g\to v_{i+1}$（$1\le i<3t$）组成 \cite[定义~5.4]{NTV26}。
+连接边的颜色 $v_1-u$ 和 $v_{i+1}-v_i-g$ 是 $S'\setminus\operatorname{col}(\mathcal P)$ 中两两不同的元素，波形终止于 $v_{3t}+g$。
+给定 $\mathcal P'$ 后，在每个 theta 图中保留所选的对对应的两边路，并保留所有连接边。
+这给出一条从 $u$ 到波形终点的彩虹路，它的颜色是连接边的颜色和 $\operatorname{col}(\mathcal P\setminus\mathcal P')$ 中的颜色 \cite[注~5.5]{NTV26}。
+我们说波形\emph{收缩}成这条路。
+
+\emph{陈述。}
+这个证明说明，以下五条陈述同时成立的概率至少为 $1-52/h$ \cite[断言~5.19、断言~5.20 和断言~5.20 后面的一段]{NTV26}。
+\begin{enumerate}[label=(S\arabic*)]
+\item 主路：颜色选取是好的，并且对每个非空调色板 $A_i$、每个 $\Gamma\in\mathcal C$、所有不同的 $u,v\in\Gamma$ 和每个 $F\subseteq D_i$，都有一条从 $u$ 到 $v$ 的彩虹路，它的所有内部顶点都在 $V_M\cap\Gamma$ 中，它只用 $A_i\setminus F$ 中的颜色，并且至多略去其中 $\mu q'h$ 种颜色。
+\item 例外路：如果 $r>0$，那么对每个 $v\in H$，存在 $e_1,\dots,e_r\in E$，使颜色 $e_1,x_1,\dots,e_r,x_r$ 按这个次序给出一条从 $v$ 出发的彩虹路，它的其余顶点都在 $V_A$ 中。
+\item 波形：每个 $u\in U$ 都是一个波形的第一个顶点，这个波形的其余顶点都在 $V_R$ 中。
+\item 吸收器（absorber）：对每个 $y\in U$ 和每个满足 $|L|\le\ell$ 的集合 $L\subseteq(A_0\cup\{b\})\setminus(\{0\}\cup\operatorname{col}(\mathcal P_{\mathrm{flex}}))$，存在由 $\ell$ 对组成的子族 $\mathcal P'\subseteq\mathcal P_{\mathrm{flex}}$ 和一条从 $y$ 出发的彩虹路，这条路的其余顶点都在 $V_T$ 中，它只用 $L\cup\operatorname{col}(\mathcal P')$ 中的颜色，并且至多略去其中一种。
+\item 大小：$V_A\cap H\ne\varnothing$，并且对每个 $\Gamma\in\mathcal C$ 有 $|V_M\cap\Gamma|\ge2$。
 \end{enumerate}
-每条陈述对端点和剩余颜色都一致成立。
-所以我们可以在随机选取之后再选整条路的第一个顶点。
-他们的拼接 \cite[断言~5.21]{NTV26} 只用到这些陈述。
-在两个调色板的情形中，拼接取 $V_M\cap H$ 的两个不同顶点，并用一条主路 $P_2$ 连接它们。
-在一个调色板的情形中，拼接取一个顶点 $v\in V_A\cap H$，并且没有 $P_2$。
-$P_A$ 的第一个顶点是 $P_2$ 的最后一个顶点，或者是 $v$。
-$P_A$ 后面依次接 $P_R$、第二条主路 $P_1$ 和吸收器 $P_T$。
-其中 $P_1$ 从波形的终点 $w\in V_R$ 走到 $\mathcal C$ 中某个陪集的一个顶点 $y\in V_M$，$P_T$ 从 $y$ 出发。
-在两个调色板的情形中 $A\not\subseteq H$，构造使 $P_A$ 的最后一个顶点 $u$ 落在某个满足 $\Gamma\cap H=\varnothing$ 的陪集 $\Gamma\in\mathcal C$ 中。
-波形和 $P_1$ 留在 $\Gamma$ 中，而 $P_2$ 在 $V_M\cap H$ 中，所以 $P_1$ 和 $P_2$ 不交。
-其他各段在第一个顶点之后的顶点分别落在 $V_A$、$V_R$、$V_M$ 和 $V_T$ 中不同的集合里，所以这些段也不交 \cite[断言~5.21 的证明]{NTV26}。
-所以这些段的并是一条彩虹路，它用到除至多一种颜色外的全部颜色。
+在给定任一组好的颜色选取时，陈述 (S4) 不成立的概率至多为 $(ha_0)^{-2}$，这个上界只用到 $V_T$ 的分布，而这个分布与颜色选取无关 \cite[引理~5.14 和断言~5.20 的证明]{NTV26}。
+不好的颜色选取违反 (S1)。
 
+\emph{拼接。}
+\cite[断言~5.21]{NTV26} 的证明只用到这些陈述，分以下五步。
+\begin{enumerate}
+\item 在两个调色板的情形中，它选取不同的 $u_2,v\in V_M\cap H$，并且取 $F=D_2$ 时，(S1) 对 $A_2$ 给出一条从 $u_2$ 到 $v$ 的路 $P_2$。
+在一个调色板的情形中，它选取 $v\in V_A\cap H$，并且没有路 $P_2$。
+\item 如果 $r>0$，设 $P_A$ 是 (S2) 给出的从 $v$ 出发的路。
+它的最后一个顶点在 $\Sigma(J)+H$ 中。
+如果 $\Sigma(J)\in H$，这个证明删去 $P_A$ 的最后一条边，这条边的颜色是 $b$，于是 $b$ 留给吸收器。
+新的最后一个顶点在 $\Sigma(J)-b+H$ 中，因为 $b\notin H$，这个陪集与 $H$ 不交。
+如果 $r=0$，那么 $P_A$ 是单个顶点 $v$。
+在所有情形中，$P_A$ 的最后一个顶点 $u$ 都落在某个满足 $\Gamma\subseteq U$ 的陪集 $\Gamma\in\mathcal C$ 中，并且在两个调色板的情形中 $\Gamma\cap H=\varnothing$。
+\item 由 (S3)，它取一个从 $u$ 出发、其余顶点都在 $V_R$ 中的波形。
+它的颜色都在 $S'\subseteq H$ 中，所以它留在 $\Gamma$ 中。
+设 $w$ 是它的终点，$S_F$ 是它的颜色集合。
+\item 由 (S5)，它选取 $y\in V_M\cap\Gamma$。
+令 $F=S_F\cup\bigl(A_1\cap(\operatorname{col}(P_2)\cup\operatorname{col}(P_A))\bigr)$，其中在一个调色板的情形中 $\operatorname{col}(P_2)=\varnothing$。
+因为 $S_F\subseteq S'$、$A_1\cap\operatorname{col}(P_2)\subseteq A_1\cap A_2$ 且 $A_1\cap\operatorname{col}(P_A)\subseteq E$，我们有 $F\subseteq D_1$。
+所以 (S1) 对 $A_1$ 给出一条从 $w$ 到 $y$ 的路 $P_1$，它的所有内部顶点都在 $V_M\cap\Gamma$ 中。
+\item 设 $L$ 是 $A$ 中不在 $S_F$ 里、并且 $P_2$、$P_A$ 和 $P_1$ 都没有用到的颜色组成的集合。
+因为 $D_2\subseteq A_1$，$L$ 中属于 $A_1$ 的颜色在 $A_1\setminus F$ 中且 $P_1$ 没有用到它，$L$ 中属于 $A_2\setminus A_1$ 的颜色在 $A_2\setminus D_2$ 中且 $P_2$ 没有用到它。
+由 (S1)，每一类颜色至多有 $\mu q'h$ 种。
+在 $A$ 中不属于 $A_0$ 的颜色里，$P_A$ 只可能缺 $b$。
+所以 $|L|\le2\mu q'h+1\le\ell$，并且因为 $0\notin A$ 且 $\operatorname{col}(\mathcal P_{\mathrm{flex}})\subseteq S_F$，有 $L\subseteq(A_0\cup\{b\})\setminus(\{0\}\cup\operatorname{col}(\mathcal P_{\mathrm{flex}}))$。
+因为 $y\in\Gamma\subseteq U$，陈述 (S4) 给出 $\mathcal P'$ 和一条从 $y$ 出发的路 $P_T$。
+波形收缩成一条从 $u$ 到 $w$ 的彩虹路 $P_R$，它的颜色是 $S_F\setminus\operatorname{col}(\mathcal P')$。
+\end{enumerate}
+路 $P_2$、$P_A$、$P_R$、$P_1$ 和 $P_T$ 的颜色集合两两不交。
+这是因为 $P_2$ 不用 $E\cup S'$ 中的颜色，$P_A$ 用 $E\cup J$ 中的颜色，而 $P_1$ 不用 $F$ 中的颜色。
+路 $P_R$ 用颜色 $S_F\setminus\operatorname{col}(\mathcal P')\subseteq S'$，$P_T$ 用 $L\cup\operatorname{col}(\mathcal P')$ 中的颜色，其中 $\operatorname{col}(\mathcal P')\subseteq S_F$，而 $L$ 既不含 $S_F$ 中的颜色，也不含其他路的颜色。
+由 $L$ 的定义，这五条路合起来用到 $A$ 中除至多一种以外的全部颜色。
+$P_A$、$P_R$、$P_1$ 和 $P_T$ 在第一个顶点之后的顶点分别在 $V_A$、$V_R$、$V_M\cap\Gamma$ 和 $V_T$ 中。
+在两个调色板的情形中，$P_2$ 在 $V_M\cap H$ 中，它与 $\Gamma$ 不交。
+在一个调色板的情形中，$P_A$ 的第一个顶点在 $V_A$ 中。
+所以两条路只有在相邻时才相交，并且只交于它们的公共端点。
+它们的连接是一条彩虹路，它用到除至多一种颜色外的全部颜色 \cite[断言~5.21 的证明]{NTV26}。
+
+\emph{我们的修改。}
 我们在两处修改这个构造。
-在两个调色板的情形中，$P_2$ 的第一个端点是 $0$，所以我们要求 $0\in V_M$。
-在一个调色板的情形中，$v=0$，所以我们要求 $0\in V_A$。
-在两种情形中，我们都要求 $s\in V_T$，并把第~4~条陈述换成对 $V_T\setminus\{s\}$ 的同一陈述。
-在给定颜色数据时应用引理~\ref{lem:delete-point}，新的第~4~条陈述不成立的概率至多为 $(ha_0)^{-2}/(1-p)$。
+在两个调色板的情形中，我们取 $u_2=0$，所以我们要求 $0\in V_M$。
+在一个调色板的情形中，我们取 $v=0$，所以我们要求 $0\in V_A$。
+在两种情形中，我们都要求 $s\in V_T$，并把 (S4) 换成对 $V_T\setminus\{s\}$ 的同一陈述。
+在给定每组好的颜色选取时应用引理~\ref{lem:delete-point}，在这组选取下，新的陈述不成立的概率至多为 $(ha_0)^{-2}/(1-p)$。
 因为 $s\ne0$，对 $0$ 和 $s$ 的两条从属要求同时成立的概率为 $pq'$ 或 $p^2$。
 当 $h\ge65{,}536$ 时，
 \[
 \frac{52}{h}+\frac{(ha_0)^{-2}}{1-p}<\frac{1}{1024}=p^2\le pq'.
 \]
-所以由并集上界，某组颜色数据和某个顶点分配同时满足五条陈述、新的第~4~条陈述和这些从属要求。
+所以由并集上界，某组颜色选取和某个顶点分配同时满足五条陈述、新的陈述和这些从属要求。
 我们固定这样一个结果，并用这些选取运行拼接。
 这条路的第一个顶点是 $0$。
-它的所有连接点和 $P_T$ 之前的所有顶点都在 $V_M\cup V_A\cup V_R$ 中，所以它们避开 $s\in V_T$。
-由新的第~4~条陈述，吸收器 $P_T$ 避开 $s$。
-所以这些段的并是一条从 $0$ 出发的彩虹路，它避开 $s$，并用到除至多一种颜色外的全部颜色。
+它在 $P_T$ 之前的所有顶点和 $P_T$ 的第一个顶点都在 $V_M\cup V_A\cup V_R$ 中，所以它们都不是 $s$。
+由新的陈述，$P_T$ 的其他顶点都在 $V_T\setminus\{s\}$ 中。
+所以这些路的连接是一条从 $0$ 出发的彩虹路，它避开 $s$，并用到除至多一种颜色外的全部颜色。
 由引理~\ref{lem:append} 后面的说明，这条路恰好缺一种颜色，引理~\ref{lem:append} 给出线性序列化排列。
 
 \paragraph{情形 2(c)：$A\subseteq H$ 且 $a_0>3h/4$}
@@ -963,57 +1152,131 @@ $P_A$ 后面依次接 $P_R$、第二条主路 $P_1$ 和吸收器 $P_T$。
 Nguyen、Tran 和 Vu 在这里使用 M\"uyesser 和 Pokrovskiy 的一个定理 \cite[定理~B.1]{NTV26}，它只给出有效排列。
 我们改用 \cite[定理~A.2]{BBKMM25} 的证明。
 这个定理的陈述同样只给出有效排列，但它的证明先固定任意两个满足 $y-x=s$ 的不同顶点 $x,y$，再构造一条从 $x$ 到 $y$、有 $k$ 条边的彩虹路。
-取 $x=0$、$y=s$，就得到线性序列化排列。
-Bedert 等人在 $1/h\ll\gamma\ll1$ 的条件下陈述定理~A.2，并指出当 $h$ 足够大时，同一个证明对每个固定的 $\gamma<1$ 都适用 \cite[附录~A]{BBKMM25}。
-在印出的证明中，一个集合的大小和 \cite[引理~A.1]{BBKMM25} 的一次应用中的标签有误，我们给出正确的输入。
-按这个证明的记号，$t$ 是一个约为 $2(\log h)^7$ 的整数，它落在 \cite[引理~A.1]{BBKMM25} 要求的范围 $(\log h)^7\le t\le(\log h)^8$ 内。
-$P_0$ 是一条从 $x$ 到某个顶点 $x'$、有 $w$ 条边的彩虹路。
-$\ell$ 是满足 $2t\ell-t+1\le k+1$ 的最大整数，于是 $w=(k+1)-(2t\ell-t+1)$。
-\begin{enumerate}
-\item 第一次应用 \cite[引理~A.1]{BBKMM25} 时，第一个顶点取自 $V'_{\mathrm{end}}\setminus\{y\}$，最后一个顶点取自 $V'_{\mathrm{str}}\setminus\{x'\}$，内部顶点取自 $V'_{\mathrm{mid},2}$，颜色取自 $C'_1$。
-它给出 $\ell-1$ 条路，每条有 $t$ 条边。
-这个引理的条件~(4) 要求 $|V'_{\mathrm{mid},2}|=(t-1)(\ell-1)$ 和 $|C'_1|=t(\ell-1)$。
-\item 第二次应用时，第一个顶点取自 $V'_{\mathrm{str}}$，最后一个顶点取自 $V'_{\mathrm{end}}$，内部顶点取自 $V'_{\mathrm{mid},1}$，颜色取自 $C'_0$。
-它给出 $\ell$ 条路，每条有 $t$ 条边，条件~(4) 要求 $|V'_{\mathrm{mid},1}|=(t-1)\ell$ 和 $|C'_0|=t\ell$。
+取 $x=0$ 和 $y=s$，就得到线性序列化排列。
+Bedert 等人对每个满足 $0<\gamma\le1$ 的固定 $\gamma$ 和每个阶足够大的群证明了定理~A.2 \cite[附录~A]{BBKMM25}。
+在这种情形中，我们使用 \cite{BBKMM25} 的记号，所以字母 $p$、$q$、$t$、$\ell$ 和 $w$ 有新的取值。
+
+这个证明两次使用下面的引理 \cite[引理~A.1]{BBKMM25}。
+我们对阶为 $h$ 的交换群 $H$ 用加法记号陈述它。
+设 $\gamma',p\in(0,1]$，设 $h$ 相对 $\gamma'$ 和 $p$ 足够大，并设 $t$ 是满足 $(\log h)^7\le t\le(\log h)^8$ 的整数。
+令 $q=p/(t-1)$，并假设 $p+2q\le1$。
+设 $V_{\mathrm{str}}$、$V_{\mathrm{mid}}$ 和 $V_{\mathrm{end}}$ 是 $H$ 的不交随机子集：$H$ 的每个元素分别以概率 $q$、$q$ 和 $p$ 属于 $V_{\mathrm{str}}$、$V_{\mathrm{end}}$ 或 $V_{\mathrm{mid}}$，与其他元素独立。
+设 $C$ 是 $H$ 的随机子集，它以概率 $p+q$ 包含每个元素，与其他元素独立，也与这三个顶点集合独立。
+那么以高概率，下面的结论对每个集合 $C'\subseteq H$ 和满足以下四个条件的所有两两不交的集合 $V'_{\mathrm{str}},V'_{\mathrm{mid}},V'_{\mathrm{end}}\subseteq H$ 都成立。
+\begin{enumerate}[label=(\arabic*)]
+\item $|R\mathbin{\triangle}R'|\le h^{1-\gamma'}$ 对每个 $R\in\{V_{\mathrm{str}},V_{\mathrm{mid}},V_{\mathrm{end}},C\}$ 成立。
+\item $\sum V'_{\mathrm{end}}-\sum V'_{\mathrm{str}}=\sum C'$。
+\item $0\notin C'$。
+\item $|V'_{\mathrm{str}}|=|V'_{\mathrm{end}}|=|V'_{\mathrm{mid}}|/(t-1)=|C'|/t$。
 \end{enumerate}
-印出的证明要求 $|V'_{\mathrm{mid},2}|=(t-1)\ell$，并在第二次应用中写的是 $V'_{\mathrm{mid},2}$ 和 $C'_1$。
-印出的证明的其他部分已经符合这些值。
-颜色集合 $C'_0$ 和 $C'_1$ 的大小与印出的一致，分别是 $t\ell$ 和 $t(\ell-1)$。
-\cite[断言~A.3]{BBKMM25} 对 $C'_0$ 检验乘积条件~(2)，这正是第二次应用所需要的。
-两次应用共用 $t(2\ell-1)=k-w$ 种颜色，它们就是不在 $P_0$ 上的颜色。
-它们的顶点集合共有 $2\ell+(t-1)(2\ell-1)=2t\ell-t+1=k+1-w$ 个顶点，这正是 $\ell$ 的定义。
-加上 $P_0$ 中除 $x'$ 以外的 $w$ 个顶点，共有 $k+1$ 个顶点，这正是一条有 $k$ 条边的路需要的顶点数。
-如果 $V'_{\mathrm{mid},2}$ 取印出的大小，这四个集合会比这多出 $t-1$ 个顶点。
-大小为 $(t-1)(\ell-1)$ 的集合 $V'_{\mathrm{mid},2}$ 与一个印出大小的集合相差 $t-1=O((\log h)^7)$ 个顶点。
-用 $\gamma/10$ 代替引理的参数时，\cite[引理~A.1]{BBKMM25} 的条件~(1) 允许带撇的集合与随机集合相差至多 $h^{1-\gamma/10}$ 个元素，而证明至多改变 $h^{1-\gamma/2}+t$ 个元素。
-调整乘积的不交三元组交换保持所有大小。
-最后，设第一次应用给出从 $y_i$ 到 $x_i$ 的路，其中 $1\le i\le\ell-1$。
-第二次应用使用双射 $x'\mapsto y_1$、$x_i\mapsto y_{i+1}$（$1\le i\le\ell-2$）和 $x_{\ell-1}\mapsto y$。
-所以 $P_0$ 和两族路组成一条从 $x$ 到 $y$ 的路。
-这一步不依赖内部顶点集合的大小。
-我们按 \cite[引理~A.1]{BBKMM25} 原文的陈述使用它。
-Bedert 等人从他们的文献~[36] 中引用这个引理，我们没有检验它的证明。
+结论是：对每个双射 $f\colon V'_{\mathrm{str}}\to V'_{\mathrm{end}}$，存在顶点不交的路 $P_v$，其中 $v\in V'_{\mathrm{str}}$，使 $P_v$ 有 $t$ 条边、从 $v$ 走到 $f(v)$、所有顶点都在 $V'_{\mathrm{str}}\cup V'_{\mathrm{mid}}\cup V'_{\mathrm{end}}$ 中，并且这些路的所有边的颜色是 $C'$ 中两两不同的元素。
+由条件~(4)，这些路共有 $|C'|$ 条边和 $|V'_{\mathrm{str}}|+|V'_{\mathrm{mid}}|+|V'_{\mathrm{end}}|$ 个顶点。
+所以它们恰好各用一次 $C'$ 的每种颜色和 $V'_{\mathrm{str}}\cup V'_{\mathrm{mid}}\cup V'_{\mathrm{end}}$ 的每个顶点。
+
+在 \cite[定理~A.2]{BBKMM25} 的证明中，$t=2\lfloor(\log h)^7\rfloor$、$q=1/(2t)$ 和 $p=(t-1)q$，所以 $2q+2p=1$。
+$H$ 的一个随机划分把每个元素分别以概率 $q$、$q$、$p$ 和 $p$ 放进四个集合 $V_{\mathrm{str}}$、$V_{\mathrm{end}}$、$V_{\mathrm{mid},1}$ 和 $V_{\mathrm{mid},2}$，与其他元素独立。
+另一个独立的随机划分把 $H$ 分成两个集合 $C_0$ 和 $C_1$，每个元素以概率 $1/2=p+q$ 属于 $C_0$，与其他元素独立。
+Bedert 等人指出，当 $h\to\infty$ 时，以趋于 $1$ 的概率，取 $\gamma'=\gamma/10$ 的引理的结论对随机集合 $V_{\mathrm{str}},V_{\mathrm{mid},1},V_{\mathrm{end}},C_0$ 成立，也对依次充当 $V_{\mathrm{str}},V_{\mathrm{mid}},V_{\mathrm{end}},C$ 的 $V_{\mathrm{end}},V_{\mathrm{mid},2},V_{\mathrm{str}},C_1$ 成立 \cite[定理~A.2 的证明]{BBKMM25}。
+这里 $p=(t-1)/(2t)$ 随 $h$ 变化，所以这个断言是沿着 $t$、$p$ 和 $q$ 的这种取法应用引理，而不是对一个固定的 $p$。
+同样以高概率，六个随机集合中的每一个都有 $zh\pm h^{0.6}$ 个元素，其中 $z$ 是它的概率，并且对每个 $g\in H$，它含有 $\Omega(z^3h)$ 个两两不交且满足 $a+b+c=g$ 的三元集合 $\{a,b,c\}$。
+Bedert 等人固定一个具有所有这些性质的结果。
+
+设 $\ell$ 是满足 $2t\ell-t+1\le k+1$ 的最大整数，并令 $w=(k+1)-(2t\ell-t+1)$，于是 $0\le w<2t$。
+因为 $h-h^{1-\gamma}\le k<h$，我们有 $\ell=qk+O(1)=qh+O(h^{1-\gamma})$，并且 $\ell\ge2$。
+贪心选取给出一条从 $x$ 出发、有 $w$ 条边的彩虹路 $P_0$，它终止于某个顶点 $x'$，并且不经过 $y$。
+设 $V(P_0)$ 是它的顶点集合。
+然后这个证明在 $(H\setminus V(P_0))\cup\{x'\}$ 中选取两两不交的集合 $V'_{\mathrm{str}}$、$V'_{\mathrm{mid},1}$、$V'_{\mathrm{mid},2}$ 和 $V'_{\mathrm{end}}$，使 $x'\in V'_{\mathrm{str}}$ 且 $y\in V'_{\mathrm{end}}$，并把 $A\setminus\operatorname{col}(P_0)$ 划分成两个集合 $C'_0$ 和 $C'_1$。
+它们的大小是
+\[
+|V'_{\mathrm{str}}|=|V'_{\mathrm{end}}|=\ell,\quad |V'_{\mathrm{mid},1}|=(t-1)\ell,\quad |V'_{\mathrm{mid},2}|=(t-1)(\ell-1),\quad |C'_0|=t\ell,\quad |C'_1|=t(\ell-1).
+\]
+两个颜色集合共有 $t(2\ell-1)=k-w$ 个元素，这正是不在 $P_0$ 上的颜色的个数。
+四个顶点集合共有 $2\ell+(t-1)(2\ell-1)=2t\ell-t+1=k+1-w$ 个元素，而 $(H\setminus V(P_0))\cup\{x'\}$ 有 $h-w$ 个元素。
+每个目标大小与 $zh$ 相差 $O(h^{1-\gamma}+t)$，其中 $z$ 是相应随机集合的概率，而这个随机集合有 $zh\pm h^{0.6}$ 个元素。
+集合 $A\setminus\operatorname{col}(P_0)$ 至多缺 $H$ 的 $h^{1-\gamma}+2t$ 个元素，而 $P_0$ 至多有 $2t$ 个顶点。
+从随机集合出发，去掉 $P_0$ 中除 $x'$ 以外的顶点和不在 $A\setminus\operatorname{col}(P_0)$ 中的颜色，再把 $x'$ 放进 $V'_{\mathrm{str}}$，把 $y$ 放进 $V'_{\mathrm{end}}$。
+然后在这些集合之间移动元素，或把元素移出顶点集合，直到各集合达到上面的大小。
+这时每个带撇的集合与它的随机集合相差至多 $m_0$ 个元素，其中 $m_0=O(h^{1-\gamma}+h^{0.6}+t)$。
+因为 $\gamma=2^{-20}$ 且 $q\ge1/(4(\log h)^7)$，当 $h$ 足够大时，有 $m_0+6\le h^{1-\gamma/2}$，并且 $m_0+2$ 小于上面不交三元集合的个数 $\Omega(q^3h)$。
+
+接着用交换使三个和变成零。
+一次交换把一个带撇集合中的三个元素与另一个同类带撇集合中的三个元素对调。
+它保持所有大小，并使这两个集合的和各改变两个三元集合之和的差。
+设 $Z$ 是六个随机集合之一，$Z'$ 是它对应的带撇集合。
+$Z\setminus Z'$ 的每个元素以及 $x'$ 和 $y$ 中的每一个，至多属于 $Z$ 中具有给定和的一个不交三元集合。
+所以对每个 $g\in H$，$Z$ 中有一个和为 $g$ 的三元集合落在 $Z'\setminus\{x',y\}$ 中。
+在 $V'_{\mathrm{str}}$ 中取一个这样的三元集合，其和 $g$ 任意，再在 $V'_{\mathrm{mid},1}$ 中取一个这样的三元集合，其和为 $g-\sum(V'_{\mathrm{str}}\setminus\{x'\})$，然后对调它们。
+对 $V'_{\mathrm{end}}$ 和 $V'_{\mathrm{mid},2}$ 做同样的事，再对 $C'_1$ 和 $C'_0$ 做同样的事。
+这样得到
+\[
+\textstyle\sum(V'_{\mathrm{str}}\setminus\{x'\})=\sum(V'_{\mathrm{end}}\setminus\{y\})=\sum C'_1=0.
+\]
+每个带撇的集合只参与一次交换。
+所以这些交换保持各个大小以及关于 $x'$、$y$ 和 $P_0$ 的条件，并且每个带撇的集合与它的随机集合仍相差至多 $m_0+6\le h^{1-\gamma/2}$ 个元素。
+印出的证明使用同类的交换 \cite[定理~A.2 的证明]{BBKMM25}。
+
+现在取 $\gamma'=\gamma/10$，检验引理的条件。
+因为 $h^{1-\gamma/2}+1\le h^{1-\gamma/10}$，条件~(1) 在下面两次应用中都成立。
+因为 $0\notin A$，条件~(3) 成立，而由上面的大小，条件~(4) 成立。
+\begin{enumerate}
+\item 第一次应用时，第一个顶点取自 $V'_{\mathrm{end}}\setminus\{y\}$，内部顶点取自 $V'_{\mathrm{mid},2}$，最后一个顶点取自 $V'_{\mathrm{str}}\setminus\{x'\}$，颜色取自 $C'_1$。
+它的条件~(2) 是 $\sum(V'_{\mathrm{str}}\setminus\{x'\})-\sum(V'_{\mathrm{end}}\setminus\{y\})=\sum C'_1$，而这三个和都是 $0$。
+对任意双射，它给出 $\ell-1$ 条各有 $t$ 条边的路，对 $1\le i\le\ell-1$ 从 $y_i$ 走到 $x_i$，其中 $V'_{\mathrm{end}}\setminus\{y\}=\{y_1,\dots,y_{\ell-1}\}$，$V'_{\mathrm{str}}\setminus\{x'\}=\{x_1,\dots,x_{\ell-1}\}$。
+\item 第二次应用时，第一个顶点取自 $V'_{\mathrm{str}}$，内部顶点取自 $V'_{\mathrm{mid},1}$，最后一个顶点取自 $V'_{\mathrm{end}}$，颜色取自 $C'_0$。
+它的条件~(2) 是 $\sum V'_{\mathrm{end}}-\sum V'_{\mathrm{str}}=\sum C'_0$。
+由上面的零和，左边等于 $y-x'$。
+路 $P_0$ 从 $x=0$ 走到 $x'$，所以 $x'=\sum\operatorname{col}(P_0)$，而 $y=s=\sum A$。
+所以 $y-x'=\sum(A\setminus\operatorname{col}(P_0))=\sum C'_0+\sum C'_1=\sum C'_0$ \cite[断言~A.3]{BBKMM25}。
+这次应用使用双射 $x'\mapsto y_1$、对 $1\le i\le\ell-2$ 的 $x_i\mapsto y_{i+1}$ 以及 $x_{\ell-1}\mapsto y$。
+\end{enumerate}
+于是 $P_0$ 与从 $x'$ 到 $y_1$、从 $y_1$ 到 $x_1$、从 $x_1$ 到 $y_2$、依此类推直到从 $x_{\ell-1}$ 到 $y$ 的各条路，组成一条从 $x$ 到 $y$ 的途径。
+它的顶点两两不同：每次应用中的路顶点不交并且留在各自的集合中，四个带撇的顶点集合不交，而 $P_0$ 中除 $x'$ 以外的顶点都在这些集合之外。
+它恰好各用一次 $\operatorname{col}(P_0)\cup C'_1\cup C'_0=A$ 的每种颜色。
+所以它是一条从 $0$ 到 $s$、有 $k$ 条边的彩虹路，也就是 $A$ 的线性序列化排列。
+
+印出的证明给 $V'_{\mathrm{mid},2}$ 的大小是 $(t-1)\ell$，并在第二次应用中写的是 $V'_{\mathrm{mid},2}$ 和 $C'_1$。
+第一次应用的条件~(4) 要求这个大小是 $(t-1)(\ell-1)$。
+如果取印出的大小，四个顶点集合会比从 $x$ 到 $y$ 的路能用的顶点多出 $t-1$ 个。
+印出的证明的其他部分符合这些大小和标签。
+我们只通过上面 Bedert 等人对 $t$、$p$ 和 $q$ 的这种取法所作的断言使用 \cite[引理~A.1]{BBKMM25}。
+这个引理是 \cite[引理~6.22]{MP25} 的一部分，我们没有检验它的证明。
 
 再设 $3h/4<k<h-h^{1-\gamma}$。
-\cite[命题~5.16]{NTV26} 的证明在 \cite[附录~B.2]{NTV26} 中。
-这个证明先选取颜色数据，再把 $H$ 的每个顶点独立地分到 $V_R$、$V_M$ 或 $V_T$，概率分别为 $p,1-2p,p$，其中 $p=h^{-2\gamma}/2$。
-它说明以下陈述同时成立，例外的概率至多为 $e^{-h/192}+9/h+(1+h)(2p)^{h-1}$。
-对固定的随机集合 $E$ 中颜色组成的每个集合 $S_F$ 和所有不同的 $u,v\in H$，都有一条从 $u$ 到 $v$ 的主路，它的所有内部顶点都在 $V_M$ 中，它只用 $S_F$ 以外的颜色，并且至多略去其中少数几种 \cite[引理~5.7]{NTV26}。
-每个顶点都是一个波形的第一个顶点，这个波形的其余顶点都在 $V_R$ 中 \cite[引理~5.11]{NTV26}。
-对每个第一个顶点和剩余颜色的每个允许集合，都有一个吸收器，它的其余顶点都在 $V_T$ 中，并且它用到这些颜色中除至多一种以外的全部颜色 \cite[命题~5.12]{NTV26}。
-在给定颜色数据时，吸收器的陈述不成立的概率至多为 $1/h$。
-最后，$|V_M|\ge2$。
-拼接取 $V_M$ 的两个不同顶点 $w,v$、一条从 $w$ 到 $v$ 的主路、一个从 $v$ 到某个顶点 $z\in V_R$ 的波形，以及一个从 $z$ 出发的吸收器。
-它给出一条从 $w$ 出发的彩虹路，这条路用到 $A$ 中除至多一种以外的全部颜色。
+我们使用 \cite[附录~B.2]{NTV26} 中 \cite[命题~5.16]{NTV26} 的证明，并沿用它的记号。
+它使用 $p=h^{-2\gamma}/2$、满足 $1\le\ell\le t$ 的整数 $t$ 和 $\ell$，以及满足 $\mu(1-2p)h\le\ell$ 的数 $\mu>0$。
+它选取一个随机集合 $E\subseteq A$，它以概率 $1/8$ 包含每种颜色，与其他颜色独立。
+它与 $E$ 独立地把 $H$ 的每个顶点分到三个不交集合 $V_R$、$V_M$ 和 $V_T$ 之一，概率分别为 $p$、$1-2p$ 和 $p$，不同顶点的分配相互独立。
+如果 $|E|\ge h/16$，它只用 $E$ 选取一个元素 $g\in H\setminus\{0\}$、由 $3t+\ell$ 个两两不交且分量在 $E$ 中的 $g$-对组成的族 $\mathcal P$、由其中 $t+\ell$ 对组成的子族 $\mathcal P_{\mathrm{flex}}$，以及具有上一段中吸收性质的族 $\mathcal P_1,\dots,\mathcal P_{3t}\subseteq\mathcal P$。
+波形及其收缩的定义与上一段相同，只是连接边的颜色取自 $E\setminus\operatorname{col}(\mathcal P)$。
+这个证明说明，以下四条陈述同时成立，例外的概率至多为 $e^{-h/192}+9/h+(1+h)(2p)^{h-1}$。
+\begin{enumerate}[label=(T\arabic*)]
+\item 主路：$|E|\ge h/16$，并且对每个 $S_F\subseteq E$ 和所有不同的 $u,v\in H$，都有一条从 $u$ 到 $v$ 的彩虹路，它的所有内部顶点都在 $V_M$ 中，它只用 $A\setminus S_F$ 中的颜色，并且至多略去其中 $\mu(1-2p)h$ 种颜色 \cite[引理~5.7]{NTV26}。
+\item 波形：每个 $u\in H$ 都是一个波形的第一个顶点，这个波形的其余顶点都在 $V_R$ 中 \cite[引理~5.11]{NTV26}。
+\item 吸收器：对每个 $z\in H$ 和每个满足 $|L|\le\ell$ 的集合 $L\subseteq H\setminus(\{0\}\cup\operatorname{col}(\mathcal P_{\mathrm{flex}}))$，存在由 $\ell$ 对组成的子族 $\mathcal P'\subseteq\mathcal P_{\mathrm{flex}}$ 和一条从 $z$ 出发的彩虹路，这条路的其余顶点都在 $V_T$ 中，它只用 $L\cup\operatorname{col}(\mathcal P')$ 中的颜色，并且至多略去其中一种 \cite[命题~5.12]{NTV26}。
+\item 大小：$|V_M|\ge2$。
+\end{enumerate}
+在给定任一满足 $|E|\ge h/16$ 的 $E$ 时，陈述 (T3) 不成立的概率至多为 $1/h$，这个上界只用到 $V_T$ 的分布，而这个分布与 $E$ 无关。
+满足 $|E|<h/16$ 的选取违反 (T1)。
+拼接选取不同的 $w,v\in V_M$，并由 (T2) 选取一个从 $v$ 出发、其余顶点都在 $V_R$ 中的波形。
+设 $z\in V_R$ 是它的终点，$S_F\subseteq E$ 是它的颜色集合。
+由 (T1)，有一条从 $w$ 到 $v$ 的彩虹路 $P_M$，它的所有顶点都在 $V_M$ 中，并且它只用 $A\setminus S_F$ 中的颜色。
+设 $L$ 是 $A\setminus S_F$ 中 $P_M$ 没有用到的颜色组成的集合。
+那么 $|L|\le\mu(1-2p)h\le\ell$，并且 $L$ 不含 $\operatorname{col}(\mathcal P)\subseteq S_F$ 中的颜色。
+所以 (T3) 给出 $\mathcal P'$ 和一条从 $z$ 出发的路 $P_T$。
+波形收缩成一条从 $v$ 到 $z$ 的彩虹路 $P_R$，它的颜色是 $S_F\setminus\operatorname{col}(\mathcal P')$。
+$P_M$、$P_R$ 和 $P_T$ 的颜色集合两两不交，合起来含有 $A$ 中除至多一种以外的全部颜色。
+$P_M$ 的顶点都在 $V_M$ 中，$P_R$ 中除 $v$ 以外的顶点都在 $V_R$ 中，$P_T$ 中除 $z$ 以外的顶点都在 $V_T$ 中。
+所以它们的连接是一条从 $w$ 出发的彩虹路，它用到 $A$ 中除至多一种以外的全部颜色 \cite[命题~5.16 的证明]{NTV26}。
 
 我们取 $w=0$。
 所以我们要求 $0\in V_M$ 且 $s\in V_T$，这个事件的概率是 $(1-2p)p\ge h^{-2\gamma}/4$。
-我们还要求吸收器的陈述对 $V_T\setminus\{s\}$ 成立。
-由引理~\ref{lem:delete-point}，这至多给失败概率增加 $1/(h(1-p))$。
-结构性陈述不成立的总概率是 $O(1/h)$，所需的从属关系成立的概率至少为 $h^{-2\gamma}/4$，并且 $2\gamma<1$。
+我们还把 (T3) 换成对 $V_T\setminus\{s\}$ 的同一陈述。
+在给定每个满足 $|E|\ge h/16$ 的 $E$ 时应用引理~\ref{lem:delete-point}，在这个选取下，新的陈述不成立的概率至多为 $1/(h(1-p))$。
+其他陈述不成立的总概率至多为 $e^{-h/192}+9/h+(1+h)(2p)^{h-1}$。
+这些失败概率都是 $O(1/h)$，并且 $2\gamma<1$。
 所以当 $h$ 足够大时，某个结果满足全部要求。
-这时从 $0$ 到 $v$ 的主路的所有顶点都在 $V_M$ 中。
-在拼出的从 $0$ 出发的路中，吸收器之前的所有顶点都在 $V_M\cup V_R$ 中，并且吸收器避开 $s$。
+由 (T4)，我们可以选取 $v\in V_M\setminus\{0\}$。
+在拼出的从 $0$ 出发的路中，$P_T$ 之前的所有顶点和 $P_T$ 的第一个顶点都在 $V_M\cup V_R$ 中，$P_T$ 的其他顶点都在 $V_T\setminus\{s\}$ 中。
 与上一段一样，引理~\ref{lem:append} 补全这条路。
 
 \subsection{证明的完成}
@@ -1024,14 +1287,10 @@ Bedert 等人从他们的文献~[36] 中引用这个引理，我们没有检验�
 这就证明了定理~\ref{thm:large}。
 常数 $N_0$ 没有显式值，因为被引用的结果中的大小界没有给出具体数值。
 
-\section{一个陪集与群的阶的上界}\label{sec:order}
+\section{定理 E 的证明}\label{sec:order}
 
-本节证明定理~\ref{thm:onecoset} 和命题~\ref{prop:order}。
-取 $K=\varnothing$ 时，定理~\ref{thm:coset} 覆盖落在一个陪集中、元素少于 $q$ 个的集合，定理~\ref{thm:onecoset} 处理大小满足 $q\le|A|\le2q+1$ 的集合。
-命题~\ref{prop:order} 说明，给定大小的反例出现在阶有界的群中。
-结合定理~\ref{thm:large}，这个命题把 Alspach 猜想归结为有限多个群，但界 $N_0$ 没有显式值。
-
-\subsection{落在一个陪集中的集合}
+本节证明定理~\ref{thm:onecoset}。
+当 $K=\varnothing$ 时，定理~\ref{thm:coset} 覆盖了落在同一个陪集内且元素少于 $q$ 个的集合，定理~\ref{thm:onecoset} 处理大小满足 $q\le|A|\le2q+1$ 的集合。
 
 定理~\ref{thm:onecoset} 的证明要数坏窗口。
 设 $(a_1,\dots,a_m)$ 是含 $m$ 个元素的集合 $S$ 的一个排列。
@@ -1107,61 +1366,1908 @@ Lean 定理 \code{GroupSequencing.cosetShortCheck} 证明了：当 $m\le2q$ 时�
 脚本 \code{scripts/check_proof_examples.py} 对 $q=2,3,4,5$ 用精确枚举检验情形 $m=2q+1$ 的上界。
 它还检验例~\ref{ex:exchange} 和例~\ref{ex:reserved}。
 
-\subsection{阶有界的群}
+\section{极小障碍与所生成的群}\label{sec:mo}
 
-\begin{proof}[命题~\ref{prop:order} 的证明]
-设 $\{a_1,\dots,a_k\}\subseteq G\setminus\{0\}$ 没有序列化排列。
-设 $e_1,\dots,e_k$ 是 $\Z^k$ 的单位向量。
-对每个满足 $\sum_{i\in I}a_i=0$ 的非空真子集 $I\subseteq\{1,\dots,k\}$，我们取示性向量 $\mathbf 1_I$。
-设 $L\subseteq\Z^k$ 是由这些向量生成的子群。
-$a_i$ 的每个排列都有一个和为 $0$ 的真区间，所以对标签的每个置换，某个区间给出 $L$ 的一个生成元。
-把 $e_i$ 映到 $a_i$ 的同态 $\Z^k\to G$ 在 $L$ 上取零。
-所以形如 $e_i$ 或 $e_i-e_j$（其中 $i\ne j$）的向量 $b$ 都不属于 $L$。
-我们称这些向量为\emph{禁用向量}（forbidden vector）。
+本节证明，没有序列化排列且按包含关系极小的集合生成一个有限群，其阶整除某个元素取 $0$ 和 $1$ 的矩阵的行列式。
+由此得到命题~\ref{prop:order}，第~\ref{sec:sm}~节用这个界把 $10$ 元、$11$ 元和 $12$ 元极小反例归结为有限多个群。
 
-从示性向量 $\mathbf 1_I$ 中取 $r$ 个，使它们组成 $L$ 的有理张成空间的一组基，并设 $B$ 是以它们为行的 $r\times k$ 矩阵。
-设 $D$ 是 $B$ 的 $r\times r$ 子式绝对值的最大值，$r=0$ 时令 $D=1$。
-那么 $D\ge1$。
-令 $U=\Z^k/(L+3D\Z^k)$，这是阶至多为 $(3D)^k$ 的有限交换群。
-我们证明没有一个禁用向量属于 $L+3D\Z^k$。
-设 $b=\lambda+3Dy$，其中 $\lambda\in L$，$y\in\Z^k$。
+在第~\ref{sec:mo}~节到第~\ref{sec:sm}~节中，$G$ 是任意交换群，$G$ 可以是无限群。
+在这种情形下，第~\ref{sec:defs}~节的定义以及注~\ref{rem:partial} 和注~\ref{rem:hom} 仍然适用。
+如果有限集 $A\subseteq G\setminus\{0\}$ 没有序列化排列，而 $A$ 的每个真子集都有序列化排列，就称 $A$ 为\emph{极小反例}。
+空集可序列化。
+所以，每个没有序列化排列的有限集都包含一个极小反例。
 
-先设 $b$ 不在 $L$ 的有理张成空间中。
-把行 $b$ 添到 $B$ 的下方。
-所得矩阵 $B'$ 的秩为 $r+1$，所以 $B'$ 的某个 $(r+1)\times(r+1)$ 子式不为零。
-按最后一行展开，这个子式的绝对值至多为 $2D$，因为 $b$ 至多有两个非零分量，每个都等于 $\pm1$。
-把最后一行 $b$ 换成 $\lambda+3Dy$，这个子式不变。
-含 $\lambda$ 的部分贡献 $0$，因为 $\lambda$ 是 $B$ 的各行的组合。
-含 $3Dy$ 的部分能被 $3D$ 整除。
-所以这个子式是 $3D$ 的非零倍数，而它的绝对值至多为 $2D$，这不可能。
+\subsection{整数高度}\label{sec:mo-height}
 
-再设 $b$ 在 $L$ 的有理张成空间中。
-那么 $y=(b-\lambda)/(3D)$ 也在其中。
-取 $B$ 的 $r$ 列，使它们组成的子式的绝对值为 $D$。
-$y$ 关于 $B$ 的各行的系数由这些列决定，由 Cramer 法则，这些系数属于 $\frac1D\Z$。
-所以 $Dy$ 是 $B$ 的各行的整系数组合，于是 $Dy\in L$。
-那么 $b=\lambda+3(Dy)\in L$，这不可能。
+第一个引理利用零和子集满足的一个整系数关系构造序列化排列。
+Kravitz 对群 $H\times\Z$ 概述了这个构造 \cite[注~2]{Kra24}，它推广了他对整数集的证明 \cite[第~2~节]{Kra24}。
+我们只对证明中用到的那个子集作假设。
 
-所以 $e_i$ 在 $U$ 中的像 $u_i$ 都不为零，并且两两不同。
-$L$ 的每个生成元 $\mathbf 1_I$ 都映到 $\sum_{i\in I}u_i=0$。
-所以 $\{u_1,\dots,u_k\}$ 的每个排列都有一个和为 $0$ 的真区间，这个集合没有序列化排列。
-$B$ 的每一行都是长为 $k$ 的 $0/1$ 向量，所以由 Hadamard 不等式，每个 $r\times r$ 子式的绝对值至多为 $r^{r/2}\le k^{k/2}$。
-所以 $|U|\le(3D)^k\le(3k^{k/2})^k$。
+我们用群 $G\times\Z$。
+$(g,n)\in G\times\Z$ 的\emph{高度}是 $\operatorname{ht}(g,n)=n$。
+高度是从 $G\times\Z$ 到 $\Z$ 的同态。
+
+\begin{lemma}[高度引理]\label{lem:mo-height}
+设 $E\subseteq(G\times\Z)\setminus\{0\}$ 是有限集，$Z$ 是 $E$ 中高度为 $0$ 的元素组成的集合。
+如果 $Z$ 可序列化，那么 $E$ 也可序列化。
+\end{lemma}
+
+\begin{proof}
+如果 $E=Z$，假设就给出了结论。
+否则，令 $P$ 为 $E$ 中高度为正的元素组成的集合。
+令 $N$ 为所有高度为负的元素 $x\in E$ 的相反元 $-x$ 组成的集合。
+于是 $E=P\cup Z\cup(-N)$，且 $P\cup N$ 中每个元素的高度都为正。
+令 $z=\sum Z$。
+映射 $x\mapsto-x$ 是 $G\times\Z$ 的自同构。
+把 $E$ 换成 $-E$ 时，$P$ 和 $N$ 互换角色，$Z$ 变成 $-Z$。
+由注~\ref{rem:hom}，必要时可以用 $E$ 在这个映射下的像代替它。
+
+\emph{步骤 1。}
+设 $Z=\varnothing$ 或 $z\ne0$。
+% autocorrect-disable
+我们断言，$P$ 和 $N$ 各有一个排列，其部分和分别为 $u_0=0,u_1,\dots,u_{|P|}$ 和 $v_0=0,v_1,\dots,v_{|N|}$，使得除 $(0,0)$ 和 $(|P|,|N|)$ 外的每一对 $(i,j)$ 都满足 $u_i+z\ne v_j$。
+% autocorrect-enable
+我们对 $|P|+|N|$ 作归纳。
+交换 $P$ 和 $N$，同时用 $-z$ 代替 $z$，断言不变。
+所以可以假设 $\operatorname{ht}(\sum P)\ge\operatorname{ht}(\sum N)$。
+$N$ 中元素的高度都为正，所以当 $j<|N|$ 时，$\operatorname{ht}(v_j)<\operatorname{ht}(\sum N)$。
+当 $i=0$ 时，元素 $u_0+z=z$ 的高度为 $0$，而 $v_j$ 只有在 $j=0$ 时高度才为 $0$。
+当 $i=|P|\ge1$ 时，元素 $u_i+z$ 的高度满足 $\operatorname{ht}(\sum P)\ge\operatorname{ht}(\sum N)$，所以 $u_i+z=v_j$ 蕴含 $j=|N|$。
+这就证明了 $|P|\le1$ 时的断言。
+现在设 $|P|\ge2$。
+至多有一个 $p\in P$ 满足 $\sum P-p+z=\sum N$，所以可以选取 $p\in P$ 使得 $\sum P-p+z\ne\sum N$。
+归纳假设给出 $P\setminus\{p\}$ 和 $N$ 的排列，我们把 $p$ 接在 $P\setminus\{p\}$ 的排列末尾。
+% autocorrect-disable
+当 $i<|P|$ 时，由于 $u_{|P|-1}=\sum P-p$，指标对 $(|P|-1,|N|)$ 也不再给出等式。
+% autocorrect-enable
+当 $i=|P|$ 时，上述关于高度的论证只留下 $j=|N|$。
+这就证明了断言。
+
+\emph{步骤 2。}
+在步骤~1 的情形下，令 $(p_1,\dots,p_{|P|})$ 和 $(n_1,\dots,n_{|N|})$ 为断言中的两个排列。
+将 $E$ 排成
+\[
+(p_{|P|},\dots,p_1,\ Z\ \text{的一个序列化排列},\ -n_1,\dots,-n_{|N|}).
+\]
+含有 $P$ 的元素但不含 $-N$ 的元素的区间高度为正。
+含有 $-N$ 的元素但不含 $P$ 的元素的区间高度为负。
+完全落在 $Z$ 这部分的区间或者是 $Z$ 的序列化排列的真区间，或者是整个 $Z$，两种情形下区间和都非零。
+同时含有 $P$ 和 $-N$ 的元素的区间包含整个 $Z$。
+其和为 $u_i+z-v_j$，其中 $i\ge1$ 且 $j\ge1$，所以由上述断言，只有整个排列的和才可能为 $0$。
+所以这个排列是 $E$ 的序列化排列。
+
+\emph{步骤 3。}
+现在设 $Z\ne\varnothing$ 且 $z=0$。
+必要时把 $E$ 换成 $-E$，使得 $\operatorname{ht}(\sum P)\ge\operatorname{ht}(\sum N)$，这保持 $z=0$。
+$Z$ 中的元素都非零，所以 $|Z|\ge2$，且存在 $z_*\in Z$ 与 $\sum E$ 不同。
+由注~\ref{rem:partial}，$Z$ 的序列化排列 $(b_1,\dots,b_r)$ 的和为 $0$，部分和 $p_1,\dots,p_r$ 两两不同。
+令 $b_t=z_*$。
+由定理~\ref{thm:delete}，$Z'=Z\setminus\{z_*\}$ 有线性序列化排列。
+$Z'$ 的和为 $-z_*\ne0$。
+于是 $P\ne\varnothing$，因为若 $P=\varnothing$，则 $N=\varnothing$，从而 $E=Z$。
+对 $E\setminus\{z_*\}$ 用步骤~1 和步骤~2，取相同的集合 $P$ 和 $N$，便得到 $E\setminus\{z_*\}$ 的一个序列化排列 $(x_1,\dots,x_n)$。
+它的和 $\sum E-z_*$ 非零，所以由注~\ref{rem:partial}，这个序列化排列是线性的。
+我们断言，$(z_*,x_1,\dots,x_n)$ 是 $E$ 的序列化排列。
+不含 $z_*$ 的区间是这个线性序列化排列的区间，所以其和非零。
+区间 $(z_*)$ 的和为 $z_*\ne0$。
+当 $1\le j<n$ 时，真区间 $(z_*,x_1,\dots,x_j)$ 的高度为 $\operatorname{ht}(x_1+\dots+x_j)$。
+$(x_1,\dots,x_n)$ 的前 $|P|$ 项是 $P$ 中的元素。
+如果 $x_j$ 属于 $P$ 或 $Z'$，这个高度为正。
+否则这个高度为 $\operatorname{ht}(\sum P)-\operatorname{ht}(v_l)$，其中 $l<|N|$，所以它大于 $\operatorname{ht}(\sum P)-\operatorname{ht}(\sum N)\ge0$。
+因此每个这样的区间的和都非零。
 \end{proof}
 
-由定理~\ref{thm:large}，反例的元素少于 $N_0$ 个。
-所以，如果阶不超过 $(3N_0^{N_0/2})^{N_0}$ 的每个交换群都是强可序列化的，Alspach 猜想就成立。
-这是有限次检验，但 $N_0$ 没有显式值。
+\begin{example}\label{ex:mo-height}
+取 $G=\Z_6$ 和 $E=\{(1,0),(5,0),(2,1),(4,-1)\}$。
+这里 $Z=\{(1,0),(5,0)\}$ 的和为 $0$，且 $P=N=\{(2,1)\}$。
+$E$ 的和为 $0$，所以步骤~3 可以取 $z_*=(1,0)$。
+证明给出的排列为 $((1,0),(2,1),(5,0),(4,-1))$。
+它的部分和为 $(0,0),(1,0),(3,1),(2,1),(0,0)$，其中只有首尾两项相等。
+\end{example}
+
+\subsection{所生成的群}\label{sec:mo-group}
+
+\begin{lemma}[极小障碍]\label{lem:mo-obstruction}
+设 $A=\{a_1,\dots,a_k\}$ 是 $G$ 中的极小反例。
+对 $I\subseteq\{1,\dots,k\}$，令 $\mathbf 1_I\in\Z^k$ 为 $I$ 的指示向量。
+令 $\mathcal R$ 为所有向量 $\mathbf 1_I$ 组成的集合，其中 $I$ 遍历满足 $\sum_{i\in I}a_i=0$ 的非空真子集。
+\begin{enumerate}[label=(\alph*)]
+\item $\mathcal R$ 中的向量张成 $\mathbb{Q}^k$。
+\item $\mathcal R$ 中有 $k$ 个向量构成一个非奇异 $k\times k$ 矩阵 $B$ 的各行。
+\item 对每个这样的矩阵 $B$，子群 $\langle A\rangle$ 都是有限群，且其阶整除 $|\det B|$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+（a）假设这些向量张成的空间是 $\mathbb{Q}^k$ 的真子空间。
+则存在一个非零有理向量与 $\mathcal R$ 正交，清除分母后就得到与 $\mathcal R$ 正交的非零向量 $w\in\Z^k$。
+令 $E=\{(a_i,w_i):1\le i\le k\}\subseteq G\times\Z$。
+$E$ 的元素都非零且两两不同，因为各个 $a_i$ 都非零且两两不同。
+考虑 $E$ 的一个排列。
+第一坐标构成 $A$ 的一个排列，而 $A$ 没有序列化排列。
+所以有一个真区间，其标签集 $I$ 满足 $\sum_{i\in I}a_i=0$。
+于是 $\mathbf 1_I\in\mathcal R$，所以 $\sum_{i\in I}w_i=0$，从而 $E$ 的这个区间的和为 $0$。
+所以 $E$ 没有序列化排列。
+$E$ 中高度为 $0$ 的元素恰为满足 $w_i=0$ 的 $(a_i,0)$。
+因为 $w\ne0$，它们的第一坐标构成 $A$ 的一个真子集。
+由极小性，这个子集有序列化排列，而从 $G$ 到 $G\times\{0\}$ 的同构 $g\mapsto(g,0)$ 把它变成 $E$ 中高度为零的元素的序列化排列。
+因此引理~\ref{lem:mo-height} 给出 $E$ 的一个序列化排列，矛盾。
+
+（b）由（a）即得。
+
+（c）令 $f\colon\Z^k\to G$ 为满足 $f(e_i)=a_i$ 的同态，其中 $e_1,\dots,e_k$ 是单位向量。
+$f$ 的像是 $\langle A\rangle$，所以 $\langle A\rangle$ 同构于 $\Z^k/\ker f$。
+$B$ 的每一行都属于 $\ker f$，所以 $B$ 的各行生成的格 $L_B$ 包含于 $\ker f$。
+用整数初等行变换和列变换可将 $B$ 化为 Smith 标准形，所以 $L_B$ 在 $\Z^k$ 中的指数为 $|\det B|$。
+这个指数有限且非零。
+所以 $\langle A\rangle$ 是 $\Z^k/L_B$ 的商群，且其阶整除 $|\det B|$。
+\end{proof}
+
+\subsection{行列式的界}\label{sec:mo-det}
+
+对 $k\ge1$，令 $D_k$ 为所有元素取 $0$ 和 $1$ 的 $k\times k$ 矩阵的行列式绝对值的最大值。
+
+\begin{lemma}[行列式的界]\label{lem:mo-det}
+设 $k\ge1$。
+\begin{enumerate}[label=(\alph*)]
+\item $D_k\le D_{k+1}$。
+\item $D_k\le(k+1)^{(k+1)/2}/2^k$。
+\item 如果 $A$ 是有 $k$ 个元素的极小反例，那么 $|\langle A\rangle|\le D_k$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+（a）一个 $k\times k$ 矩阵和一个对角元 $1$ 构成一个 $k+1$ 阶分块对角矩阵，其行列式与原矩阵相同。
+
+（b）设 $B=(b_{ij})$ 是一个 $k\times k$ 矩阵，其元素取 $0$ 和 $1$。
+令 $M$ 为 $k+1$ 阶矩阵，其第一行和第一列的元素都等于 $1$，第 $i+1$ 行第 $j+1$ 列的元素为 $1-2b_{ij}$。
+我们称 $M$ 为 $B$ 的\emph{加边矩阵}。
+将 $M$ 的其余各行都减去第一行后，第 $i+1$ 行变为 $(0,-2b_{i1},\dots,-2b_{ik})$。
+按第一列展开得 $\det M=\det(-2B)=(-2)^k\det B$。
+$M$ 的每一行的元素都取 $\pm1$，所以其欧几里得范数为 $\sqrt{k+1}$。
+由 Hadamard 不等式，$|\det M|\le(k+1)^{(k+1)/2}$，从而 $|\det B|\le(k+1)^{(k+1)/2}/2^k$。
+
+（c）由引理~\ref{lem:mo-obstruction}（c）即得。
+\end{proof}
+
+对 $k=10$ 和 $k=11$，引理~\ref{lem:mo-det}（b）给出
+\[
+D_{10}\le 11^{11/2}/2^{10}<522,\qquad D_{11}\le12^6/2^{11}=1458 .
+\]
+对 $k=12$，它只给出 $D_{12}\le13^{13/2}/2^{12}<4249$。
+第~\ref{sec:sm-twelve}~节需要 $k=12$ 时的确切取值。
+
+\begin{lemma}\label{lem:mo-spectrum}
+设 $B$ 是一个 $12\times12$ 矩阵，其元素取 $0$ 和 $1$。
+则 $|\det B|\le3645$。
+如果 $|\det B|\ge2491$，那么 $|\det B|$ 是下列数之一：
+\[
+2496,2511,2520,2538,2560,2583,2592,2619,2646,2673,2835,2916,3159,3645,
+\]
+且其中每个数都能被 $2$ 或 $3$ 整除。
+\end{lemma}
+
+\begin{proof}
+设 $M$ 是一个 $13\times13$ 矩阵，其元素取 $\pm1$。
+先将 $M$ 的每一行乘以该行的首个元素，再将每一列乘以该列新的首个元素。
+这些变换保持 $|\det M|$ 不变，所得矩阵的第一行和第一列的元素都等于 $1$。
+所以所得矩阵是一个 $12\times12$ 矩阵 $B$ 的加边矩阵，其中原矩阵的元素取 $0$ 和 $1$。
+由引理~\ref{lem:mo-det}（b）的证明，$|\det M|=2^{12}|\det B|$。
+所以 $|\det B|$ 的取值恰为 $|\det M|/2^{12}$ 的取值。
+Brent、Orrick、Osborn 和 Zimmermann 确定了这些矩阵的 $|\det M|$ 的全部取值 \cite[定理~5，第~20~页]{BOOZ11}。
+他们用计算机辅助证明了这一定理。
+将他们列出的值都除以 $2^{12}$ 后，最大值是 $3645$，其中不小于 $2491$ 的值恰为上述 $14$ 个数。
+直接作除法可知，其中每个数都能被 $2$ 或 $3$ 整除。
+\end{proof}
+
+\begin{proof}[命题~\ref{prop:order} 的证明]
+设 $A\subseteq G\setminus\{0\}$ 有 $k$ 个元素，且没有序列化排列。
+空集可序列化，所以 $A$ 包含一个有 $k'\le k$ 个元素的极小反例 $A'$。
+由引理~\ref{lem:mo-det}，$|\langle A'\rangle|\le D_{k'}\le D_k\le(k+1)^{(k+1)/2}/2^k$。
+\end{proof}
+
+由定理~\ref{thm:large}，每个极小反例的元素个数都小于 $N_0$。
+因此，如果阶至多为 $D_{N_0-1}$ 的每个交换群都强可序列化，那么 Alspach 猜想成立。
+这只需作有限次检查，但 $N_0$ 没有显式值。
+
+\section{处理商群分布的工具}\label{sec:qp}
+
+本节给出利用 $G$ 的商群中的数据构造 $A$ 的序列化排列的工具。
+第~\ref{sec:sm}~节将这些工具用于第~\ref{sec:mo}~节留下的有限多个群的商群。
+引理~\ref{lem:kernel-insertion} 把子群中各元素的序列化排列与其余元素的像的序列化排列合在一起。
+引理~\ref{lem:qp-fiber} 逐个选取商映射各纤维中的元素。
+当 $G=P\times Q$，$P$ 是 $p$ 群，并且商映射是向 $Q$ 的投影时，引理~\ref{lem:qp-coef} 用一个多项式的系数代替上述选择。
+它要求这个系数不能被 $p$ 整除。
+引理~\ref{lem:qp-primary} 和引理~\ref{lem:qp-index2} 将引理~\ref{lem:qp-coef} 分别用于 $p$ 群和群 $P\times\Z_2$，其中 $P$ 是某个奇素数 $p$ 的 $p$ 群。
+
+\subsection{序列、词与纤维}\label{sec:qp-words}
+
+第~\ref{sec:defs}~节对任意有限序列定义了部分和与区间，也允许序列有重复项。
+如果序列 $(x_1,\dots,x_n)$ 的每个真区间的和都非零，就称它为\emph{序列化序列}。
+对没有重复项的序列，这就是定义~\ref{def:seq}（a）。
+每个路序列都是序列化序列。
+和非零的序列化序列是路序列。
+与注~\ref{rem:partial} 一样，一个序列是序列化序列，当且仅当其部分和 $p_0,\dots,p_n$ 两两不同，唯独允许 $p_0=p_n$。
+我们称序列的部分和为它的\emph{顶点}。
+
+设 $\pi\colon G\to Q$ 是到有限交换群 $Q$ 的满同态，且 $A\subseteq G\setminus\{0\}$ 有 $k$ 个元素。
+对 $h\in Q$，\emph{纤维} $A_h=\{a\in A:\pi(a)=h\}$ 有 $m_h$ 个元素，称 $h$ 为这些元素的\emph{标签}。
+$A$ 的一个\emph{词}是由 $Q$ 中的元素组成的序列 $(h_1,\dots,h_k)$，其中每个 $h$ 恰好出现 $m_h$ 次。
+如果对每个 $i$ 都有 $\pi(a_i)=h_i$，就说 $A$ 的排列 $(a_1,\dots,a_k)$ \emph{实现}这个词。
+对 $1\le i\le j\le k$，用 $[i,j]$ 表示位置 $i,i+1,\dots,j$ 组成的集合。
+词的一个\emph{待检区间}是满足 $i<j$、$[i,j]\ne[1,k]$ 和 $h_i+\dots+h_j=0$ 的集合 $[i,j]$。
+
+\begin{remark}\label{rem:qp-test}
+设 $A$ 的排列 $(a_1,\dots,a_k)$ 实现一个词，考虑位置集为 $[i,j]$ 的真区间。
+如果 $i=j$，其和 $a_i$ 非零。
+如果 $[i,j]$ 不是待检区间且 $i<j$，那么 $\pi$ 将这个区间的和映到 $h_i+\dots+h_j\ne0$。
+所以，只要每个待检区间的和都非零，这个排列就是序列化排列。
+\end{remark}
+
+\subsection{插入核内的元素}\label{sec:qp-kernel}
+
+第一个工具提升商群中的序列化序列。
+第~\ref{sec:sm}~节将它用于通过路径检验的分布。
+
+\begin{lemma}[插入核内的元素]\label{lem:kernel-insertion}
+设 $H$ 是 $G$ 的子群，$A\subseteq G\setminus\{0\}$ 是有限集，并令 $K=A\cap H$ 和 $E=A\setminus K$。
+假设 $K$ 可序列化。
+再假设 $E$ 有排列 $(e_1,\dots,e_m)$，使得 $(e_1+H,\dots,e_m+H)$ 是 $G/H$ 中的序列化序列。
+那么 $A$ 可序列化。
+\end{lemma}
+
+陪集 $e_i+H$ 可以重复，所以 $E$ 中不同的元素可以有相同的像。
+
+\begin{proof}
+如果 $E=\varnothing$，那么 $A=K$。
+如果 $K=\varnothing$，那么 $\pi\colon G\to G/H$ 把 $(e_1,\dots,e_m)$ 的每个真区间的和映到非零元素，所以这个排列是序列化排列。
+现在设 $K$ 和 $E$ 都非空，并令 $q_0,\dots,q_m$ 为陪集序列的顶点。
+这些顶点两两不同，唯独可能有 $q_0=q_m$。
+如果 $q_0=q_m$，就称这个序列是\emph{闭的}，否则称它是\emph{开的}。
+由于各项都非零，闭序列满足 $m\ge2$。
+
+为构造 $A$ 的排列，我们把 $K$ 的元素分块插入 $(e_1,\dots,e_m)$ 的空隙中。
+空隙 $0$ 在 $e_1$ 之前，对 $1\le t\le m$，空隙 $t$ 在 $e_t$ 之后。
+新排列中恰好经过 $t$ 个 $E$ 的元素后到达的顶点属于陪集 $q_t$。
+我们称这个顶点\emph{位于空隙 $t$ 上方}。
+位于不同空隙上方的两个顶点属于不同陪集，唯一的例外是闭序列的空隙 $0$ 和 $m$。
+由注~\ref{rem:partial}，只需证明各顶点两两不同，唯独允许首尾顶点相等。
+
+\emph{情形 1：$\sum K\ne0$。}
+由注~\ref{rem:partial}，$K$ 的序列化排列是线性的，所以它的顶点两两不同。
+将它插入一个空隙 $t$：对开序列可任选空隙，对闭序列则选满足 $0<t<m$ 的空隙。
+空隙 $t$ 上方的各顶点由 $K$ 的序列化排列的各顶点平移而得，所以两两不同。
+其余每个空隙上方只有一个顶点。
+对闭序列，空隙 $0$ 和 $m$ 上方分别只有首顶点和尾顶点。
+
+\emph{情形 2：$\sum K=0$，且序列是开的或满足 $m\ge3$。}
+此时 $K$ 至少有两个元素。
+将 $K$ 的一个序列化排列 $(h_1,\dots,h_r)$ 切成非空的两段 $(h_1,\dots,h_c)$ 和 $(h_{c+1},\dots,h_r)$。
+每一段的每个区间都是这个序列化排列的真区间，所以两段都是路序列。
+对开序列，将第一段插入空隙 $0$，第二段插入空隙 $m$。
+对闭序列，将两段分别插入空隙 $1$ 和 $2$，这两个空隙都不同于 $0$ 和 $m$。
+这两个空隙中，每个空隙上方的各顶点都由一个路序列的各顶点平移而得，所以两两不同。
+对其余空隙，情形~1 的论证仍然适用。
+
+\emph{情形 3：$\sum K=0$，且序列是满足 $m=2$ 的闭序列。}
+$A$ 的和为 $s=e_1+e_2$。
+集合 $K$ 至少有两个元素，所以存在 $x\in K$ 与 $s$ 不同。
+将和为 $0$ 的序列化排列循环移位，所得排列仍是序列化排列。
+事实上，移位后的每个真区间或者本身是原排列的真区间，或者其补集是原排列的真区间，后一种情形下它的和是一个非零和的相反数。
+所以 $K$ 有一个以 $x$ 为首项的序列化排列 $(x,y_2,\dots,y_r)$。
+序列 $R=(y_2,\dots,y_r)$ 的每个区间都是这个序列化排列的真区间，所以它是路序列。
+我们取排列 $(x,e_1,y_2,\dots,y_r,e_2)$。
+空隙 $0$ 和 $2$ 上方的顶点是 $0$、$x$ 和 $s$。
+这里 $x\ne0$ 且 $x\ne s$，而 $0$ 和 $s$ 分别是首顶点和尾顶点。
+空隙 $1$ 上方的各顶点由 $R$ 的各顶点平移 $x+e_1$ 而得，所以两两不同。
+\end{proof}
+
+\begin{example}\label{ex:qp-kernel}
+在 $\F_2^3$ 中，按第~\ref{sec:defs}~节的方式将向量写成整数，取 $H=\{0,1,2,3\}$、$K=\{1,2,3\}$ 和 $(e_1,e_2)=(4,5)$。
+两个像都是 $G/H$ 的非零元素，所以陪集序列是满足 $m=2$ 的闭序列，适用情形~3。
+这里 $s=1$，证明中可以取 $x=2$ 和 $K$ 的序列化排列 $(2,1,3)$。
+排列 $(2,4,1,3,5)$ 的顶点为 $0,2,6,7,4,1$。
+\end{example}
+
+\subsection{纤维中元素的选择}\label{sec:qp-fiber}
+
+第二个工具按固定的位置次序选取各纤维中的元素。
+第~\ref{sec:sm}~节将它用于通过赋值检验或纤维和检验的分布。
+
+固定 $A$ 的一个词 $(h_1,\dots,h_k)$。
+一个\emph{赋值次序}是位置 $1,\dots,k$ 的一个排列 $(\tau_1,\dots,\tau_k)$。
+在第 $t$ 步，从 $A_{h_{\tau_t}}$ 中尚未用过的元素里选取 $a_{\tau_t}$。
+在第 $t$ 步之前，令 $U^t_h$ 为标签为 $h$ 且尚未赋值的位置组成的集合。
+集合 $U^{k+1}_h$ 为空。
+对位置集 $J$，称满足 $i\in J$ 和 $h_i=h$ 的各项 $a_i$ 之和为 $J$ 的\emph{$h$ 部分}。
+在第 $t$ 步之前，如果 $J\cap U^t_h=\varnothing$ 或 $U^t_h\setminus J=\varnothing$，就称 $J$ 的 $h$ 部分\emph{已知}。
+在第一种情形下，$h$ 部分是已选元素之和。
+在第二种情形下，它等于 $\sum A_h$ 减去 $J$ 外标签为 $h$ 的已选元素之和，因为 $A_h$ 的每个元素都恰好出现一次。
+如果在第 $t$ 步之前，对每个 $h$，集合 $J$ 的 $h$ 部分都已知，就称这个集合在该步之前\emph{已确定}。
+已知的 $h$ 部分在以后各步仍然已知，且其值不变。
+
+\begin{lemma}[纤维中元素的选择]\label{lem:qp-fiber}
+固定 $A$ 的一个词和一个赋值次序。
+对每一步 $t$，令 $h$ 为 $\tau_t$ 的标签。
+假设下列两个条件之一成立。
+\begin{enumerate}[label=(\alph*)]
+\item 在第~$1$ 步之前，没有待检区间已确定。
+对每一步 $t$，在第 $t+1$ 步之前已确定而在第 $t$ 步之前尚未确定的待检区间少于 $|U^t_h|$ 个。
+\item 对每一步 $t$，在赋值次序中以 $\tau_t$ 为最后一个赋值位置的待检区间少于 $|U^t_h|$ 个。
+\end{enumerate}
+那么 $A$ 有一个实现这个词的序列化排列。
+\end{lemma}
+
+\begin{proof}
+在条件~（a）下，将每个待检区间\emph{计入}它首次确定的那一步。
+在条件~（b）下，将每个待检区间计入给它的最后一个位置赋值的那一步。
+在这两种情形下，每个待检区间都恰好计入一步。
+在条件~（a）下，这是因为第 $k$ 步之后每个集合都已确定。
+
+我们按赋值次序选择元素。
+考虑第 $t$ 步，令 $J$ 为计入第 $t$ 步的一个待检区间，并令 $U=U^t_h$。
+我们断言，在最终的排列中，$J$ 上的和为 $c+a_{\tau_t}$ 或 $c-a_{\tau_t}$，其中 $c$ 只依赖于第 $t$ 步之前的选择。
+在条件~（b）下，$J$ 的其余位置都在第 $t$ 步之前得到赋值，整个区间的和为 $c+a_{\tau_t}$。
+在条件~（a）下，$J$ 在第 $t$ 步之后已确定，而在第 $t$ 步之前尚未确定。
+第 $t$ 步只改变标签为 $h$ 的空位。
+所以对每个 $h'\ne h$，$J$ 的 $h'$ 部分在第 $t$ 步之前已经知道，其值只依赖于先前的选择。
+在第 $t$ 步之前，$h$ 部分尚未知，所以 $J\cap U$ 和 $U\setminus J$ 都非空。
+第 $t$ 步之后，标号为 $h$ 的空位组成集合 $U\setminus\{\tau_t\}$，所以 $J\cap U$ 或 $U\setminus J$ 包含于 $\{\tau_t\}$。
+这两个集合都非空，所以其中一个就是 $\{\tau_t\}$。
+如果 $J\cap U=\{\tau_t\}$，那么 $h$ 部分等于 $J$ 内标签为 $h$ 的已选元素之和加上 $a_{\tau_t}$。
+如果 $U\setminus J=\{\tau_t\}$，那么 $h$ 部分等于 $\sum A_h$ 减去 $J$ 外标签为 $h$ 的已选元素之和，再减去 $a_{\tau_t}$。
+这就证明了断言。
+
+所以计入第 $t$ 步的每个待检区间至多排除 $a_{\tau_t}$ 的一个取值。
+在第 $t$ 步，$A_h$ 中有 $|U|$ 个尚未用过的元素，与标签为 $h$ 的空位一一对应。
+排除的值少于 $|U|$ 个，所以至少还有一个尚未用过的元素可选。
+我们选取这样一个元素。
+最后，每个待检区间的和都非零，由注~\ref{rem:qp-test}，所得排列是序列化排列。
+\end{proof}
+
+如果一个纤维只剩一个空位，它在每个集合 $J$ 中的部分都已知，因为这个空位或者在 $J$ 内，或者在 $J$ 外。
+所以在条件~（a）下，给一个纤维的最后一个空位赋值时，没有区间计入这一步，且只有一个选择。
+因此，在条件~（a）下，第~\ref{sec:sm-profiles}~节的程序在赋值次序中略去满足 $m_h=1$ 的纤维的位置。
+
+Lean 定理 \code{GroupSequencing.fiberAssignment} 证明了引理~\ref{lem:qp-fiber} 中有限次选取元素的步骤。
+在第 $t$ 步，候选值为 $A_h$ 的全部元素。
+$A_h$ 中的已选元素排除 $|A_h|-|U^t_h|$ 个值，而计入第 $t$ 步的每个待检区间至多排除一个值。
+每个排除的值只依赖于先前的选择。
+这个 Lean 定理断言，如果每一步排除的值都少于候选值，那么每一步都可以选到一个允许的值。
+上述证明说明了群中的约束如何给出这些排除的值。
+
+\begin{example}\label{ex:qp-five}
+设 $Q=\Z_5$，并假设每个纤维 $A_h$ 都有两个元素。
+我们取词 $(0,1,1,2,0,4,3,2,4,3)$。
+它的顶点为 $0,0,1,2,4,4,3,1,3,2,0$。
+相等的顶点对给出待检区间 $[2,10]$、$[3,7]$、$[4,9]$ 和 $[7,8]$。
+赋值次序先取位置 $1,7,8,6,3$，再取同一纤维中与它们分别配对的位置 $5,10,4,9,2$。
+上述四个待检区间依次在第 $1$、$5$、$2$ 和 $3$ 步首次确定。
+例如，在第~$1$ 步之后，$[2,10]$ 上的和为 $\sum A-a_1$，因为标签 $1,2,3,4$ 的纤维所占的位置都在 $[2,10]$ 内。
+在前五步中，每一步都有两个元素可选，且至多有一个区间首次确定。
+在后五步中，每一步都只有一个元素可选，且没有区间首次确定。
+所以引理~\ref{lem:qp-fiber}（a）适用，每个这样的 $10$ 元集合都可序列化。
+脚本 \code{scripts/check_proof_examples.py} 重新计算这些待检区间及相应的四个步骤。
+\end{example}
+
+\subsection{系数判据}\label{sec:qp-coef}
+
+第三个工具适用于乘积 $G=P\times Q$，其中 $P$ 是有限交换 $p$ 群，商映射是 $G$ 向 $Q$ 的投影，它的核是 $P$。
+它把选取元素的问题归结为计算一个多项式的一个整数系数，并且要求这个系数模 $p$ 不为零。
+核为 $p$ 群的商映射不一定有这种形式，例如映射 $\Z_{p^2}\to\Z_p$。
+第~\ref{sec:sm}~节将它用于前两个工具未能处理的分布。
+
+设 $p$ 是素数，$P$ 是有限交换 $p$ 群。
+我们需要给 $P$ 选取坐标，使群运算可以写成幂级数。
+
+\begin{lemma}[形式坐标]\label{lem:qp-formal}
+存在完备离散赋值环 $R$、幂级数 $F(X,Y)\in R[[X,Y]]$ 和单射 $z\colon P\to\mathfrak m$，使得 $\mathfrak m$ 是该环的极大理想，剩余域的特征为 $p$，且下列性质成立。
+\begin{enumerate}[label=(\alph*)]
+\item $F(X,0)=X$ 且 $F(0,Y)=Y$，而 $F(X,Y)-X-Y$ 的每一项的次数都至少为 $2$。
+\item $z(0)=0$，且对所有 $a,b\in P$ 都有 $z(a+b)=F(z(a),z(b))$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+如果 $P=0$，取 $R$ 为 $p$ 进整数环，$F=X+Y$，$z(0)=0$。
+下面设 $P\ne0$ 有 $r\ge1$ 个循环因子，指数为 $p^e$。
+于是 $P$ 可嵌入 $(\Z/p^e\Z)^r$。
+设 $K$ 是 $\mathbb{Q}_p$ 的 $r$ 次非分歧扩张，其整数环为 $\mathcal O_K$。
+元素 $p$ 是 $\mathcal O_K$ 的素元，且 $\mathcal O_K$ 是 $p$ 进整数环上的秩为 $r$ 的自由模，所以 $\mathcal O_K/p^e\mathcal O_K\cong(\Z/p^e\Z)^r$。
+级数 $f(T)=pT+T^{p^r}$ 模 $T^2$ 时满足 $f(T)\equiv pT$，且模 $p$ 时满足 $f(T)\equiv T^{p^r}$。
+令 $F$ 为 $\mathcal O_K$ 上与 $f$ 对应的 Lubin--Tate 形式群律。
+在 $K$ 的代数闭包的赋值环的极大理想中，阶整除 $p^e$ 的点在加法 $F$ 下构成一个 $\mathcal O_K$ 模，它同构于 $\mathcal O_K/p^e\mathcal O_K$ \cite{LT65}，\cite[第~I~章，命题~3.4]{Mil20}。
+所以这个挠群包含一个与 $P$ 同构的子群。
+这个与 $P$ 同构的子群是有限群，所以它包含在 $K$ 的某个有限扩张的整数环 $R$ 的极大理想 $\mathfrak m$ 中。
+环 $R$ 是完备离散赋值环，而 $F$ 的系数属于 $\mathcal O_K\subseteq R$。
+形式群律满足（a），且其零元为 $0$。
+所以上述嵌入给出了满足（a）和（b）的映射 $z$。
+\end{proof}
+
+对变量序列 $(Y_1,\dots,Y_n)$，用 $F_1=Y_1$ 和 $F_n=F(F_{n-1},Y_n)$ 递归定义它的\emph{形式和}。
+由引理~\ref{lem:qp-formal}（a），$F_n$ 等于 $Y_1+\dots+Y_n$ 加上次数至少为 $2$ 的项。
+当各变量取 $\mathfrak m$ 中的值时，级数 $F$ 收敛。
+对 $n$ 作归纳，由引理~\ref{lem:qp-formal}（b）可知，对 $b_1,\dots,b_n\in P$ 有 $F_n(z(b_1),\dots,z(b_n))=z(b_1+\dots+b_n)$。
+
+\begin{lemma}[网格引理]\label{lem:qp-grid}
+设 $R$ 是极大理想为 $\mathfrak m$ 的完备离散赋值环，且 $\alpha\in\Z_{\ge0}^n$。
+对每个 $i$，设 $E_i\subseteq\mathfrak m$ 有 $\alpha_i+1$ 个元素。
+设 $\Phi\in R[[X_1,\dots,X_n]]$ 中 $X^\alpha$ 的系数是单位。
+那么存在 $e\in E_1\times\dots\times E_n$ 使得 $\Phi(e)\ne0$。
+\end{lemma}
+
+\begin{proof}
+对有 $b$ 个元素的有限集 $E$ 和 $E$ 上的函数 $g$，令
+\[
+L_E(g)=\sum_{x\in E}\frac{g(x)}{\prod_{y\in E,\,y\ne x}(x-y)}
+\]
+其中运算在 $R$ 的分式域中进行。
+部分分式分解给出 $1/\prod_{y\in E}(T-y)=\sum_{x\in E}\bigl(\prod_{y\ne x}(x-y)\bigr)^{-1}(T-x)^{-1}$。
+将两边按 $T^{-1}$ 的幂展开。
+右边 $T^{-a-1}$ 的系数为 $L_E(T^a)$。
+在左边，当 $a<b-1$ 时，该系数为 $0$，当 $a\ge b-1$ 时，它是以 $E$ 的元素为变量的 $a-b+1$ 次完全齐次对称多项式。
+所以，当 $a<b-1$ 时有 $L_E(T^a)=0$，此外 $L_E(T^{b-1})=1$，而当 $a\ge b-1$ 时有 $L_E(T^a)\in\mathfrak m^{a-b+1}$。
+
+令 $L$ 为各泛函 $L_{E_i}$ 的乘积，从而 $L(X^\beta)=\prod_iL_{E_i}(T^{\beta_i})$。
+除非对每个 $i$ 都有 $\beta_i\ge\alpha_i$，否则 $L(X^\beta)=0$，而在前一种情形下有 $L(X^\beta)\in\mathfrak m^{|\beta|-|\alpha|}$，特别地，$L(X^\alpha)=1$。
+$L(\Phi)$ 是 $\Phi(e)$ 在网格上各取值的一个固定的有限线性组合。
+级数 $\Phi$ 在网格上收敛，所以将 $L$ 作用于 $\Phi$ 的截断式并使截断次数趋于无穷，所得极限为 $L(\Phi)$。
+由 $L(X^\beta)$ 的公式，这些值都等于 $X^\alpha$ 的系数加上 $\mathfrak m$ 中的元素。
+所以 $L(\Phi)$ 是一个单位加上 $\mathfrak m$ 的一个元素，从而 $L(\Phi)\ne0$。
+因此至少有一个值 $\Phi(e)$ 非零。
+\end{proof}
+
+现在设 $Q$ 是有限交换群，令 $G=P\times Q$，并令 $\pi\colon G\to Q$ 和 $\rho\colon G\to P$ 为两个投影。
+设 $A\subseteq G\setminus\{0\}$ 有 $k$ 个元素，并固定 $A$ 关于 $\pi$ 的一个词 $(h_1,\dots,h_k)$。
+这个词的一个\emph{系数证书}由下列数据组成。
+\begin{itemize}
+\item 区间族 $\mathcal J$，其中每个区间 $[i,j]\ne[1,k]$ 都满足 $i<j$，且该族包含每个待检区间。
+\item 一个由\emph{固定}位置组成的集合 $F_0$。
+其余位置称为\emph{自由}位置，用 $D$ 表示自由位置的集合。
+对每个标签 $h$，令 $b_h$ 为标签为 $h$ 的自由位置数。
+\item 一个单项式 $X^\mu$，其变量为 $X_i$，其中 $i\in D$。
+\end{itemize}
+给定这些数据，令
+\[
+V=\prod_{\substack{i<j\text{ in }D\\ h_i=h_j}}(X_j-X_i),\qquad
+S=\prod_{J\in\mathcal J}\Bigl(\sum_{i\in J\cap D}X_i\Bigr),\qquad
+U=\prod_{i\in D}X_i^{b_{h_i}-1}.
+\]
+我们要求 $\deg(X^\mu VS)=\deg U$，并称 $X^\mu VS$ 中 $U$ 的系数 $c$ 为证书的\emph{系数}。
+这个系数是整数。
+下文每次应用时，$\mathcal J$ 都是待检区间的集合，只有单标签词例外，此时 $\mathcal J$ 包含所有满足 $i<j$ 的区间 $[i,j]\ne[1,k]$（引理~\ref{lem:qp-primary} 和第~\ref{sec:sm-profiles}~节）。
+
+\begin{lemma}[系数判据]\label{lem:qp-coef}
+设 $A$ 的一个词有系数为 $c$ 的系数证书，且 $p\nmid c$。
+对固定位置 $i$ 选取两两不同的元素 $f_i\in A_{h_i}$。
+那么 $A$ 有一个实现该词的序列化排列，且在每个固定位置 $i$ 上的元素都是 $f_i$。
+\end{lemma}
+
+\begin{proof}
+对群 $P$ 取引理~\ref{lem:qp-formal} 中的 $R$、$\mathfrak m$、$F$ 和 $z$。
+对固定位置 $i$，令 $\zeta_i=z(\rho(f_i))\in\mathfrak m$。
+对 $J\in\mathcal J$，令 $\Phi_J$ 为各项 $Y_i$（$i\in J$）按指标递增次序所得的形式和，其中自由位置取 $Y_i=X_i$，固定位置取 $Y_i=\zeta_i$。
+这是自由变量的幂级数。
+令 $\Phi=X^\mu V\prod_{J\in\mathcal J}\Phi_J$。
+
+先证明 $\Phi$ 中 $U$ 的系数是 $R$ 的单位。
+将常数 $\zeta_i$ 代入形式和后，凡含有某个 $\zeta_i$ 的正次幂的项，对系数的贡献都属于 $\mathfrak m$。
+所以模 $\mathfrak m$ 后，级数 $\Phi_J$ 等于把 $\zeta_i$ 换成 $0$ 所得的形式和。
+由引理~\ref{lem:qp-formal}（a），这就是 $J$ 中自由变量的形式和 $\Psi_J$。
+级数 $\Psi_J$ 等于 $\sum_{i\in J\cap D}X_i$ 加上更高次项。
+所以 $X^\mu V\prod_J\Psi_J$ 等于 $X^\mu VS$ 加上次数大于 $\deg U$ 的项，其中 $U$ 的系数为 $c$。
+因此 $\Phi$ 中 $U$ 的系数与 $c$ 模 $\mathfrak m$ 同余。
+剩余域的特征为 $p$，且 $p\nmid c$，所以这个系数是单位。
+
+对标签为 $h$ 的自由位置 $i$，令 $E_i$ 为所有尚未固定的元素 $a\in A_h$ 的值 $z(\rho(a))$ 组成的集合。
+$A_h$ 的元素在 $\pi$ 下的像都相同，所以它们在 $\rho$ 下的像两两不同，而 $E_i$ 有 $b_h$ 个元素。
+对指数 $b_{h_i}-1$ 应用引理~\ref{lem:qp-grid}，得到网格上的一点 $e$，使得 $\Phi(e)\ne0$。
+于是 $V(e)\ne0$，所以标签相同的自由位置取两两不同的值。
+因此 $e$ 来自 $A$ 的一个排列 $(a_1,\dots,a_k)$，它实现该词，在每个固定位置上取 $f_i$，且对 $i\in D$ 有 $e_i=z(\rho(a_i))$。
+对 $J\in\mathcal J$，值 $\Phi_J(e)=z\bigl(\rho(\sum_{i\in J}a_i)\bigr)$ 非零。
+所以 $\rho$ 将 $J$ 上的和映到非零元素，从而这个和非零。
+每个待检区间都属于 $\mathcal J$，所以由注~\ref{rem:qp-test}，这个排列是序列化排列。
+\end{proof}
+
+上述证明适用于固定元素的每一种选择，且系数 $c$ 与这种选择无关。
+脚本在整数上用下列公式计算 $c$。
+
+\begin{lemma}[整数求值]\label{lem:qp-integer}
+对每个满足 $b_h\ge1$ 的标签 $h$，选取整数 $t_{h,1}<\dots<t_{h,b_h}$，并令 $W_h=\prod_{l<l'}(t_{h,l'}-t_{h,l})$。
+令 $\sigma$ 遍历所有元组 $(\sigma_h)$，其中 $\sigma_h$ 是从按递增次序排列的标签为 $h$ 的自由位置到 $t_{h,1},\dots,t_{h,b_h}$ 的双射。
+令 $\operatorname{sgn}(\sigma_h)$ 为 $\sigma_h$ 作为置换的符号，并令 $e_\sigma$ 为坐标取 $\sigma_h(i)$ 的点。
+那么
+\[
+c=\sum_\sigma\Bigl(\prod_h\frac{(-1)^{\binom{b_h}{2}}\operatorname{sgn}(\sigma_h)}{W_h}\Bigr)(X^\mu S)(e_\sigma).
+\]
+\end{lemma}
+
+\begin{proof}
+对标签为 $h$ 的自由位置 $i$，在 $\mathbb{Q}$ 上取 $E=\{t_{h,1},\dots,t_{h,b_h}\}$，令 $L_i$ 为引理~\ref{lem:qp-grid} 的证明中的泛函 $L_E$。
+同样的部分分式分解给出，当 $a<b_h-1$ 时有 $L_i(T^a)=0$，且 $L_i(T^{b_h-1})=1$。
+令 $L$ 为各泛函 $L_i$ 的乘积，令 $X^\beta$ 为次数等于 $\deg U$ 的单项式。
+如果 $L(X^\beta)\ne0$，那么 $X^\beta$ 的各个指数都不小于 $U$ 的相应指数，所以 $X^\beta=U$。
+因此 $L(X^\mu VS)=c$。
+在每一个给两个同标签的自由位置赋予相同值的网格点上，因子 $V$ 都为零。
+在点 $e_\sigma$ 处，有 $V(e_\sigma)=\prod_h\operatorname{sgn}(\sigma_h)W_h$。
+$L$ 在 $e_\sigma$ 处各分母的乘积为 $\prod_h\prod_l\prod_{l'\ne l}(t_{h,l}-t_{h,l'})=\prod_h(-1)^{\binom{b_h}2}W_h^2$。
+这两条等式给出所述公式。
+\end{proof}
+
+对 $b$ 个连续整数，有 $W=\prod_{j=1}^{b-1}j!$。
+在许多证书中，每个含有自由位置的纤维至多有两个自由位置，此时 $c$ 是一个积和式。
+
+\begin{remark}\label{rem:qp-permanent}
+设一个证书满足 $X^\mu=1$，且对每个标签 $h$ 都有 $b_h\le2$。
+令 $d$ 为满足 $b_h=2$ 的标签数，并假设 $\mathcal J$ 有 $d$ 个成员。
+对满足 $b_h=2$ 的标签 $h$，令 $i_h<i'_h$ 为它的两个自由位置。
+令 $N$ 为 $d\times d$ 矩阵，其行以 $\mathcal J$ 为指标，列以上述标签为指标，元素为 $N_{J,h}=[i_h\in J]-[i'_h\in J]$，其中命题为真时 $[\ ]$ 取 $1$，否则取 $0$。
+那么 $c$ 是 $N$ 的积和式，即对所有从行到列的双射，将每个双射选出的元素相乘，再把所得乘积相加。
+
+为说明这一点，注意 $U=\prod_hX_{i_h}X_{i'_h}$ 且 $V=\prod_h(X_{i'_h}-X_{i_h})$。
+满足 $b_h=1$ 的纤维的自由位置的变量在 $U$ 中的指数为 $0$，所以这个变量没有贡献。
+要使 $VS$ 的一项等于 $U$，对每个 $h$，都要从 $V$ 的相应因子中选取 $X_{i'_h}$ 或 $-X_{i_h}$。
+此时 $S$ 的 $d$ 个因子必须合起来给出各纤维的另一个变量，且每个恰好出现一次，所以它们对应于一个从 $\mathcal J$ 到这些标签的双射。
+如果 $V$ 的因子给出 $X_{i'_h}$，那么因子 $J$ 给出 $X_{i_h}$，其系数为 $[i_h\in J]$。
+如果它给出 $-X_{i_h}$，那么因子 $J$ 给出 $X_{i'_h}$，其系数为 $[i'_h\in J]$。
+两种情形的贡献之和为 $N_{J,h}$。
+\end{remark}
+
+\subsection{\texorpdfstring{$p$}{p} 群}\label{sec:qp-primary}
+
+本小节证明商群平凡时 $p$ 群的情形。
+第~\ref{sec:sm}~节将这个结果用于素数幂阶群，引理~\ref{lem:qp-index2} 将它用于含于 $P$ 的集合。
+
+对 $k\ge2$，令 $M=\binom k2$，并令
+\[
+\Delta=\prod_{1\le i<j\le k}(X_j-X_i),\qquad
+I_k=\prod_{\substack{1\le a<b\le k\\(a,b)\ne(1,k)}}(X_a+\dots+X_b),\qquad
+P_k=\Delta I_k .
+\]
+$P_k$ 的次数为 $2M-1=k(k-1)-1$。
+在这个次数下，各指数均至多为 $k-1$ 的单项式在某个位置 $j$ 的指数为 $k-2$，在其余位置的指数为 $k-1$。
+令 $c_{k,j}$ 为 $P_k$ 中这个单项式的系数，令 $g_k\ge0$ 为 $c_{k,1},\dots,c_{k,k}$ 的最大公因数。
+
+\begin{lemma}[$p$ 群]\label{lem:qp-primary}
+设 $k\ge2$，且 $p$ 是满足 $p\nmid g_k$ 的素数。
+那么有限交换 $p$ 群中每个由 $k$ 个非零元素组成的集合都可序列化。
+\end{lemma}
+
+\begin{proof}
+设 $A$ 是 $p$ 群 $P$ 中这样的集合，并将 $P$ 与 $P\times\{0\}$ 等同。
+应用引理~\ref{lem:qp-coef}，取平凡群 $Q$ 和词 $(0,\dots,0)$，不固定任何位置，并取 $\mathcal J$ 为所有满足 $i<j$ 的区间 $[i,j]\ne[1,k]$ 组成的集合。
+于是 $b_0=k$，$V=\Delta$，$S=I_k$，且 $U=\prod_iX_i^{k-1}$。
+选取 $j$ 使得 $p\nmid c_{k,j}$，并令 $X^\mu=X_j$。
+$X_jP_k$ 的次数为 $k(k-1)=\deg U$，而 $X_jP_k$ 中 $U$ 的系数为 $c_{k,j}$。
+所以引理~\ref{lem:qp-coef} 给出 $A$ 的一个序列化排列。
+\end{proof}
+
+Hicks、Ollis 和 Schmitt \cite{HOS19} 以及 Costa、Della Fiore、Ollis 和 Rovner-Frydman \cite{CDORF22} 对素数阶群使用了这类系数。
+为计算 $c_{k,j}$，取整数 $t_1<\dots<t_k$，并令 $V_k=\prod_{a<b}(t_b-t_a)$。
+对 $\{1,\dots,k\}$ 的置换 $\sigma$，记 $t_\sigma=(t_{\sigma(1)},\dots,t_{\sigma(k)})$。
+对上述证明中的证书应用引理~\ref{lem:qp-integer}，得到
+\[
+c_{k,j}=\frac{(-1)^M}{V_k}\sum_{\sigma}\operatorname{sgn}(\sigma)\,(t_{\sigma(j)}-t_k)\,I_k(t_\sigma).
+\]
+事实上，引理给出同一个和式，只是其中的因子为 $t_{\sigma(j)}$，而非 $t_{\sigma(j)}-t_k$。
+两者之差为 $t_k$ 乘以引理~\ref{lem:qp-integer} 的证明中的泛函在 $P_k$ 处的值，而由于 $\deg P_k<\deg U$，这个值为 $0$。
+
+例如，取 $k=3$ 和 $(t_1,t_2,t_3)=(-1,0,1)$。
+只有排列 $(-1,0,1)$ 和 $(1,0,-1)$ 使 $I_3$ 取非零值，且两个值都为 $-1$。
+代入 $M=3$ 和 $V_3=2$，公式给出系数 $c_{3,1}=-1$、$c_{3,2}=0$ 和 $c_{3,3}=1$。
+
+将变量逆序后，$I_k$ 不变，$\Delta$ 乘以 $(-1)^M$，所以 $c_{k,k+1-j}=(-1)^Mc_{k,j}$。
+脚本 \code{scripts/primary_coefficients.py} 在上述公式中取 $t_i=i-1-\lfloor k/2\rfloor$ 计算各个系数。
+表~\ref{tab:qp-coef} 列出 $k=10,11,12$ 时的一半系数，包括中间的系数 $c_{11,6}=0$。
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rrrr}
+\toprule
+$j$ & $k=10$ & $k=11$ & $k=12$\\
+\midrule
+1 & $595372941856$ & $-18128730243333160$ & $18030683474081274074352$\\
+2 & $1404671795722$ & $-46383022877233608$ & $9941447271978196514328$\\
+3 & $1785841044600$ & $-62877022087095400$ & $3429592461398589473288$\\
+4 & $1435120776421$ & $-57459841633650484$ & $-4517853022693520031664$\\
+5 & $546395688803$ & $-34044143637986360$ & $-11442335968771249975176$\\
+6 & & $0$ & $-15441534215993290055128$\\
+\midrule
+$g_k$ & $1$ & $4$ & $8$\\
+\bottomrule
+\end{tabular}
+\caption{满足 $j\le\lceil k/2\rceil$ 的系数 $c_{k,j}$ 及其最大公因数 $g_k$。}\label{tab:qp-coef}
+\end{table}
+
+由引理~\ref{lem:qp-primary} 和表~\ref{tab:qp-coef}，对每个素数 $p$，有限交换 $p$ 群中每个由 $10$ 个非零元素组成的集合都可序列化。
+对每个奇素数 $p$，有限交换 $p$ 群中每个由 $11$ 或 $12$ 个非零元素组成的集合都可序列化。
+群的秩和指数可以任意。
+
+\subsection{指数为二的情形}\label{sec:qp-index2}
+
+本小节处理群 $P\times\Z_2$，其中 $P$ 是某个奇素数 $p$ 的有限交换 $p$ 群。
+第~\ref{sec:sm}~节将这个结果用于 $k=11$ 和 $k=12$ 的情形。
+当 $P=\Z_p$ 时，Costa、Della Fiore、Ollis 和 Rovner-Frydman 使用了商群中指定的词所对应的多项式 \cite{CDORF22}。
+引理~\ref{lem:qp-coef} 将他们的方法推广到任意有限交换 $p$ 群 $P$。
+
+\begin{lemma}[指数为二的情形]\label{lem:qp-index2}
+设 $p$ 是奇素数，$P$ 是有限交换 $p$ 群。
+那么 $P\times\Z_2$ 中每个由 $10$、$11$ 或 $12$ 个非零元素组成的集合都可序列化。
+\end{lemma}
+
+\begin{proof}
+设 $A$ 有 $k\in\{10,11,12\}$ 个元素。
+将 $P$ 与 $P\times\{0\}$ 等同，令 $B=A\cap P$，并令 $w=|A\setminus P|$。
+如果 $w=0$，那么引理~\ref{lem:qp-primary} 和表~\ref{tab:qp-coef} 适用，因为 $g_{10}$、$g_{11}$ 和 $g_{12}$ 都是 $2$ 的幂。
+
+设 $w=1$，并令 $u$ 为 $P$ 外的那个元素。
+令 $r=\lfloor|B|/2\rfloor$，则 $r\le5$ 且 $|B|-r\le6$。
+从 $B$ 中选取 $r-1$ 个元素。
+$B$ 中至少还剩三个元素，取其中一个加入这 $r-1$ 个元素，得到集合 $L$。
+不同的选择给出不同的和，而要排除的和只有两个，所以可以选到满足 $\sum L\notin\{0,\sum B\}$ 的集合。
+于是 $L$ 和 $B\setminus L$ 的和都非零，且各自至多有 $6$ 个元素。
+由引理~\ref{lem:small} 和注~\ref{rem:partial}，这两个集合都有线性序列化排列。
+将 $u$ 放在这两个排列之间。
+每个含 $u$ 的区间的和在 $\Z_2$ 中的像都非零。
+其余每个区间都落在其中一个线性序列化排列内。
+
+设 $w=2$，并令 $u,v$ 为 $P$ 外的两个元素。
+选取 $a\in B$ 使得 $a\ne\sum B$ 且 $a\ne\sum A$，由于 $|B|=k-2\ge8$，这样的选择存在。
+于是 $B\setminus\{a\}$ 有非零和 $\sum B-a$，且有 $k-3$ 个元素。
+当 $k=10$ 时，引理~\ref{lem:small} 给出 $B\setminus\{a\}$ 的一个序列化排列。
+当 $k=11$ 或 $k=12$ 时，Alspach 和 Liversidge 关于 $8$ 元和 $9$ 元集合的定理给出这个排列（注~\ref{rem:sm-base}）。
+由注~\ref{rem:partial}，这个序列化排列是线性的。
+我们先排 $u$，再接上这个线性序列化排列，最后依次排 $v$ 和 $a$。
+恰好含 $u$ 和 $v$ 中一个元素的区间的和在 $\Z_2$ 中的像非零。
+同时含 $u$ 和 $v$ 的真区间只有一个，它以 $v$ 结尾，其和为 $\sum A-a\ne0$。
+其余每个区间都落在这个线性序列化排列中，或只含 $a$。
+
+设 $w\ge3$。
+$A$ 在 $\Z_2$ 中的分布为 $(k-w,w)$。
+对满足 $3\le w\le k$ 的 $27$ 对 $(k,w)$ 中的每一对，脚本 \code{scripts/index_two_coefficients.py} 给出一个含 $w$ 个 $1$ 的词、两个系数证书及其系数。
+在每个证书中，$\mathcal J$ 是待检区间的集合，即所有满足 $i<j$ 且含有偶数个 $1$ 的区间 $[i,j]\ne[1,k]$ 组成的集合。
+脚本用引理~\ref{lem:qp-integer} 计算这 $54$ 个系数，对有 $b$ 个自由位置的纤维取网格 $\{j-\lfloor b/2\rfloor:0\le j<b\}$。
+表~\ref{tab:qp-index2} 给出每一对 $(k,w)$ 的两个系数的最大公因数。
+这些最大公因数都是 $2$ 的幂。
+所以对每个奇素数 $p$，两个系数中至少有一个不能被 $p$ 整除，由引理~\ref{lem:qp-coef} 即得 $A$ 的一个序列化排列。
+\end{proof}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rl}
+\toprule
+$k$ & $w=3,\dots,k$ 时的最大公因数\\
+\midrule
+$10$ & $1,1,1,1,1,1,1,1$\\
+$11$ & $1,1,2,4,2,4,2,1,1$\\
+$12$ & $1,2,2,2,2,8,1,1,2,2$\\
+\bottomrule
+\end{tabular}
+\caption{对群 $P\times\Z_2$，按 $P$ 外的元素个数 $w\ge3$ 列出两个证书系数的最大公因数。}\label{tab:qp-index2}
+\end{table}
+
+例如，取 $k=10$ 和词 $(0,1,1,0,0,1,0,0,0,1)$，位置从 $1$ 开始编号。
+一个证书固定位置 $2$，并取 $X^\mu=1$。
+自由位置组成两个纤维，其中一个有 $6$ 个位置，标签为 $0$，另一个有 $3$ 个位置，标签为 $1$。
+所以 $U$ 在标签为 $0$ 的六个位置的指数为 $5$，在标签为 $1$ 的三个自由位置的指数为 $2$。
+引理~\ref{lem:qp-integer} 给出系数 $-263$。
+脚本用多项式直接相乘展开同一乘积，略去任一指数超过 $U$ 的相应指数的单项式，再次得到 $-263$。
+这对 $(k,w)$ 的第二个证书的系数为 $-144$，且 $\gcd(-263,-144)=1$。
+脚本在一个处理器核心上用约两秒检查全部 $54$ 个系数。
+
+\section{十元、十一元和十二元集合}\label{sec:sm}
+
+本节证明定理~\ref{thm:twelve}。
+引理~\ref{lem:sm-ten}、引理~\ref{lem:sm-eleven} 和引理~\ref{lem:sm-twelve} 分别处理 $10$ 元、$11$ 元和 $12$ 元集合，引理~\ref{lem:zero-sum} 给出和为 $0$ 的 $13$ 元集合的结论。
+每个证明先给出极小反例所生成的群的阶的上界（第~\ref{sec:mo}~节），再用第~\ref{sec:qp}~节的工具和计算逐一排除剩余的群。
+这些证明没有使用 Costa 等人\cite{CDFV26} 的结果。
+
+\begin{remark}[起始情形]\label{rem:sm-base}
+Alspach 和 Liversidge 证明，有限交换群中每个由至多 $9$ 个非零元素组成的集合都可序列化 \cite[推论~5.2]{AL20}。
+在他们对 \cite[定理~5.1]{AL20} 的证明中，附录的表格处理了 $7$ 元和 $8$ 元集合。
+对 $9$ 元集合，他们报告了计算机验证的结果，但没有刊出相应的表格。
+引理~\ref{lem:small} 独立地处理了至多 $7$ 个元素的集合。
+所以，本节在处理 $8$ 元和 $9$ 元集合时依赖 \cite{AL20}。
+证明在以下三处用到这个结果：
+\begin{enumerate}
+\item 引理~\ref{lem:sm-ten} 中利用极小性得到 $|G|\le521$ 的步骤，
+\item 引理~\ref{lem:sm-ten} 的证明中核内有 $8$ 或 $9$ 个元素的分布，这些分布自动通过路径检验，
+\item 引理~\ref{lem:qp-index2} 在 $k=11$ 和 $k=12$ 时的 $w=2$ 情形，其中用到 $8$ 元和 $9$ 元集合。
+\end{enumerate}
+引理~\ref{lem:sm-eleven} 和引理~\ref{lem:sm-twelve} 的证明用到引理~\ref{lem:sm-ten}，而且在处理有 $8$ 或 $9$ 个元素的真子集和核内集合时再次用到 \cite{AL20}。
+
+对每个有限交换群中的 $k$ 元非零元素集合成立的序列化结论，也适用于每个交换群。
+设 $A\subseteq G\setminus\{0\}$ 有 $k$ 个元素。
+群 $\langle A\rangle$ 有限生成，所以它是剩余有限群。
+因此存在从 $\langle A\rangle$ 到一个有限交换群的同态，它在 $A\cup\{0\}$ 上是单射，而由注~\ref{rem:hom}，可将像集的序列化排列拉回到 $A$。
+特别地，\cite{AL20} 的结果在每个交换群中都成立。
+\end{remark}
+
+\subsection{分布与证书}\label{sec:sm-profiles}
+
+本小节说明如何通过计算排除大多数商群。
+第~\ref{sec:sm-ten}~节到第~\ref{sec:sm-twelve}~节将这一计算用于 $k=10$、$11$ 和 $12$ 的情形。
+
+设 $Q$ 是有限交换群，且 $k\ge1$。
+$Q$ 上大小为 $k$ 的一个\emph{分布}是满足 $\sum_hm(h)=k$ 的函数 $m\colon Q\to\Z_{\ge0}$，其支撑 $\{h:m(h)>0\}$ 生成 $Q$。
+设 $\pi\colon G\to Q$ 是满射，且 $A\subseteq G\setminus\{0\}$ 有 $k$ 个元素。
+如果 $A$ 生成 $G$，那么 $m(h)=|A_h|$ 定义一个分布，称为 \emph{$A$ 的分布}。
+$Q$ 的自同构 $\varphi$ 将分布 $m$ 映到分布 $\varphi m$，其中 $(\varphi m)(h)=m(\varphi^{-1}(h))$。
+$A$ 在映射 $\varphi\circ\pi$ 下的分布为 $\varphi m$。
+
+如果下列条件之一成立，就称非平凡群 $Q$ 上的分布 $m$ \emph{有证书}。
+\begin{itemize}
+\item[(P)] \emph{路径检验。}每个非零标签 $h$ 重复 $m(h)$ 次，所得标签有一个排列是 $Q$ 中的序列化序列。
+\item[(A)] \emph{赋值检验。}$m$ 的某个词和某个赋值次序满足引理~\ref{lem:qp-fiber} 的条件~（b）。
+\item[(F)] \emph{纤维和检验。}$m$ 的某个词和某个赋值次序满足引理~\ref{lem:qp-fiber} 的条件~（a）。
+\end{itemize}
+这些条件只依赖于 $m$。
+如果按重数计至多有两个非零标签，那么它们的每个排列都是序列化序列。
+我们称这些分布为\emph{自动通过的分布}。
+
+\begin{lemma}\label{lem:sm-profile}
+设 $k\ge2$，并假设交换群中每个由至多 $k-1$ 个非零元素组成的集合都可序列化。
+设 $\pi\colon G\to Q$ 是到非平凡有限群的满射，$A\subseteq G\setminus\{0\}$ 有 $k$ 个元素，且 $A$ 生成 $G$。
+如果 $A$ 的分布在自同构群 $\operatorname{Aut}(Q)$ 的作用下与一个有证书的分布属于同一轨道，那么 $A$ 可序列化。
+\end{lemma}
+
+\begin{proof}
+令 $m$ 为 $A$ 的分布，取 $\varphi\in\operatorname{Aut}(Q)$ 使得 $\varphi m$ 有证书。
+$A$ 在 $\pi'=\varphi\circ\pi$ 下的分布为 $\varphi m$，所以可以用 $\pi'$ 代替 $\pi$，并假设 $m$ 有证书。
+在（A）和（F）两种情形下，引理~\ref{lem:qp-fiber} 给出 $A$ 的一个序列化排列。
+在情形（P）下，令 $H=\ker\pi$ 和 $K=A\cap H=A_0$。
+$m$ 的支撑生成非平凡群 $Q$，所以 $m$ 中出现非零标签，且 $|K|\le k-1$。
+因此由假设，$K$ 可序列化。
+对序列化序列中的每个标签 $h\ne0$，用 $A_h$ 中不同的元素分别替换它的各次出现。
+这样就得到 $A\setminus K$ 的一个排列，通过 $\pi$ 把 $G/H$ 与 $Q$ 等同后，该排列的陪集序列正是原来的序列化序列。
+引理~\ref{lem:kernel-insertion} 给出 $A$ 的一个序列化排列。
+\end{proof}
+
+针对集合大小 $k\in\{10,11,12\}$ 编译程序 \code{scripts/ten_quotient_profiles.cpp}，它对给定列表中的每个商群 $Q$ 作如下处理。
+\begin{enumerate}
+\item 程序通过标准生成元的像列出 $Q=\Z_{d_1}\times\dots\times\Z_{d_r}$ 的自同构。
+程序为下一个生成元选取像 $y$ 来扩张已定义的部分映射，要求 $d_iy=0$，且 $y,2y,\dots,(d_i-1)y$ 都在先前各个像生成的子群之外。
+所以程序列出了每个自同构，所得列表就是整个自同构群 $\operatorname{Aut}(Q)$。
+\item 程序按固定次序排列标签，将分布写成由各标签取值组成的向量。
+程序枚举 $\operatorname{Aut}(Q)$ 的每个轨道中的一个代表，即该轨道中字典序最大的向量。
+对每个代表，程序统计固定它的自同构数 $b$，再把轨道大小 $|\operatorname{Aut}(Q)|/b$ 加入总权重。
+\item 程序逐一处理代表，标出自动通过的分布，再按固定的顺序和搜索预算寻找（P）、（A）或（F）型证书。
+一次搜索用尽预算就不作判定，程序随即尝试下一种搜索。
+程序输出没有找到证书的代表。
+\item 在把一个代表计为有证书之前，同一程序中的另一个例程先检查证书。
+对（P），这个例程计算序列的每个区间的和。
+对（A）和（F），它从词的相等顶点对重新计算待检区间，检查每个纤维在区间内外两侧的位置以重新确定每个待检区间计入哪一步，并在每一步核对引理~\ref{lem:qp-fiber} 的不等式。
+程序不将这些证书写入文件。
+\item 对 $m(0)$ 的每个取值，程序分别比较总权重与分布数。
+对阶为 $d>1$ 的子群 $J\le Q$，满足 $\sum_hm(h)=k$、支撑包含于 $J$ 且 $m(0)=z$ 的函数 $m\colon Q\to\Z_{\ge0}$ 对应于 $J$ 中由 $k-z$ 个非零标签组成的多重集。
+这样的函数共有 $\binom{d+k-z-2}{k-z}$ 个。
+平凡子群只支撑一个这样的函数，其中 $m(0)=k$。
+按子群从小到大的顺序，对 $J$ 逐一扣除其各真子群对应的个数，就得到支撑生成 $J$ 的这类函数的个数，也就是 $J$ 上的分布数。
+\end{enumerate}
+每个轨道恰有一个字典序最大的成员，所以这些代表所在的轨道两两不同。
+因此，总权重等于分布数，当且仅当每个轨道都有代表。
+脚本 \code{scripts/check_ten_sets.py} 运行这个程序。
+它利用支撑包含于 $J$ 的 $k$ 元标签多重集共有 $\binom{|J|+k-1}{k}$ 个这一计数，从子群格再次算出生成 $Q$ 的分布数，并将它与总权重比较。
+它还检查输出的代表数是否与程序的汇总一致。
+
+当 $k=10$ 时，列表中有 $18$ 个商群，当 $k=11$ 和 $k=12$ 时，则有 $25$ 个。
+对其中大部分群，核可以任意，此时每个代表都必须有证书。
+其余的群 $H$ 出现在直积 $G=\Z_p\times H$ 中，对这些群中尚未找到证书的代表，接下来用系数检验。
+
+\begin{lemma}[系数检验]\label{lem:sm-coef}
+设 $H$ 是有限交换群，$p$ 是满足 $p\nmid|H|$ 的素数，并令 $G=\Z_p\times H$。
+设 $A\subseteq G\setminus\{0\}$ 有 $k$ 个元素并生成 $G$。
+假设 $A$ 在到 $H$ 的投影下的分布与分布 $m$ 属于同一个 $\operatorname{Aut}(H)$ 轨道。
+再假设 $m$ 的某个词有一个系数证书，且其系数不能被 $p$ 整除。
+那么 $A$ 可序列化。
+\end{lemma}
+
+\begin{proof}
+取 $\varphi\in\operatorname{Aut}(H)$ 将 $A$ 的分布映到 $m$。
+映射 $\mathrm{id}\times\varphi$ 是 $\Z_p\times H$ 的自同构。
+它保持每个元素的 $\Z_p$ 坐标不变，并将一个词的零和区间映到像词的零和区间。
+$(\mathrm{id}\times\varphi)(A)$ 的分布是 $m$，所以在引理~\ref{lem:qp-coef} 中取 $P=\Z_p$ 和 $Q=H$，就得到这个集合的一个序列化排列。
+由注~\ref{rem:hom}，可得 $A$ 的一个序列化排列。
+\end{proof}
+
+文件 \code{certificates/ten-fiber-coefficients.txt}、\code{certificates/eleven-fiber-coefficients.txt} 和 \code{certificates/twelve-fiber-coefficients.txt} 保存系数证书。
+每行给出群 $H$、分布 $m$、词、固定位置、单项式 $X^\mu$ 和系数。
+对只有一个标签的词，使用第~\ref{sec:qp-primary}~节的多项式 $P_k$，把所有满足 $i<j$ 的真区间 $[i,j]$ 纳入 $\mathcal J$，而乘以因子 $X_j$ 就给出系数 $c_{k,j}$。
+脚本 \code{scripts/check_ten_sets.py} 读取这些文件。
+它检查每个分布是否是程序输出的代表之一，每个词的标签重数是否与分布一致，以及每个输出的代表是否都有对应的行。
+它重新计算每个系数，并将结果与文件中的值比较。
+对有多个标签的词，它取连续整数构成的网格应用引理~\ref{lem:qp-integer}，对只有一个标签的词，它使用第~\ref{sec:qp-primary}~节中 $c_{k,j}$ 的公式。
+对每个分布和证明范围内的每个素数 $p$，它检查 $p$ 是否不整除该分布所有证书系数的最大公因数。
+
+\subsection{十元集合}\label{sec:sm-ten}
+
+本小节证明定理~\ref{thm:twelve} 中 $k=10$ 的情形。
+第~\ref{sec:sm-eleven}~节和第~\ref{sec:sm-twelve}~节对有 $10$ 个元素的子集使用这个结果。
+
+\begin{lemma}\label{lem:sm-ten-group}
+设 $A$ 是有 $10$ 个元素的极小反例，并令 $G=\langle A\rangle$。
+那么 $G$ 是满足 $|G|\le521$ 的有限群，且下列情形之一成立。
+\begin{enumerate}[label=(\alph*)]
+\item $G$ 有一个商群同构于下列 $13$ 个群之一：
+\[
+\Z_5,\ \Z_7,\ \Z_{11},\ \Z_{13},\ \Z_{17},\ \Z_{19},\ \Z_8,\ \Z_2\times\Z_4,\ \Z_2^3,\ \Z_9,\ \Z_3^2,\ \Z_{12},\ \Z_2\times\Z_6.
+\]
+\item $G\cong\Z_p$，其中素数满足 $p\ge23$。
+\item $G\cong\Z_p\times H$，其中 $H\in\{\Z_2,\Z_3,\Z_4,\Z_2^2,\Z_6\}$，且 $p$ 是满足 $23\le p\le521/|H|$ 的素数。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+由引理~\ref{lem:mo-det}（c）和上界 $D_{10}<522$ 可知，$|G|\le521$。
+假设（a）不成立。
+如果一个有限交换群的阶能被素数 $q$ 整除，它就有一个 $q$ 阶商群，所以从 $5$ 到 $19$ 的素数都不整除 $|G|$。
+阶至少为 $q^a$ 的交换 $q$ 群有一个 $q^a$ 阶商群，因为可以将其循环因子取商以减小其阶。
+$G$ 的 Sylow 子群都是 $G$ 的商群。
+所以 Sylow $2$ 子群的阶至多为 $4$，而 Sylow $3$ 子群的阶至多为 $3$。
+如果这两个阶分别为 $4$ 和 $3$，那么两群的直积就是一个 $12$ 阶商群，它是 $\Z_{12}$ 或 $\Z_2\times\Z_6$。
+所以 Sylow $2$ 子群与 Sylow $3$ 子群的直积 $H$ 是 $1$、$\Z_2$、$\Z_3$、$\Z_4$、$\Z_2^2$ 和 $\Z_6$ 之一。
+$|G|$ 的其余素因子都至少为 $23$，且 $23^2>521$，所以 $G\cong H$，或存在素数 $p\ge23$ 使得 $G\cong\Z_p\times H$。
+如果 $G\cong H$，那么 $|G|\le6$，而 $G$ 的非零元素少于 $10$ 个。
+所以 $G\cong\Z_p\times H$，其中 $p\le521/|H|$，当 $H=1$ 时属于情形（b），否则属于情形（c）。
+\end{proof}
+
+
+\begin{lemma}\label{lem:sm-ten-cover}
+设 $k=10$。
+\begin{enumerate}[label=(\alph*)]
+\item 对引理~\ref{lem:sm-ten-group}（a）中的 $13$ 个群 $Q$，$Q$ 上的每个分布都与一个有证书的分布属于同一轨道。
+\item 对引理~\ref{lem:sm-ten-group}（c）中的每个 $H$，$H$ 上的每个分布都与一个有证书的分布或 $43$ 个代表中的一个属于同一轨道。
+对这些代表中的每个 $m$ 和每个满足 $23\le p\le521/|H|$ 的素数 $p$，$m$ 的某个词都有系数证书，其系数不能被 $p$ 整除。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[计算证明]
+第~\ref{sec:sm-profiles}~节的程序和脚本检查这两个断言。
+表~\ref{tab:sm-ten} 给出各项计数。
+脚本输出 \code{PASS: 18 quotients, 43 residual profiles, 51 integer coefficients}。
+检查在一个处理器核心上不到十秒。
+\end{proof}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+$Q$ & 代表数 & 分布数 & (P) & (A) & (F) & 系数检验\\
+\midrule
+$\Z_5$ & 256 & 1000 & 16 & 133 & 107 & 0\\
+$\Z_7$ & 1347 & 8007 & 125 & 1088 & 134 & 0\\
+$\Z_{11}$ & 18503 & 184755 & 16420 & 2061 & 22 & 0\\
+$\Z_{13}$ & 53933 & 646645 & 49581 & 4334 & 18 & 0\\
+$\Z_{17}$ & 332066 & 5311734 & 302217 & 29835 & 14 & 0\\
+$\Z_{19}$ & 729183 & 13123109 & 662064 & 67101 & 18 & 0\\
+$\Z_8$ & 5065 & 19162 & 748 & 4018 & 299 & 0\\
+$\Z_2\times\Z_4$ & 2799 & 18612 & 443 & 2124 & 232 & 0\\
+$\Z_2^3$ & 213 & 17592 & 43 & 153 & 17 & 0\\
+$\Z_9$ & 7346 & 43692 & 1921 & 5259 & 166 & 0\\
+$\Z_3^2$ & 1071 & 43497 & 289 & 748 & 34 & 0\\
+$\Z_{12}$ & 90181 & 349438 & 82897 & 7172 & 112 & 0\\
+$\Z_2\times\Z_6$ & 31059 & 343584 & 28353 & 2652 & 54 & 0\\
+$\Z_2$ & 10 & 10 & 2 & 0 & 0 & 8\\
+$\Z_3$ & 35 & 65 & 4 & 0 & 9 & 22\\
+$\Z_4$ & 150 & 275 & 10 & 20 & 119 & 1\\
+$\Z_2^2$ & 56 & 255 & 4 & 5 & 36 & 11\\
+$\Z_6$ & 1501 & 2927 & 99 & 1013 & 388 & 1\\
+\midrule
+合计 & 1274774 & 20114359 & 1145236 & 127716 & 1779 & 43\\
+\bottomrule
+\end{tabular}
+\caption{大小为 $10$ 的分布。“代表数”列给出 $\operatorname{Aut}(Q)$ 的轨道数，“分布数”列给出全部分布的个数。（P）、（A）和（F）列分别给出首先通过该检验的代表数，其中（P）列包括 $97$ 个自动通过的分布。最后一列给出需要系数检验的代表数。}\label{tab:sm-ten}
+\end{table}
+
+在 $\Z_6$ 上满足 $(m(0),\dots,m(5))=(1,2,2,2,1,2)$ 的分布 $m$，是 $\Z_6$ 上 $1501$ 个代表中唯一需要系数检验的代表。
+例~\ref{ex:sm-c6} 给出它的证书。
+
+例~\ref{ex:qp-five} 用 $\Z_5$ 上每个纤维各有两个元素的分布说明了纤维和检验的做法。
+
+\begin{example}\label{ex:sm-c6}
+对 $\Z_6$ 上的分布 $(1,2,2,2,1,2)$，证书取词 $(0,4,5,2,3,\allowbreak5,3,1,2,1)$，不固定任何位置，并取 $X^\mu=1$。
+这个词的顶点为 $0,0,4,3,5,2,1,4,5,1,2$。
+待检区间为 $[3,7]$、$[5,8]$、$[6,10]$ 和 $[7,9]$。
+两元纤维的标签为 $1,2,3,5$，对应的位置对依次为 $(8,10)$、$(4,9)$、$(5,7)$ 和 $(3,6)$。
+注~\ref{rem:qp-permanent} 适用，矩阵 $N$ 的各行依次为
+\[
+(0,1,0,0),\quad(1,0,0,-1),\quad(0,-1,-1,-1),\quad(1,-1,-1,0)
+\]
+其中各行按上述四个待检区间的次序排列。
+第一行只能选第二列。
+其余三行与第 $1$、$3$ 和 $4$ 列给出两个非零乘积，两者都等于 $1$。
+所以系数为 $c=2$。
+在引理~\ref{lem:qp-integer} 中，对每个两元纤维取网格 $\{0,1\}$，对每个单元素纤维取网格 $\{0\}$，也得到相同的值，此时它是 $16$ 项之和。
+用四个二进制位，从最低位到最高位，依次表示标签为 $1,2,3,5$ 的各纤维的第一个位置是否取 $1$。
+按位掩码从 $0$ 到 $15$ 的次序，各项为
+\[
+32,-72,-18,54,-12,36,0,-18,-12,36,6,-24,4,-16,0,6,
+\]
+它们的和为 $2$。
+所以这一个证书适用于每个奇素数 $p$，特别是每个满足 $23\le p\le83$ 的素数。
+\end{example}
+
+\begin{lemma}\label{lem:sm-ten}
+交换群中每个由 $10$ 个非零元素组成的集合都可序列化。
+\end{lemma}
+
+\begin{proof}
+反设存在一个有 $10$ 个元素的集合 $A$ 没有序列化排列。
+由注~\ref{rem:sm-base}，$A$ 的每个真子集都可序列化，所以 $A$ 是极小反例。
+$A$ 的序列化排列只依赖于 $A$ 及其加法，所以可以在 $G=\langle A\rangle$ 中讨论。
+下面逐一考虑引理~\ref{lem:sm-ten-group} 的各个情形。
+在情形（a）下，由引理~\ref{lem:sm-ten-cover}（a），$A$ 在商群 $Q$ 上的分布与一个有证书的分布属于同一轨道。
+注~\ref{rem:sm-base} 给出引理~\ref{lem:sm-profile} 的假设，由该引理可知 $A$ 可序列化。
+在情形（b）下，由表~\ref{tab:qp-coef} 中的 $g_{10}=1$ 及引理~\ref{lem:qp-primary} 可知，$A$ 可序列化。
+在情形（c）下，考虑 $A$ 在到 $H$ 的投影下的分布。
+如果它与一个有证书的分布属于同一轨道，引理~\ref{lem:sm-profile} 就适用。
+否则，它与引理~\ref{lem:sm-ten-cover}（b）的 $43$ 个代表之一属于同一轨道，此时引理~\ref{lem:sm-coef} 适用。
+每种情形都与 $A$ 的选取矛盾。
+\end{proof}
+
+$k=10$ 的文件为这 $43$ 个代表列出 $51$ 个系数。
+多标签词的 $49$ 个系数中包括例~\ref{ex:sm-c6} 的证书所给的系数。
+另外两个系数对应于所有 $10$ 个元素都在同一个非零纤维中的两种分布，一个在 $\Z_2$ 上，另一个在 $\Z_3$ 上。
+两者都使用系数 $c_{10,1}=595372941856=2^5\cdot7\cdot11^2\cdot21966239$，其中最后一个因子为素数。
+十个元素都在同一个纤维中，所以可以取完整的因子 $\Delta$。
+引理~\ref{lem:sm-ten-cover}（b）中的素数范围，在 $H=\Z_2$、$\Z_3$、$\Z_4$、$\Z_2^2$ 和 $\Z_6$ 这五种情形下，上端点分别为 $257$、$173$、$127$、$127$ 和 $83$。
+
+\subsection{十一元集合}\label{sec:sm-eleven}
+
+本小节证明定理~\ref{thm:twelve} 中 $k=11$ 的情形。
+第~\ref{sec:sm-twelve}~节对有 $11$ 个元素的子集使用这个结果。
+
+\begin{lemma}\label{lem:sm-eleven-group}
+设 $A$ 是有 $11$ 个元素的极小反例，并令 $G=\langle A\rangle$。
+那么 $G$ 是满足 $|G|\le1458$ 的有限群，且下列情形之一成立。
+\begin{enumerate}[label=(\alph*)]
+\item $G$ 有一个商群同构于下列 $18$ 个群之一：$\Z_p$（其中 $p=5,7,11,13,17,\allowbreak19,23,29,31$）、$\Z_9$、$\Z_3^2$、$\Z_{12}$、$\Z_2\times\Z_6$、$\Z_{16}$、$\Z_2\times\Z_8$、$\Z_4^2$、$\Z_2^2\times\Z_4$ 和 $\Z_2^4$。
+\item 存在奇素数 $p$，使得 $G$ 是 $p$ 群。
+\item $G\cong P\times\Z_2$，其中群 $P$ 的阶是奇素数的幂。
+\item $G\cong\Z_p\times H$，其中 $H\in\{\Z_3,\Z_4,\Z_2^2,\Z_6,\Z_8,\Z_2\times\Z_4,\Z_2^3\}$，且 $p$ 是满足 $37\le p\le1458/|H|$ 的素数。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+由引理~\ref{lem:mo-det}（c）和上界 $D_{11}\le1458$ 可知，$|G|\le1458$。
+假设（a）不成立，并写成 $G=P\times H$，其中 $H$ 是 Sylow $2$ 子群与 Sylow $3$ 子群的直积。
+与引理~\ref{lem:sm-ten-group} 的证明一样，Sylow $2$ 子群的阶至多为 $8$，而 Sylow $3$ 子群的阶至多为 $3$。
+如果 Sylow $2$ 子群的阶至少为 $4$，且 Sylow $3$ 子群的阶为 $3$，就会有一个 $12$ 阶商群。
+所以 $H$ 是平凡群、$\Z_2$ 或（d）中的七个群之一。
+$|P|$ 的素因子都至少为 $37$。
+如果有两个不同的这样的素数，就会有 $|G|\ge37\cdot41>1458$，所以 $P$ 是 $p$ 群。
+如果 $H$ 非平凡，那么由于 $2\cdot37^2>1458$，有 $|P|<p^2$，所以 $P$ 是平凡群或 $\Z_p$。
+如果 $P$ 是平凡群，那么 $|G|\le8$，且 $G$ 至多有 $7$ 个非零元素。
+剩余的情形是 $H=1$ 时的（b）、$H=\Z_2$ 时的（c），以及（d）。
+\end{proof}
+
+\begin{lemma}\label{lem:sm-eleven-cover}
+设 $k=11$。
+\begin{enumerate}[label=(\alph*)]
+\item 对引理~\ref{lem:sm-eleven-group}（a）中的 $18$ 个群 $Q$，$Q$ 上的每个分布都与一个有证书的分布属于同一轨道。
+\item 对引理~\ref{lem:sm-eleven-group}（d）中的每个 $H$，$H$ 上的每个分布都与一个有证书的分布或 $70$ 个代表中的一个属于同一轨道。
+对这些代表中的每个 $m$ 和每个满足 $37\le p\le1458/|H|$ 的素数 $p$，$m$ 的某个词都有系数证书，其系数不能被 $p$ 整除。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[计算证明]
+第~\ref{sec:sm-profiles}~节的程序和脚本对这 $25$ 个群检查了两个断言。
+表~\ref{tab:sm-eleven} 给出各项计数。
+脚本输出 \code{PASS: 25 quotients, 70 residual profiles, 72 integer coefficients}。
+检查在一个处理器核心上约需 $12$ 分钟。
+\end{proof}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+商群 $Q$ & 代表数 & 分布数 & 系数检验\\
+\midrule
+$\Z_p$（$p$ 遍历引理~\ref{lem:sm-eleven-group}（a）中的九个素数） & 176,860,409 & 5,078,408,443 & 0\\
+$\Z_9$, $\Z_3^2$ & 14,465 & 150,777 & 0\\
+$\Z_{12}$, $\Z_2\times\Z_6$ & 241,736 & 1,392,866 & 0\\
+五个 $16$ 阶群 & 1,631,052 & 37,738,464 & 0\\
+$\Z_3$, $\Z_4$, $\Z_2^2$, $\Z_6$, $\Z_8$, $\Z_2\times\Z_4$, $\Z_2^3$ & 15,626 & 96,690 & 70\\
+\midrule
+合计 & 178,763,288 & 5,117,787,240 & 70\\
+\bottomrule
+\end{tabular}
+\caption{大小为 $11$ 的分布，各列的含义同表~\ref{tab:sm-ten}。}\label{tab:sm-eleven}
+\end{table}
+
+按引理~\ref{lem:sm-eleven-group}（d）中七个群 $H$ 的顺序，需要系数检验的代表数分别为 $28$、$17$、$17$、$4$、$1$、$2$ 和 $1$。
+这些代表与对应的素数组成 $4{,}634$ 对。
+$k=11$ 的文件为这 $70$ 个代表保存了 $72$ 个系数。
+其中两个对应于所有 $11$ 个元素都在同一个非零纤维中的分布，分别在 $\Z_3$ 和 $\Z_4$ 上，两者都使用系数 $c_{11,1}=-18128730243333160$。
+
+\begin{example}\label{ex:sm-c11}
+下例说明为什么检验要包括长度为 $10$ 的真区间。
+令 $m$ 为 $\Z_{11}$ 上的分布，取 $m(0)=0$ 和 $m(1)=2$，对其余标签 $h$ 取 $m(h)=1$。
+我们取词 $(1,1,2,4,8,5,10,9,7,3,6)$。
+它的顶点为 $0,1,2,4,8,5,10,9,7,3,6,1$。
+所以唯一的待检区间是 $[2,11]$，其长度为 $10$。
+赋值次序的第一步选取位置 $1$。
+于是第 $1$ 步之后，$[2,11]$ 已确定，其和为 $\sum A-a_1$。
+从 $A_1$ 的两个元素中选取 $a_1\ne\sum A$。
+所以引理~\ref{lem:qp-fiber}（a）适用，对任意核，这个分布都有证书。
+\end{example}
+
+\begin{lemma}\label{lem:sm-eleven}
+交换群中每个由 $11$ 个非零元素组成的集合都可序列化。
+\end{lemma}
+
+\begin{proof}
+反设存在一个有 $11$ 个元素的集合 $A$ 没有序列化排列。
+由注~\ref{rem:sm-base} 和引理~\ref{lem:sm-ten}，$A$ 的每个真子集都可序列化，所以 $A$ 是极小反例。
+我们在 $G=\langle A\rangle$ 中逐一考虑引理~\ref{lem:sm-eleven-group} 的各个情形。
+在情形（a）下，由引理~\ref{lem:sm-eleven-cover}（a）和引理~\ref{lem:sm-profile} 可知，$A$ 可序列化。
+在情形（b）下，因为 $p$ 是奇数，可取表~\ref{tab:qp-coef} 中的 $g_{11}=4$ 应用引理~\ref{lem:qp-primary}。
+在情形（c）下，引理~\ref{lem:qp-index2} 适用。
+在情形（d）下，用引理~\ref{lem:sm-eleven-cover}（b），再视分布而用引理~\ref{lem:sm-profile} 或引理~\ref{lem:sm-coef}。
+每种情形都与 $A$ 的选取矛盾。
+\end{proof}
+
+\subsection{十二元集合}\label{sec:sm-twelve}
+
+本小节证明定理~\ref{thm:twelve} 中 $k=12$ 的情形。
+此处的归约用引理~\ref{lem:mo-spectrum} 代替 Hadamard 界，另外还需要用第二个程序处理三个素数阶商群。
+
+\begin{lemma}\label{lem:sm-twelve-group}
+设 $A$ 是有 $12$ 个元素的极小反例，并令 $G=\langle A\rangle$。
+那么 $G$ 是满足 $|G|\le3645$ 的有限群，且下列情形之一成立。
+\begin{enumerate}[label=(\alph*)]
+\item $G$ 有一个商群同构于引理~\ref{lem:sm-eleven-group}（a）中的 $18$ 个群之一。
+\item $G$ 有一个商群同构于 $\Z_{37}$、$\Z_{41}$ 或 $\Z_{43}$。
+\item 存在奇素数 $p$，使得 $G$ 是 $p$ 群。
+\item $G\cong P\times\Z_2$，其中群 $P$ 的阶是奇素数的幂。
+\item $G\cong\Z_\ell\times H$，其中 $H\in\{\Z_3,\Z_4,\Z_2^2,\Z_6,\Z_8,\Z_2\times\Z_4,\Z_2^3\}$，且 $\ell$ 是满足 $47\le\ell\le3645/|H|$ 的素数。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+由引理~\ref{lem:mo-obstruction}，存在一个元素取 $0$ 和 $1$ 的非奇异 $12\times12$ 矩阵 $B$，使得 $|G|$ 整除 $|\det B|$。
+由引理~\ref{lem:mo-spectrum}，$|G|\le|\det B|\le3645$。
+假设（a）和（b）都不成立，并写成 $G=H\times P$，其中 $H$ 是 Sylow $2$ 子群与 Sylow $3$ 子群的直积。
+与引理~\ref{lem:sm-eleven-group} 的证明一样，$H$ 是平凡群、$\Z_2$ 或（e）中的七个群之一。
+$|P|$ 的每个素因子都至少为 $47$。
+如果 $H$ 非平凡，那么由 $2\cdot47^2>3645$ 可知，$P$ 是平凡群或素数阶循环群。
+如果 $P$ 是平凡群，那么 $|G|\le8$，且 $G$ 至多有 $7$ 个非零元素。
+设 $H$ 是平凡群，并假设 $|P|$ 有两个不同的素因子。
+于是 $|G|\ge47\cdot53=2491$。
+不超过 $3645$ 的 $|G|$ 的正倍数只有 $|G|$ 本身，所以 $|\det B|=|G|$。
+这个数与 $6$ 互素，这与引理~\ref{lem:mo-spectrum} 矛盾。
+所以当 $H$ 是平凡群时，群 $G$ 是 $p$ 群。
+剩余的情形是 $H=1$ 时的（c）、$H=\Z_2$ 时的（d），以及（e）。
+\end{proof}
+
+\begin{lemma}\label{lem:sm-twelve-cover}
+设 $k=12$。
+\begin{enumerate}[label=(\alph*)]
+\item 对引理~\ref{lem:sm-twelve-group}（a）中的 $18$ 个群 $Q$，$Q$ 上的每个分布都与一个有证书的分布属于同一轨道。
+\item 对引理~\ref{lem:sm-twelve-group}（e）中的每个 $H$，$H$ 上的每个分布都与一个有证书的分布或 $110$ 个代表中的一个属于同一轨道。
+对这些代表中的每个 $m$ 和每个满足 $47\le\ell\le3645/|H|$ 的素数 $\ell$，$m$ 的某个词都有系数证书，其系数不能被 $\ell$ 整除。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[计算证明]
+第~\ref{sec:sm-profiles}~节的程序和脚本对这 $25$ 个群检查了两个断言。
+表~\ref{tab:sm-twelve} 给出各项计数。
+脚本为这 $110$ 个代表重新计算 $117$ 个系数，并检查 $16{,}328$ 对代表与素数的组合。
+它输出 \code{PASS: 25 quotients, 110 residual profiles, 117 integer coefficients}。
+检查在一个处理器核心上约需七分钟。
+\end{proof}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+商群 $Q$ & 代表数 & 分布数 & 系数检验\\
+\midrule
+$\Z_p$（素数范围为 $5\le p\le31$） & 600,064,161 & 17,313,610,565 & 0\\
+$\Z_9$, $\Z_3^2$ & 24,038 & 251,488 & 0\\
+$\Z_{12}$, $\Z_2\times\Z_6$ & 462,039 & 2,678,726 & 0\\
+五个 $16$ 阶群 & 3,650,449 & 85,496,488 & 0\\
+$\Z_3$, $\Z_4$, $\Z_2^2$, $\Z_6$, $\Z_8$, $\Z_2\times\Z_4$, $\Z_2^3$ & 24,165 & 153,394 & 110\\
+\midrule
+合计 & 604,224,852 & 17,402,190,661 & 110\\
+\bottomrule
+\end{tabular}
+\caption{大小为 $12$ 的分布，各列的含义同表~\ref{tab:sm-ten}。}\label{tab:sm-twelve}
+\end{table}
+
+按引理~\ref{lem:sm-twelve-group}（e）中七个群 $H$ 的顺序，需要系数检验的代表数分别为 $36$、$31$、$31$、$1$、$2$、$6$ 和 $3$。
+在 $117$ 个系数中，有两个对应于所有 $12$ 个元素都在同一个非零纤维中的分布，分别在 $\Z_3$ 和 $\Z_4$ 上，两者都使用系数 $c_{12,1}=18030683474081274074352$。
+
+\begin{example}\label{ex:sm-c2c4}
+用标签 $h\in\{0,\dots,7\}$ 表示 $\Z_2\times\Z_4$ 的元素 $(h\bmod2,\lfloor h/2\rfloor)$。
+$H=\Z_2\times\Z_4$ 上的一个证书取词 $(2,3,4,6,7,2,5,7,3,6,4,1)$，不固定任何位置，并取 $X^\mu=1$。
+它的顶点为 $0,2,5,1,7,4,6,3,0,3,1,5,4$。
+相等的顶点对给出待检区间 $[1,8]$、$[3,11]$、$[4,10]$、$[6,12]$ 和 $[8,9]$。
+五个两元纤维的标签为 $2,3,4,6,7$。
+注~\ref{rem:qp-permanent} 适用，相应的矩阵为
+\[
+N=\begin{pmatrix}
+0&1&1&1&0\\-1&-1&0&0&0\\-1&-1&0&0&0\\-1&-1&-1&-1&-1\\0&-1&0&0&-1
+\end{pmatrix}.
+\]
+第 $2$ 和第 $3$ 行必须使用第 $1$ 和第 $2$ 列。
+于是第 $5$ 行必须使用第 $5$ 列，而第 $1$ 和第 $4$ 行使用第 $3$ 和第 $4$ 列。
+这些选择给出四个非零乘积，每个乘积都等于 $1$。
+所以系数为 $4$，这个证书适用于每个奇素数 $\ell$。
+\end{example}
+
+剩下的一步对任意核排除商群 $\Z_{37}$、$\Z_{41}$ 和 $\Z_{43}$。
+对这些群，只作路径检验还会留下太多分布，因此程序还用到另外两个事实。
+设 $p\in\{37,41,43\}$，$\pi\colon G\to\Z_p$ 是满射，且 $A$ 生成 $G$。
+令 $x_1,\dots,x_r$ 为 $A$ 的不同非零标签，其重数分别为 $d_1,\dots,d_r$。
+
+\begin{lemma}[插入一个标签]\label{lem:sm-insert}
+设 $(y_1,\dots,y_n)$ 是交换群中的一个序列化序列，其顶点为 $v_0,\dots,v_n$，并设 $y\ne0$。
+设 $0\le t\le n$，且当 $v_0=v_n$ 时要求 $0<t<n$。
+假设只要 $i\le t\le j$ 且 $(i,j)\ne(0,n)$，就有 $y\ne v_i-v_j$。
+那么 $(y_1,\dots,y_t,y,y_{t+1},\dots,y_n)$ 是序列化序列。
+\end{lemma}
+
+\begin{proof}
+新序列的顶点依次为 $v_0,\dots,v_t$，再接上 $v_t+y,\dots,v_n+y$。
+顶点 $v_0,\dots,v_t$ 两两不同，因为当 $v_0=v_n$ 时有 $t<n$。
+同理，当首尾顶点相等时有 $t>0$，所以顶点 $v_t+y,\dots,v_n+y$ 两两不同。
+当 $i\le t\le j$ 时，等式 $v_i=v_j+y$ 只可能在 $(i,j)=(0,n)$ 时成立，对应的两个顶点正是新序列的首尾顶点。
+\end{proof}
+
+\begin{lemma}\label{lem:sm-primes}
+设 $A$ 是有 $12$ 个元素的极小反例，并令 $G=\langle A\rangle$。
+那么 $G$ 没有商群同构于 $\Z_{37}$、$\Z_{41}$ 或 $\Z_{43}$。
+\end{lemma}
+
+\begin{proof}
+假设 $\pi\colon G\to\Z_p$ 是满射，其中 $p\in\{37,41,43\}$。
+由注~\ref{rem:sm-base}、引理~\ref{lem:sm-ten} 和引理~\ref{lem:sm-eleven}，交换群中每个由至多 $11$ 个非零元素组成的集合都可序列化。
+下面的计算表明，在 $\Z_p^\times$ 对标签的乘法作用下，$A$ 的分布所在的轨道包含以下四类中的某个分布。
+乘以标量 $\lambda$ 是 $\Z_p$ 的自同构，所以可以用 $\lambda\circ\pi$ 代替 $\pi$，并假设 $A$ 的分布本身就属于这四类之一。
+每一类都导出矛盾。
+
+\emph{标签互异。}
+假设对每个 $i$ 都有 $d_i=1$。
+那么 $X=\{x_1,\dots,x_r\}$ 是 $\Z_p$ 中由 $r\le12$ 个非零元素组成的集合。
+如果 $r\le11$，则由本证明第一段可知 $X$ 可序列化。
+如果 $r=12$，则因 $p$ 是奇数，由表~\ref{tab:qp-coef} 中的 $g_{12}=8$ 和引理~\ref{lem:qp-primary} 也可得到同一结论。
+$X$ 的序列化排列是序列化序列，因此由检验（P）和引理~\ref{lem:sm-profile} 可知，$A$ 可序列化。
+
+\emph{路径。}
+假设 $A$ 的分布通过检验（P）。
+那么由引理~\ref{lem:sm-profile} 可知，$A$ 可序列化。
+
+\emph{插入。}
+假设某个标签 $y=x_i$ 的重数满足 $d_i=1$，其余非零标签按重数排成一个序列化序列，且其中有一个空隙 $t$ 满足引理~\ref{lem:sm-insert} 的条件。
+那么该引理给出所有非零标签的一个序列化序列，所以这个分布通过检验（P），可用第二种情形的论证。
+
+\emph{整数高度。}
+令 $\mathcal U$ 为所有满足 $0\le u_i\le d_i$、$0<\sum_iu_i<12$ 且在 $\Z_p$ 中满足 $\sum_iu_ix_i=0$ 的向量 $u\in\Z^r$ 组成的集合。
+假设存在非零向量 $\eta\in\Z^r$，使得对每个 $u\in\mathcal U$ 都有 $\sum_iu_i\eta_i=0$。
+给 $A_{x_i}$ 中的每个元素赋整数 $\eta_i$，给 $A_0$ 中的每个元素赋整数 $0$。
+这些整数构成一个非零向量 $w\in\Z^{12}$。
+设 $I$ 是 $A$ 的一个和为 $0$ 的非空真子集，并令 $u_i=|I\cap A_{x_i}|$。
+于是 $\sum_iu_ix_i=\pi(\sum I)=0$，且 $\sum_iu_i\le|I|<12$。
+所以 $u\in\mathcal U$ 或 $u=0$，两种情形下都有 $w\cdot\mathbf 1_I=\sum_iu_i\eta_i=0$。
+这与引理~\ref{lem:mo-obstruction}（a）矛盾。
+\end{proof}
+
+程序 \code{scripts/twelve_large_quotients.cpp} 对 $\Z_{37}$、$\Z_{41}$ 和 $\Z_{43}$ 上的每个分布应用这四类证书。
+\begin{itemize}
+\item 程序在给定的搜索节点数限额内寻找非零标签的序列化序列。
+程序的另一个例程用模 $p$ 的剩余类重新核对每个序列。
+\item 只要各分布的区别仅在于引理~\ref{lem:sm-insert} 中新增的标签 $y$，它们就可以共用一个序列化序列。
+程序从两端计算每个空隙所禁止的差 $v_i-v_j$，再统计成功的插入次数。
+\item 为求整数高度，程序对一个素数取模作消元，从 $\mathcal U$ 中找出一个极大的线性无关向量组。
+模一个素数线性无关的向量在 $\mathbb{Q}$ 上也线性无关。
+如果该向量组少于 $r$ 个向量，程序就用带符号的整数子式构造候选向量 $\eta$。
+在所选各行的一个非奇异子式之外的一列上，$\eta$ 的坐标等于这个子式的行列式。
+程序检查这个坐标不为零，所以 $\eta\ne0$。
+接着，它在整数上逐一检查每个 $u\in\mathcal U$ 是否满足 $\sum_iu_i\eta_i=0$。
+\item 一个不等式就能为整个重数模式 $(d_1,\dots,d_r)$ 给出整数高度。
+设 $C$ 是各行都属于 $\mathcal U$ 的 $r\times r$ 矩阵。
+那么模 $p$ 有 $C(x_1,\dots,x_r)^T=0$，且向量 $(x_1,\dots,x_r)$ 模 $p$ 非零，所以 $p\mid\det C$。
+对每个 $i$，把 $C$ 的第 $i$ 列除以 $d_i$。
+新矩阵的元素都在 $[0,1]$ 中，它的行列式是每个元素的仿射函数。
+所以这个行列式的绝对值在元素都是 $0$ 或 $1$ 的矩阵上取到最大值，而那里它至多为 $D_r$。
+因此 $|\det C|\le D_r\prod_id_i$。
+由引理~\ref{lem:mo-det}（b），$D_r\le\lfloor(r+1)^{(r+1)/2}/2^r\rfloor$。
+如果 $\lfloor(r+1)^{(r+1)/2}/2^r\rfloor\prod_id_i<p$，那么对每个这样的矩阵都有 $\det C=0$。
+所以 $\mathcal U$ 的秩小于 $r$，且对标签的每一种选择，都存在一个非零整数向量 $\eta$。
+\end{itemize}
+这个程序也不将证书写入文件。
+
+为统计分布数，程序用标量 $\lambda\in\Z_p^\times$ 通过乘法作用于标签。
+这些映射就是 $\Z_p$ 的全部自同构。
+程序将非零标签同乘一个标量，使一个重数最大的标签变成 $1$，再将重数相同的标签排序，并取所得规范形式中最小的一个作为代表。
+程序用 Burnside 引理核对代表数。
+一个阶为 $a$ 的标量置换所有非零标签，形成 $(p-1)/a$ 个长度为 $a$ 的循环。
+令 $f_j$ 为重数为 $j$ 的标签数。
+对于该标量固定的分布，每个重数类中的标签都是若干完整循环的并。
+所以只有当 $a$ 整除每个 $f_j$ 时才有这样的分布，此时其个数等于给各类分别分配 $f_j/a$ 个循环且各类所分循环互不重叠的方法数。
+对所有标量取这些计数的平均值，就得到轨道数。
+程序对 $271$ 个重数模式逐一核对这个等式，并核对零标签的每个重数所对应的权重和总数 $\binom{p+11}{12}-1$。
+减去的那个分布含有 $12$ 个零标签。
+表~\ref{tab:sm-primes} 给出各项计数。
+对每个素数，四个证书列的计数之和等于轨道数，所有分布都已处理。
+程序在一个处理器核心上约需八分钟。
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+$p$ & 轨道数 & 分布数 & 标签互异 & 路径 & 插入 & 高度\\
+\midrule
+37 & 1,935,240,923 & 69,668,534,467 & 62,273,493 & 213,473,181 & 1,658,371,970 & 1,122,279\\
+41 & 5,159,490,947 & 206,379,406,869 & 227,999,051 & 462,019,024 & 4,467,685,361 & 1,787,511\\
+43 & 8,166,837,881 & 343,006,888,769 & 414,460,179 & 665,591,593 & 7,083,682,872 & 3,103,237\\
+\bottomrule
+\end{tabular}
+\caption{$\Z_{37}$、$\Z_{41}$ 和 $\Z_{43}$ 上大小为 $12$ 的分布按标量乘法归并后的计数，以及首先由各类证书验证的轨道数。}\label{tab:sm-primes}
+\end{table}
+
+\begin{lemma}\label{lem:sm-twelve}
+交换群中每个由 $12$ 个非零元素组成的集合都可序列化。
+\end{lemma}
+
+\begin{proof}
+反设存在一个有 $12$ 个元素的集合 $A$ 没有序列化排列。
+由注~\ref{rem:sm-base}、引理~\ref{lem:sm-ten} 和引理~\ref{lem:sm-eleven}，$A$ 的每个真子集都可序列化，所以 $A$ 是极小反例。
+我们在 $G=\langle A\rangle$ 中逐一考虑引理~\ref{lem:sm-twelve-group} 的各个情形。
+在情形（a）下，由引理~\ref{lem:sm-twelve-cover}（a）和引理~\ref{lem:sm-profile} 可知，$A$ 可序列化。
+引理~\ref{lem:sm-primes} 排除了情形（b）。
+在情形（c）下，因为 $p$ 是奇数，可取表~\ref{tab:qp-coef} 中的 $g_{12}=8$ 应用引理~\ref{lem:qp-primary}。
+在情形（d）下，引理~\ref{lem:qp-index2} 适用。
+在情形（e）下，用引理~\ref{lem:sm-twelve-cover}（b），再视分布而用引理~\ref{lem:sm-profile} 或引理~\ref{lem:sm-coef}。
+每种情形都与 $A$ 的选取矛盾。
+\end{proof}
+
+\subsection{定理 G 的证明}\label{sec:sm-proof}
+
+\begin{proof}[定理~\ref{thm:twelve} 的证明]
+设 $A$ 是交换群中由至多 $12$ 个非零元素组成的集合。
+如果 $|A|\le7$，那么由引理~\ref{lem:small} 可知 $A$ 可序列化。
+如果 $|A|\in\{8,9\}$，那么由 Alspach 和 Liversidge 的结果可得结论（注~\ref{rem:sm-base}）。
+如果 $|A|\in\{10,11,12\}$，那么由引理~\ref{lem:sm-ten}、引理~\ref{lem:sm-eleven} 和引理~\ref{lem:sm-twelve} 可得结论。
+如果 $A$ 有 $13$ 个元素且和为 $0$，那么对每个 $a\in A$，由引理~\ref{lem:sm-twelve}，$A\setminus\{a\}$ 可序列化，再由引理~\ref{lem:zero-sum} 可知 $A$ 可序列化。
+\end{proof}
+
+\section{二元向量空间}\label{sec:binary}
+
+本节证明定理~\ref{thm:binary}。
+第~\ref{sec:bin-six}~节证明关于 $\F_2^6$ 的第一条结论，第~\ref{sec:bin-53}~节证明关于至多含 $53$ 个向量的集合的第二条结论。
+证明主要用到以一维子空间 $\langle d\rangle$ 为核的商映射，它把每对 $\{x,x+d\}$ 映到商空间中的同一点，而对内次序的两种选择给一个部分和带来两种可能的取值。
+
+\subsection{商空间中同一点上的元素对}\label{sec:bin-pairs}
+
+由注~\ref{rem:partial}，一个排列是序列化排列，当且仅当其部分和 $p_0,\dots,p_k$ 除允许 $p_k=p_0$ 外两两不同。
+本节一直使用这个等价条件。
+
+本节中，$V$ 是 $\F_2$ 上的有限向量空间，集合 $A\subseteq V\setminus\{0\}$ 有 $k$ 个元素，$s$ 是这些元素的和。
+固定 $d\in V\setminus\{0\}$，设 $\pi\colon V\to Q=V/\langle d\rangle$ 为商映射。
+$\pi$ 的每个纤维都由 $x$ 和 $x+d$ 两个元素组成。
+记 $t=t_d$ 为无序对 $\{x,x+d\}\subseteq A$ 的个数。
+这些元素对是 $\pi$ 的纤维，因而两两不交。
+$0$ 上方的纤维是 $\{0,d\}$，所以没有一对元素位于 $0$ 上方。
+对每一对元素，记 $v=\pi(x)$，并称 $v$ 为这对元素的\emph{颜色}。
+记 $T\subseteq Q\setminus\{0\}$ 为这 $t$ 种颜色组成的集合，记 $\{x_v,x_v+d\}$ 为颜色为 $v$ 的那对元素。
+若 $d\in A$，令 $\delta=1$，否则令 $\delta=0$。
+对 $A$ 中余下的每个元素 $x$，其所在纤维只含 $A$ 的这一个元素，且 $\pi(x)\ne0$。
+记 $S$ 为这 $\ell=k-2t-\delta$ 个元素的像组成的集合。
+因此 $S$ 有 $\ell$ 个互异非零元素，且 $S\cap T=\varnothing$。
+每对元素的和是 $d$，而 $\pi(d)=0$，所以 $S$ 的和是 $\pi(s)$。
+
+固定 $S$ 的一个排列，记其部分和为 $q_0,\dots,q_\ell$。
+称 $q_1,\dots,q_{\ell-1}$ 为\emph{内部}部分和。
+对 $u\in Q$ 和 $v\in T$，以 $u$ 为插入点、颜色为 $v$ 的\emph{边}是集合 $\{u,u+v\}$，称 $u+v$ 为它的\emph{目标}。
+对集合 $W\subseteq Q$，$(W,T)$ 的一个\emph{匹配}是一族插入点 $u_v\in W$，每个 $v\in T$ 对应一个插入点，且 $t$ 条边 $\{u_v,u_v+v\}$ 两两不交。
+
+\begin{lemma}[插入成对元素]\label{lem:bin-pairs}
+设 $S$ 的这个排列是序列化排列，$W$ 是由其中一些部分和组成的集合。
+设 $(u_v)_{v\in T}$ 是 $(W,T)$ 的一个匹配。
+若 $\delta=1$，另取一个插入点 $u_0\in W$，使它不与这 $t$ 条边的任何端点重合。
+再设下列条件中至少有一条成立。
+\begin{enumerate}[label=(\alph*)]
+\item $W$ 的元素都是内部部分和，且对每个 $v\in T$ 都有 $u_v+v\ne0$。
+\item $\pi(s)\ne0$。
+\end{enumerate}
+那么 $A$ 可序列化。
+\end{lemma}
+
+在情形~(b) 中，可取全部 $\ell+1$ 个部分和 $q_0,\dots,q_\ell$ 组成 $W$，插入点 $u_v$ 和额外的插入点 $u_0$ 都可从中选取，目标 $u_v+v$ 也可以是 $0$。
+
+\begin{proof}
+把 $S$ 的序列化排列写成 $(c_1,\dots,c_\ell)$。
+每个 $c_j$ 都恰是一个元素 $a_j\in A$ 的像，该元素既不属于上述各对，也不属于 $\{d\}$。
+我们从 $(a_1,\dots,a_\ell)$ 构造序列 $L$。
+对 $0\le j\le\ell$，若某个 $v\in T$ 满足 $q_j=u_v$，就紧接在 $a_j$ 后面插入 $x_v$ 和 $x_v+d$，二者的次序在下文选定。
+若 $\delta=1$ 且 $q_j=u_0$，就紧接在 $a_j$ 后面插入 $d$。
+当 $j=0$ 时，插在 $a_1$ 之前。
+各插入点两两不同，所以每个 $j$ 至多对应一次插入。
+对每个插入点，恰有一个 $j$ 使 $q_j$ 等于该点。
+在情形~(a) 中，这是因为序列化排列的每个内部部分和都不同于其余部分和，在情形~(b) 中，这是因为线性序列化排列的部分和两两不同。
+因此，$L$ 恰好列出 $A$ 的每个元素一次。
+
+记 $P_j$ 为序列 $L$ 中刚加上 $a_j$ 时的部分和，并令 $P_0=0$。
+于是 $\pi(P_j)=q_j$。
+在 $q_j$ 处插入的元素之和为 $d$，成对元素的两种次序都给出这个和。
+因此，$L$ 的部分和包括各个 $P_j$、各插入点处的和 $P_j+d$，以及每对元素的一个中间部分和。
+其中各个 $P_j$ 和 $P_j+d$ 都与各对元素的次序无关。
+对颜色为 $v$ 的元素对，其中间部分和是 $P_j+x_v$ 或 $P_j+x_v+d$，其中 $q_j=u_v$。
+这两个值就是目标 $u_v+v$ 上方纤维中的两个元素，对内的次序决定其中哪一个出现。
+
+现在逐个纤维比较 $L$ 的部分和。
+在插入点 $q_j$ 上方，两个部分和 $P_j$ 和 $P_j+d$ 互不相同。
+由于各条边两两不交，且 $u_0$ 不是任何边的端点，各目标都不与插入点重合。
+$S$ 的序列化排列只经过 $q_j$ 一次，在情形~(a) 中是因为 $q_j$ 是内部部分和，在情形~(b) 中是因为线性序列化排列的部分和两两不同。
+在目标 $w=u_v+v$ 上方，只有颜色为 $v$ 的那对元素的中间部分和，没有其他中间部分和。
+点 $w$ 不是插入点，且 $S$ 的序列化排列至多经过 $w$ 一次。
+在情形~(a) 中，这是因为 $w\ne0$，在情形~(b) 中，这是因为各个 $q_j$ 两两不同。
+因此至多有一个 $P_j$ 位于 $w$ 上方，而对内的两种次序中至少有一种给出的中间部分和不同于这个 $P_j$。
+对每一对元素，我们都选取这样的次序。
+不同元素对的选择涉及不同的纤维，因而互不影响。
+Lean 定理 \code{GroupSequencing.BinaryLift.fiberPair} 证明了对一对元素可以这样选择次序。
+对其余每个点 $w$，其上方只有满足 $q_j=w$ 的部分和 $P_j$。
+在情形~(b) 中，这样的部分和至多有一个。
+在情形~(a) 中，这样的部分和也至多有一个，只有 $\pi(s)=0$ 时的 $w=0$ 例外，那里有 $P_0=0$ 和 $P_\ell$ 两个部分和。
+在情形~(a) 中，$L$ 的最后一个部分和是 $P_\ell$，因为 $q_\ell$ 不是插入点。
+所以 $P_0$ 和 $P_\ell$ 分别是 $L$ 的首、末两个部分和。
+
+因此，$L$ 的部分和除首尾可能相等外两两不同。
+所以 $L$ 是 $A$ 的序列化排列。
+\end{proof}
+
+\begin{example}\label{ex:bin-pairs}
+按第~\ref{sec:defs}~节的记法，把 $\F_2^4$ 的向量写成整数。
+取 $A=\{1,2,4,6,8,14\}$ 和 $d=8$。
+唯一的元素对是 $\{6,14\}$，其颜色为 $v=6$，且 $\delta=1$。
+集合 $S$ 是 $\{1,2,4\}$，而 $s=7$，所以 $\pi(s)\ne0$。
+$S$ 的排列 $(1,2,4)$ 的部分和依次为 $0,1,3,7$。
+我们把颜色为 $6$ 的边放在插入点 $1$，它的目标就是最后一个部分和 $7$，再把额外的插入点选在 $3$。
+排列 $(1,14,6,2,8,4)$ 的部分和依次为 $0,1,15,9,11,3,7$，所以它是 $A$ 的序列化排列。
+若把这对元素换成另一种次序，所得排列 $(1,6,14,2,8,4)$ 的部分和依次为 $0,1,7,9,11,3,7$，其中 $7$ 出现了两次。
+\end{example}
+
+下面的引理用贪心法构造匹配。
+它对每个交换群都成立。
+
+\begin{lemma}[贪心匹配]\label{lem:bin-greedy}
+设 $Q$ 是交换群，$W,Z\subseteq Q$ 是有限集，且 $T\subseteq Q\setminus\{0\}$ 有 $t\ge1$ 个元素。
+若 $4(t-1)+|Z|<|W|$，则 $(W,T)$ 有一个匹配 $(u_v)_{v\in T}$，使每个 $v\in T$ 都满足 $u_v+v\notin Z$。
+\end{lemma}
+
+\begin{proof}
+把颜色列为 $v_1,\dots,v_t$，并按此次序选择插入点。
+在为 $v_i$ 选点之前，已选各边的 $2(i-1)$ 个端点组成集合 $U$。
+新边 $\{u,u+v_i\}$ 与 $U$ 不交，当且仅当 $u\notin U$ 且 $u+v_i\notin U$。
+因此，$U$ 至多排除 $W$ 中的 $2|U|=4(i-1)$ 个元素，条件 $u+v_i\notin Z$ 另排除至多 $|Z|$ 个元素。
+因为 $4(i-1)+|Z|\le4(t-1)+|Z|<|W|$，所以还可选到一个插入点 $u\in W$。
+颜色 $v_i$ 非零，所以 $u\ne u+v_i$。
+\end{proof}
+
+Lean 定理 \code{GroupSequencing.BinaryLift.disjointEdges} 证明了引理~\ref{lem:bin-greedy}。
+
+下面的引理取全部内部部分和组成 $W$，所以无论 $\pi(s)=0$ 是否成立，都可以使用这个引理。
+
+\begin{lemma}\label{lem:bin-count}
+设 $S$ 可序列化。
+那么在以下每种情形中，$A$ 都可序列化。
+\begin{enumerate}[label=(\alph*)]
+\item $t=0$。
+\item $t\ge1$ 且 $k\ge6t$。
+\item $t\ge2$，$\delta=0$ 且 $k\ge6t-1$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+固定 $S$ 的一个序列化排列，记 $W$ 为其内部部分和组成的集合。
+这些部分和两两不同，所以当 $\ell\ge1$ 时有 $|W|=\ell-1$。
+
+设 $t=0$。
+若 $\delta=0$，可用引理~\ref{lem:bin-pairs}(a)，此时无需插入点。
+若 $\delta=1$ 且 $\ell\ge2$，取额外的插入点 $u_0=q_1$，即可用引理~\ref{lem:bin-pairs}(a)。
+若 $\delta=1$ 且 $\ell\le1$，则 $A$ 至多有两个元素。
+至多含两个互异非零元素的集合的每个排列都是序列化排列，因为它的每个真区间都只含一个元素。
+
+设 $t\ge2$。
+在情形~(b) 中有 $|W|=k-2t-\delta-1\ge4t-2$，在情形~(c) 中有 $|W|=k-2t-1\ge4t-2$。
+由于 $4(t-1)+1=4t-3<|W|$，在引理~\ref{lem:bin-greedy} 中取 $Z=\{0\}$ 就得到一个目标均非零的匹配。
+这个匹配的边共有 $2t$ 个端点，且 $2t<4t-2\le|W|$。
+因此，若 $\delta=1$，$W$ 中还有一个元素可作额外的插入点。
+于是可用引理~\ref{lem:bin-pairs}(a)。
+
+设 $t=1$ 且 $k\ge6$，记唯一的颜色为 $v$。
+此时 $|W|=k-3-\delta\ge2$。
+$W$ 中至多有一个元素等于 $v$，也只有这个元素的目标是 $0$。
+选择满足 $u\ne v$ 的插入点 $u\in W$。
+若 $\delta=0$，可用引理~\ref{lem:bin-pairs}(a)。
+若 $\delta=1$ 且 $|W|\ge3$，则边 $\{u,u+v\}$ 至多含有 $W$ 中的两个元素，还可取第三个元素作额外的插入点。
+若 $\delta=1$ 且 $|W|=2$，则 $k=6$，$\ell=3$，且 $W=\{q_1,q_2\}$。
+差 $q_2-q_1=c_2$ 属于 $S$，所以它不同于颜色 $v\in T$。
+因此，以 $u$ 为插入点的边不包含 $W$ 的另一个元素，这个元素就可作额外的插入点。
+于是可用引理~\ref{lem:bin-pairs}(a)。
+\end{proof}
+
+\begin{lemma}\label{lem:bin-order}
+设 $k\ge1$。
+在二元向量空间中所有至多含 $k$ 个互异非零向量且不可序列化的集合中，取一个张成空间维数最小的集合 $A$。
+记 $n=|A|$，并记 $N$ 为 $A$ 的张成空间的阶。
+那么 $N<3n-2\le3k-2$。
+\end{lemma}
+
+\begin{proof}
+可取 $V$ 为 $A$ 的张成空间，于是 $|V|=N$。
+$A$ 中每个无序对 $\{x,y\}$ 都恰好计入一个方向 $d\ne0$ 的 $t_d$，这个方向由 $d=x+y$ 给出。
+因此
+\[
+\sum_{d\in V\setminus\{0\}}t_d=\binom n2.
+\]
+至多含两个非零元素的集合都可序列化，所以 $n\ge3$。
+假设 $N\ge3n-2$。
+那么 $t_d$ 在 $N-1$ 个非零向量 $d$ 上的平均值至多为 $\binom n2/(3n-3)=n/6$。
+选取满足 $6t_d\le n$ 的 $d$。
+这个 $d$ 对应的集合 $S$ 至多有 $n\le k$ 个元素，而且它位于 $Q$ 中，该空间的维数小于 $V$ 的维数。
+由 $A$ 的选取方式，$S$ 可序列化。
+此时，由引理~\ref{lem:bin-count}(a) 或~(b) 可知 $A$ 可序列化，矛盾。
+所以 $N<3n-2$。
+\end{proof}
+
+\begin{corollary}\label{cor:bin-25}
+二元向量空间中，每个至多含 $25$ 个互异非零向量的集合都可序列化。
+\end{corollary}
+
+\begin{proof}
+假设结论不成立，取 $k=25$，并按引理~\ref{lem:bin-order} 选取 $A$。
+由第~\ref{sec:certificate}~节的证书，$\F_2^5\setminus\{0\}$ 的每个子集都可序列化。
+若一个集合的张成空间维数至多为 $5$，就可用单射线性映射把它映入 $\F_2^5$，因此由注~\ref{rem:hom} 可知它可序列化。
+所以 $A$ 的张成空间的维数至少为 $6$，且 $N\ge64$。
+由引理~\ref{lem:bin-order} 得 $64\le N<3n-2\le73$。
+所以 $N=64$ 且 $n\in\{23,24,25\}$。
+此时商空间 $Q$ 有 $32$ 个元素，由上述证书和注~\ref{rem:hom}，对每个 $d$，集合 $S$ 都可序列化。
+
+若 $n=24$ 或 $n=25$，则 $\binom n2\le300<5\cdot63$。
+因此存在 $d\ne0$ 使 $t_d\le4$，此时 $n\ge24\ge6t_d$。
+于是可用引理~\ref{lem:bin-count}(a) 或~(b)。
+
+设 $n=23$。
+共有 $\binom{23}2=253=4\cdot63+1$ 个元素对。
+若某个方向满足 $t_d\le3$，则 $n\ge6t_d$，可以应用引理~\ref{lem:bin-count}。
+否则每个 $t_d$ 都至少为 $4$，而总和为 $253$，所以 $63$ 个向量 $d$ 中除一个以外都满足 $t_d=4$。
+恰有 $40$ 个非零向量不在 $A$ 中，所以可选取满足 $t_d=4$ 的 $d\notin A$。
+此时 $\delta=0$ 且 $n=23=6t_d-1$，所以可用引理~\ref{lem:bin-count}(c)。
+每种情形都推出 $A$ 可序列化，矛盾。
+\end{proof}
+
+\subsection{\texorpdfstring{$\F_2^6$}{F2\textasciicircum 6} 的全部子集}\label{sec:bin-six}
+
+本小节证明定理~\ref{thm:binary} 的第一条结论，即 $\F_2^6\setminus\{0\}$ 的每个子集都可序列化。
+第~\ref{sec:bin-53}~节将用到这条结论。
+设 $A\subseteq\F_2^6\setminus\{0\}$ 有 $n$ 个元素。
+我们按 $n$ 的取值分三段讨论，覆盖全部 $2^{63}$ 个子集。
+
+\paragraph{至多含 $25$ 个元素的集合}
+推论~\ref{cor:bin-25} 覆盖了这些集合，包括空集。
+
+\paragraph{含 $26$ 到 $43$ 个元素的集合}
+若 $s=0$，任取 $a\in A$。
+集合 $A\setminus\{a\}$ 有 $n-1$ 个元素，其和为非零元素 $a$。
+若 $n-1=25$，由推论~\ref{cor:bin-25} 可知这个集合可序列化，否则由下文 $s\ne0$ 的情形可得同一结论。
+再由引理~\ref{lem:zero-sum} 可知 $A$ 可序列化。
+
+现在设 $s\ne0$。
+除 $0$ 和 $s$ 外，还有 $62$ 个向量 $d$，所有 $t_d$ 之和为 $\binom n2$。
+因此可以选取 $d\notin\{0,s\}$，使得
+\[
+t=t_d\le\left\lfloor\frac{n(n-1)}{124}\right\rfloor.
+\]
+此时 $\pi(s)\ne0$，且 $Q$ 同构于 $\F_2^5$。
+集合 $S\subseteq Q\setminus\{0\}$ 有 $n-2t-\delta$ 个元素，其和为非零元素 $\pi(s)$。
+由引理~\ref{lem:bin-pairs}(b)，只需找到 $S$ 的一个序列化排列和 $(W,T)$ 的一个匹配，其中 $W$ 是该排列的全部 $|S|+1$ 个部分和组成的集合，若 $\delta=1$，还需在 $W$ 中找到一个位于这 $2t$ 个端点之外的元素。
+
+第~\ref{sec:certificate}~节的证书给出了所需的序列化排列。
+与那里一样，令 $U=\F_2^5\setminus\{0\}$。
+当 $m\le15$ 时，由引理~\ref{lem:cover}，对 $\F_2^5\setminus\{0\}$ 的每个 $m$ 元子集，$\GL(5,2)$ 中都有一个映射将它映满到 $\mathcal R_m$ 的某个成员。
+当 $m\ge16$ 时，可用这样的映射将补集映满到 $\mathcal R_{31-m}$ 的某个成员 $B$，于是同一映射将原集合映满到 $U\setminus B$。
+因此，$m\le15$ 时的集合 $B\in\mathcal R_m$ 和 $m\ge16$ 时形如 $U\setminus B$（其中 $B\in\mathcal R_{31-m}$）的集合，代表了全部 $m$ 元子集。
+证书给出每个代表的一个排列。
+线性映射把集合的和映为其像集的和，所以每个和非零的集合都有一个和非零的代表 $S_0$。
+
+脚本 \code{scripts/check_binary_lifts.py} 先用 \code{scripts/binary_five_verify.py} 检验证书。
+然后，它遍历从 $26$ 到 $43$ 的每个大小 $n$、每个 $\delta\in\{0,1\}$，以及不超过上述界且满足 $0\le n-2t-\delta\le31-t$ 的每个 $t$。
+对每个大小为 $n-2t-\delta$ 且和非零的代表 $S_0$，脚本检验已存的排列是否有 $|S_0|+1$ 个互异的部分和，并取这些部分和组成的集合 $W_0$。
+若 $|W_0|>4(t-1)$，且在 $\delta=1$ 时还有 $|W_0|>2t$，则当 $t\ge1$ 时，在引理~\ref{lem:bin-greedy} 中取 $Z=\varnothing$ 就能为每个颜色集 $T$ 给出匹配，当 $t=0$ 时，空族就是匹配。
+在两种情形下，这 $2t$ 个端点之外都还留有 $W_0$ 的一个元素。
+在其余情形，程序 \code{scripts/check_binary_lifts.cpp} 遍历由 $S_0$ 以外的 $t$ 个非零向量组成的每个集合 $T$。
+程序为 $(W_0,T)$ 构造一个匹配，再逐一核对匹配的颜色、插入点和端点，若 $\delta=1$，还要核对留出的元素。
+对每个 $(n,\delta,t)$，脚本将检验过的匹配数与代表数乘以 $\binom{31-|S_0|}{t}$ 所得的积作比较。
+对所有 $(n,\delta,t)$ 求和，共有 $22{,}413{,}388$ 对 $(S_0,T)$。
+程序显式检验了 $20{,}166{,}553$ 个匹配，引理~\ref{lem:bin-greedy} 和 $t=0$ 时的空族覆盖了其余 $2{,}246{,}835$ 对。
+
+现在设 $S$ 和 $T$ 由 $A$ 和 $d$ 得到。
+固定一个同构 $Q\to\F_2^5$，将它与 $\GL(5,2)$ 中的一个映射复合，得到线性同构 $g\colon Q\to\F_2^5$，使某个代表 $S_0$ 满足 $g(S)=S_0$。
+于是 $g(T)$ 是由 $S_0$ 以外的 $t$ 个非零向量组成的集合。
+由注~\ref{rem:hom}，映射 $g^{-1}$ 将已存的 $S_0$ 的序列化排列映为 $S$ 的一个序列化排列，其部分和集合为 $W=g^{-1}(W_0)$。
+映射 $g^{-1}$ 把插入点 $u$ 处颜色为 $v$ 的边映为插入点 $g^{-1}(u)$ 处颜色为 $g^{-1}(v)$ 的边，并保持边的不交性。
+因此 $g^{-1}$ 把 $(W_0,g(T))$ 的匹配和留出的元素分别映为 $(W,T)$ 的匹配和一个留出的元素。
+由引理~\ref{lem:bin-pairs}(b) 可知 $A$ 可序列化。
+
+\paragraph{含 $44$ 到 $63$ 个元素的集合}
+设 $U=\F_2^6\setminus\{0\}$，记 $D=U\setminus A$ 为缺失向量组成的集合。
+它有 $63-n\le19$ 个元素。
+对 $V=\F_2^6$、上述 $U$ 及 $N=19$ 应用引理~\ref{lem:cover}。
+程序 \code{scripts/binary_six_orbits.cpp} 从 $\mathcal R_0=\{\varnothing\}$ 出发，逐个大小 $m$ 构造缺失集族 $\mathcal R_m$。
+对每个满足 $m<19$ 的 $B\in\mathcal R_m$ 和每个 $b\in U\setminus B$，程序都处理集合 $B\cup\{b\}$。
+它搜索一个可逆线性映射，将 $B\cup\{b\}$ 映满到 $\mathcal R_{m+1}$ 中已存的某个成员。
+若搜索找到了这样的映射，程序就检验它确实可逆，且 $B\cup\{b\}$ 的像恰为该成员，随后跳过 $B\cup\{b\}$，不再存储。
+否则，程序将 $B\cup\{b\}$ 存为 $\mathcal R_{m+1}$ 的新成员。
+对每个新存入的集合 $B\cup\{b\}$，程序找出其补集 $U\setminus(B\cup\{b\})$ 的一个排列，并检验每个真区间的和都非零。
+程序先从已存的 $U\setminus B$ 的排列中删去 $b$，尝试所得排列的各个循环移位，若均不成功，再运行搜索。
+当 $B=\varnothing$ 时，程序按 $64$ 阶有限域的一个本原元的各次幂排列 $U$，并以同样的方式检验这个排列。
+程序还检验对每个 $m$ 是否已处理 $|\mathcal R_m|\,(63-m)$ 个形如 $B\cup\{b\}$ 的集合。
+
+因此，对每个满足 $m<19$ 的 $B\in\mathcal R_m$ 和每个 $b\in U\setminus B$，集合 $B\cup\{b\}$ 或者属于 $\mathcal R_{m+1}$，或者有一个检验过的映射把它映满到 $\mathcal R_{m+1}$ 的某个成员。
+这正是引理~\ref{lem:cover} 的假设。
+因此存在可逆线性映射 $f$，将 $D$ 映满到 $\mathcal R_{63-n}$ 的某个成员 $B$。
+由于 $f(U)=U$，它把 $A=U\setminus D$ 映满到 $U\setminus B$，而后者有一个经过检验的序列化排列。
+由注~\ref{rem:hom} 可知 $A$ 可序列化。
+
+本次运行存入了 $650{,}793$ 个缺失集（包括 $\varnothing$），并处理了 $13{,}010{,}374$ 个形如 $B\cup\{b\}$ 的集合。
+程序检验了 $12{,}359{,}582$ 个映射。
+它通过循环移位找到 $50{,}652$ 个排列，又通过搜索找到 $600{,}140$ 个排列。
+证明只需扩展性质，无需假设已存的集合分属不同的轨道。
+脚本 \code{scripts/binary_six_burnside.py} 根据 Burnside 引理对 $\GL(6,2)$ 的共轭类求和，数出 $\GL(6,2)$ 在 $U$ 的 $m$ 元子集上作用的轨道数。
+对每个 $m\le19$，所得计数都等于 $|\mathcal R_m|$。
+所以程序在每条轨道中恰好保留了一个缺失集。
+至此，定理~\ref{thm:binary} 的第一条结论得证。
+
+\subsection{至多含 53 个向量的集合}\label{sec:bin-53}
+
+本小节证明定理~\ref{thm:binary} 的第二条结论，即二元向量空间中每个至多含 $53$ 个互异非零向量的集合都可序列化。
+第~\ref{sec:bin-six}~节已处理张成空间的维数至多为 $6$ 的情形。
+当维数大于六时，可选的方向 $d$ 更多，下面的引理利用这一点为九种和十种颜色构造匹配。
+
+\begin{lemma}\label{lem:bin-nine-ten}
+设 $Q$ 是二元向量空间，$W\subseteq Q$，且 $T\subseteq Q\setminus\{0\}$。
+\begin{enumerate}[label=(\alph*)]
+\item 若 $|W|\ge31$ 且 $|T|=9$，则 $(W,T)$ 有匹配。
+\item 若 $0\in W$、$|W|\ge32$、$|T|=10$，且 $W\cup T$ 的张成空间的维数至少为 $6$，则 $(W,T)$ 有匹配。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+（a）选一种颜色 $v\in T$，留到最后处理。
+先设 $W$ 不含形如 $u$ 和 $u+v$ 的一对元素。
+按引理~\ref{lem:bin-greedy} 的证明为其余八种颜色选边。
+在第 $i\le8$ 步，此前的端点至多排除 $4(i-1)\le28$ 个插入点，而 $|W|\ge31$。
+对颜色 $v$，已有的 $16$ 个端点 $x$ 各自排除插入点 $x$ 和 $x+v$。
+$x$ 和 $x+v$ 中至多有一个落在 $W$ 中，所以在 $W$ 中至多排除 $16$ 个元素，仍有插入点可选。
+
+现在设 $u$ 和 $u+v$ 都在 $W$ 中。
+另选两种颜色 $w_1$ 和 $w_2$，使 $w_1+w_2\ne v$。
+这样的选择总是可行，因为固定 $w_1$ 后，其余七种颜色至多有一种等于 $w_1+v$。
+把颜色为 $w_1$ 的边放在 $u$ 处，颜色为 $w_2$ 的边放在 $u+v$ 处。
+这两条边不交，因为 $w_1$ 和 $w_2$ 均不同于 $0$ 和 $v$，且 $w_1+w_2\ne v$。
+再像前面一样，用贪心法为另外六种颜色选边。
+对颜色 $v$，已有的 $16$ 个端点 $x$ 各自排除插入点 $x$ 和 $x+v$。
+两个端点 $u$ 和 $u+v$ 排除的是同样的两个插入点。
+所以至多排除 $32-2=30$ 个插入点，$W$ 中仍有插入点可选。
+
+（b）令 $m=|W|$。
+对每种颜色 $v$，记 $p_v$ 为两个元素都在 $W$ 中的元素对 $\{x,x+v\}$ 的个数。
+$W$ 的每个元素都恰好属于一个形如 $\{x,x+v\}$ 的元素对，所以与 $W$ 相交的这类元素对共有 $m-p_v$ 个。
+若某种颜色 $v$ 满足 $m-p_v>18$，则对其余九种颜色应用~(a)。
+所选边的 $18$ 个端点至多与 $18$ 个元素对 $\{x,x+v\}$ 相交。
+因此存在一个元素对 $\{x,x+v\}$ 与 $W$ 相交且避开这些端点，$W$ 中仍有颜色 $v$ 可用的插入点。
+
+因而可设全部十种颜色都满足 $p_v\ge m-18\ge14$。
+我们按以下方法选出两种颜色 $v$ 和 $z$。
+若 $m>32$，取 $v$ 和 $z$ 为任意两种不同的颜色。
+若 $m=32$，选取 $v$ 和 $z$，使 $W+v\ne W$ 且 $W+z\ne W$。
+为证明这两种颜色存在，令 $H=\{x\in Q:W+x=W\}$。
+这是 $Q$ 的一个子群。
+假设 $H$ 至少包含九种颜色。
+于是 $|H|\ge16$，且 $W$ 是 $H$ 的若干陪集之并。
+由于 $0\in W$，其中一个陪集就是 $H$ 本身。
+由于 $|W|=32$，集合 $W$ 或者等于 $H$，或者是 $H$ 与 $H$ 的另一个陪集之并。
+在这两种情形中，$W$ 都是维数为 $5$ 的子空间。
+每种颜色 $w$ 都满足 $p_w>0$，所以 $w$ 是 $W$ 中两个元素之差，因而 $w\in W$。
+因此 $W\cup T$ 的张成空间是 $W$，与维数假设矛盾。
+所以至少有两种颜色在 $H$ 之外。
+
+我们将 $v$ 留到最后处理，将 $z$ 放在倒数第二位。
+从其余八种颜色中选出四种，分成两对，使每对的颜色之和都不同于 $v$。
+这两对可以依次选取，因为给定一种颜色后，至多有一种颜色与它的和等于 $v$。
+对第一对颜色，取一对元素 $\{u,u+v\}\subseteq W$，并像~(a) 中那样，用 $u$ 和 $u+v$ 作插入点。
+这两条边的端点至多落在 $\langle v\rangle$ 的三个陪集中。
+设第二对颜色为 $c$ 和 $c'$。
+另选一对元素 $F=\{f,f+v\}\subseteq W$，这是 $\langle v\rangle$ 的一个陪集，并以 $f$ 和 $f+v$ 为插入点。
+新的端点落在 $F$、$F+c$ 和 $F+c'$ 中。
+我们要求这三个陪集都不同于前两条边所占的至多三个陪集。
+这至多排除 $F$ 的九种取法，而可选的元素对共有 $p_v\ge14$ 个。
+由~(a) 中的论证，两条新边不交。
+因此前四条边两两不交。
+用贪心法为第五至第八种颜色选边。
+在第 $i\le8$ 步，至多排除 $4(i-1)\le28$ 个插入点，而 $m\ge32$。
+
+第九步处理颜色 $z$，此时 $16$ 个端点 $x$ 各自排除插入点 $x$ 和 $x+z$。
+因此，排除的集合至多有 $32$ 个元素，且在平移 $z$ 后不变。
+若 $m>32$，这个集合就不可能包含 $W$。
+若 $m=32$，这个集合也不可能包含 $W$，因为一旦包含，它就必定等于 $W$，但 $W+z\ne W$。
+所以 $W$ 中仍有插入点可选。
+最后一步处理颜色 $v$，已有的 $18$ 个端点至多排除 $36$ 个插入点。
+已选的两个元素对 $\{u,u+v\}$ 和 $\{f,f+v\}$ 中，每一对的两个端点都排除同样的两个插入点。
+所以至多排除 $36-4=32$ 个插入点。
+排除的集合在平移 $v$ 后不变，沿用对 $z$ 的论证可知，$W$ 中仍有插入点可选。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:binary} 的第二条结论的证明]
+假设存在一个不可序列化的集合，它至多含 $53$ 个互异非零二元向量。
+在这些集合中，取元素个数 $n$ 最小的集合 $A$，并在这样的 $n$ 元集合中选取张成空间维数最小的一个。
+于是，在所有至多含 $n$ 个元素且不可序列化的集合中，$A$ 的张成空间维数最小。
+由定理~\ref{thm:binary} 的第一条结论和注~\ref{rem:hom}，$A$ 的张成空间的维数至少为 $7$。
+由引理~\ref{lem:bin-order} 得 $128\le|\operatorname{span}A|<3n-2$，所以 $44\le n\le53$。
+若 $s=0$，则由引理~\ref{lem:zero-sum} 及 $n$ 的选取方式可知 $A$ 可序列化。
+因此 $s\ne0$。
+
+取 $V=\operatorname{span}A$。
+除 $0$ 和 $s$ 外，至少还有 $126$ 个向量 $d$。
+因此可以选取 $d\notin\{0,s\}$，使得
+\[
+t=t_d\le\left\lfloor\binom n2\Big/126\right\rfloor.
+\]
+当 $n=44,45,\dots,53$ 时，这些上界依次为 $7,7,8,8,8,9,9,10,10,10$。
+此时 $\pi(s)\ne0$。
+集合 $S$ 至多有 $n$ 个元素，且包含在 $Q$ 中，该空间的维数小于 $V$ 的维数。
+由 $A$ 的选取方式，集合 $S$ 有序列化排列。
+这个序列化排列是线性的，其部分和集合 $W$ 有 $n-2t-\delta+1\ge n-2t$ 个元素，其中包括 $0$。
+每个部分和都是 $S$ 中一些元素之和，而 $S$ 的每个元素都是两个相邻部分和之差。
+因此 $W$ 和 $S$ 的张成空间相同。
+由于 $A$ 张成 $V$，其像集 $\pi(A)$ 张成 $Q$，且 $\pi(A)\subseteq S\cup T\cup\{0\}$。
+所以 $W\cup T$ 张成 $Q$，而 $Q$ 的维数至少为 $6$。
+
+现在为 $(W,T)$ 寻找匹配。
+若 $n\le45$，则 $t\le7$ 且 $|W|\ge n-14\ge30>4(t-1)$。
+若 $n\ge46$ 且 $t\le8$，则 $|W|\ge n-16\ge30>4(t-1)$。
+在这些情形下，当 $t\ge1$ 时，在引理~\ref{lem:bin-greedy} 中取 $Z=\varnothing$ 即得一个匹配，当 $t=0$ 时，空族就是匹配。
+若 $t=9$，则 $n\ge49$ 且 $|W|\ge31$，由引理~\ref{lem:bin-nine-ten}(a) 得到匹配。
+若 $t=10$ 且 $n\ge52$，则 $|W|\ge32$，由引理~\ref{lem:bin-nine-ten}(b) 得到匹配。
+
+还需处理 $n=51$ 且 $t=10$ 的情形。
+我们证明可以选取 $d$，使它满足 $t_d\le9$，或者同时满足 $t_d=10$ 和 $d\notin A$。
+否则，除 $s$ 外的每个 $d\in A$ 都满足 $t_d\ge10$，而每个 $d\notin A\cup\{0,s\}$ 都满足 $t_d\ge11$。
+空间 $V$ 至少有 $128$ 个元素。
+所以无论 $s$ 是否属于 $A$，元素对都至少有 $51\cdot10+76\cdot11-11=1335$ 个。
+这超过了 $\binom{51}2=1275$，矛盾。
+若 $t_d\le9$，可用上面已处理的情形。
+若 $t_d=10$ 且 $d\notin A$，则 $\delta=0$ 且 $|W|=51-20+1=32$，由引理~\ref{lem:bin-nine-ten}(b) 得到匹配。
+
+若 $\delta=1$，还需在 $W$ 中选出一个位于这 $2t$ 个端点之外的元素。
+在每种情形中都有 $|W|\ge n-2t>2t$，因为 $n\ge44>40\ge4t$。
+所以这样的元素存在。
+由引理~\ref{lem:bin-pairs}(b) 可知 $A$ 可序列化，矛盾。
+\end{proof}
+
+\section{三元向量空间}\label{sec:ternary}
+
+本节证明定理~\ref{thm:ternary}，即 $\F_3$ 上的向量空间中，每个至多含 $22$ 个互异非零向量的集合都可序列化。
+证明像第~\ref{sec:binary}~节一样使用以一维子空间为核的商映射，还用到两项有限检验。
+第一项检验是定理~\ref{thm:small} 对 $27$ 阶群 $\F_3^3$ 的结果。
+第二项检验为四维空间中的集合投影到商空间后所得的多重集给出排列（第~\ref{sec:ter-four}~节）。
+对方向计数，再用两种局部排列，就能处理所有更高维数。
+Costa、Della Fiore、Fontana 和 Vena 声称，至多含 $20$ 个元素的集合以及至多含 $22$ 个元素且和为 $0$ 的集合都可序列化 \cite[定理~1.4 和~1.5]{CDFV26}，但他们的搜索代码有四处缺口（第~\ref{sec:audit}~节）。
+我们的证明不依赖他们的上界。
+结合推论~\ref{cor:reduce} 和 \cite[定理~1.5 和~1.6]{CDFV26}，他们的结论还覆盖满足 $s\ne0$ 且 $-s\notin A$、含 $21$ 个向量的集合。
+他们的结论也覆盖满足 $s\ne0$、$-s\notin A$ 和 $s\notin A$ 且不含形如 $\{x,-x\}$ 的元素对、含 $22$ 个向量的集合。
+其余含 $21$ 或 $22$ 个向量且和非零的集合在他们的结论之外。
+
+\subsection{选择作为核的一维子空间}\label{sec:ter-lines}
+
+设 $V$ 是 $\F_3$ 上的向量空间，集合 $A\subseteq V\setminus\{0\}$ 有 $k$ 个元素，其和为 $s$，记 $r$ 为 $A$ 的张成空间的维数。
+我们取 $V$ 为这个张成空间，于是 $\dim V=r$。
+一个\emph{方向}是 $V$ 的一个一维子空间 $H=\{0,d,-d\}$。
+设 $\pi\colon V\to Q=V/H$ 是商映射，令 $\kappa=|A\cap H|$，于是 $0\le\kappa\le2$。
+对 $q\in Q\setminus\{0\}$，令 $m_q=|A\cap\pi^{-1}(q)|$，于是 $0\le m_q\le3$。
+$H$ 的\emph{无序对数}为
+\[
+t_H=\binom\kappa2+\sum_{q\ne0}\binom{m_q}2.
+\]
+两个不同的元素 $x,y\in A$ 在 $\pi$ 的同一纤维中，当且仅当 $H$ 是由 $y-x$ 张成的方向。
+因此，$A$ 中的每一对元素都恰好计入一个方向的 $t_H$，且 $\sum_Ht_H=\binom k2$。
+方向共有 $(3^r-1)/2$ 个。
+若 $r\ge2$ 且 $s\ne0$，则 $\langle s\rangle$ 是唯一满足 $\pi(s)=0$ 的方向。
+称其余 $(3^r-3)/2$ 个方向为\emph{合格方向}。
+这些方向的无序对数之和至多为 $\binom k2$，所以某个合格方向满足
+\begin{equation}\label{eq:ter-count}
+t_H\le\left\lfloor\frac{k(k-1)}{3^r-3}\right\rfloor.
+\end{equation}
+
+$A$ 中位于 $H$ 之外的元素投影后在 $Q$ 中组成一个多重集。
+$Q$ 中的一个\emph{多重集}为 $Q$ 的每个元素指定一个重数，多重集的一个\emph{排列}是一个序列，其中每个元素的出现次数恰为它的重数。
+多重集的一个\emph{序列化排列}是其每个真区间的和都非零的排列。
+注~\ref{rem:partial} 只用到区间和是两个部分和之差，因此同一证明也适用于这些序列。
+特别地，若多重集的和非零，则其序列化排列的部分和两两不同。
+与注~\ref{rem:hom} 一样，$Q$ 的可逆线性映射把多重集的序列化排列映为其像多重集的序列化排列。
+在\emph{投影多重集} $M_H$ 中，每个 $q\ne0$ 的重数是 $m_q$，而 $0$ 的重数是 $0$。
+它的和是 $\sum_{q\ne0}m_qq=\pi(s)$，因为 $H$ 中的元素都映到 $0$。
+
+\begin{lemma}\label{lem:ter-multiset}
+设 $\pi(s)\ne0$，且 $M_H$ 有序列化排列。
+那么 $A$ 有线性序列化排列。
+\end{lemma}
+
+\begin{proof}
+取 $M_H$ 的这个序列化排列。
+对每个 $q\ne0$，按出现次序，用 $A\cap\pi^{-1}(q)$ 中的 $m_q$ 个互异元素逐一替换排列中 $m_q$ 次出现的 $q$。
+这就得到 $A\setminus H$ 的一个排列。
+它的部分和依次位于 $M_H$ 的序列化排列的各个部分和上方。
+因为总和 $\pi(s)$ 非零，商空间中的这些部分和连同首尾在内两两不同。
+所以提升所得排列的各个部分和落在两两不同的纤维中。
+可以在任一部分和处插入一个元素 $h\in A\cap H$。
+$h$ 前后的两个部分和在同一纤维中，二者相差 $h\ne0$，其余部分和都在别的纤维中。
+若 $\kappa=2$，在第一个部分和处插入 $d$，在最后一个部分和处插入 $-d$。
+这两个部分和位于 $Q$ 的不同点上方，所以两次插入分别占用不同的纤维。
+在每种情形中，所得的 $A$ 的排列的部分和都两两不同。
+\end{proof}
+
+若 $t_H=0$，则 $M_H$ 是集合，而引理~\ref{lem:ter-multiset} 就是引理~\ref{lem:kernel-insertion} 中插入核内元素的一种情形。
+若 $t_H>\binom\kappa2$，则某个点 $q\ne0$ 上方的纤维含有 $A$ 的两个或三个元素，多重集 $M_H$ 因而有重复元素。
+
+\subsection{提升一对具有相同像的元素}\label{sec:ter-pair}
+
+在高维情形中，下面的引理用集合代替多重集。
+它把纤维中投影重合的元素换成商集中单独的一步，再在该集合的序列化排列中展开这一步。
+若每个非零纤维都至多含有 $A$ 的一个元素，则 $M_H$ 就是集合 $\pi(A\setminus H)$，可直接应用引理~\ref{lem:ter-multiset}。
+
+\begin{lemma}\label{lem:ter-pair}
+设 $\pi(s)\ne0$，$t_H\le1$，$k\ge6$，且某个非零纤维含有 $A$ 的两个元素。
+那么存在一个集合 $C\subseteq Q\setminus\{0\}$，至多含 $k-1$ 个元素，并具有以下性质。
+若 $C$ 可序列化，则 $A$ 有线性序列化排列。
+\end{lemma}
+
+\begin{proof}
+设 $v\ne0$ 上方的纤维含有 $A$ 的两个元素 $x$ 和 $y$。
+若某个纤维含有 $A$ 的三个元素，就会给出三对元素，而若 $A\cap H$ 有两个元素，就会多出第二对。
+所以这个纤维中恰有 $x$ 和 $y$ 这两个所选元素，其余每个非零纤维至多含有 $A$ 的一个元素，且 $\kappa\le1$。
+令 $e=y-x$，于是 $e\in H\setminus\{0\}$。
+
+若 $-v$ 上方的纤维不含 $A$ 的元素，我们就用块 $(x,y)$ 替换 $x$ 和 $y$，该块的和的像为 $2v=-v$。
+若这个纤维含有一个元素 $z$，我们就用 $x$、$y$ 和 $z$ 这三个元素组成的一个块替换它们，该块的和的像为 $v$。
+取块的和的像，以及 $A\setminus H$ 中块外各元素的像，组成集合 $C$。
+这些像两两不同且非零。
+在第一种情形中，$-v$ 上方的纤维不给出其他像，在第二种情形中，这个块用尽了 $v$ 和 $-v$ 上方纤维中的所选元素。
+集合 $C$ 有 $k-\kappa-1$ 或 $k-\kappa-2$ 个元素，所以 $|C|\le k-1$。
+它的和为 $\pi(s)\ne0$。
+所以 $C$ 的序列化排列是线性的，其部分和两两不同。
+
+取一个这样的序列化排列。
+把每一步提升为 $A$ 中对应的元素，块所对应的那一步则提升为块的和。
+块所对应的那一步连接 $Q$ 中方向为 $\langle v\rangle$ 的一条仿射直线 $L$ 上的两个部分和，$L$ 共有三个点。
+若 $\kappa=1$，我们像引理~\ref{lem:ter-multiset} 的证明中那样，在 $L$ 以外的一个部分和处插入 $A\cap H$ 中的元素。
+这样的部分和一定存在，因为 $C$ 至少有 $k-\kappa-2\ge3$ 个元素，所以该序列化排列至少有四个部分和，其中至多三个在 $L$ 上。
+随后我们把这个块展开成它的各个元素，次序在下文选定。
+展开后，块之后的部分和保持不变。
+为便于计算，把块的起始部分和平移到 $0$。
+插入之前，原有的部分和位于 $Q$ 中两两不同的点的上方。
+如果 $\kappa=1$，插入在 $L$ 以外的一个点上方增加一个部分和。
+所以 $L$ 的每个点上方至多有一个原有的部分和。
+
+考虑块 $(x,y)$ 或 $(y,x)$。
+中间部分和是 $x$ 或 $y$。
+二者都在 $L$ 的第三个点 $v$ 上方，且相差 $e\ne0$。
+点 $v$ 上方至多有一个原有的部分和，所以两种次序中至少有一种能避开它。
+
+考虑由 $x$、$y$ 和 $z$ 组成的块，其和 $b=x+y+z$ 位于 $v$ 上方。
+块的起始部分和 $0$ 位于 $0$ 上方，末尾部分和 $b$ 位于 $v$ 上方。
+先设 $x+z\ne0$ 且 $y+z\ne0$，取次序 $(x,z,y)$。
+中间部分和 $x$ 位于 $v$ 上方，它与末尾的 $b$ 相差 $y+z\ne0$。
+中间部分和 $x+z$ 位于 $0$ 上方，且不同于 $0$。
+$L$ 上的点 $0$ 和 $v$ 上方除 $0$ 和 $b$ 外没有原有的部分和，所以部分和没有重复。
+
+在余下的情形中，必要时互换 $x$ 和 $y$，使 $z=-x$ 且 $b=y$。
+次序 $(x,y,z)$ 的两个中间部分和分别是 $v$ 上方的 $x$ 和 $-v$ 上方的 $x+y$。
+次序 $(z,y,x)$ 的两个中间部分和分别是 $-v$ 上方的 $z$ 和 $0$ 上方的 $z+y=e$。
+在第一种次序中，$x\ne y$ 保证 $v$ 上方的中间部分和不同于末尾部分和 $b=y$。
+在第二种次序中，$e\ne0$ 保证 $0$ 上方的中间部分和不同于起始部分和 $0$。
+在第三个点 $-v$ 上方，两种次序分别给出 $x+y=z+e$ 和 $z$，二者不同。
+点 $-v$ 上方至多有一个原有的部分和，所以两种次序中至少有一种能避开它。
+\end{proof}
+
+\begin{example}\label{ex:ter-pair}
+在 $\F_3^2$ 中，取 $x=(1,0)$、$y=(1,1)$ 和 $z=(2,0)$，并投影到第一个坐标。
+此时 $z=-x$，且 $b=y$。
+设 $(2,0)$ 处已有一个部分和。
+次序 $(x,y,z)$ 依次经过 $(0,0),(1,0),(2,1),(1,1)$，因而避开了 $(2,0)$。
+次序 $(z,y,x)$ 经过 $(2,0)$。
+\end{example}
+
+\subsection{四维情形的检验}\label{sec:ter-four}
+
+本小节处理 $r=4$ 且 $10\le k\le22$ 的情形，供第~\ref{sec:ter-proof}~节证明定理~\ref{thm:ternary} 时使用。
+此时 $Q$ 有 $27$ 个元素，合格方向共有 $39$ 个。
+由 \eqref{eq:ter-count}，可选择一个合格方向 $H$，使得
+\begin{equation}\label{eq:ter-profile}
+\begin{aligned}
+&0\le\kappa\le2,\qquad 0\le m_q\le3,\qquad \kappa+\sum_{q\ne0}m_q=k,\\
+&t_H\le\left\lfloor\binom k2\Big/39\right\rfloor,\qquad \sum_{q\ne0}m_qq\ne0.
+\end{aligned}
+\end{equation}
+我们把满足~\eqref{eq:ter-profile} 的 $\kappa$ 和一族重数 $(m_q)_{q\ne0}$ 合称为一个\emph{重数配置}。
+一个重数配置由 $\kappa$ 和三个集合 $P=\{q:m_q\ge1\}$、$P_2=\{q:m_q=2\}$、$P_3=\{q:m_q=3\}$ 确定。
+因为 $A$ 张成 $V$，所以 $\pi(A)$ 张成 $Q$，从而支撑 $P$ 张成 $Q$。
+
+程序 \code{scripts/ternary_orders.cpp} 把 $Q$ 与 $\F_3^3$ 等同，在 $\GL(3,3)$ 的作用下按轨道列出各重数配置。
+它先在 $\GL(3,3)$ 的每条轨道中取一个支撑 $P$，再在 $P$ 的稳定子的每条轨道中取一个集合 $P_3$，最后在同时稳定 $P$ 和 $P_3$ 的子群的每条轨道中取一个集合 $P_2$。
+当 $k\le22$ 时，式~\eqref{eq:ter-profile} 中的上界至多为 $\lfloor231/39\rfloor=5$。
+含三个元素的纤维给出三对元素，所以 $|P_3|\le1$。
+对支撑张成 $Q$ 的每个代表，程序都搜索其投影多重集的一个序列化排列。
+另一个校验函数统计所找到的序列中每个值的出现次数，用三进制坐标重新计算每个部分和，并检验这些部分和是否两两不同。
+
+我们用一项独立的计数检验这些代表是否覆盖全部重数配置。
+对每个 $a\in Q$ 引入符号 $e_a$，并令 $e_ae_b=e_{a+b}$。
+固定 $\kappa$，展开
+\[
+X^\kappa Y^{\binom\kappa2}\prod_{q\ne0}\Bigl(\sum_{j=0}^3X^jY^{\binom j2}e_{jq}\Bigr).
+\]
+对每个 $k$ 和 $t$，把 $X^kY^te_a$ 的系数对所有 $a\ne0$ 求和，就得到大小为 $k$、无序对数为 $t$ 且和非零的重数族 $(m_q)$ 的个数。
+要统计固定方向下 $V$ 中对应的子集数，就把 $X^j$ 的项乘以 $\binom3j$，再把整个乘积乘以 $\binom2\kappa$。
+程序逐个纤维计算这两个乘积。
+在轨道枚举中，每个代表的权重等于 $|\GL(3,3)|$ 除以其稳定子的阶。
+统计子集时，程序把这个权重乘以 $\binom2\kappa3^{|P|-|P_3|}$。
+对每个 $(k,t,\kappa)$，两种方法所得的两项总数分别相等。
+
+计入 $\kappa$ 的取值后，这次运行覆盖了 $24{,}268{,}261$ 个代表。
+投影多重集的序列化排列不依赖 $\kappa$，因此对每个可取的 $\kappa$，程序都复用这个排列。
+对支撑张成 $Q$ 的 $13{,}622{,}716$ 个不同代表，程序都找到了一个序列化排列，并作了检验。
+程序还遇到一个支撑不张成 $Q$ 的代表。
+对张成 $V$ 的集合 $A$，由它得到的每个重数配置的支撑都张成 $Q$，因此证明无需使用这个代表。
+
+\subsection{定理 I 的证明}\label{sec:ter-proof}
+
+\begin{proof}[定理~\ref{thm:ternary} 的证明]
+假设定理不成立。
+在不可序列化的集合中取元素个数 $k\le22$ 最小的集合 $A$，并在这样的 $k$ 元集合中选取张成空间维数 $r$ 最小的一个。
+空集有空排列，所以 $k\ge1$。
+若 $s=0$，则由引理~\ref{lem:zero-sum} 和 $k$ 的选取方式可知 $A$ 可序列化。
+因此 $s\ne0$。
+
+当 $r\le3$ 时，可用单射线性映射把 $A$ 映入 $\F_3^3$。
+对 $27$ 阶群 $\F_3^3$ 应用定理~\ref{thm:small}，再用注~\ref{rem:hom}，可知 $A$ 可序列化。
+第~\ref{sec:brute}~节的直接搜索为 $\F_3^3\setminus\{0\}$ 的全部 $2^{26}=67{,}108{,}864$ 个子集逐一找到了序列化排列。
+
+当 $r\ge4$ 且 $k\le9$ 时，至少有 $39$ 个合格方向，而元素对至多有 $\binom92=36$ 个。
+因此某个合格方向满足 $t_H=0$。
+此时 $M_H$ 是 $Q$ 中至多含 $k$ 个元素的集合，且 $\dim Q<r$。
+由 $A$ 的选取方式，这个集合可序列化。
+由引理~\ref{lem:ter-multiset} 可知 $A$ 可序列化。
+
+当 $r=4$ 且 $10\le k\le22$ 时，选取满足~\eqref{eq:ter-profile} 的一个合格方向 $H$。
+把 $Q$ 与 $\F_3^3$ 等同。
+由第~\ref{sec:ter-four}~节，存在映射 $g\in\GL(3,3)$，把 $H$ 的重数配置映为一个代表，而该代表的投影多重集有一个经过检验的序列化排列。
+映射 $g^{-1}$ 把这个序列化排列映为 $M_H$ 的一个序列化排列。
+由引理~\ref{lem:ter-multiset} 可知 $A$ 可序列化。
+
+当 $r\ge5$ 时，至少有 $120$ 个合格方向。
+若 $k\le15$，元素对至多有 $\binom{15}2=105$ 个，所以某个合格方向满足 $t_H=0$，由 $k\le9$ 时的论证即得结论。
+若 $16\le k\le22$，由 \eqref{eq:ter-count} 可得一个满足 $t_H\le\lfloor231/120\rfloor=1$ 的合格方向。
+若每个非零纤维都至多含有 $A$ 的一个元素，则 $M_H$ 是 $Q$ 中至多含 $k$ 个元素的集合。
+由 $A$ 的选取方式，该集合可序列化，再由引理~\ref{lem:ter-multiset} 可知 $A$ 可序列化，即使 $\kappa=2$ 也成立。
+否则，由引理~\ref{lem:ter-pair} 可得一个至多含 $k-1$ 个元素的集合 $C\subseteq Q\setminus\{0\}$。
+由 $A$ 的选取方式，集合 $C$ 可序列化，再由引理~\ref{lem:ter-pair} 可知 $A$ 可序列化。
+每种情形都推出 $A$ 可序列化，矛盾。
+\end{proof}
 
 \section{Costa 等人公开的搜索代码}\label{sec:audit}
 
-Costa、Della Fiore、Fontana 和 Vena 用计算机搜索证明了他们的定理~1.4 到~1.6 \cite[第~3~节]{CDFV26}。
+Costa、Della Fiore、Fontana 和 Vena 用计算机搜索为他们的定理~1.4 到~1.6 给出论证 \cite[第~3~节]{CDFV26}。
 他们把代码作为单个文件 \code{treeSearch.py} 发布在 Zenodo 记录 18997905 中。
 这个记录只有一个版本，文件有 $12{,}868$ 字节，MD5 校验和为 \code{d80510b8397b9d7d31276ee1f54a7fa2}。
 论文声称，跑完的搜索排除了所有反例 \cite[第~3~节“Correctness and completeness”]{CDFV26}。
 我们在这个声称和代码之间找到了四处缺口。
 脚本 \code{scripts/audit_source.py} 对每处缺口检查一个见证。
-每个见证集合都有序列化排列，所以没有一个见证是猜想的反例。
+缺口 1 到 3 的每个见证集合都有序列化排列，所以这些见证都不是猜想的反例。
+缺口 4 的见证给各标签赋予 $\Z_2$ 中的值，其中有重复的值和零值，它们不是集合。
 这些见证也不说明上界 $20$、$22$ 和 $23$ 不成立。
 
 \paragraph{算法}
@@ -1189,10 +3295,12 @@ Costa、Della Fiore、Fontana 和 Vena 用计算机搜索证明了他们的定�
 当 $k=5$ 时，一般族是 $\{1,2\}$、$\{2,3\}$、$\{3,4\}$、$\{1,2,3\}$、$\{2,3,4\}$ 和 $\{1,2,3,4\}$。
 零和族是 $\{1,2\}$、$\{2,3\}$、$\{4,5\}$、$\{1,2,3\}$、$\{3,4,5\}$ 和 $\{2,3,4,5\}$。
 
-论文的完备性声称，要求每个不封闭的状态具有以下性质。
+论文的完备性论证用到每个不封闭的状态的以下性质。
 设一个集合的元素满足全部行和全部初始约束，并且当前排列不是序列化排列。
 那么这些元素也满足某个子状态的行。
 缺口 1 到 3 给出不具有这个性质的状态。
+所以论文的论证不能证明完备性。
+完备的证明需要另一个论证，例如另一种标签选择，或者没有序列化排列的集合的某个性质。
 正确性声称说，封闭的状态在每个交换群中都与假设矛盾。
 缺口 4 涉及这个声称。
 
@@ -1292,7 +3400,12 @@ $\Z_2$ 中的取值 $(0,1,1,1)$ 满足这三行，却不满足 $e_2$，所以 $e
 我们的重放对 $s\ne0$ 的集合用一般族，对 $s=0$ 的集合用零和族。
 一般族说前 $k-1$ 个标签的每个区间的和都不为零。
 它对应一个成立的归约：在最小反例中删去一个元素 $x\ne s$，取其余元素的线性序列化排列，再把 $x$ 接在末尾。
-论文的命题~4.2 用的是另一个归约，它把一项拆成两项。
+这个归约依赖关于 $k-1$ 元集合的一般上界。
+对含 $22$ 或 $23$ 个元素的零和集合，删去一个元素后得到含 $21$ 或 $22$ 个元素且和非零的集合，它超出了 \cite[定理~1.4]{CDFV26} 的一般上界 $20$。
+所以默认入口用一般族处理零和集合时，需要另外的理由。
+零和族说的是，把标签 $k-1$ 和 $k$ 合并成一项后的序列是序列化排列。
+它依赖关于 $k-1$ 元零和集合的上界 \cite[命题~4.1]{CDFV26}。
+对和非零的集合，论文的命题~4.2 用的是另一个归约，它把 $k-1$ 元集合的序列化排列中的一项拆成两项。
 见证：模 $101$，把 $(1,2,4,97,9)$ 的最后两项合并，得到序列化排列 $(1,2,4,5)$，但 $4+97=0$ 违反一般族。
 所以这两个归约各自需要单独的证明。
 
@@ -1301,6 +3414,65 @@ $\Z_2$ 中的取值 $(0,1,1,1)$ 满足这三行，却不满足 $e_2$，所以 $e
 这些缺口涉及完备性论证，不涉及这些上界是否成立。
 我们没有重新检验上界 $20$、$22$ 和 $23$。
 
+\section{其他结果}\label{sec:further}
+
+下面列出的笔记证明的结果，本文的定理都不用。
+它们不属于本文，措辞保持仓库在提交 \code{acd18fd} 时的样子。
+每一项链接到一篇笔记。
+\href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-anchored-pairs.zh-CN.md}{关于用 33 个可用顶点做二元提升的笔记}把定理~\ref{thm:binary} 的第二个结论从 $53$ 个向量推广到 $64$ 个向量。
+另有四篇笔记的主要结果已在本文中证明，但它们还含有本文不用的结果。
+\href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/independent-blocks.zh-CN.md}{关于核插入的笔记}有两个分离块、极小反例的超出量，以及三个独立块。
+\href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/minimal-obstructions.zh-CN.md}{关于极小反例的笔记}描述二元极小反例的关系码。
+\href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-lift.zh-CN.md}{关于二元提升的笔记}逐层为阿贝尔 $2$-群中的集合排序。
+\href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/ternary-orders.zh-CN.md}{关于三元排序的笔记}给出最小三元反例维数的上界。
+\begin{itemize}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-anchored-pairs.zh-CN.md}{用 33 个可用顶点提升二元群的强排序}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-circuit-complements.zh-CN.md}{删除至多有一个独立线性关系的二元向量}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-hyperplane-coset.zh-CN.md}{在二元超平面的陪集上加入一个已排序的子集}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-hyperplane-slice.zh-CN.md}{至多有两个例外元素的二元超平面}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-intervals.zh-CN.md}{21 个二元向量的强排序}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-rank-pairs.zh-CN.md}{二元仿射陪集的奇数边界}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-rank-tails.zh-CN.md}{在二元独立配对之后追加元素}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-rectangle-margins.zh-CN.md}{在二元矩形上加入两条已排序的坐标轴}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-sidon-near-linear.zh-CN.md}{锚定 Sidon 差的一个最优阶的界}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-subspace-complements.zh-CN.md}{二元向量空间中子空间补集的排序}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-ten-holes.zh-CN.md}{至多缺十个二元向量}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-two-relations.zh-CN.md}{在二元向量空间中删去至多有两个独立关系的向量集}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-zero-packing.zh-CN.md}{强排序与不交零和子集}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/cartesian-amplification.zh-CN.md}{哪些投影游走能提升为笛卡尔积的强环}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/coset-polygons.zh-CN.md}{用乘法陪集构造强排序}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/cyclic-kernel-fibers.zh-CN.md}{循环核的多个纤维中的逆元对排序}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/cyclic-two-turns.zh-CN.md}{循环群强排序的两个判据}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/few-outside.zh-CN.md}{子群外有三个或四个元素时的强排序}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/forbidden-prefixes.zh-CN.md}{删去三项后的强排序}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/full-fiber-cycles.zh-CN.md}{任意奇数阶核上零和简单环的提升}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/high-rank-block-review.zh-CN.md}{保证强排序的一个充分秩}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/inverse-coset-lifts.zh-CN.md}{循环子群两个陪集中的逆元对}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/inverse-pairs.zh-CN.md}{循环群中相反数对的排序}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/logarithmic-obstruction.zh-CN.md}{极小障碍的一个对数检验}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/marked-zero-subsets.zh-CN.md}{极小障碍的每种颜色都经过许多零和子集}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/one-target-circle.zh-CN.md}{只禁止一个正和时怎样切开圆}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/open-full-fibers.zh-CN.md}{总和非零的路径及其完整纤维}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/packing-one-shadows.zh-CN.md}{装填数为一的零和子集族的删除下影}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/packing-two-swaps.zh-CN.md}{两个无零和块与至多两个不交零和子集}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/pair-sums-and-rank.zh-CN.md}{从初等交换商群构造强排序}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/plane-line-orderings.zh-CN.md}{有限平面中直线并集的强排序}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/prime-multiplicative-cosets.zh-CN.md}{素域中乘法陪集的强排序}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/quotient-edge-expansions.zh-CN.md}{展开商群排序中的一步}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/quotient-rank-tails.zh-CN.md}{在独立配对之后接上尾段}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/space-line-orderings.zh-CN.md}{有限向量空间中直线并集的排序}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/sparse-length-forest.zh-CN.md}{由零和子集的大小得到强排序}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/ternary-extremal-dimension.zh-CN.md}{接近解离维数三进制上界的集合}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/ternary-nullity-two.zh-CN.md}{三元向量空间中缺项至多有两个独立关系的补集}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/three-translated-cycles.zh-CN.md}{在三阶核上提升给定的商词}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/three-turn-minimum.zh-CN.md}{三圈与小于总和余数的步长}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/three-unpaired.zh-CN.md}{循环群中的三个未配对元素}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/two-block-fiber-cycles.zh-CN.md}{把一个环接入一条路径}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/two-opposite-steps.zh-CN.md}{加入商像相反的两个元素}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/weak-kernel.zh-CN.md}{提升核与商中的弱排序}
+\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/zero-block-lengths.zh-CN.md}{只有少数长度可能零和时的强排序}
+\end{itemize}
+
 \section{证明状态与复算}\label{sec:status}
 
 下面的列表给出每个结果的证明类型和检验方式。
@@ -1308,76 +3480,72 @@ $\Z_2$ 中的取值 $(0,1,1,1)$ 满足这三行，却不满足 $e_2$，所以 $e
 它还指独立检查器 Nanoda 重放了导出的证明，并且只接受 \code{propext}、\code{Classical.choice} 和 \code{Quot.sound} 三个公理。
 \begin{itemize}
 \item 阶不超过 $32$ 时的定理~\ref{thm:small}。证明：直接的计算机搜索（第~\ref{sec:brute}~节）。检验：程序 \code{brute_force_abelian.cpp}，脚本 \code{brute_force_reference.py} 检验这个程序。
-\item 阶 $33$ 到 $39$ 时的定理~\ref{thm:small}。证明：一次轨道搜索和推论~\ref{cor:reduce}（第~\ref{sec:orbits}~节）。检验：程序 \code{check_group_orbits.cpp}，脚本 \code{check_group_orbits_reference.py} 检验它的计数。
-\item $\F_2^5$ 情形下定理~\ref{thm:small} 的第二个证明。证明：引理~\ref{lem:cover}、引理~\ref{lem:complement} 和一份证书。检验：Lean 定理 \code{BinaryFive.binaryFiveGroup}，以及程序 \code{binary_five_verify.py}。
+\item 阶 $33$ 到 $43$ 时的定理~\ref{thm:small}。证明：一次轨道搜索和推论~\ref{cor:reduce}（第~\ref{sec:orbits}~节）。检验：程序 \code{check_group_orbits.cpp}，脚本 \code{check_group_orbits_reference.py} 检验它的计数。
+\item $\F_2^5$ 情形下定理~\ref{thm:small} 的第二个证明。证明：引理~\ref{lem:cover}、引理~\ref{lem:complement} 和一份证书。检验：Lean 定理 \code{BinaryFive.sequenceableByExtensions}（它一起证明引理~\ref{lem:cover} 和引理~\ref{lem:complement}）、Lean 定理 \code{BinaryFive.binaryFiveGroup}，以及程序 \code{binary_five_verify.py}。
 \item 引理~\ref{lem:small}。证明：一份证书，另见 \cite[推论~5.2]{AL20}。检验：Lean 定理 \code{GroupSequencing.smallSequenceable}，以及程序 \code{check_tree.py}。
 \item 定理~\ref{thm:coset}。证明：第~\ref{sec:coset}~节。检验：Lean 定理 \code{GroupSequencing.cosetSequencing}，例子见 \code{coset_paths.py}。
 \item $t<19\cdot2^{m-1}$ 时的定理~\ref{thm:coset}（注~\ref{rem:variants}(b)）。证明：第~\ref{sec:coset}~节，结合 \cite[推论~5.2]{AL20}。检验：Lean 定理 \code{GroupSequencing.cosetSequencingNine}，它假设 \cite{AL20} 的结果成立。
+\item $t<25\cdot2^{m-1}$ 时的定理~\ref{thm:coset}（注~\ref{rem:variants}(b)）。证明：第~\ref{sec:coset}~节，结合定理~\ref{thm:twelve}。检验：手写证明。
 \item 定理~\ref{thm:delete}。证明：第~\ref{sec:delete}~节。检验：Lean 定理 \code{GroupSequencing.deleteAtCut}。
-\item 定理~\ref{thm:large}。证明：第~\ref{sec:large}~节，结合 \cite{NTV26} 和 \cite{BBKMM25}。检验：手工证明。Lean 定理 \code{GroupSequencing.card_reachablePrefixes} 检验引理~\ref{lem:exchange} 中的计数，Lean 定理 \code{GroupSequencing.appendDistinctPrefixSums} 检验引理~\ref{lem:append}，\code{check_proof_examples.py} 检验例~\ref{ex:exchange} 和例~\ref{ex:reserved}。
-\item 定理~\ref{thm:onecoset}。证明：第~\ref{sec:order}~节。检验：手工证明。Lean 定理 \code{GroupSequencing.cosetShortCheck} 检验到长为 $q$ 的窗口的归结，\code{check_proof_examples.py} 检验 $q\le5$ 时情形 $|A|=2q+1$ 的上界。
-\item 命题~\ref{prop:order}。证明：第~\ref{sec:order}~节。检验：手工证明。
-\item 推论~\ref{cor:pullback}、\ref{cor:plusone} 和~\ref{cor:reduce}。证明：第~\ref{sec:consequences}~节和第~\ref{sec:delete}~节。检验：手工证明，$2{,}016$ 个集合由 \code{binary_five_verify.py} 检验。
+\item 定理~\ref{thm:large}。证明见第~\ref{sec:large}~节，结合 \cite{NTV26} 和 \cite{BBKMM25}，并假设 \cite{BBKMM25} 的引理~A.1 成立。除手工证明外，Lean 定理 \code{GroupSequencing.card_reachablePrefixes} 检验引理~\ref{lem:exchange} 中的计数，Lean 定理 \code{GroupSequencing.appendDistinctPrefixSums} 检验引理~\ref{lem:append}，\code{check_proof_examples.py} 检验例~\ref{ex:exchange} 和例~\ref{ex:reserved}。
+\item 定理~\ref{thm:onecoset}。证明：第~\ref{sec:order}~节。检验：手工证明。Lean 定理 \code{GroupSequencing.cosetShortCheck} 检验 $|A|\le2q$ 时到长为 $q$ 的窗口的归结，\code{check_proof_examples.py} 检验 $q\le5$ 时情形 $|A|=2q+1$ 的上界。
+\item 命题~\ref{prop:order}。证明见第~\ref{sec:mo}~节，由手工检验。
+\item 定理~\ref{thm:twelve}。证明见第~\ref{sec:mo}~节至第~\ref{sec:sm}~节，其中用到 \cite[推论~5.2]{AL20} 和 \cite[定理~5]{BOOZ11}。检验使用程序 \code{ten_quotient_profiles.cpp} 和 \code{twelve_large_quotients.cpp}，以及脚本 \code{check_ten_sets.py}、\code{primary_coefficients.py} 和 \code{index_two_coefficients.py}。Lean 定理 \code{GroupSequencing.fiberAssignment} 检验引理~\ref{lem:qp-fiber} 中的选择步骤，\code{check_proof_examples.py} 检验例~\ref{ex:qp-five}。
+\item 定理~\ref{thm:binary}。证明见第~\ref{sec:binary}~节。检验使用程序 \code{check_binary_lifts.cpp} 和 \code{binary_six_orbits.cpp}，以及脚本 \code{check_binary_lifts.py} 和 \code{binary_six_burnside.py}。Lean 定理 \code{GroupSequencing.BinaryLift.disjointEdges} 检验引理~\ref{lem:bin-greedy}，Lean 定理 \code{GroupSequencing.BinaryLift.fiberPair} 检验引理~\ref{lem:bin-pairs} 中选择一对元素次序的步骤。
+\item 定理~\ref{thm:ternary}。证明见第~\ref{sec:ternary}~节，由程序 \code{ternary_orders.cpp} 检验。
+\item 推论~\ref{cor:pullback}、推论~\ref{cor:plusone}、推论~\ref{cor:reduce} 和引理~\ref{lem:zero-sum}。证明见第~\ref{sec:consequences}~节和第~\ref{sec:delete}~节。除手工证明外，\code{binary_five_verify.py} 检验这 $2{,}016$ 个集合。
 \item 第~\ref{sec:audit}~节。证明：具体的见证和一次重放。检验：程序 \code{audit_source.py}，日志 \code{certificates/source-audit.txt}。
 \end{itemize}
-定理~\ref{thm:onecoset}、命题~\ref{prop:order} 和这三个推论的手工证明只用到有限计数和线性代数，所以它们也可以在 Lean 中证明。
-定理~\ref{thm:large} 的证明依赖 \cite{NTV26} 和 \cite{BBKMM25} 中很长的概率论证。
-定理~\ref{thm:small} 的两次搜索分别处理约 $1.7\cdot10^{10}$ 和 $1.4\cdot10^{10}$ 个集合。
-所以这些结果留在 Lean 之外。
+定理~\ref{thm:onecoset}、命题~\ref{prop:order}、这三个推论和引理~\ref{lem:zero-sum} 的手工证明只用到有限计数和线性代数，所以这些结果也可以在 Lean 中证明。
+定理~\ref{thm:large} 的证明依赖 \cite{NTV26} 和 \cite{BBKMM25} 中很长的概率论证，所以这部分证明留在 Lean 之外。
+定理~\ref{thm:small}、定理~\ref{thm:twelve}、定理~\ref{thm:binary} 和定理~\ref{thm:ternary} 的计算机搜索也都在 Lean 之外进行。
+其中规模最大的搜索处理约 $2\cdot10^{11}$ 个轨道代表。
 
 这些文件在仓库 \url{https://github.com/oscar030406/math-conjecture-blitz} 的文件夹 \code{alspach-strong-sequenceability} 中。
-其中的文件 \code{README.md} 给出全部命令。
-命令 \code{python scripts/replay.py} 约用十秒，检验全部证书、$2{,}016$ 个集合、陪集例子和审计见证。
-Python 3.10 或更高版本即可，这些检验只用标准库。
-表~\ref{tab:audit} 的重放是一条单独的命令，约需一分钟。
-
-定理~\ref{thm:small} 的证明需要一个 C++17 编译器，并在本文件夹中运行三条命令：
-\begin{verbatim}
-g++ -std=c++17 -O2 -march=native scripts/brute_force_abelian.cpp -o brute-force
-python scripts/brute_force_reference.py ./brute-force
-./brute-force
-\end{verbatim}
-第二条命令约需 $25$ 秒，末行以 \code{PASS} 开头。
-第三条命令在 $24$ 个硬件线程上约需五分钟。
-它为每个群输出一行，除秒数外，这些行与文件 \code{certificates/brute-force.txt} 相同。
-最后一行以 \code{PASS} 开头，它前面一行以 \code{groups=55 subsets=17482648071} 开头。
-
-阶 $33$ 到 $39$ 需要以下命令，它们使用 $8$ 个线程：
-\begin{verbatim}
-g++ -std=c++17 -O3 -march=native -pthread \
-    scripts/check_group_orbits.cpp -o groups
-python scripts/check_group_orbits_reference.py --binary ./groups
-./groups 33 39 8 > groups.txt
-./groups --group 2,18 8 >> groups.txt
-./groups --group 3,12 8 >> groups.txt
-./groups --group 6,6 8 >> groups.txt
-python scripts/check_group_orbits_reference.py --log groups.txt
-\end{verbatim}
-每个群输出一行，其中含 \code{PASS}，最后一条命令检验日志中的计数。
-
-命令 \code{python scripts/verify_lean.py} 构建 Lean 库，并在 Nanoda 中重放它的主要定理。
+Zenodo 为这个仓库的每个 GitHub 版本分别存档并分配 DOI，概念 DOI 是 \url{https://doi.org/10.5281/zenodo.24593180}。
+包含本文这一版的那个版本固定了全部文件的修订。
+它的程序、证书和 Lean 文件就是提交 \code{acd18fd} 中的那些，只去掉了本文不用的文件、检验和 Lean 定理，第~\ref{sec:further}~节的笔记也在这个提交中。
+其中的 \code{README.md} 文件为每项检验给出一条命令，并列出预期输出和运行时间。
+命令 \code{python scripts/replay.py} 约用十秒。
+它重放引理~\ref{lem:small} 的七棵证书树和 $\F_2^5$ 的证书中的 $1{,}372$ 个排列，并检查 Lean 证书文件与这些证书一致。
+它还检验推论~\ref{cor:plusone} 在 $\F_2^6$ 中的 $2{,}016$ 个排列，重放陪集例子和审计见证，并把表~\ref{tab:audit} 和第~\ref{sec:brute}~节的计数与文件夹 \code{certificates} 中的日志比较。
+除了这些证书和第~\ref{sec:sm-profiles}~节的系数文件，这些搜索不把找到的排列或填入顺序写入文件，所以只有重新运行这些程序才能检验它们。
+Python 3.10 或更高版本即可，各项 Python 检验只用标准库。
+这些 C++ 程序需要 C++17 编译器。
+阶不超过 $32$ 的直接搜索用 $24$ 个线程约需五分钟。
+用 $8$ 个线程时，阶 $33$ 到 $39$ 的轨道搜索约需六分钟，阶 $40$ 到 $43$ 的轨道搜索约需 $95$ 分钟。
+在一个处理器核心上，定理~\ref{thm:twelve} 中 $11$ 元集合的检查约需 $12$ 分钟。
+定理~\ref{thm:twelve}、\ref{thm:binary} 和~\ref{thm:ternary} 的其余每项检查在一个核心上至多需要八分钟。
+命令 \code{python scripts/verify_lean.py} 构建 Lean 库，并在 Nanoda 中重放其中的十二个主要定理。
 
 \section{未解决的问题}\label{sec:open}
 
 \begin{enumerate}
 \item Alspach 猜想对一般有限交换群仍未解决。
-定理~\ref{thm:small} 之外的第一个阶是 $40$。
+定理~\ref{thm:small} 覆盖不超过 $43$ 的阶，定理~\ref{thm:binary} 还覆盖阶为 $64$ 的 $\F_2^6$。
+定理~\ref{thm:twelve} 覆盖至多含 $12$ 个元素的集合和含 $13$ 个元素的零和集合。
+定理~\ref{thm:binary} 和定理~\ref{thm:ternary} 覆盖 $\F_2$ 和 $\F_3$ 上的向量空间中更大的集合。
 如果定理~\ref{thm:large} 中的 $N_0$ 有显式值，由命题~\ref{prop:order}，猜想就归结为有限的计算。
 这样的值需要 \cite{NTV26} 和 \cite{BBKMM25} 中的显式界，而且命题~\ref{prop:order} 的界增长太快，无法用于搜索。
-\item 在 $Y$ 的次序给定时，定理~\ref{thm:coset} 的族在 $19\cdot2^{m-1}\le t<C$ 时仍未解决（注~\ref{rem:variants}）。
-如果 $|H|\le39$，注~\ref{rem:variants}(d) 解决每个 $t$。
+\item 定理~\ref{thm:twelve} 用到 Alspach 和 Liversidge 对 $8$ 元和 $9$ 元集合的结果。
+对 $9$ 元集合，他们的证明报告了一项计算机检验，但未给出表格 \cite{AL20}。
+如果能像引理~\ref{lem:small} 的证明那样为 $8$ 元和 $9$ 元集合给出证书，就不必依赖这项结果。
+\item 注~\ref{rem:variants} 中的论证只留下定理~\ref{thm:coset} 的族中满足 $25\cdot2^{m-1}\le t$、$t+m+1<C$ 和 $t+m<N_0$ 的情形，无论 $Y$ 的次序是否给定。
+如果 $|H|\le43$ 或 $H\cong\F_2^6$，注~\ref{rem:variants}(d) 解决每个 $t$。
 \item 定理~\ref{thm:onecoset} 止于 $|A|=2q+1$。
 当 $|A|=2q+2$ 时，长为 $2q$ 的窗口略去两项：前两项、后两项或首尾两项。
 所以除了长为 $q$ 的窗口，一个排列还必须控制这三对元素的和。
-\item \cite{CDFV26} 的上界 $20$、$22$ 和 $23$ 需要一个完整的证明。
-第~\ref{sec:audit}~节说明，公开代码中的剪枝需要一个代码没有给出的理由。
+\item 对大小超出定理~\ref{thm:twelve} 范围的集合，\cite{CDFV26} 给出的上界 $20$、$22$ 和 $23$ 还需要完整的证明。
+第~\ref{sec:audit}~节说明，公开代码跑完一次本身并不能证明这些上界，因为它的剪枝需要一个论文没有给出的理由。
 一个证明可以为另一条剪枝规则给出理由，也可以使用一个新的完备搜索。
 一种这样的搜索在每个真区间上分支，并且只用整数证书关闭分支，就像引理~\ref{lem:small} 的证明那样。
 \end{enumerate}
 
 \paragraph{版本。}
 本文第~1~版（aiXiv:2611.03107v1，2026 年 11 月 27 日）对不超过 $32$ 的阶证明了定理~\ref{thm:small}，还证明了定理~\ref{thm:coset} 和定理~\ref{thm:delete} 以及第~\ref{sec:audit}~节的结果。
-第~2~版增加了定理~\ref{thm:large} 和定理~\ref{thm:onecoset}、命题~\ref{prop:order}、定理~\ref{thm:small} 中的阶 $33$ 到 $39$，以及引理~\ref{lem:small}、定理~\ref{thm:coset} 和 $\F_2^5$ 情形下定理~\ref{thm:small} 的 Lean 证明。
+第~2~版新增了定理~\ref{thm:large}、定理~\ref{thm:onecoset}、定理~\ref{thm:twelve}、定理~\ref{thm:binary}、定理~\ref{thm:ternary} 和命题~\ref{prop:order}，并将阶 $33$ 到 $43$ 纳入定理~\ref{thm:small}。
+这一版还增加了引理~\ref{lem:small}、定理~\ref{thm:coset} 和 $\F_2^5$ 情形下定理~\ref{thm:small} 的 Lean 证明。
+第~2~版补引了 Rao \cite{Rao26} 和 Simnitt \cite{Sim26} 此前对循环群所做的计算机检验，第~1~版没有引用这些工作。
 
 \paragraph{AI 使用说明。}
 GPT-6.2 Astra（OpenAI）主导了最初的攻关。
@@ -1388,35 +3556,56 @@ Astra 调度了两个 GPT-6.2 Sol（OpenAI）子代理。
 Claude Opus 5.5（Anthropic）核对了这些结果，重跑了全部检查。
 它加强了两条 Lean 陈述，使它们完整表达正文的论断，并写了英文论文和这份中文副本。
 之后 GPT-6.2 Astra 以审稿人身份读了两遍论文，每次都在只放两份 PDF 的空文件夹里读。
-第一次审稿指出定理~\ref{thm:coset} 的论证能覆盖更多情形。之后 Claude Opus 5.5 证明了文中更大的界，并替换了审计中的两个例子。
+第一次审稿指出，定理~\ref{thm:coset} 的论证能覆盖更多情形。
+随后，Claude Opus 5.5 证明了本文给出的更大上界，并替换了审计中的两个例子。
 Claude Opus 5.5 还写了对阶不超过 $32$ 的全部交换群的搜索和它的 Python 参考实现，它们对这些阶证明了定理~\ref{thm:small}。
 
-在第~2~版中，GPT-6.2 Astra 主导了第二次攻关。
-它找到了引理~\ref{lem:exchange} 中的有界交换和命题~\ref{prop:order}，并用 \cite{NTV26} 和 \cite{BBKMM25} 组装了定理~\ref{thm:large} 的证明。
-它调度了三个 GPT-6.2 Astra 子代理。
+为准备第~2~版，GPT-6.2 Astra 于 11 月 27 日和 28 日主导了第二次攻关。
+它找到了引理~\ref{lem:exchange} 中的有界交换，并根据 \cite{NTV26} 和 \cite{BBKMM25} 给出了定理~\ref{thm:large} 的证明。
+三个 GPT-6.2 Astra 子代理参与了这个定理的证明。
 第一个找到了预留终点的做法和引理~\ref{lem:delete-point}。
 第二个对照 \cite{KW26} 的证明检查了大集合的各种情形，并给出了例~\ref{ex:reserved}。
 第三个审阅了证明笔记，并核对了 \cite{BBKMM25} 中路的计数。
 Astra 还调度了两个 GPT-6.2 Sol 子代理。
 一个证明了定理~\ref{thm:onecoset} 的情形 $|A|=2q+1$，并写了 Lean 陈述 \code{cosetShortCheck}、\code{appendDistinctPrefixSums} 和 \code{card_reachablePrefixes} 及其证明。
 另一个写了第~\ref{sec:orbits}~节的轨道搜索和它的 Python 参考实现。
+随后，GPT-6.2 Astra 推导了命题~\ref{prop:order} 的上界以及第~\ref{sec:sm}~节、第~\ref{sec:binary}~节和第~\ref{sec:ternary}~节中的归约。
+它找到了第~\ref{sec:qp}~节中的整数系数，把轨道搜索扩展到阶 $40$ 至 $43$，并运行了各项检验。
+另一些 GPT-6.2 Astra 子代理证明了九种和十种颜色的匹配引理、指数为二的情形以及 $p$ 群的形式坐标公式。
+它们分别为 $\F_2^6$、商群中的重数配置、素数 $37$、$41$ 和 $43$ 以及三元空间中的重数配置编写了轨道程序，并再次审读了证明。
+Astra 和这些子代理写出了引理~\ref{lem:bin-greedy} 的 Lean 证明，也在 Lean 中证明了引理~\ref{lem:qp-fiber} 和引理~\ref{lem:bin-pairs} 中的选择步骤。
+第~\ref{sec:further}~节的结果也出自这次工作。
 Claude Opus 5.5 写了引理~\ref{lem:small}、定理~\ref{thm:coset} 和 $\F_2^5$ 情形下定理~\ref{thm:small} 的 Lean 证明。
-它手工核对了定理~\ref{thm:onecoset} 和命题~\ref{prop:order}，重跑了轨道搜索，并写了第~2~版论文。
-一个 Claude Opus 5.5 子代理把这些改动译进了中文副本。
+它手工核对了定理~\ref{thm:onecoset} 和命题~\ref{prop:order}，重跑了这一版的每项检验，并写成第~2~版论文。
+十五个 Claude Opus 5.5 子代理对照程序核查了第二次攻关的笔记，Claude Opus 5.5 修正了它们发现的错误。
+两个 Claude Opus 5.5 子代理依据这些笔记写出第~\ref{sec:mo}~节至第~\ref{sec:ternary}~节的初稿，Claude Opus 5.5 再对照笔记和程序输出核查了这些章节。
+GPT-6.2 Astra 把第~2~版的新增部分译成中文版，并对英文稿中的九个句子提出疑问。
+Claude Opus 5.5 核对了译文，并修正了这九个句子。
 一个 Claude Opus 5.5 子代理对照 \cite{NTV26} 和 \cite{BBKMM25} 的原始页面，检查了第~\ref{sec:exchange}~节和第~\ref{sec:reserved}~节。
+GPT-6.2 Astra 以审稿人身份审读了四遍第~2~版，每次都在一个空文件夹中进行，文件夹里只有这两份 PDF，从第二遍起还有它上一遍的报告。
+Claude Opus 5.5 在正文中修改或回应了它提出的每一点。
 我设定任务，协调这些模型，核对结果，并对论文负责。
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{AL20} B.~Alspach and G.~Liversidge, On strongly sequenceable abelian groups, \emph{Art Discrete Appl.\ Math.} \textbf{3} (2020), \#P1.02. \url{https://doi.org/10.26493/2590-9770.1291.c54}
 \bibitem{BBKMM25} B.~Bedert, M.~Buci\'c, N.~Kravitz, R.~Montgomery and A.~M\"uyesser, On Graham's rearrangement conjecture over $\mathbb{F}_2^n$, arXiv:2508.18254v1 (2025). \url{https://arxiv.org/abs/2508.18254}
 \bibitem{BE20} S.~R.~Blackburn and T.~Etzion, Block-avoiding point sequencings, arXiv:2001.09103v3 (2020). \url{https://arxiv.org/abs/2001.09103}
+\bibitem{BOOZ11} R.~P.~Brent, W.~Orrick, J.~Osborn and P.~Zimmermann, Maximal determinants and saturated D-optimal designs of orders 19 and 37, arXiv:1112.4160v1 (2011). \url{https://arxiv.org/abs/1112.4160}
 \bibitem{CDFL26} S.~Costa, S.~Della Fiore, T.~Feng and H.~Liu, Kneserized anticoncentration and reverse absorption for Graham's rearrangement conjecture, arXiv:2608.10015v2 (2026). \url{https://arxiv.org/abs/2608.10015}
 \bibitem{CDFV26} S.~Costa, S.~Della Fiore, M.~Fontana and L.~Vena, Graham conjecture on small sets in abelian groups, arXiv:2603.20961v1 (2026). Code: Zenodo record 18997905. \url{https://arxiv.org/abs/2603.20961}
+\bibitem{CDORF22} S.~Costa, S.~Della Fiore, M.~A.~Ollis and S.~Z.~Rovner-Frydman, On sequences in cyclic groups with distinct partial sums, \emph{Electron.\ J.\ Combin.} \textbf{29}(3) (2022), \#P3.33. \url{https://doi.org/10.37236/11160}
 \bibitem{HOS19} J.~Hicks, M.~A.~Ollis and J.~R.~Schmitt, Distinct partial sums in cyclic groups: polynomial method and constructive approaches, \emph{J.\ Combin.\ Des.} \textbf{27}(6) (2019), 369--385. \url{https://doi.org/10.1002/jcd.21652}。定理编号引自预印本 \url{https://community.middlebury.edu/~jschmitt/papers/HicksOllisSchmitt2018.pdf}。
+\bibitem{Kra24} N.~Kravitz, Rearranging small sets for distinct partial sums, \emph{Integers} \textbf{24} (2024), \#A113. \url{https://math.colgate.edu/~integers/y113/y113.pdf}
 \bibitem{KW26} P.~Kuang and Y.~Wang, Graham's rearrangement conjecture in finite abelian groups, arXiv:2610.34424v1 (2026). \url{https://arxiv.org/abs/2610.34424}
+\bibitem{LT65} J.~Lubin and J.~Tate, Formal complex multiplication in local fields, \emph{Ann.\ of Math.} \textbf{81} (1965), 380--387. \url{https://doi.org/10.2307/1970622}
+\bibitem{Mil20} J.~S.~Milne, Class field theory, course notes, version 4.03 (6 August 2020). \url{https://www.jmilne.org/math/CourseNotes/CFT.pdf}
+\bibitem{MP25} A.~M\"uyesser and A.~Pokrovskiy, A random Hall--Paige conjecture, Invent.\ Math.\ 240 (2025), 779--867.
 \bibitem{NTV26} H.~H.~Nguyen, T.~Tran and V.~H.~Vu, Anti-concentration and Graham's rearrangement problem in finite abelian groups, arXiv:2610.40712v1 (2026). \url{https://arxiv.org/abs/2610.40712}
 \bibitem{OEIS} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, sequence A000688. \url{https://oeis.org/A000688}
 \bibitem{Ollis25} M.~A.~Ollis, Sequenceable groups and related topics, \emph{Electron.\ J.\ Combin.} \textbf{32}(1) (2025), \#DS10v3. \url{https://doi.org/10.37236/30}
+\bibitem{Rao26} K.~Rao, erdos-lab, GitHub repository, folder \code{p475}, commit 87c2dc3 (8 September 2026). \url{https://github.com/keshav55/erdos-lab/tree/87c2dc3d8c72dcb52f325a714cc0d419afda55a3/p475}
+\bibitem{Sim26} J.~Simnitt, erdos475, GitHub repository, commits fb15413 and 6dea4d7 (22 November 2026). \url{https://github.com/star7js/erdos475/blob/6dea4d75b9b8cd6f6841a0f3843664b2c6d7c878/README.md}
+\bibitem{Wilder26} J.~Wilder, graham-alspach-z53-z71, GitHub repository, commit 5b1d424 (11 September 2026). \url{https://github.com/jaredwilder/graham-alspach-z53-z71/blob/5b1d4244f810c40d6658e2fed0875d0d34fb523a/README.md}
 \end{thebibliography}
 
 \end{document}

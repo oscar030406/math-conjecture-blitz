@@ -4,14 +4,6 @@ import GroupSequencing.CosetShortCheck
 import GroupSequencing.AppendPrefix
 import GroupSequencing.LocalPrefixes
 import GroupSequencing.BinaryFive
-import GroupSequencing.BinaryIntervalBound
 import GroupSequencing.BinaryLift
 import GroupSequencing.FiberAssignment
-import GroupSequencing.AvoidVertex
-import GroupSequencing.TwoSubset
-import GroupSequencing.ScalarPolygon
-import GroupSequencing.ReflectedPath
-import GroupSequencing.PairExchange
-import GroupSequencing.ReflectionHeight
-import GroupSequencing.OppositeIntersections
 import GroupSequencing.BinaryFiveGroup
