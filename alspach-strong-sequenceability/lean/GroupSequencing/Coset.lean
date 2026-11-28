@@ -1,5 +1,6 @@
 import GroupSequencing.CosetStatement
-import GroupSequencing.KernelBlocks
+import GroupSequencing.Small
+import GroupSequencing.TwoBlocks
 import GroupSequencing.Weave
 
 namespace GroupSequencing
@@ -50,9 +51,13 @@ private theorem separators_sublist {G : Type*} (stages : List (List G × G)) (ta
     change (a.2 :: rest.map Prod.snd).Sublist (a.1 ++ a.2 :: interleave rest tail)
     exact (ih.cons_cons a.2).trans (List.sublist_append_right a.1 _)
 
-theorem cosetSequencing : CosetStatement := by
-  intro G Q _ _ f c K ys hzero hK hy hn hc
-  obtain ⟨blocks, hcount, hp, ho⟩ := kernelBlocks K (ys.length + 1) hzero hc
+/-- Step 3 of the proof of Theorem B: weave at most `m + 1` kernel blocks around `ys`. -/
+private theorem weave_blocks {G Q : Type} [AddCommGroup G] [AddCommGroup Q] (f : G →+ Q)
+    (c : Q) (K : Finset G) (ys : List G) (hK : ∀ x ∈ K, f x = 0) (hy : ∀ y ∈ ys, f y = c)
+    (hn : ∀ j : ℕ, 0 < j → j ≤ ys.length → j • c ≠ 0) (blocks : List (List G))
+    (hcount : blocks.length ≤ ys.length + 1) (hp : blocks.flatten.Perm K.toList)
+    (ho : ∀ w ∈ blocks, OpenPath w) :
+    ∃ w : List G, w.Perm (K.toList ++ ys) ∧ ys.Sublist w ∧ OpenPath w := by
   let padded := blocks ++ List.replicate (ys.length + 1 - blocks.length) ([] : List G)
   have hlen : padded.length = ys.length + 1 := by simp [padded]; omega
   have hflat : padded.flatten = blocks.flatten := by simp [padded]
@@ -82,6 +87,30 @@ theorem cosetSequencing : CosetStatement := by
   rw [hflat] at hperm
   exact hperm.trans (hp.append_right ys)
 
+/-- Theorem B for a bound `s ≥ 2` on the sequenceable sets: Lemma 4.3 and
+Corollary 4.2 give at most `m + 1` kernel blocks, and Step 3 weaves them. -/
+private theorem coset_of_small {s : ℕ} (hs : 2 ≤ s)
+    (small : ∀ {G : Type} [AddCommGroup G] [DecidableEq G] (A : Finset G),
+      0 ∉ A → A.card ≤ s → BinaryFive.Sequenceable A)
+    {G Q : Type} [AddCommGroup G] [AddCommGroup Q] (f : G →+ Q) (c : Q)
+    (K : Finset G) (ys : List G) (hzero : 0 ∉ K) (hK : ∀ x ∈ K, f x = 0)
+    (hy : ∀ y ∈ ys, f y = c) (hn : ∀ j : ℕ, 0 < j → j ≤ ys.length → j • c ≠ 0)
+    (hm : 0 < ys.length) (hc : K.card < (2 * s + 1) * 2 ^ (ys.length - 1)) :
+    ∃ w : List G, w.Perm (K.toList ++ ys) ∧ ys.Sublist w ∧ OpenPath w := by
+  classical
+  obtain ⟨blocks, hcount, hp, ho⟩ :=
+    kernelBlocksTwo (fun X hX hXc => twoBlocks hs (fun A => small A) X hX hXc) K _ hzero hc
+  exact weave_blocks f c K ys hK hy hn blocks (by omega) hp ho
+
+theorem cosetSequencing : CosetStatement :=
+  fun f c K ys hzero hK hy hn hm hc => coset_of_small (s := 7) (by norm_num)
+    (fun A => smallSequenceable A) f c K ys hzero hK hy hn hm hc
+
+theorem cosetSequencingNine : CosetNineStatement :=
+  fun nine _ _ _ _ f c K ys hzero hK hy hn hm hc =>
+    coset_of_small (s := 9) (by norm_num) nine f c K ys hzero hK hy hn hm hc
+
 #print axioms cosetSequencing
+#print axioms cosetSequencingNine
 
 end GroupSequencing

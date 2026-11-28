@@ -46,8 +46,10 @@ STATEMENTS = {
         "11d4cfef14de1c5fc77e650f57fd784eb6998af27e8805ddf08f7c4f8eed69de",
     "GroupSequencing/WeaveStatement.lean":
         "37b49ef07d6308ea682de992627e336708ef3f993a6ac7108aba0a46df7db61f",
+    "GroupSequencing/SmallStatement.lean":
+        "91cabf3a5cc99701da72395b2a600790931de72e1b3e68cd529eeab8b63caea0",
     "GroupSequencing/CosetStatement.lean":
-        "111b3da1f26c6cc1c746b85ea67af91d69da5f3d6c99a9a281ec257d6c9cca55",
+        "232ccbf7de8e2d3c034b6b1dd618b40bfae2799647490b641c42df3e769b259d",
     "GroupSequencing/CosetShortCheckStatement.lean":
         "40a2fe14ccd7398a8e2f247684703744f7f54b6a9ee011c95408b7eafa4d76ce",
     "GroupSequencing/AppendPrefixStatement.lean":
@@ -56,45 +58,33 @@ STATEMENTS = {
         "1737bf927a6176f5b564a4256c0630637b7cf2cb88d1e5dc58dfdee88ed25ff0",
     "GroupSequencing/BinaryFiveStatement.lean":
         "f1b48804195667c01f3b96e8b49a49b9f381784b71b6f12b628a0e92488d442f",
+    "GroupSequencing/BinaryFiveGroupStatement.lean":
+        "0c2bfd2cd527de25ead5a6a87f0c44f001baf9a60850205a100c9e0a2565feca",
 }
 # Each theorem must have exactly the named statement as its type.
-THEOREMS = (
-    ("GroupSequencing.OppositeIntersections", "GroupSequencing.oppositeIntersections",
-     "GroupSequencing.OppositeIntersectionsStatement"),
-    ("GroupSequencing.ReflectionHeight", "GroupSequencing.reflectionHeight",
-     "GroupSequencing.ReflectionHeightStatement"),
-    ("GroupSequencing.PairExchange", "GroupSequencing.pairExchange",
-     "GroupSequencing.PairExchangeStatement"),
-    ("GroupSequencing.ReflectedPath", "GroupSequencing.reflectedPath",
-     "GroupSequencing.ReflectedPathStatement"),
-    ("GroupSequencing.ScalarPolygon", "GroupSequencing.scalarPolygon",
-     "GroupSequencing.ScalarPolygonStatement"),
-    ("GroupSequencing.TwoSubset", "GroupSequencing.twoSubset",
-     "GroupSequencing.TwoSubsetStatement"),
-    ("GroupSequencing.AvoidVertex", "GroupSequencing.avoidVertex",
-     "GroupSequencing.AvoidVertexStatement"),
-    ("GroupSequencing.FiberAssignment", "GroupSequencing.fiberAssignment",
-     "GroupSequencing.FiberAssignmentStatement"),
-    ("GroupSequencing.BinaryLift", "GroupSequencing.BinaryLift.disjointEdges",
-     "GroupSequencing.BinaryLift.DisjointEdgesStatement"),
-    ("GroupSequencing.BinaryLift", "GroupSequencing.BinaryLift.fiberPair",
-     "GroupSequencing.BinaryLift.FiberPairStatement"),
-    ("GroupSequencing.BinaryIntervalBound",
-     "GroupSequencing.BinaryIntervalBound.binaryIntervalBound",
-     "GroupSequencing.BinaryIntervalBound.BinaryIntervalBoundStatement"),
-    ("GroupSequencing.Rotation", "GroupSequencing.deleteAtCut",
-     "GroupSequencing.DeleteAtCutStatement"),
-    ("GroupSequencing.Coset", "GroupSequencing.cosetSequencing",
-     "GroupSequencing.CosetStatement"),
-    ("GroupSequencing.CosetShortCheck", "GroupSequencing.cosetShortCheck",
-     "GroupSequencing.CosetShortCheckStatement"),
-    ("GroupSequencing.AppendPrefix", "GroupSequencing.appendDistinctPrefixSums",
-     "GroupSequencing.AppendPrefixStatement"),
-    ("GroupSequencing.LocalPrefixes", "GroupSequencing.card_reachablePrefixes",
-     "GroupSequencing.LocalPrefixesStatement"),
-    ("GroupSequencing.BinaryFive", "BinaryFive.sequenceableByExtensions",
-     "BinaryFive.SequenceableByExtensionsStatement"),
-)
+THEOREMS = {
+    "GroupSequencing.deleteAtCut": "GroupSequencing.DeleteAtCutStatement",
+    "GroupSequencing.smallSequenceable": "GroupSequencing.SmallStatement",
+    "GroupSequencing.cosetSequencing": "GroupSequencing.CosetStatement",
+    "GroupSequencing.cosetSequencingNine": "GroupSequencing.CosetNineStatement",
+    "GroupSequencing.cosetShortCheck": "GroupSequencing.CosetShortCheckStatement",
+    "GroupSequencing.appendDistinctPrefixSums": "GroupSequencing.AppendPrefixStatement",
+    "GroupSequencing.card_reachablePrefixes": "GroupSequencing.LocalPrefixesStatement",
+    "BinaryFive.sequenceableByExtensions": "BinaryFive.SequenceableByExtensionsStatement",
+    "BinaryFive.binaryFiveGroup": "BinaryFive.BinaryFiveGroupStatement",
+    "GroupSequencing.oppositeIntersections": "GroupSequencing.OppositeIntersectionsStatement",
+    "GroupSequencing.reflectionHeight": "GroupSequencing.ReflectionHeightStatement",
+    "GroupSequencing.pairExchange": "GroupSequencing.PairExchangeStatement",
+    "GroupSequencing.reflectedPath": "GroupSequencing.ReflectedPathStatement",
+    "GroupSequencing.scalarPolygon": "GroupSequencing.ScalarPolygonStatement",
+    "GroupSequencing.twoSubset": "GroupSequencing.TwoSubsetStatement",
+    "GroupSequencing.avoidVertex": "GroupSequencing.AvoidVertexStatement",
+    "GroupSequencing.fiberAssignment": "GroupSequencing.FiberAssignmentStatement",
+    "GroupSequencing.BinaryLift.disjointEdges": "GroupSequencing.BinaryLift.DisjointEdgesStatement",
+    "GroupSequencing.BinaryLift.fiberPair": "GroupSequencing.BinaryLift.FiberPairStatement",
+    "GroupSequencing.BinaryIntervalBound.binaryIntervalBound":
+        "GroupSequencing.BinaryIntervalBound.BinaryIntervalBoundStatement",
+}
 
 
 def check_statements():
@@ -105,8 +95,8 @@ def check_statements():
             raise SystemExit(f"{name} differs from the audited statement (sha256 {digest})")
 
 
-def confirm_export(proof, theorem_name, statement):
-    names, consts, theorem = {0: ""}, {}, None
+def confirm_export(proof):
+    names, consts, theorems = {0: ""}, {}, {}
     with proof.open("rb") as rows:
         for row in rows:
             entry = json.loads(row)
@@ -117,12 +107,14 @@ def confirm_export(proof, theorem_name, statement):
                 names[entry["in"]] = f"{pre}.{last}" if pre else last
             elif "ie" in entry and "const" in entry:
                 consts[entry["ie"]] = entry["const"]["name"]
-            elif "thm" in entry and names.get(entry["thm"]["name"]) == theorem_name:
-                theorem = entry["thm"]
-    if theorem is None:
-        raise RuntimeError(f"The export does not contain the theorem {theorem_name}")
-    if theorem["type"] not in consts or names[consts[theorem["type"]]] != statement:
-        raise RuntimeError(f"{theorem_name} does not have the type {statement}")
+            elif "thm" in entry:
+                theorems[names.get(entry["thm"]["name"])] = entry["thm"]
+    for theorem_name, statement in THEOREMS.items():
+        theorem = theorems.get(theorem_name)
+        if theorem is None:
+            raise RuntimeError(f"The export does not contain the theorem {theorem_name}")
+        if theorem["type"] not in consts or names[consts[theorem["type"]]] != statement:
+            raise RuntimeError(f"{theorem_name} does not have the type {statement}")
 
 
 def check(fetch_cache):
@@ -138,24 +130,25 @@ def check(fetch_cache):
     exporter = toolchain / "bin" / ("leanexport" + suffix)
     checker = toolchain / "bin" / ("nanoda_bin" + suffix)
     with tempfile.TemporaryDirectory(prefix="group-sequencing-proof-") as temp:
-        for module, theorem, statement in THEOREMS:
-            proof = Path(temp) / f"{module}.ndjson"
-            config = Path(temp) / f"{module}.json"
-            with proof.open("wb") as output:
-                subprocess.run(["lake", "env", str(exporter), module, "--", theorem],
-                               cwd=ROOT, stdout=output, check=True)
-            confirm_export(proof, theorem, statement)
-            config.write_text(json.dumps({
-                "export_file_path": str(proof),
-                "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
-                "unpermitted_axiom_hard_error": True,
-                "nat_extension": True,
-                "string_extension": True,
-                "print_success_message": True,
-                "pp_to_stdout": True,
-            }), encoding="utf-8")
-            print("Checking", theorem, "with Nanoda", flush=True)
-            subprocess.run([str(checker), str(config)], cwd=ROOT, check=True)
+        # One export holds all theorems and their dependencies, so Nanoda checks
+        # each declaration once.
+        proof = Path(temp) / "export.ndjson"
+        config = Path(temp) / "nanoda.json"
+        with proof.open("wb") as output:
+            subprocess.run(["lake", "env", str(exporter), LIBRARY, "--", *THEOREMS],
+                           cwd=ROOT, stdout=output, check=True)
+        confirm_export(proof)
+        config.write_text(json.dumps({
+            "export_file_path": str(proof),
+            "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+            "unpermitted_axiom_hard_error": True,
+            "nat_extension": True,
+            "string_extension": True,
+            "print_success_message": True,
+            "pp_to_stdout": True,
+        }), encoding="utf-8")
+        print("Checking", len(THEOREMS), "theorems with Nanoda", flush=True)
+        subprocess.run([str(checker), str(config)], cwd=ROOT, check=True)
 
 
 if __name__ == "__main__":

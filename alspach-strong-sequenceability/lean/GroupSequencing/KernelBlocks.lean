@@ -1,4 +1,5 @@
 import GroupSequencing.KernelBlocksStatement
+import Mathlib.Tactic.Linarith
 
 namespace GroupSequencing
 
@@ -89,5 +90,29 @@ theorem kernelBlocks : KernelBlocksStatement := by
     · exact hopen b hm
 
 #print axioms kernelBlocks
+
+/-- Lemma 4.3 with a base case: if every set of at most `b` nonzero elements is at
+most two path lists, then fewer than `(b + 1) * 2 ^ g` nonzero elements are at most
+`g + 2` path lists. -/
+theorem kernelBlocksTwo [DecidableEq G] {b : ℕ}
+    (two : ∀ X : Finset G, 0 ∉ X → X.card ≤ b → ∃ blocks : List (List G),
+      blocks.length ≤ 2 ∧ blocks.flatten.Perm X.toList ∧ ∀ w ∈ blocks, OpenPath w)
+    (A : Finset G) (g : ℕ) (hA : 0 ∉ A) (hc : A.card < (b + 1) * 2 ^ g) :
+    ∃ blocks : List (List G), blocks.length ≤ g + 2 ∧ blocks.flatten.Perm A.toList ∧
+      ∀ w ∈ blocks, OpenPath w := by
+  induction g generalizing A with
+  | zero => exact (two A hA (by simpa using Nat.lt_succ_iff.1 hc)).imp fun _ h => ⟨by omega, h.2⟩
+  | succ g ih =>
+    have he : OpenPath ([] : List G) := by intro u b v h hb; simp_all
+    obtain ⟨w, S, hw, hs, hn, hp⟩ := grow_path A [] hA he
+    have hp' : (w ++ S.toList).Perm A.toList := by simpa using hp
+    have hlen : w.length + S.card = A.card := by simpa using hp'.length_eq
+    rw [pow_succ] at hc
+    obtain ⟨blocks, hcount, hperm, hopen⟩ := ih S hs (by nlinarith)
+    refine ⟨w :: blocks, by simpa using hcount, (hperm.append_left w).trans hp', ?_⟩
+    intro b hb
+    rcases List.mem_cons.mp hb with rfl | hm
+    · exact hw
+    · exact hopen b hm
 
 end GroupSequencing

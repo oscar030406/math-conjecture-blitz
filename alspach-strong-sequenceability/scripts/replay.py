@@ -15,6 +15,7 @@ source_args = ["--source", str(args.source.resolve())] if args.source else []
 for script, arguments in [
     ("check_tree", [str(ROOT / "certificates" / f"universal-{n}.json") for n in range(1, 8)]),
     ("binary_five_verify", []),
+    ("lean_certificates", ["--check"]),
     ("coset_paths", []),
     ("audit_source", ["--examples", "--cross-check", "--from-size", "3", "--through-size", "10",
                       "--depth", "6", *source_args]),
@@ -22,4 +23,4 @@ for script, arguments in [
     ("brute_force_table", ["--check"]),
 ]:
     subprocess.run([sys.executable, "-B", str(ROOT / "scripts" / f"{script}.py"), *arguments], check=True)
-print("PASS: universal trees, binary group, coset construction, source-audit examples, audit table, search table.")
+print("PASS: universal trees, binary group, Lean certificate modules, coset construction, source-audit examples, audit table, search table.")
