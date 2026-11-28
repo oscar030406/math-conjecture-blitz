@@ -16,6 +16,7 @@ Status check on 28 November 2026: we searched aiXiv, arXiv, Zenodo, lit-watch, G
 |---|---|
 | [`docs/proof.pdf`](docs/proof.pdf) ([source](docs/proof.md)) | The proof, written for mathematicians (32 pages) |
 | [`docs/proof.zh-CN.pdf`](docs/proof.zh-CN.pdf) ([source](docs/proof.zh-CN.md)) | Chinese copy of the proof |
+| [aiXiv:2611.03171](https://aixiv.online/abs/2611.03171) | The proof on aiXiv, with its timestamp and hash |
 | [`scripts/general.py`](scripts/general.py), [`scripts/quotient_cubics.py`](scripts/quotient_cubics.py) | §§4–6: the eight images, the graph lifts and the orthogonality bounds for Theorem 3.1 |
 | [`scripts/affine_flat.py`](scripts/affine_flat.py) | §7.1: the planes and the maximal cliques for Proposition 7.1 |
 | [`scripts/rank_five.py`](scripts/rank_five.py) | §8: the profiles and arrays at contraction rank five |

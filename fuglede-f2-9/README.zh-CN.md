@@ -16,6 +16,7 @@
 |---|---|
 | [`docs/proof.pdf`](docs/proof.pdf)（[源文件](docs/proof.md)） | 证明，供数学家阅读（32 页） |
 | [`docs/proof.zh-CN.pdf`](docs/proof.zh-CN.pdf)（[源文件](docs/proof.zh-CN.md)） | 证明的中文版 |
+| [aiXiv:2611.03171](https://aixiv.online/abs/2611.03171) | aiXiv 上的英文版证明，带时间戳和哈希 |
 | [`scripts/general.py`](scripts/general.py)、[`scripts/quotient_cubics.py`](scripts/quotient_cubics.py) | 第 4–6 节：定理 3.1 用到的八个像、图提升和正交界 |
 | [`scripts/affine_flat.py`](scripts/affine_flat.py) | 第 7.1 节：命题 7.1 用到的平面和极大团 |
 | [`scripts/rank_five.py`](scripts/rank_five.py) | 第 8 节：收缩秩 5 的轮廓和数组 |

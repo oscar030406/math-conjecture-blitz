@@ -40,6 +40,11 @@
       "identifier": "https://aixiv.online/abs/2611.03107",
       "relation": "isSupplementTo",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://aixiv.online/abs/2611.03171",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
     }
   ]
 }
