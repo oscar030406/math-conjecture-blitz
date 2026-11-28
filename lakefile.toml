@@ -26,3 +26,7 @@ srcDir = "zhan-bie-conjecture-1/lean"
 [[lean_lib]]
 name = "GroupSequencing"
 srcDir = "alspach-strong-sequenceability/lean"
+
+[[lean_lib]]
+name = "FugledeNine"
+srcDir = "fuglede-f2-9/lean"

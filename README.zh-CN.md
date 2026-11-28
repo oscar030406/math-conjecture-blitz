@@ -16,6 +16,7 @@
 | [Zhan–Bie 猜想 2](zhan-bie-conjecture-2/README.zh-CN.md)：连续循环栈最接近恒等排列的输出（[Integers 26 (2026) A15](https://math.colgate.edu/~integers/aa15/aa15.pdf)） | 已证明：最长公共前缀为 $\lfloor n/2\rfloor$，只有 $1,\ldots,m,n,\ldots,m+1$ 达到 | [论文](zhan-bie-conjecture-2/docs/proof.zh-CN.pdf) · [aiXiv](https://aixiv.online/abs/2611.03167) | — | `cd zhan-bie-conjecture-2 && python scripts/check_prefix.py` |
 | [Hill–Luo–Trinh–Vindas-Meléndez 猜想 8.1](parking-polytope-magic-positivity/README.zh-CN.md)：广义停车函数多面体的 magic positivity（[arXiv:2607.15503](https://arxiv.org/abs/2607.15503)） | [Chan](https://aixiv.online/abs/2611.03093) 于 11 月 26 日 11:19 UTC 给出反例。[Schubr](https://doi.org/10.5281/zenodo.24575627) 于 27 日 02:50 UTC 证明了 3 至 13 维的正性及 14 维的全参数阈值。本文给出 $\mu_2$ 的独立精确复算、20 维族中 $k\ge2$ 的证明及 $\mathbf b\in\{1,2\}^n$ 的结果。 | [论文](parking-polytope-magic-positivity/docs/counterexample-zh.pdf) · [aiXiv](https://aixiv.online/abs/2611.03108) | — | `cd parking-polytope-magic-positivity && python scripts/verify.py` |
 | [Alspach 猜想](alspach-strong-sequenceability/README.zh-CN.md)：每个有限交换群都是强可序列化的（[Electron. J. Combin. 32(1) (2025) #DS10v3，猜想 38](https://doi.org/10.37236/30)） | 部分结果：阶不超过 32 的交换群都是强可序列化的，另有一个陪集族和一条删项引理 | [论文](alspach-strong-sequenceability/docs/strong-sequencings-zh.pdf) · [aiXiv](https://aixiv.online/abs/2611.03107) | `GroupSequencing.cosetSequencing`、`GroupSequencing.deleteAtCut`、`BinaryFive.sequenceableByExtensions` | `cd alspach-strong-sequenceability && python scripts/replay.py`，以及[其 README 第 2 步](alspach-strong-sequenceability/README.zh-CN.md#怎样检验这些结果)的 C++ 搜索 |
+| [九维二元向量空间中的 Fuglede 猜想](fuglede-f2-9/README.zh-CN.md)：$\mathbb F_2^9$ 的子集是谱集当且仅当它铺砌（[arXiv:2610.30712](https://arxiv.org/abs/2610.30712)，定理 1.2 留下的 64 点情形） | 已证明：每个 64 点谱集都铺砌，猜想在 $\mathbb F_2^9$ 中成立 | [论文](fuglede-f2-9/docs/proof.zh-CN.pdf) | 三个辅助引理：`FugledeNine.fourBitPacking`、`FugledeNine.walshRectangle`、`FugledeNine.centeredMoment` | `python fuglede-f2-9/scripts/general.py`，以及[其 README](fuglede-f2-9/README.zh-CN.md#检查) 中的其他命令 |
 
 ## 目录结构
 
@@ -26,7 +27,8 @@
 ## 运行环境
 
 - Python 3.10 或更高版本。脚本只用标准库。
-- Lean 证明需要安装 [elan](https://github.com/leanprover/elan)。`verify_lean.py --cache` 会下载证明所需的已编译 Mathlib 文件。
+- 部分文件夹要编译 C++ 程序（例如 Fuglede 猜想的检查和 Alspach 猜想的搜索），需要 C++20 编译器（`g++` 或 `clang++`）。
+- Lean 证明需要安装 [elan](https://github.com/leanprover/elan)。各文件夹的 README 写明怎样取得已编译的 Mathlib 文件（`verify_lean.py --cache` 或 `lake exe cache get`）。
 
 ## 引用
 
