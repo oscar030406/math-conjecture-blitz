@@ -11,3 +11,4 @@ import GroupSequencing.AvoidVertex
 import GroupSequencing.TwoSubset
 import GroupSequencing.ScalarPolygon
 import GroupSequencing.ReflectedPath
+import GroupSequencing.PairExchange

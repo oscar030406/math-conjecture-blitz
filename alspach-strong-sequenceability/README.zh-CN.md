@@ -10,6 +10,10 @@ Ollis 这样记录 Alspach 猜想（[Electron. J. Combin. 32(1) (2025), #DS10v3�
 
 ## 2026 年 11 月 28 日的后续结果
 
+设 $d$ 为生成子群 $\langle A\rangle$ 的最少生成元数。若 $|A|\le2d$，则 $A$ 有强排序。界 $|A|\le3d-303$ 也足够，两条界之间还可用素域商的秩给出判据。构造允许投影等于零，也允许不同元素有相同投影。对线性秩为 $r$ 的二元向量集合，奇数边界 $|A|=2r+1$ 全部成立。[配对和与秩](docs/pair-sums-and-rank.zh-CN.md) · [更多元素的情形](docs/quotient-rank-tails.zh-CN.md) · [二元奇数边界和尾段长度](docs/binary-rank-tails.zh-CN.md)
+
+在任意有限二元向量空间中，从全部非零向量里删去至多十个，余集总有强排序。若删去的向量只满足至多两个独立关系，则其个数可以任意大。构造从子空间外的全部向量出发，也允许在两条坐标轴上分别加入已有强排序的子集。[十个删项及轨道证书](docs/binary-ten-holes.zh-CN.md) · [两个独立关系](docs/binary-two-relations.zh-CN.md) · [两条坐标轴](docs/binary-rectangle-margins.zh-CN.md)
+
 每个阶数至多为 43 的有限交换群都强可序列化。40 至 43 阶的计算覆盖全部六个群，包括 $C_2\times C_2\times C_{10}$。另一份实现用 Burnside 引理独立计算了所有轨道数。[各群计数及证明](docs/orders40-43.zh-CN.md)
 
 循环群的每个逆闭子集都有强排序。在奇素数阶循环群中，至多两个元素在集合里没有负元时，结论也成立。恰有三个这样的元素时，总和在集合外或三者成等差数列，均足以给出强排序。零和集合可以有四个未配对元素。任意交换群中，若逆闭集合落在循环子群的两个互为负元的陪集中，也可构造强排序。[逆元对](docs/inverse-pairs.zh-CN.md) · [三个和四个未配对元素](docs/three-unpaired.zh-CN.md) · [两个陪集](docs/inverse-coset-lifts.zh-CN.md)
@@ -286,6 +290,41 @@ Lean 验证了纤维元素的选择、避开一个顶点的相邻交换，以及
       "$out/groups" --group "$factors" 16 >> "$out/orders.txt" || exit 1
     done
     python -B scripts/check_group_orbits_reference.py --log "$out/orders.txt" --min-order 40 --max-order 43
+    ~~~
+
+28. 在四个群中核对配对构造，其中一例有六个元素的非零投影相同。第二条命令检查六个块的 720 种次序，以及一个含 18 个投影为零的元素的 35 步例子。Python 3.13 用时不到一秒。Lean 证明在指定关系下交换两对元素会严格增大配对和的张成空间。群中的排序和概率界见书面证明。[Lean 命题](lean/GroupSequencing/PairExchangeStatement.lean) · [素域商](docs/pair-sums-and-rank.zh-CN.md) · [尾段估计](docs/quotient-rank-tails.zh-CN.md)
+
+    ~~~sh
+    python -B scripts/check_pair_sums.py
+    python -B scripts/check_quotient_rank_tails.py
+    ~~~
+
+29. 为四维的 23,098 个集合及另 420 个样例构造二元强排序。第二条命令用七个块的全排列检查条件计数，再构造 28 个排序，其中尾段最长有十步。两条命令合计约一秒。[仿射边界](docs/binary-rank-pairs.zh-CN.md) · [更长的尾段](docs/binary-rank-tails.zh-CN.md)
+
+    ~~~sh
+    python -B scripts/check_binary_rank_pairs.py
+    python -B scripts/check_binary_rank_tails.py
+    ~~~
+
+30. 构造子空间余集与矩形的排序。第一条命令检查 36 个子空间余集，469 次删一步、375 次删两步的构造，以及 96 次加入子空间内部元素和两类切去外部步的构造。第二条检查 2,112 对坐标轴子集。第三条检查真子空间内的 34 个子集、六个张成子集、32 次加入单个例外元素，以及有两个例外元素的 21 步例子。三条命令合计不到一秒。[子空间定理](docs/binary-subspace-complements.zh-CN.md) · [矩形定理](docs/binary-rectangle-margins.zh-CN.md) · [超平面内的张成子集](docs/binary-hyperplane-coset.zh-CN.md) · [两个例外元素](docs/binary-hyperplane-slice.zh-CN.md)
+
+    ~~~sh
+    python -B scripts/check_binary_subspace.py
+    python -B scripts/check_rectangle_axes.py
+    python -B scripts/check_binary_hyperplane.py
+    ~~~
+
+31. 验证删去的向量具有一至两个独立关系时用到的有限情形。第一条命令检查维数至九的 120 个代表及 28 个缺去三步的构造。第二条检查六对未访问顶点、超平面中的两个指定顶点，以及由三组关系组成的例子。两条命令各耗时不到一秒。[一个关系](docs/binary-circuit-complements.zh-CN.md) · [两个关系](docs/binary-two-relations.zh-CN.md)
+
+    ~~~sh
+    python -B scripts/check_binary_circuits.py
+    python -B scripts/check_binary_theta.py
+    ~~~
+
+32. 验证至多十个删项的证书。检查器重新计算轨道权重，与按张成空间得到的总数比较，再逐步检查证书中的每个排序。Python 3.13 约两秒输出 <code>PASS: 223 missing-set orbits, 303 checked orderings</code>。[维数归约与例子](docs/binary-ten-holes.zh-CN.md) · [证书](certificates/binary-dense-orders.txt)
+
+    ~~~sh
+    python -B scripts/check_dense_binary.py
     ~~~
 
 ## 文件
