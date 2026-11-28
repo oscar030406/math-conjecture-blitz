@@ -20,6 +20,10 @@ LIBRARY = "GroupSequencing"
 # SHA-256 of each statement file with LF line endings. Change a value only after a
 # new audit of that statement against the write-up.
 STATEMENTS = {
+    "GroupSequencing/OppositeIntersectionsStatement.lean":
+        "db862919549febf9eaabd5cfd6c1eb6663331f7507d63a30e680a7d3c2dee9aa",
+    "GroupSequencing/ReflectionHeightStatement.lean":
+        "6f00c9d2c20a88875d27ec5de3f34e4b70c755f189318f2820513031bfe65a6f",
     "GroupSequencing/PairExchangeStatement.lean":
         "0634f469489427b571e94924386e2f453a1962b4fa53fa677466204d0fbea61d",
     "GroupSequencing/ReflectedPathStatement.lean":
@@ -55,6 +59,10 @@ STATEMENTS = {
 }
 # Each theorem must have exactly the named statement as its type.
 THEOREMS = (
+    ("GroupSequencing.OppositeIntersections", "GroupSequencing.oppositeIntersections",
+     "GroupSequencing.OppositeIntersectionsStatement"),
+    ("GroupSequencing.ReflectionHeight", "GroupSequencing.reflectionHeight",
+     "GroupSequencing.ReflectionHeightStatement"),
     ("GroupSequencing.PairExchange", "GroupSequencing.pairExchange",
      "GroupSequencing.PairExchangeStatement"),
     ("GroupSequencing.ReflectedPath", "GroupSequencing.reflectedPath",

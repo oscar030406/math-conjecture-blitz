@@ -10,6 +10,16 @@ Ollis 这样记录 Alspach 猜想（[Electron. J. Combin. 32(1) (2025), #DS10v3�
 
 ## 2026 年 11 月 28 日的后续结果
 
+若一个零和列表至多含两个两两不交的非空零和子集，且可以分成两个各自无零和子集、内部项值互异的块，则它有强圈。只假设项值全异和上述不交数上界时，仍可令闭合前至多一个顶点重复一次。另外，包含指定元素的零和子集数也给出任意有限交换群上的显式排序判据。[双块交换证明](docs/packing-two-swaps.zh-CN.md) · [指定元素判据](docs/marked-zero-subsets.zh-CN.md)
+
+奇阶子群的每个非零完整陪集都有强排序。更一般地，商群上的零和强环可以通过任意奇阶核提升。若给定排序的总和 $s$ 非零，且终点前的各顶点模 $\langle s\rangle$ 两两不同，则完整原像也有强排序。一个九步例子说明，提升后可能无法保留模总和的顶点互异性。[零和环及删一步](docs/full-fiber-cycles.zh-CN.md) · [非零总和与完整陪集](docs/open-full-fibers.zh-CN.md)
+
+有限二元向量空间中至多 64 个非零向量总能强排序。在三元向量空间中，从全体非零向量中任意删去至多六个，所得集合也可强排。删项个数不限时，只要删项的线性关系空间至多二维，或删项是线性回路与余圈元的直和，同样成立。[二元配对证明和计数](docs/binary-anchored-pairs.zh-CN.md) · [三元补集证明](docs/ternary-nullity-two.zh-CN.md)
+
+若一个按包含关系极小的反例有 $n$ 个元素，记 $r$ 为其中子集和互异的最大集合大小，则 $r<10^8\log(n+1)$，且反例生成的子群的阶至多为 $(n\sqrt r)^r$。特别地，若 $p$ 是群阶的最小素因子，则 $n+1\le\exp\sqrt{\log p/(1.5\cdot10^8)}$ 足以保证任意 $n$ 元集合都有强排序。[显式常数和证明](docs/logarithmic-obstruction.zh-CN.md) · [无条件的生成元秩判据](docs/high-rank-block-review.zh-CN.md)
+
+在任意维的有限向量空间 $\mathbb F_q^d$ 中，取过原点的至多 $q+1$ 条直线，从并集中删去零向量，所得集合有强排序。$q=101$ 时，无条件界为 139 条。[直线构造和更高秩的界](docs/space-line-orderings.zh-CN.md)
+
 设 $d$ 为生成子群 $\langle A\rangle$ 的最少生成元数。若 $|A|\le2d$，则 $A$ 有强排序。界 $|A|\le3d-303$ 也足够，两条界之间还可用素域商的秩给出判据。构造允许投影等于零，也允许不同元素有相同投影。对线性秩为 $r$ 的二元向量集合，奇数边界 $|A|=2r+1$ 全部成立。[配对和与秩](docs/pair-sums-and-rank.zh-CN.md) · [更多元素的情形](docs/quotient-rank-tails.zh-CN.md) · [二元奇数边界和尾段长度](docs/binary-rank-tails.zh-CN.md)
 
 在任意有限二元向量空间中，从全部非零向量里删去至多十个，余集总有强排序。若删去的向量只满足至多两个独立关系，则其个数可以任意大。构造从子空间外的全部向量出发，也允许在两条坐标轴上分别加入已有强排序的子集。[十个删项及轨道证书](docs/binary-ten-holes.zh-CN.md) · [两个独立关系](docs/binary-two-relations.zh-CN.md) · [两条坐标轴](docs/binary-rectangle-margins.zh-CN.md)
@@ -44,7 +54,7 @@ Ollis 这样记录 Alspach 猜想（[Electron. J. Combin. 32(1) (2025), #DS10v3�
 
 若两个互不相交的块各自具有不同的子集和，则它们的并有强排序。在向量空间中，若至少 42 个向量能分成三个线性无关块，它们在任意域上都有强排序。在二元向量空间中，只要集合中最多能选出四个两两不交的非空零和子集，它就有强排序，集合大小任意。[分块构造](docs/independent-blocks.zh-CN.md) · [三个块的界及二元证明](docs/binary-zero-packing.zh-CN.md)
 
-$\mathbb F_2^6$ 的 63 个非零向量的每个子集都有强排序。在任意维数，这一结论对至多 53 个互异非零二元向量成立。沿有限交换 $2$ 群的倍增子群逐层应用此定理，还能给大小无界的一族集合排序。另一份证书在给定零和关系条件下，给出 21 个向量的随机排序失败的概率上界。[二元群的插入构造](docs/binary-lift.zh-CN.md) · [概率证书](docs/binary-intervals.zh-CN.md) · [复算记录](docs/verification-2026-11-28.md)
+$\mathbb F_2^6$ 的 63 个非零向量的每个子集都有强排序。原提升证明给出的任意维数上界是 53。第 33 项检验把界提高到 64。沿有限交换 $2$ 群的倍增子群逐层应用此定理，还能给大小无界的一族集合排序。另一份证书在给定零和关系条件下，给出 21 个向量的随机排序失败的概率上界。[二元群的插入构造](docs/binary-lift.zh-CN.md) · [概率证书](docs/binary-intervals.zh-CN.md) · [复算记录](docs/verification-2026-11-28.md)
 
 Jared Wilder 已于 2026 年 9 月 11 日 18:47:28 UTC 报告了 $C_{29}$ 中大小 21 至 28、$C_{31}$ 中大小 21 至 30、$C_{37}$ 中大小 21 至 36、$C_{41}$ 中大小 21 至 40 和 $C_{43}$ 中大小 30 至 42 的计算。他将这些结果与已发表的 20 元一般界结合。本目录的计算独立覆盖这五个群的所有大小。[Wilder 的原始记录，提交 5b1d424](https://github.com/jaredwilder/graham-alspach-z53-z71/blob/5b1d4244f810c40d6658e2fed0875d0d34fb523a/README.md)
 
@@ -134,7 +144,7 @@ C++ 程序和重建的证书都放进一个新建的临时目录，所以这些�
    uv run --with numpy python scripts/replay.py --source $sourceFile
    ```
 
-7. 编译 Lean 库并用 Nanoda 独立重放十四个导出的定理。验证器先核对十五个命题文件。它使用 Lean 4.35.0-rc4 和同版本 Mathlib，允许的公理为 `propext`、`Classical.choice`、`Quot.sound`。新克隆的仓库可加 `--cache` 获取编译好的依赖。
+7. 编译 Lean 库并用 Nanoda 独立重放十七个导出的定理。验证器先核对十八个命题文件。它使用 Lean 4.35.0-rc4 和同版本 Mathlib，允许的公理为 `propext`、`Classical.choice`、`Quot.sound`。新克隆的仓库可加 `--cache` 获取编译好的依赖。
 
    ```sh
    python scripts/verify_lean.py
@@ -326,6 +336,69 @@ Lean 验证了纤维元素的选择、避开一个顶点的相邻交换，以及
     ~~~sh
     python -B scripts/check_dense_binary.py
     ~~~
+
+33. 检验六维二元空间中 33 个锚点的配对定理。C++17 程序构造匹配，检查所有端点和指定差。五组检验分别覆盖 3,842、7,912、145、15,865 和 15,236 个分布。用 Python 3.13 与 GCC 编译后运行约 100 秒。末行报告规模 64。Sidon 差集的界另有手工证明。[有限归约及结果](docs/binary-anchored-pairs.zh-CN.md) · [Sidon 差集](docs/binary-sidon-near-linear.zh-CN.md)
+
+    ~~~sh
+    out=$(mktemp -d)
+    g++ -std=c++17 -O3 -Wall -Wextra scripts/check_binary_anchors.cpp -o "$out/anchors"
+    python -B scripts/check_binary_anchors.py --through 64 --binary "$out/anchors"
+    ~~~
+
+34. 核对对数维数界、从一个弱排序余集出发的构造及秩判据。第一条命令切开一个 51 步的弱排序，再检查 22,577 个非空真区间。第二条命令检查 3,754 个区间和一个 18,435 步的秩算例。两条合计不到一秒。[维数界](docs/logarithmic-obstruction.zh-CN.md) · [秩算例](docs/high-rank-block-review.zh-CN.md)
+
+    ~~~sh
+    python -B scripts/check_logarithmic_obstruction.py
+    python -B scripts/check_high_rank_blocks.py
+    ~~~
+
+35. 检验奇阶核上两类提升，合计不到一秒。闭路例子分别有 15 和 21 步，开路例子包括非分裂素数阶提升及一个九步障碍。程序检查后者全部 33 组符合重数的转移。第 7 条命令用 Lean 验证反射截面等式。群中的排序见书面证明。[闭路](docs/full-fiber-cycles.zh-CN.md) · [开路](docs/open-full-fibers.zh-CN.md) · [Lean 命题](lean/GroupSequencing/ReflectionHeightStatement.lean)
+
+    ~~~sh
+    python -B scripts/check_reflection_fibers.py
+    python -B scripts/check_open_full_fibers.py
+    ~~~
+
+36. 重构三元补集的排序例子，两条命令合计不到一秒。第一条命令核对 658 个点对计数以及两个各含 299 个真区间的例子。第二条命令给 243 个秩二支撑集分类，检查两个构造词的全部 252 和 2,774 个真区间。[三元极值附近的结构](docs/ternary-extremal-dimension.zh-CN.md) · [两个关系和直和](docs/ternary-nullity-two.zh-CN.md)
+
+    ~~~sh
+    python -B scripts/check_ternary_extremal.py
+    python -B scripts/check_ternary_nullity_two.py
+    ~~~
+
+37. 核对环的拼接、三阶核上指定投影次序的精确判据，以及商中两步互为相反数的构造。拼接在闭路和开路上分别有 21 和 18 对有效切点。后两条命令包括一个 27 步提升，以及 45 阶群中两次遍历 90 种插入的障碍。合计约两秒。[切点计数](docs/two-block-fiber-cycles.zh-CN.md) · [固定投影](docs/three-translated-cycles.zh-CN.md) · [互为相反数的两步](docs/two-opposite-steps.zh-CN.md)
+
+    ~~~sh
+    python -B scripts/check_cycle_splice.py
+    python -B scripts/check_three_translated_cycles.py
+    python -B scripts/check_two_opposite_steps.py
+    ~~~
+
+38. 核对直线并集及商中一步的两种展开方式，合计不到一秒。域阶为 101 时，三组直线数上界为 139、996 和 1,392。第二条命令核对 81 个高度分布和 12,768 条三顶点路径。[任意维数的直线并](docs/space-line-orderings.zh-CN.md) · [展开一步](docs/quotient-edge-expansions.zh-CN.md)
+
+    ~~~sh
+    python -B scripts/check_space_line_orderings.py
+    python -B scripts/check_quotient_expansions.py
+    ~~~
+
+39. 核对笛卡尔积提升、从零和子集删一项的计数以及循环核上多个陪集的拼接。第一条命令检查一个 32 步积空间环与一个权重为 2/21 的七元素例子。末条命令包含一条 17 步开路径。合计不到一秒。[笛卡尔积](docs/cartesian-amplification.zh-CN.md) · [删一项](docs/packing-one-shadows.zh-CN.md) · [循环核](docs/cyclic-kernel-fibers.zh-CN.md)
+
+    ~~~sh
+    python -B scripts/check_amplification_descent.py
+    python -B scripts/check_cyclic_kernel_fibers.py
+    ~~~
+
+40. 检查循环群中的有序分块和二元七点例。程序输出 $C_7$ 的 90 个分块和 $C_9$ 的 396 个分块，并检查七个二元向量的全部 128 个分块。Lean 在第 7 项核对交换论证中的极值选择。两块的路径论证见[完整证明](docs/packing-two-swaps.zh-CN.md)。
+
+    ```sh
+    python -B scripts/check_packing_swaps.py
+    ```
+
+41. 检查一个元素只在两个零和子集中的例子。程序核对 54 种短区间位置参数与 24 个直接子集和计数，再核查模 729000000 下的 54001 个不同顶点。两条命令使用 Python 3.13，各耗时不足一秒。[判据及实例](docs/marked-zero-subsets.zh-CN.md)
+
+    ```sh
+    python -B scripts/check_zero_subset_frequency.py
+    ```
 
 ## 文件
 

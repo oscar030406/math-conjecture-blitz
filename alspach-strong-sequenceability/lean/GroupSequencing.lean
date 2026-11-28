@@ -12,3 +12,5 @@ import GroupSequencing.TwoSubset
 import GroupSequencing.ScalarPolygon
 import GroupSequencing.ReflectedPath
 import GroupSequencing.PairExchange
+import GroupSequencing.ReflectionHeight
+import GroupSequencing.OppositeIntersections
