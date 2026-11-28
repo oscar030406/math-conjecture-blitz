@@ -1,4 +1,4 @@
-import GroupSequencing.KernelBlocksStatement
+import GroupSequencing.OpenPath
 
 namespace GroupSequencing
 

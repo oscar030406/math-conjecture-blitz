@@ -1,4 +1,5 @@
-import GroupSequencing.KernelBlocksStatement
+import GroupSequencing.OpenPath
+import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.Linarith
 
 namespace GroupSequencing
@@ -64,36 +65,9 @@ private theorem grow_path [DecidableEq G] (R : Finset G) (w : List G)
 termination_by R.card
 decreasing_by exact Finset.card_erase_lt_of_mem hx
 
-theorem kernelBlocks : KernelBlocksStatement := by
-  classical
-  intro G _ A g
-  induction g generalizing A with
-  | zero =>
-    intro _ hc
-    have h : A = ∅ := Finset.card_eq_zero.mp (by simpa using hc)
-    subst A
-    exact ⟨[], by simp, by simp, by simp⟩
-  | succ g ih =>
-    intro hA hc
-    have he : OpenPath ([] : List G) := by
-      intro u b v h hb
-      simp_all
-    obtain ⟨w, S, hw, hs, hn, hp⟩ := grow_path A [] hA he
-    have hp' : (w ++ S.toList).Perm A.toList := by simpa using hp
-    have hlen : w.length + S.card = A.card := by simpa using hp'.length_eq
-    rw [pow_succ] at hc
-    obtain ⟨blocks, hcount, hperm, hopen⟩ := ih S hs (by omega)
-    refine ⟨w :: blocks, by simpa using hcount, (hperm.append_left w).trans hp', ?_⟩
-    intro b hb
-    rcases List.mem_cons.mp hb with rfl | hm
-    · exact hw
-    · exact hopen b hm
-
-#print axioms kernelBlocks
-
-/-- Lemma 4.3 with a base case: if every set of at most `b` nonzero elements is at
-most two path lists, then fewer than `(b + 1) * 2 ^ g` nonzero elements are at most
-`g + 2` path lists. -/
+/-- Lemma 5.1, second statement, with Corollary 4.2 as the base case: if every set
+of at most `b` nonzero elements is at most two path lists, then fewer than
+`(b + 1) * 2 ^ g` nonzero elements are at most `g + 2` path lists. -/
 theorem kernelBlocksTwo [DecidableEq G] {b : ℕ}
     (two : ∀ X : Finset G, 0 ∉ X → X.card ≤ b → ∃ blocks : List (List G),
       blocks.length ≤ 2 ∧ blocks.flatten.Perm X.toList ∧ ∀ w ∈ blocks, OpenPath w)

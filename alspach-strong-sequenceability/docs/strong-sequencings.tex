@@ -10,12 +10,14 @@ Alspach and Liversidge published the underlying problem \cite[Definition~1.1 and
 A finite abelian group $G$ is strongly sequenceable if every subset $A\subseteq G\setminus\{0\}$ has a sequencing.
 A sequencing is an ordering in which no block of consecutive terms sums to $0$, except possibly the whole ordering (Definition~\ref{def:seq}).
 
-We prove three results.
+We prove five results and one proposition.
 The general conjecture stays open.
 \begin{enumerate}
-\item Theorem~\ref{thm:small}: every abelian group of order at most $32$ is strongly sequenceable.
+\item Theorem~\ref{thm:small}: every abelian group of order at most $39$ is strongly sequenceable.
 The survey of Ollis lists complete checks only for abelian groups of order at most $21$ \cite[Theorem~39(10)]{Ollis25}.
-Theorem~\ref{thm:small} extends this check of all subsets from order $21$ to order $32$, which covers $23$ further groups.
+Theorem~\ref{thm:small} extends this check of all subsets from order $21$ to order $39$, which covers $33$ further groups.
+\item Theorem~\ref{thm:large}: there is an absolute constant $N_0$ such that every set $A\subseteq G\setminus\{0\}$ with $|A|\ge N_0$ is sequenceable.
+This includes the sets with $s\ne0$ and $-s\in A$, which the earlier results on large sets leave open.
 \item Theorem~\ref{thm:coset}: let $H$ be a subgroup of a finite abelian group $G$, and let the coset $c+H$ have order $q$ in $G/H$.
 Suppose that $A\subseteq(H\setminus\{0\})\cup(c+H)$ and that $A$ has $m$ elements in $c+H$, with $1\le m<q$.
 Suppose also that $A$ has fewer than $15\cdot2^{m-1}$ elements in $H$.
@@ -25,14 +27,23 @@ In this ordering, the $m$ elements in $c+H$ can appear in any prescribed order.
 Delete any one term, and rotate the rest so that the term after the deleted one in cyclic order comes first.
 Then no block of consecutive terms of the result sums to $0$.
 This reduces a set with sum $s\ne 0$ and $-s\notin A$ to a set with sum $0$.
+\item Theorem~\ref{thm:onecoset}: if a homomorphism maps every element of $A$ to the same element of order $q\ge2$ and $|A|\le2q+1$, then $A$ is sequenceable.
+\item Proposition~\ref{prop:order}: if some set of $k$ elements is a counterexample, then some abelian group of order at most $(3k^{k/2})^k$ contains a counterexample of $k$ elements.
+So the counterexamples of each fixed size $k$ need only a finite search.
+With Theorem~\ref{thm:large}, only the sizes $k<N_0$ remain, but $N_0$ is not explicit.
 \end{enumerate}
 The main idea of each proof fits in one sentence.
-For Theorem~\ref{thm:small}, a computer search finds a sequencing of every subset of $G\setminus\{0\}$ in each of the $55$ groups.
+For Theorem~\ref{thm:small}, a computer search finds a sequencing of every subset of $G\setminus\{0\}$ in each of the $55$ groups of order at most $32$.
+For the $10$ groups of order $33$ to $39$, a second search treats one set in each orbit of the automorphism group on two classes of sets, and Theorem~\ref{thm:delete} reduces the other sets to sets with sum $0$.
 A separate routine checks each sequencing.
 The group $\F_2^5$ is the elementary abelian group of order $32$.
-For $G=\F_2^5$, a second proof uses invertible linear maps to reduce the $2^{31}$ subsets to $686$ representatives and their complements.
+For $G=\F_2^5$, a second proof uses invertible linear maps to reduce the $2^{31}$ subsets to $686$ representatives and their complements, and a Lean proof checks this certificate.
+For Theorem~\ref{thm:large}, we change two constructions of Nguyen, Tran and Vu \cite{NTV26}: we bound the zero prefixes that their local exchanges can create, and we reserve the end vertex $s$ in their rainbow path.
 For Theorem~\ref{thm:coset}, the quotient map $G\to G/H$ separates the coset elements, and greedy blocks of subgroup elements fill the gaps between them.
 For Theorem~\ref{thm:delete}, we read the zero-sum ordering as a cycle and cut the cycle at the deleted term.
+For Theorem~\ref{thm:onecoset}, a random ordering has on average at most one window of length $q$ with sum $0$, and one more ordering with two such windows shows that some ordering has none.
+For $|A|=2q+1$, an element placed in the middle also controls the two windows of length $2q$.
+For Proposition~\ref{prop:order}, the zero-sum relations of a counterexample define a quotient of $\Z^k$ that is a counterexample of bounded order.
 Section~\ref{sec:audit} records four gaps in the public search code of Costa, Della Fiore, Fontana and Vena \cite{CDFV26}.
 We did not check their bounds $20$, $22$ and $23$ a second time.
 
@@ -104,6 +115,7 @@ For large sets, Nguyen, Tran and Vu prove that every set of size at least an abs
 Kuang and Wang prove the same statement independently \cite[Theorem~1.6]{KW26}.
 They state the problem of Alspach and Liversidge as the existence of a valid ordering \cite[Conjecture~1.3]{KW26}.
 A valid ordering need not be a sequencing, because a partial sum before the last one can be $0$.
+Theorem~\ref{thm:large} below closes this gap for large sets.
 A set $D$ is \emph{dissociated} if its subset sums are pairwise distinct.
 Kuang and Wang prove a sufficient condition with an absolute constant $c$ \cite[Theorem~1.8]{KW26}.
 If $k\ge3$ and $A$ contains a dissociated subset of size at least $c(\log k)^2/\log\log k$, then $A$ is sequenceable.
@@ -117,11 +129,12 @@ They apply this for $2\le t\le21$.
 \section{Results and proof roadmap}\label{sec:roadmap}
 
 \begin{theorem}\label{thm:small}
-Every abelian group of order at most $32$ is strongly sequenceable.
+Every abelian group of order at most $39$ is strongly sequenceable.
 \end{theorem}
 
-The proof of Theorem~\ref{thm:small} is a computer search (Section~\ref{sec:brute}).
-For each of the $55$ abelian groups $G$ of order at most $32$, a program finds a sequencing of every subset of $G\setminus\{0\}$.
+The proof of Theorem~\ref{thm:small} uses two computer searches.
+For each of the $55$ abelian groups $G$ of order at most $32$, a program finds a sequencing of every subset of $G\setminus\{0\}$ (Section~\ref{sec:brute}).
+For the $10$ abelian groups of order $33$ to $39$, a second program sequences one set in each orbit of the automorphism group on two classes of sets, and Corollary~\ref{cor:reduce} handles the sets with $s\ne0$ and $-s\notin A$ (Section~\ref{sec:orbits}).
 A separate routine checks each sequencing against the definition.
 
 For $G=\F_2^5$, we give a second proof without this search (Sections~\ref{sec:cover} and~\ref{sec:certificate}).
@@ -159,6 +172,35 @@ If the $b_i$ are pairwise distinct, this list is a linear sequencing of $\{b_1,\
 The proof of Theorem~\ref{thm:delete} has one step: the partial sums lie on a cycle, and the deletion cuts this cycle into a path.
 Corollary~\ref{cor:reduce} applies the theorem to sets with $s\ne0$ and $-s\notin A$.
 
+\begin{theorem}\label{thm:large}
+There is an absolute constant $N_0$ with the following property.
+If $G$ is a finite abelian group and $A\subseteq G\setminus\{0\}$ has at least $N_0$ elements, then $A$ is sequenceable.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:large} follows the case division of Nguyen, Tran and Vu \cite{NTV26} (Section~\ref{sec:large}).
+\begin{enumerate}
+\item In three of their four cases, a random ordering and local exchanges give a valid ordering.
+Lemma~\ref{lem:exchange} shows that the exchanges create a zero prefix only with small probability.
+\item In the fourth case, a rainbow path in a Cayley graph gives a valid ordering.
+The path has the first vertex $0$, and we forbid the vertex $s$ before the last step, at a small cost in probability (Lemma~\ref{lem:delete-point}), and Lemma~\ref{lem:append} adds the last element.
+In the densest part of this case, the proof of a theorem of Bedert et al.\ gives the path between the prescribed vertices $0$ and $s$ \cite[Theorem~A.2]{BBKMM25}.
+\end{enumerate}
+
+\begin{theorem}\label{thm:onecoset}
+Let $f\colon G\to Q$ be a homomorphism of abelian groups, and let $c\in Q$ have the order $q\ge2$.
+If $A\subseteq G$ has at most $2q+1$ elements and $f(a)=c$ for every $a\in A$, then $A$ is sequenceable.
+\end{theorem}
+
+Theorem~\ref{thm:coset} with $K=\varnothing$ covers $|A|<q$, and Theorem~\ref{thm:onecoset} extends this to $|A|\le2q+1$.
+Its proof counts the windows of length $q$ with sum $0$ in a random ordering (Section~\ref{sec:order}).
+
+\begin{proposition}\label{prop:order}
+Let $k\ge1$.
+If some abelian group contains a set of $k$ nonzero elements without a sequencing, then some abelian group of order at most $(3k^{k/2})^k$ contains such a set.
+\end{proposition}
+
+Its proof builds the counterexample in a quotient of $\Z^k$ by the zero-sum relations and a multiple of $\Z^k$ (Section~\ref{sec:order}).
+
 Section~\ref{sec:status} lists the proof type of each result.
 It also gives the Lean theorem or the program that checks the result.
 
@@ -183,7 +225,7 @@ The last element then gives $p_k=s$.
 By Remark~\ref{rem:partial}, such an ordering is a sequencing, and every sequencing arises in this way.
 The first search for a set stops after $20{,}000$ steps.
 A search that reaches its limit decides nothing, and the program repeats it with another order of the candidates and twice the limit.
-A search that ends below its limit examines every choice.
+A search that ends below its limit has examined every choice.
 If such a search finds no sequencing, then the set has none.
 The program reports a failure in this case, and also when $40$ searches for one set reach their limits.
 The search is deterministic.
@@ -199,7 +241,7 @@ Each nonzero element lies in $2^{n-2}$ subsets, so this total must be $2^{n-2}(2
 A subset treated twice and a missing subset of the same size would pass the count by size, but they change this total.
 On a computer with $24$ hardware threads, the run for all $55$ groups takes about five minutes.
 It reports no failure.
-This proves Theorem~\ref{thm:small}.
+This proves Theorem~\ref{thm:small} for the orders at most $32$.
 
 Table~\ref{tab:brute} gives the $23$ groups of order $22$ to $32$.
 The $32$ groups of order at most $21$ take less than one second together.
@@ -218,6 +260,49 @@ Their number for each $n$ agrees with the sequence A000688 of the OEIS \cite{OEI
 Second, it counts the sequencings of every subset in each of the $9$ groups of order $8$ to $12$, directly from the definition.
 The program counts the same sequencings twice: with its search, and by testing all $k!$ orderings with its separate routine.
 The three counts agree for all $6{,}528$ subsets.
+
+\subsection{Orders 33 to 39}\label{sec:orbits}
+
+This subsection proves Theorem~\ref{thm:small} for the orders $33$ to $39$.
+The direct search of Section~\ref{sec:brute} would treat $2^{38}$ subsets for one group of order $39$, so we reduce the work in two ways.
+For each order $n$ from $33$ to $39$ there is one cyclic group.
+The order $36$ also has the groups $\Z_2\times\Z_{18}$, $\Z_3\times\Z_{12}$ and $\Z_6\times\Z_6$.
+So there are ten groups.
+
+First, we need to search only two classes of sets: the sets with $s=0$, and the sets with $s\ne0$ and $-s\in A$.
+Let $A$ be in neither class, so $s\ne0$ and $-s\notin A$.
+Then $B=A\cup\{-s\}$ has the sum $0$, so it is in the first class.
+A sequencing of $B$ is valid, and Corollary~\ref{cor:reduce} turns it into a linear sequencing of $A$.
+
+Second, automorphisms map sequencings to sequencings (Remark~\ref{rem:hom}), and they preserve both classes.
+So it suffices to sequence one set in each orbit of the automorphism group.
+For $G=\Z_a\times\Z_b$ with $a\mid b$, and $a=1$ in the cyclic case, the program \code{scripts/check_group_orbits.cpp} lists the automorphisms as follows.
+A homomorphism is determined by the images $x,y$ of the two generators, with $ax=by=0$.
+The program keeps the pairs whose homomorphism is onto $G$, and these are exactly the automorphisms.
+
+The program then treats each possible sum $s$, one $s$ in each orbit of the automorphisms on $G$.
+For a fixed $s$, it splits the nonzero elements into two fixed halves.
+It lists the subsets of each half and pairs a subset of the first half with a subset of the second half when the two sums add to $s$.
+If $s\ne0$, it requires $-s$ in the subset of the half that contains $-s$.
+This lists every set of the class with the sum $s$ exactly once.
+The automorphisms that fix $s$ permute these sets, and the program keeps the set with the least bit mask in each orbit.
+A depth-first search finds an ordering of this set.
+A separate loop then checks that the ordering lists each element once and that it is a sequencing.
+If the search finds no checked sequencing within its node limit, the program stops with an error.
+
+Two counts check that the representatives cover all sets of the two classes.
+For each representative, the program adds the size of the stabilizer of $s$ divided by the size of the stabilizer of the set.
+This is the size of the orbit of the set under the stabilizer of $s$.
+The automorphisms map the sets with the sum $s$ to the sets with the other sums in the orbit of $s$, so the program multiplies these numbers by the size of the orbit of $s$ when it adds up all sets.
+An independent dynamic program counts the sets of each size with each sum, adding one element at a time.
+Both counts agree for each size and each representative sum.
+The script \code{scripts/check_group_orbits_reference.py} computes the number of orbits a second time, by Burnside's lemma over the stabilizer of each sum.
+A set that an automorphism fixes is a union of its cycles, so the script counts these sets by their sums.
+For the ten groups, the searches sequence $13{,}742{,}843{,}114$ representatives.
+Their orbits contain $332{,}876{,}829{,}108$ sets, and the reduction to the first class covers the other $315{,}663{,}232{,}588$ of the $648{,}540{,}061{,}696$ subsets.
+In its small mode, the same script also checks every subset by the definition in all $15$ groups of rank at most $2$ of order $2$ to $12$.
+Every search finished without an error.
+This proves Theorem~\ref{thm:small} for the orders $33$ to $39$.
 
 \subsection{Covering by extensions}\label{sec:cover}
 
@@ -311,6 +396,12 @@ Properties 1 to 4 give the hypothesis of Lemma~\ref{lem:cover}.
 Property 5 gives the hypothesis of Lemma~\ref{lem:complement}.
 So Lemma~\ref{lem:complement} proves Theorem~\ref{thm:small} for $G=\F_2^5$ a second time.
 
+The Lean theorem \code{BinaryFive.binaryFiveGroup} checks the same certificate in the Lean kernel and proves Theorem~\ref{thm:small} for $\F_2^5$.
+The script \code{scripts/lean_certificates.py} writes the certificate file as a Lean module.
+A checker in Lean, written as a Boolean function, tests properties 2, 3 and~5, and for each pair $(B,b)$ it tests that the certificate names an extension.
+The Lean kernel evaluates this function on the certificate, and a proof in Lean shows that an accepted certificate satisfies the hypotheses of Lemmas~\ref{lem:cover} and~\ref{lem:complement}.
+So the Lean proof does not depend on the Python checker.
+
 Two further checks support the certificate, and the proof does not need them.
 A separate C++ program counts the $\GL(5,2)$-orbits of $n$-element subsets of $U$ by Burnside's lemma, with a loop over all $9{,}999{,}360$ maps.
 Let a map have cycles of the lengths $d_1,\dots,d_r$ on $U$.
@@ -323,7 +414,7 @@ The generator \code{scripts/binary_five_generate.py} uses a fixed random seed, a
 \subsection{Consequences}\label{sec:consequences}
 
 \begin{corollary}\label{cor:pullback}
-Let $G'$ be an abelian group of order at most $32$, and let $f\colon G\to G'$ be a homomorphism that is injective on $A\cup\{0\}$.
+Let $G'$ be an abelian group of order at most $39$, and let $f\colon G\to G'$ be a homomorphism that is injective on $A\cup\{0\}$.
 Then $A$ is sequenceable.
 \end{corollary}
 
@@ -338,7 +429,7 @@ For example, let $G=\Z_{32}\times\F_2^d$, and let the elements of $A$ have pairw
 Then the projection onto $\Z_{32}$ shows that $A$ is sequenceable.
 
 \begin{corollary}\label{cor:plusone}
-Let $H$ be a subgroup of $G$ of order at most $32$, let $K\subseteq H\setminus\{0\}$, and let $x\in G\setminus H$.
+Let $H$ be a subgroup of $G$ of order at most $39$, let $K\subseteq H\setminus\{0\}$, and let $x\in G\setminus H$.
 Then $K\cup\{x\}$ has a linear sequencing.
 \end{corollary}
 
@@ -359,9 +450,9 @@ Each of these sets has sum $s=x$, so it contains its own sum.
 The checker examines the $2{,}016$ orderings of Corollary~\ref{cor:plusone} directly.
 
 \begin{remark}\label{rem:cdfl}
-Theorem~\ref{thm:small} supplies the hypothesis of \cite[Corollary~1.6]{CDFL26} (Section~\ref{sec:known}) for every $t$ with $2\le t\le32$.
+Theorem~\ref{thm:small} supplies the hypothesis of \cite[Corollary~1.6]{CDFL26} (Section~\ref{sec:known}) for every $t$ with $2\le t\le39$.
 There are finitely many such $t$, so one threshold $p_0$ serves all of them.
-So, for every $t$ with $2\le t\le32$ and every prime $p\ge p_0$ with $p\nmid t$, every subset of $\Z_{tp}\setminus\{0\}$ has a valid ordering.
+So, for every $t$ with $2\le t\le39$ and every prime $p\ge p_0$ with $p\nmid t$, every subset of $\Z_{tp}\setminus\{0\}$ has a valid ordering.
 This consequence depends on \cite{CDFL26}, which we did not check.
 \end{remark}
 
@@ -433,6 +524,12 @@ Every such combination uses at most $5$ vectors with coefficients $\pm1$.
 For example, one node for $k=7$ uses the label sets $\{2,3\}$, $\{5,6\}$ and $\{2,3,5,6,7\}$.
 Then $(e_2+e_3)+(e_5+e_6)-(e_2+e_3+e_5+e_6+e_7)=-e_7$, which gives $x_7=0$.
 
+The Lean theorem \code{GroupSequencing.smallSequenceable} proves Lemma~\ref{lem:small}.
+The script \code{scripts/lean_certificates.py} writes the seven certificates as Lean modules, and the Lean kernel evaluates a checker on them.
+For each interval of a named ordering, the Lean module stores which of the two cases applies, so the kernel does not search for the recorded vector of case~1.
+The checker requires that each child holds one more vector than its parent, and the Lean proof is an induction on the number of recorded vectors.
+The kernel needs about $13$ minutes and $8.5$~GB of memory for the $25{,}961$ nodes of $k=7$.
+
 \begin{corollary}\label{cor:two}
 Let $X\subseteq G\setminus\{0\}$ with $|X|\le14$.
 Then some ordering of $X$ is the concatenation of at most $2$ path lists.
@@ -485,7 +582,7 @@ By induction, some ordering of $R$ is the concatenation of at most $g-1$ path li
 We put the linear sequencing of $W$ in front of these blocks, and we get at most $g$ path lists.
 \end{proof}
 
-The Lean theorem \code{GroupSequencing.kernelBlocks} proves the second statement of Lemma~\ref{lem:greedy}.
+The Lean lemma \code{GroupSequencing.kernelBlocksTwo} proves the second statement of Lemma~\ref{lem:greedy}, with Corollary~\ref{cor:two} in place of the case $g=0$.
 The Lean proof adds elements at the front of the block instead of the end, which is the same argument in reverse order.
 
 \begin{lemma}[Weaving]\label{lem:weave}
@@ -529,6 +626,10 @@ This list is an ordering of $A$, so it is a linear sequencing of $A$.
 It lists $Y$ in the order $(y_1,\dots,y_m)$.
 \end{proof}
 
+The Lean theorem \code{GroupSequencing.cosetSequencing} proves Theorem~\ref{thm:coset}, including the prescribed order of $Y$.
+Its proof uses the Lean proofs of Lemmas~\ref{lem:small}, \ref{lem:greedy} and~\ref{lem:weave} and of Corollary~\ref{cor:two}.
+In the Lean statement, a homomorphism $f\colon G\to Q$ replaces the quotient map: $f$ vanishes on $K$, it maps each $y_i$ to the same element $c$, and $jc\ne0$ for $1\le j\le m$.
+
 \begin{example}[The construction in $\Z_3\times\Z_7$]\label{ex:worked}
 Let $G=\Z_3\times\Z_7$, $H=\{0\}\times\Z_7$ and $c=(1,0)$, so $q=3$.
 Let $K=\{(0,1),\dots,(0,6)\}$, so $t=6$, and let $y_1=(1,0)$ and $y_2=(1,1)$, so $m=2$.
@@ -561,16 +662,22 @@ These nine elements are pairwise distinct, so the ordering is a linear sequencin
 \begin{remark}[Variants]\label{rem:variants}
 \begin{enumerate}[label=(\alph*)]
 \item If $t<2^{m+1}$, then the second statement of Lemma~\ref{lem:greedy} alone splits $K$ into at most $m+1$ blocks, and Lemma~\ref{lem:small} is not needed.
-The Lean theorem \code{GroupSequencing.cosetSequencing} proves this version, including the prescribed order of $Y$.
 \item Alspach and Liversidge prove the statement of Lemma~\ref{lem:small} for $|A|\le9$ \cite[Corollary~5.2]{AL20}.
 With their result, the proof of Corollary~\ref{cor:two} works for $|X|\le18$, with $9$ in place of $7$ and $10$ candidates for $x$.
 Then the proof of Theorem~\ref{thm:coset} gives the bound $t<19\cdot2^{m-1}$.
+The Lean theorem \code{GroupSequencing.cosetSequencingNine} proves this bound under the hypothesis that every set of at most $9$ nonzero elements is sequenceable.
+We did not check the proof in \cite{AL20}.
 \item Nguyen, Tran and Vu prove a result for large sets \cite[Theorem~1.5]{NTV26}, and Kuang and Wang prove it independently \cite[Theorem~1.6]{KW26}.
 There is an absolute constant $C$ such that every subset of size at least $C$ of a finite abelian group has a valid ordering.
 Let $(h_1,\dots,h_t)$ be a valid ordering of $K$.
 Then $(h_1)$ and $(h_2,\dots,h_t)$ are path lists, because every interval of the second block has a sum $p_j-p_i$ with $1\le i<j\le t$.
 So Lemma~\ref{lem:weave} also covers $t\ge C$.
-With this result and item~(b), the family of Theorem~\ref{thm:coset} stays open only for $19\cdot2^{m-1}\le t<C$.
+With this result and item~(b), linear sequencings with a prescribed order of $Y$ stay open only for $19\cdot2^{m-1}\le t<C$.
+Theorem~\ref{thm:large} gives a sequencing of $A$, without the prescribed order of $Y$, when $t+m\ge N_0$.
+\item If $H$ is strongly sequenceable, for example if $|H|\le39$, then Theorem~\ref{thm:coset} holds for every $t$.
+Let $(h_1,\dots,h_t)$ be a sequencing of a nonempty $K$.
+The blocks $(h_1)$ and $(h_2,\dots,h_t)$ are path lists, because every interval of the second block is a proper interval of the sequencing.
+Lemma~\ref{lem:weave} places these two blocks and $m-1$ empty blocks around $y_1,\dots,y_m$ in any prescribed order.
 \end{enumerate}
 \end{remark}
 
@@ -654,7 +761,382 @@ If $s=0$ and $k\ge C$, a valid ordering of $A$ is already a sequencing, because 
 \item With \cite[Theorem~1.6]{CDFV26}, Corollary~\ref{cor:reduce} also covers $k=22$ when $\{x,-x\}\not\subseteq B$ for every $x\in G$.
 \end{enumerate}
 The class $s\ne0$, $-s\in A$ does not reduce in this way, because adding $-s$ would repeat an element.
-Section~\ref{sec:hard} and Example~\ref{ex:21} concern this class.
+Section~\ref{sec:hard}, Example~\ref{ex:21} and Example~\ref{ex:onecoset} concern this class.
+Theorem~\ref{thm:large} treats this class for large $k$, and Section~\ref{sec:orbits} uses Corollary~\ref{cor:reduce} for the orders $33$ to $39$.
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:large}}{Theorem D}}\label{sec:large}
+
+This section proves Theorem~\ref{thm:large}: every sufficiently large set is sequenceable.
+Proposition~\ref{prop:order} in Section~\ref{sec:order} reduces each fixed size $k$ to finitely many groups, and Theorem~\ref{thm:large} leaves only the sizes $k<N_0$.
+The proof changes two constructions of Nguyen, Tran and Vu \cite{NTV26}, which give valid orderings of large sets.
+We do not repeat their proofs.
+We state each property of their construction that we use, with its place in \cite{NTV26} or \cite{BBKMM25}, and we prove each change.
+
+Let $A\subseteq G\setminus\{0\}$ have $k$ elements and the sum $s$.
+If $s=0$, then a valid ordering is already a sequencing, because $p_k=0$ and $p_1,\dots,p_k$ are pairwise distinct (Remark~\ref{rem:partial}).
+So \cite[Theorem~1.5]{NTV26} proves Theorem~\ref{thm:large} for $s=0$.
+From now on $s\ne0$.
+By Remark~\ref{rem:partial}, a valid ordering is a sequencing exactly when $p_1,\dots,p_{k-1}$ are nonzero.
+So we must exclude a zero sum in every \emph{prefix} $(a_1,\dots,a_j)$ with $1\le j<k$.
+Corollary~\ref{cor:reduce} handles the sets with $-s\notin A$, but the proof below does not need this case distinction.
+
+\subsection{Prefixes under local exchanges}\label{sec:exchange}
+
+The first construction of \cite{NTV26} takes a uniformly random ordering and then exchanges a few pairs of nearby positions.
+The next lemma shows that such exchanges create a zero prefix only with small probability.
+We number the positions $1,\dots,k$.
+
+\begin{lemma}\label{lem:exchange}
+Let $\sigma=(a_1,\dots,a_k)$ be a uniformly random ordering of $A$, and let $P_j(\sigma)=a_1+\dots+a_j$.
+Fix an integer $b\ge0$.
+Call a permutation $\pi$ of the positions \emph{$b$-local} if $|\pi(i)-i|\le b$ for every $i$.
+Then the probability that some $b$-local $\pi$ gives an ordering $\sigma\circ\pi$ with a zero prefix of some length $j$ with $1\le j<k$ is at most
+\[
+2^{2b}\sum_{j=1}^{k-1}\Pr\bigl(P_j(\sigma)=0\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $j$ with $1\le j<k$.
+The prefix of length $j$ of $\sigma\circ\pi$ consists of the entries of $\sigma$ at the positions in $\pi(\{1,\dots,j\})$.
+If $\pi$ is $b$-local, this set contains every position $i\le j-b$ and no position $i>j+b$.
+So it is determined by its intersection with the at most $2b$ positions between $j-b$ and $j+b$, and there are at most $2^{2b}$ such sets.
+This family of sets depends only on $j$ and $b$, not on $\sigma$.
+For each fixed set $T$ of $j$ positions, the entries of $\sigma$ at $T$ form a uniformly random $j$-subset of $A$.
+So their sum is $0$ with the probability $\Pr(P_j(\sigma)=0)$.
+The union bound over the at most $2^{2b}$ sets and over $j$ gives the claim.
+Because the family of sets does not depend on $\sigma$, the bound also covers a permutation $\pi$ that is chosen after $\sigma$ is known.
+\end{proof}
+
+The Lean theorem \code{GroupSequencing.card_reachablePrefixes} proves the count of at most $2^{2b}$ prefix sets.
+
+\begin{example}\label{ex:exchange}
+In $\Z_{101}$, let $A=\{1,2,4,8,87\}$.
+Its only nonempty subset with sum $0$ is $\{2,4,8,87\}$, because $2+4+8+87=101$.
+A uniform ordering has a zero prefix of length $j<5$ exactly when $1$ comes last, with probability $1/5$.
+For $b=1$, an exchange of two neighbouring positions can produce this prefix exactly when $1$ is in one of the last two positions.
+This has the probability $2/5$, and Lemma~\ref{lem:exchange} gives the bound $2^2\cdot\frac15=\frac45$.
+\end{example}
+
+We now apply the lemma to the first construction of \cite{NTV26}.
+Nguyen, Tran and Vu fix $\varepsilon=10^{-5}$ and $D=400{,}000$, and they divide the large sets into four cases \cite[Section~6 and Lemma~3.3]{NTV26}.
+In Cases~1, 2(a) and~2(b), they prove the estimates (9) and~(10) of \cite[Proposition~4.1]{NTV26} with a quantity $q=o(1)$ that tends to $0$ uniformly in $G$ as $k\to\infty$.
+Their estimate~(9), applied with the retained set equal to $A$ and the target $0$, gives
+\[
+\sum_{j=1}^{k-1}\Pr\bigl(P_j(\sigma)=0\bigr)\le q,
+\]
+where $\sigma$ is a uniform ordering and $P_j$ is a prefix sum \cite[Definition~3.1]{NTV26}.
+The proof of \cite[Proposition~4.1]{NTV26} gives an event of probability greater than $1/2$ on which a product of disjoint transpositions $(x\ y)$ with $x<y\le x+5D$ turns $\sigma$ into a valid ordering.
+Such a product is $5D$-local.
+Since $D$ is fixed and $q$ tends to $0$ uniformly in $G$, we have $2^{10D}q<1/2$ for $k$ large enough.
+So Lemma~\ref{lem:exchange} with $b=5D$ bounds the probability of a zero prefix by $2^{10D}q<1/2$.
+Both events concern the same random ordering $\sigma$.
+The complement of the first event and the second event have probabilities with a sum less than $1$.
+So some $\sigma$ lies in the first event and outside the second.
+The chosen transpositions turn this $\sigma$ into a valid ordering without a zero prefix of length $j<k$, which is a sequencing.
+This proves Theorem~\ref{thm:large} in Cases~1, 2(a) and~2(b).
+
+\subsection{A reserved end vertex}\label{sec:reserved}
+
+The remaining Case~2(c) uses the second construction of \cite{NTV26}, a rainbow path in a Cayley graph.
+We describe the graph and then the change.
+In the directed Cayley graph of $G$ with the colour set $A$, an edge of colour $a$ goes from $v$ to $v+a$.
+A \emph{rainbow path} has pairwise distinct vertices and pairwise distinct edge colours.
+A rainbow path from $0$ with the colours $a_1,\dots,a_j$ in this order visits the partial sums $p_0,\dots,p_j$.
+So a rainbow path from $0$ that uses all $k$ colours is a linear sequencing \cite[Remark~5.2]{NTV26}.
+Such a path ends at $s$.
+The following lemma tells us how to complete a path that uses all colours except one.
+
+\begin{lemma}\label{lem:append}
+Let $(a_1,\dots,a_{k-1})$ be a rainbow path from $0$ that uses every colour of $A$ except $d$, and suppose that it does not visit $s$.
+Then $(a_1,\dots,a_{k-1},d)$ is a linear sequencing of $A$.
+\end{lemma}
+
+\begin{proof}
+The path ends at $s-d$, and appending $d$ gives the new partial sum $p_k=s$.
+The partial sums $p_0,\dots,p_{k-1}$ are pairwise distinct, and none of them is $s$.
+So $p_0,\dots,p_k$ are pairwise distinct.
+\end{proof}
+
+The Lean theorem \code{GroupSequencing.appendDistinctPrefixSums} proves Lemma~\ref{lem:append} for lists of elements of an abelian group.
+Note that a rainbow path from $0$ that avoids $s$ cannot use all $k$ colours, because such a path ends at $s$.
+So if it uses all colours but at most one, it misses exactly one colour.
+
+\begin{example}\label{ex:reserved}
+In $\Z_6$, let $A=\{1,2,3,4\}$, so $s=4$.
+The colours $(1,3,4)$ give the vertices $0,1,4,2$.
+Then $d=2$ is missing, but the path already visits $4=s$, so appending $2$ repeats a vertex.
+The colours $(1,4,3)$ give the vertices $0,1,5,2$, which avoid $s$.
+Appending $2$ gives the linear sequencing $(1,4,3,2)$ with the partial sums $0,1,5,2,4$.
+\end{example}
+
+The construction in \cite{NTV26} chooses the vertex sets of the path segments at random.
+We will forbid the vertex $s$ in the last segment.
+The next lemma bounds the cost of this restriction.
+
+\begin{lemma}\label{lem:delete-point}
+Let $W$ be a random subset of a finite set $\Omega$ that contains each element independently with probability $p<1$.
+Suppose that a property of subsets of $\Omega$ fails for $W$ with probability at most $\eta$.
+Then, for each fixed $x\in\Omega$, the property fails for $W\setminus\{x\}$ with probability at most $\eta/(1-p)$.
+\end{lemma}
+
+\begin{proof}
+The events $y\in W$ for $y\ne x$ are independent of the event $x\in W$.
+So the distribution of $W\setminus\{x\}$ is the conditional distribution of $W$ given $x\notin W$.
+A failure under this condition has the probability at most $\eta/\Pr(x\notin W)=\eta/(1-p)$.
+\end{proof}
+
+The same argument applies conditionally on any random data that is independent of the choice of $W$, for example the colour data below.
+
+\paragraph{Case 2(c) with a split or a single palette.}
+In Case~2(c), Nguyen, Tran and Vu find a subgroup $K$ with $|A\setminus K|\le2^{-30}|A\cap K|$, and $|A\cap K|\delta^{28500}$ grows at least as a positive constant times $k^{0.43}$, where $\delta=|A\cap K|/|K|$ \cite[Section~6]{NTV26}.
+So the hypotheses of \cite[Proposition~5.18]{NTV26} hold for $k$ large enough.
+Its proof finds a subgroup $H$ of $K$.
+Write $h=|H|$ and $a_0=|A\cap H|$.
+Since $a_0\ge(1-2^{-35})|A\cap K|$ and $|A|\le(1+2^{-30})|A\cap K|$, we have
+\[
+h\ge a_0\ge\frac{1-2^{-35}}{1+2^{-30}}\,k.
+\]
+So $h$ and $a_0$ tend to infinity with $k$, and we may assume $h\ge65{,}536$.
+The proof then separates three cases.
+If $A\subseteq H$ and $a_0>3h/4$, it uses \cite[Proposition~5.16]{NTV26}, and we treat this case in the next paragraph.
+If $a_0>3h/4$ in the other cases, it splits the colours into two palettes.
+Otherwise it uses one palette.
+
+Nguyen, Tran and Vu first choose the colour data: the palettes, the colours $E$ for the path through the colours outside $H$, and the colours of the waveform.
+Independently of these choices, they assign each vertex of $G$ to one of four disjoint sets $V_A,V_R,V_M,V_T$, with the probabilities $p,p,q',p$, where $p=1/32$ and $q'=29/32$, independently for different vertices.
+Let $\mathcal C$ be their family of at most three cosets of $H$, which contains $H$.
+They show that the following statements hold together with probability at least $1-52/h$ \cite[Claims~5.19 and~5.20 and the paragraph after Claim~5.20]{NTV26}.
+\begin{enumerate}
+\item Main paths: for each palette, each coset $\Gamma\in\mathcal C$, all distinct $u,v\in\Gamma$ and every allowed set of forbidden colours, there is a rainbow path from $u$ to $v$ with all inner vertices in $V_M\cap\Gamma$, using the colours of the palette except the forbidden ones and at most a few others.
+\item The colours outside $H$: for every $v\in H$, there is a rainbow path $P_A$ with the first vertex $v$ that uses the colours outside $H$ and some colours of $E$, and has all other vertices in $V_A$ \cite[Claim~5.20(i)]{NTV26}.
+\item Waveforms: every vertex $u$ in the cosets of $\mathcal C$ is the first vertex of a waveform with all other vertices in $V_R$.
+A waveform is a family of short paths from which the construction later selects one rainbow path $P_R$ from $u$ to a fixed end vertex \cite[Claim~5.20(ii)]{NTV26}.
+\item The absorber: for every $y$ in the cosets of $\mathcal C$ and every allowed set $L$ of remaining colours, there is a rainbow path $P_T$ that has the first vertex $y$, has all other vertices in $V_T$, and uses all the colours of $L$ and of a selected subfamily of the waveform, except at most one \cite[Claim~5.20(iii)]{NTV26}.
+Given the colour data, this statement fails with probability at most $(ha_0)^{-2}$, by \cite[Lemma~5.14]{NTV26}, and the bound uses only the distribution of $V_T$.
+\item Sizes: $V_A\cap H\ne\varnothing$, and $|V_M\cap\Gamma|\ge2$ for each $\Gamma\in\mathcal C$ \cite[Claim~5.20(iv)]{NTV26}.
+\end{enumerate}
+Each statement is uniform in the end vertices and in the remaining colours.
+So we may choose the first vertex of the whole path after the random choices.
+Their assembly \cite[Claim~5.21]{NTV26} uses only these statements.
+In the split case, it takes two distinct vertices of $V_M\cap H$ and joins them by a main path $P_2$.
+In the single palette case, it takes a vertex $v\in V_A\cap H$ and has no $P_2$.
+The first vertex of $P_A$ is the last vertex of $P_2$, or $v$.
+It is followed by $P_R$, by a second main path $P_1$ from the end vertex $w\in V_R$ of the waveform to a vertex $y\in V_M$ of a coset of $\mathcal C$, and by the absorber $P_T$ from $y$.
+In the split case, $A\not\subseteq H$, and the construction makes the last vertex $u$ of $P_A$ lie in a coset $\Gamma\in\mathcal C$ with $\Gamma\cap H=\varnothing$.
+The waveform and $P_1$ stay in $\Gamma$, while $P_2$ lies in $V_M\cap H$, so $P_1$ and $P_2$ are disjoint.
+The other segments are disjoint because their vertices after the first lie in different sets among $V_A$, $V_R$, $V_M$ and $V_T$ \cite[proof of Claim~5.21]{NTV26}.
+So the union is a rainbow path that uses all colours except at most one.
+
+We change this construction in two places.
+In the split case, the first end vertex of $P_2$ is $0$, so we require $0\in V_M$.
+In the single palette case, $v=0$, so we require $0\in V_A$.
+In both cases, we require $s\in V_T$, and we replace statement~4 by the same statement for $V_T\setminus\{s\}$.
+By Lemma~\ref{lem:delete-point}, applied given the colour data, the new statement~4 fails with probability at most $(ha_0)^{-2}/(1-p)$.
+The required memberships of $0$ and $s$ have the probability $pq'$ or $p^2$, because $s\ne0$.
+For $h\ge65{,}536$,
+\[
+\frac{52}{h}+\frac{(ha_0)^{-2}}{1-p}<\frac{1}{1024}=p^2\le pq'.
+\]
+So, by the union bound, some colour data and some vertex assignment satisfy the five statements, the new statement~4 and the required memberships.
+We fix such an outcome and run the assembly with these choices.
+The first vertex of the path is $0$.
+All its junctions and all its vertices before $P_T$ lie in $V_M\cup V_A\cup V_R$, so they avoid $s\in V_T$.
+The absorber $P_T$ avoids $s$ by the new statement~4.
+So the union is a rainbow path from $0$ that avoids $s$ and uses all colours except at most one.
+By the remark after Lemma~\ref{lem:append}, exactly one colour is missing, and Lemma~\ref{lem:append} gives a linear sequencing.
+
+\paragraph{Case 2(c) with $A\subseteq H$ and $a_0>3h/4$.}
+Now every colour lies in $H$, and we work in the Cayley graph of $H$.
+Put $\gamma=2^{-20}$.
+
+First let $k\ge h-h^{1-\gamma}$.
+Nguyen, Tran and Vu use a theorem of M\"uyesser and Pokrovskiy here \cite[Theorem~B.1]{NTV26}, which gives only a valid ordering.
+We use instead the proof of \cite[Theorem~A.2]{BBKMM25}.
+Its statement also gives a valid ordering, but its proof first fixes any two distinct vertices $x,y$ with $y-x=s$, and then it constructs a rainbow path from $x$ to $y$ with $k$ edges.
+We take $x=0$ and $y=s$, which gives a linear sequencing.
+Bedert et al.\ state Theorem~A.2 for $1/h\ll\gamma\ll1$, and they note that the same proof works for every fixed $\gamma<1$ when $h$ is large enough \cite[Appendix~A]{BBKMM25}.
+In the printed proof, the size of one set and the labels in one application of \cite[Lemma~A.1]{BBKMM25} are wrong, and we give the right inputs.
+In the notation of the proof, $t$ is an integer of size about $2(\log h)^7$, within the range $(\log h)^7\le t\le(\log h)^8$ that \cite[Lemma~A.1]{BBKMM25} requires, $P_0$ is a rainbow path from $x$ to a vertex $x'$ with $w$ edges, and $\ell$ is the largest integer with $2t\ell-t+1\le k+1$, so that $w=(k+1)-(2t\ell-t+1)$.
+\begin{enumerate}
+\item The first application of \cite[Lemma~A.1]{BBKMM25} uses $V'_{\mathrm{end}}\setminus\{y\}$ as first vertices, $V'_{\mathrm{str}}\setminus\{x'\}$ as last vertices, $V'_{\mathrm{mid},2}$ as inner vertices and $C'_1$ as colours.
+It gives $\ell-1$ paths with $t$ edges each.
+Condition~(4) of the lemma requires $|V'_{\mathrm{mid},2}|=(t-1)(\ell-1)$ and $|C'_1|=t(\ell-1)$.
+\item The second application uses $V'_{\mathrm{str}}$ as first vertices, $V'_{\mathrm{end}}$ as last vertices, $V'_{\mathrm{mid},1}$ as inner vertices and $C'_0$ as colours.
+It gives $\ell$ paths with $t$ edges each, and condition~(4) requires $|V'_{\mathrm{mid},1}|=(t-1)\ell$ and $|C'_0|=t\ell$.
+\end{enumerate}
+The printed proof requires $|V'_{\mathrm{mid},2}|=(t-1)\ell$, and it names $V'_{\mathrm{mid},2}$ and $C'_1$ in the second application.
+The other parts of the printed proof already fit these values.
+The colour sets $C'_0$ and $C'_1$ have the printed sizes $t\ell$ and $t(\ell-1)$, and \cite[Claim~A.3]{BBKMM25} checks the product condition~(2) for $C'_0$, as the second application needs.
+The two applications use $t(2\ell-1)=k-w$ colours, which are the colours not on $P_0$.
+Their vertex sets have $2\ell+(t-1)(2\ell-1)=2t\ell-t+1=k+1-w$ vertices, which is the definition of $\ell$.
+Together with the $w$ vertices of $P_0$ other than $x'$, this gives $k+1$ vertices, as a path with $k$ edges needs.
+With the printed size of $V'_{\mathrm{mid},2}$, the four sets would have $t-1$ more vertices than this.
+The set $V'_{\mathrm{mid},2}$ of size $(t-1)(\ell-1)$ differs from a set of the printed size by $t-1=O((\log h)^7)$ vertices.
+Condition~(1) of \cite[Lemma~A.1]{BBKMM25}, with $\gamma/10$ in place of the parameter of the lemma, allows the prime sets to differ from the random sets in up to $h^{1-\gamma/10}$ elements, and the proof changes at most $h^{1-\gamma/2}+t$ elements.
+The exchanges of disjoint triples that adjust the products keep all sizes.
+Finally, let the first application give the paths from $y_i$ to $x_i$ for $1\le i\le\ell-1$.
+The second application uses the bijection $x'\mapsto y_1$, $x_i\mapsto y_{i+1}$ for $1\le i\le\ell-2$, and $x_{\ell-1}\mapsto y$.
+So $P_0$ and the two families form one path from $x$ to $y$.
+This step does not depend on the sizes of the inner vertex sets.
+We use \cite[Lemma~A.1]{BBKMM25} as stated there.
+Bedert et al.\ take it from their reference~[36], and we did not check its proof.
+
+Now let $3h/4<k<h-h^{1-\gamma}$.
+The proof of \cite[Proposition~5.16]{NTV26} in \cite[Appendix~B.2]{NTV26} first chooses colour data and then assigns each vertex of $H$ independently to $V_R$, $V_M$ or $V_T$, with the probabilities $p,1-2p,p$, where $p=h^{-2\gamma}/2$.
+It shows that the following statements hold together, except with probability at most $e^{-h/192}+9/h+(1+h)(2p)^{h-1}$.
+For every set $S_F$ of colours in a fixed random set $E$ and all distinct $u,v\in H$, there is a main path from $u$ to $v$ with all inner vertices in $V_M$, using only colours outside $S_F$ and omitting at most a few of them \cite[Lemma~5.7]{NTV26}.
+Every vertex is the first vertex of a waveform with all other vertices in $V_R$ \cite[Lemma~5.11]{NTV26}.
+For every first vertex and every allowed set of remaining colours, there is an absorber with all other vertices in $V_T$ that uses all these colours except at most one \cite[Proposition~5.12]{NTV26}.
+Given the colour data, the absorber statement fails with probability at most $1/h$.
+Finally, $|V_M|\ge2$.
+The assembly takes two distinct vertices $w,v\in V_M$, a main path from $w$ to $v$, a waveform from $v$ to a vertex $z\in V_R$, and an absorber from $z$.
+It gives a rainbow path from $w$ that uses all colours of $A$ except at most one.
+
+We take $w=0$.
+So we require $0\in V_M$ and $s\in V_T$, an event of probability $(1-2p)p\ge h^{-2\gamma}/4$.
+We also require the absorber statement for $V_T\setminus\{s\}$.
+By Lemma~\ref{lem:delete-point}, this adds at most $1/(h(1-p))$ to the failure probability.
+The structural statements fail with the total probability $O(1/h)$, the required memberships hold with probability at least $h^{-2\gamma}/4$, and $2\gamma<1$.
+So for $h$ large enough some outcome satisfies all the requirements.
+The main path from $0$ to $v$ then has all its vertices in $V_M$.
+In the assembled path from $0$, all vertices before the absorber lie in $V_M\cup V_R$, and the absorber avoids $s$.
+As in the previous paragraph, Lemma~\ref{lem:append} completes the path.
+
+\subsection{End of the proof}
+
+Lemma~3.3 of \cite{NTV26} and the case division of \cite[Section~6]{NTV26} show that Cases~1, 2(a), 2(b) and~2(c) cover every large set.
+Section~\ref{sec:exchange} treats the first three cases, and Section~\ref{sec:reserved} treats Case~2(c).
+In Case~2(c), the quantities $h$ and $a_0$ tend to infinity with $k$, so the finitely many inequalities of Section~\ref{sec:reserved} hold for $k$ large enough.
+This proves Theorem~\ref{thm:large}.
+The constant $N_0$ is not explicit, because the cited results have unspecified size bounds.
+
+\section{One coset and a bound on the group order}\label{sec:order}
+
+This section proves Theorem~\ref{thm:onecoset} and Proposition~\ref{prop:order}.
+Theorem~\ref{thm:coset} with $K=\varnothing$ covers the sets in one coset with fewer than $q$ elements, and Theorem~\ref{thm:onecoset} treats the sizes $q\le|A|\le2q+1$.
+Proposition~\ref{prop:order} shows that a counterexample of a given size occurs in a group of bounded order.
+With Theorem~\ref{thm:large}, it reduces Alspach's conjecture to finitely many groups, but the bound $N_0$ is not explicit.
+
+\subsection{Sets in one coset}
+
+The proof of Theorem~\ref{thm:onecoset} uses a count of bad windows.
+Let $(a_1,\dots,a_m)$ be an ordering of a set $S$ with $m$ elements.
+For $1\le\ell\le m$, a \emph{window of length $\ell$} is an interval $(a_{i+1},\dots,a_{i+\ell})$ with $0\le i\le m-\ell$.
+Fix a target $z\in G$.
+A set of $\ell$ elements is \emph{bad} if its sum is $z$.
+
+\begin{lemma}\label{lem:windows}
+Let $S\subseteq G$ have $m$ elements, let $z\in G$, and let $2\le\ell<m$.
+Then some ordering of $S$ has no bad window of length $\ell$.
+\end{lemma}
+
+\begin{proof}
+Let $M$ be the number of bad $\ell$-subsets of $S$.
+An $(\ell-1)$-subset $F$ of $S$ lies in at most one bad $\ell$-subset, namely $F\cup\{z-\sum F\}$ if this element lies in $S\setminus F$.
+Each bad $\ell$-subset has $\ell$ subsets of size $\ell-1$.
+So $\ell M\le\binom m{\ell-1}$.
+Since $\ell\binom m\ell=(m-\ell+1)\binom m{\ell-1}$, this gives
+\[
+\frac{M}{\binom m\ell}\le\frac{\binom m{\ell-1}}{\ell\binom m\ell}=\frac1{m-\ell+1}.
+\]
+This count holds for every $\ell$ with $1\le\ell\le m$.
+Take a uniformly random ordering.
+Each of its $m-\ell+1$ windows of length $\ell$ is a uniformly random $\ell$-subset, so it is bad with probability $M/\binom m\ell\le1/(m-\ell+1)$.
+So the expected number of bad windows is at most $1$.
+
+If $M=0$, every ordering works.
+If $M=1$, let $B$ be the bad set.
+Since $2\le\ell<m$, we can place an element of $S\setminus B$ between two elements of $B$, and then no window of length $\ell$ equals $B$.
+If $M\ge2$, take two distinct bad sets $B$ and $C$.
+List the sets $B\setminus C$, $B\cap C$, $C\setminus B$ and $S\setminus(B\cup C)$ in this order, each in any order.
+Then $B$ and $C$ are two different windows of this ordering, so some ordering has at least two bad windows.
+Since the expected number is at most $1$, some ordering has no bad window.
+\end{proof}
+
+Blackburn and Etzion study orderings of the points of a design in which no block occupies a segment of consecutive positions \cite{BE20}.
+In Lemma~\ref{lem:windows}, the bad sets play the role of the blocks, and every set of $\ell-1$ points lies in at most one block.
+
+\begin{proof}[Proof of Theorem~\ref{thm:onecoset}]
+Let $f\colon G\to Q$ be the homomorphism, let $f(a)=c$ for every $a\in A$, and let $q\ge2$ be the order of $c$.
+Write $m=|A|$.
+An interval with $\ell$ terms has the image $\ell c$, so its sum can be $0$ only if $q\mid\ell$.
+If $m\le q$, no proper interval has a length divisible by $q$, and every ordering is a sequencing.
+If $q<m\le2q$, the only length to check is $\ell=q$, and $2\le q<m$.
+Lemma~\ref{lem:windows} with $z=0$ gives an ordering with no zero window of length $q$, which is a sequencing.
+The Lean theorem \code{GroupSequencing.cosetShortCheck} proves that, for $m\le2q$, it suffices to check the windows of length $q$.
+
+Now let $m=2q+1$.
+A proper interval can have the length $q$ or $2q$.
+A window of length $2q$ omits $a_1$ or $a_m$, so its sum is $s-a_1$ or $s-a_m$.
+If $s\notin A$, these sums are nonzero, and Lemma~\ref{lem:windows} with $\ell=q<m$ handles the length $q$.
+So let $s\in A$.
+We place $s$ at the middle position $q+1$, and we order the other $2q$ elements uniformly at random.
+Then both windows of length $2q$ contain $s$ and omit an element different from $s$, so their sums are nonzero.
+The other $2q$ elements have the sum $0$.
+The left window $(a_1,\dots,a_q)$ and the right window $(a_{q+2},\dots,a_{2q+1})$ have opposite sums, so they are bad together or not at all.
+The left window is a uniform $q$-subset of the $2q$ elements, and the count of Lemma~\ref{lem:windows} with $m=2q$ and $\ell=q$ bounds its probability of being bad by $1/(q+1)$.
+Each of the other $q$ windows of length $q$ contains $s$ and a uniform $(q-1)$-subset of the other $2q$ elements.
+It is bad when this subset has the sum $-s$.
+The same count with $m=2q$, $\ell=q-1$ and the target $-s$ bounds this probability by $1/(q+2)$.
+So the probability of a bad window of length $q$ is at most $\frac1{q+1}+\frac q{q+2}<1$, and some ordering is a sequencing.
+\end{proof}
+
+\begin{example}\label{ex:onecoset}
+In $\Z_q\times\Z_{2q-1}$, the set $A=\{1\}\times\Z_{2q-1}$ has $2q-1$ elements, all with the first coordinate $1$.
+Its sum is $(2q-1,0)=(-1,0)$, and $-s=(1,0)\in A$.
+So Corollary~\ref{cor:reduce} does not apply, and $|A|\ge q$ puts it outside Theorem~\ref{thm:coset}.
+Theorem~\ref{thm:onecoset} applies with the projection onto $\Z_q$.
+\end{example}
+
+The script \code{scripts/check_proof_examples.py} checks the bound of the case $m=2q+1$ by exact enumeration for $q=2,3,4,5$.
+It also checks Examples~\ref{ex:exchange} and~\ref{ex:reserved}.
+
+\subsection{Groups of bounded order}
+
+\begin{proof}[Proof of Proposition~\ref{prop:order}]
+Let $\{a_1,\dots,a_k\}\subseteq G\setminus\{0\}$ have no sequencing.
+Let $e_1,\dots,e_k$ be the unit vectors of $\Z^k$.
+For each nonempty proper subset $I\subseteq\{1,\dots,k\}$ with $\sum_{i\in I}a_i=0$, we take the indicator vector $\mathbf 1_I$.
+Let $L\subseteq\Z^k$ be the subgroup generated by these vectors.
+Each ordering of the $a_i$ has a proper interval with sum $0$, so for each permutation of the labels some interval gives a generator of $L$.
+The homomorphism $\Z^k\to G$ with $e_i\mapsto a_i$ vanishes on $L$.
+So no vector $b$ of the form $e_i$ or $e_i-e_j$ with $i\ne j$ lies in $L$.
+We call these vectors \emph{forbidden}.
+
+Choose $r$ of the indicator vectors $\mathbf 1_I$ that form a basis of the rational span of $L$, and let $B$ be the $r\times k$ matrix with these rows.
+Let $D$ be the largest absolute value of an $r\times r$ minor of $B$, and put $D=1$ if $r=0$.
+Then $D\ge1$.
+Let $U=\Z^k/(L+3D\Z^k)$, a finite abelian group of order at most $(3D)^k$.
+We show that no forbidden vector lies in $L+3D\Z^k$.
+Suppose that $b=\lambda+3Dy$ with $\lambda\in L$ and $y\in\Z^k$.
+
+First let $b$ lie outside the rational span of $L$.
+Add the row $b$ to $B$.
+The result $B'$ has rank $r+1$, so some $(r+1)\times(r+1)$ minor of $B'$ is nonzero.
+Expansion along the last row bounds this minor by $2D$ in absolute value, because $b$ has at most two nonzero entries, each equal to $\pm1$.
+If we replace the last row $b$ by $\lambda+3Dy$, the minor does not change.
+The part with $\lambda$ contributes $0$, because $\lambda$ is a combination of the rows of $B$.
+The part with $3Dy$ is divisible by $3D$.
+So the minor is a nonzero multiple of $3D$ with absolute value at most $2D$, which is impossible.
+
+Now let $b$ lie in the rational span of $L$.
+Then so does $y=(b-\lambda)/(3D)$.
+Choose $r$ columns of $B$ whose minor has the absolute value $D$.
+The coefficients of $y$ with respect to the rows of $B$ are determined by these columns, and by Cramer's rule they lie in $\frac1D\Z$.
+So $Dy$ is an integer combination of the rows of $B$, and $Dy\in L$.
+Then $b=\lambda+3(Dy)\in L$, which is impossible.
+
+So the images $u_i$ of the $e_i$ in $U$ are nonzero and pairwise distinct.
+Each generator $\mathbf 1_I$ of $L$ maps to $\sum_{i\in I}u_i=0$.
+So every ordering of $\{u_1,\dots,u_k\}$ has a proper interval with sum $0$, and this set has no sequencing.
+Each row of $B$ is a $0/1$ vector of length $k$, so Hadamard's inequality bounds every $r\times r$ minor by $r^{r/2}\le k^{k/2}$.
+So $|U|\le(3D)^k\le(3k^{k/2})^k$.
+\end{proof}
+
+By Theorem~\ref{thm:large}, a counterexample has fewer than $N_0$ elements.
+So Alspach's conjecture holds if every abelian group of order at most $(3N_0^{N_0/2})^{N_0}$ is strongly sequenceable.
+This is a finite check, but $N_0$ is not explicit.
 
 \section{The public search code of Costa et al.}\label{sec:audit}
 
@@ -810,15 +1292,21 @@ The list below gives the proof type and the check of each result.
 ``Lean'' means that the named theorem compiles with Lean 4.35.0-rc4 and Mathlib commit \code{1f414401f69059aa7eead47b53ee40bd38455eeb}.
 It also means that the independent checker Nanoda replays the exported proof and accepts only the axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
 \begin{itemize}
-\item Theorem~\ref{thm:small}. Proof: a direct computer search (Section~\ref{sec:brute}). Checks: the program \code{brute_force_abelian.cpp}, and the script \code{brute_force_reference.py} for the program.
-\item Theorem~\ref{thm:small} for $\F_2^5$, second proof. Proof: Lemmas~\ref{lem:cover} and~\ref{lem:complement} with a certificate. Checks: the Lean theorem \code{BinaryFive.sequenceableByExtensions} for the two lemmas, and the program \code{binary_five_verify.py} for the certificate.
-\item Lemma~\ref{lem:small}. Proof: a certificate, and also \cite[Corollary~5.2]{AL20}. Check: the program \code{check_tree.py}.
-\item Theorem~\ref{thm:coset} with $t<2^{m+1}$. Proof: Lemmas~\ref{lem:greedy} and~\ref{lem:weave}. Check: the Lean theorem \code{GroupSequencing.cosetSequencing}.
-\item Theorem~\ref{thm:coset} with $t<15\cdot2^{m-1}$. Proof: Section~\ref{sec:coset}, with Lemma~\ref{lem:small}. Check: hand proof, with examples in \code{coset_paths.py}.
+\item Theorem~\ref{thm:small}, orders at most $32$. Proof: a direct computer search (Section~\ref{sec:brute}). Checks: the program \code{brute_force_abelian.cpp}, and the script \code{brute_force_reference.py} for the program.
+\item Theorem~\ref{thm:small}, orders $33$ to $39$. Proof: an orbit search and Corollary~\ref{cor:reduce} (Section~\ref{sec:orbits}). Checks: the program \code{check_group_orbits.cpp}, and the script \code{check_group_orbits_reference.py} for its counts.
+\item Theorem~\ref{thm:small} for $\F_2^5$, second proof. Proof: Lemmas~\ref{lem:cover} and~\ref{lem:complement} with a certificate. Checks: the Lean theorem \code{BinaryFive.binaryFiveGroup}, and the program \code{binary_five_verify.py}.
+\item Lemma~\ref{lem:small}. Proof: a certificate, and also \cite[Corollary~5.2]{AL20}. Checks: the Lean theorem \code{GroupSequencing.smallSequenceable}, and the program \code{check_tree.py}.
+\item Theorem~\ref{thm:coset}. Proof: Section~\ref{sec:coset}. Check: the Lean theorem \code{GroupSequencing.cosetSequencing}, with examples in \code{coset_paths.py}.
+\item Theorem~\ref{thm:coset} with $t<19\cdot2^{m-1}$ (Remark~\ref{rem:variants}(b)). Proof: Section~\ref{sec:coset} with \cite[Corollary~5.2]{AL20}. Check: the Lean theorem \code{GroupSequencing.cosetSequencingNine}, which assumes the result of \cite{AL20}.
 \item Theorem~\ref{thm:delete}. Proof: Section~\ref{sec:delete}. Check: the Lean theorem \code{GroupSequencing.deleteAtCut}.
-\item Corollaries~\ref{cor:pullback} and~\ref{cor:plusone}. Proof: Section~\ref{sec:consequences}. Check: hand proof, and \code{binary_five_verify.py} for the $2{,}016$ sets.
+\item Theorem~\ref{thm:large}. Proof: Section~\ref{sec:large}, with \cite{NTV26} and \cite{BBKMM25}. Checks: hand proof, the Lean theorems \code{GroupSequencing.card_reachablePrefixes} for the count in Lemma~\ref{lem:exchange} and \code{GroupSequencing.appendDistinctPrefixSums} for Lemma~\ref{lem:append}, and \code{check_proof_examples.py} for Examples~\ref{ex:exchange} and~\ref{ex:reserved}.
+\item Theorem~\ref{thm:onecoset}. Proof: Section~\ref{sec:order}. Checks: hand proof, the Lean theorem \code{GroupSequencing.cosetShortCheck} for the reduction to windows of length $q$, and \code{check_proof_examples.py} for the bound of the case $|A|=2q+1$ with $q\le5$.
+\item Proposition~\ref{prop:order}. Proof: Section~\ref{sec:order}. Check: hand proof.
+\item Corollaries~\ref{cor:pullback}, \ref{cor:plusone} and~\ref{cor:reduce}. Proof: Sections~\ref{sec:consequences} and~\ref{sec:delete}. Checks: hand proof, and \code{binary_five_verify.py} for the $2{,}016$ sets.
 \item Section~\ref{sec:audit}. Proof: explicit witnesses and a replay. Check: the program \code{audit_source.py}, with the log \code{certificates/source-audit.txt}.
 \end{itemize}
+The hand proofs of Theorem~\ref{thm:onecoset}, Proposition~\ref{prop:order} and the three corollaries use only finite counting and linear algebra, and a Lean proof of them is possible.
+The proof of Theorem~\ref{thm:large} depends on the long probabilistic proofs of \cite{NTV26} and \cite{BBKMM25}, and the two searches for Theorem~\ref{thm:small} treat about $1.7\cdot10^{10}$ and $1.4\cdot10^{10}$ sets, so these results stay outside Lean.
 
 The files are in the folder \code{alspach-strong-sequenceability} of the repository \url{https://github.com/oscar030406/math-conjecture-blitz}.
 Its file \code{README.md} gives all commands.
@@ -838,21 +1326,42 @@ The third command takes about five minutes with $24$ hardware threads.
 It prints one line per group, and apart from the seconds these lines equal the file \code{certificates/brute-force.txt}.
 Then it prints \code{groups=55 subsets=17482648071} with the total time, and its last line reports \code{PASS}.
 
+The orders $33$ to $39$ need the following commands, with $8$ threads.
+\begin{verbatim}
+g++ -std=c++17 -O3 -march=native -pthread \
+    scripts/check_group_orbits.cpp -o groups
+python scripts/check_group_orbits_reference.py --binary ./groups
+./groups 33 39 8 > groups.txt
+./groups --group 2,18 8 >> groups.txt
+./groups --group 3,12 8 >> groups.txt
+./groups --group 6,6 8 >> groups.txt
+python scripts/check_group_orbits_reference.py --log groups.txt
+\end{verbatim}
+Each group gives one line with \code{PASS}, and the last command checks the counts in the log.
+
+The command \code{python scripts/verify_lean.py} builds the Lean library and replays its main theorems in Nanoda.
+
 \section{Open questions}\label{sec:open}
 
 \begin{enumerate}
 \item Alspach's conjecture is open for general finite abelian groups.
-The first order outside Theorem~\ref{thm:small} is $33$.
-For $k\ge C$, the results of \cite{KW26,NTV26} and Corollary~\ref{cor:reduce} leave only the sets with $s\ne0$ and $-s\in A$.
-For the direct search of Section~\ref{sec:brute}, the number of subsets doubles with each order.
-A group of order $39$ has $2^{38}$ subsets to search, $128$ times as many as a group of order $32$.
-The program stores sets of elements, including $0$, as $32$-bit integers, so orders above $32$ need wider integers.
-\item In general, the family of Theorem~\ref{thm:coset} is open for $t\ge19\cdot2^{m-1}$ without \cite{KW26,NTV26}, and for $19\cdot2^{m-1}\le t<C$ with it.
-Corollary~\ref{cor:plusone} settles the case $m=1$ with $|H|\le32$.
-\item The proofs of the bounds $20$, $22$ and $23$ of \cite{CDFV26} need a complete search.
-One such search branches on every proper interval and closes branches only by integer certificates.
-A search can also omit an interval if it proves that this interval gives a contradiction, as in case~1 of the proof of Lemma~\ref{lem:small}.
+The first order outside Theorem~\ref{thm:small} is $40$.
+An explicit value of $N_0$ in Theorem~\ref{thm:large} would reduce the conjecture to a finite computation by Proposition~\ref{prop:order}.
+Such a value needs explicit bounds in \cite{NTV26} and \cite{BBKMM25}, and the bound of Proposition~\ref{prop:order} grows too fast for a search.
+\item With a prescribed order of $Y$, the family of Theorem~\ref{thm:coset} is open for $19\cdot2^{m-1}\le t<C$ (Remark~\ref{rem:variants}).
+If $|H|\le39$, Remark~\ref{rem:variants}(d) settles every $t$.
+\item Theorem~\ref{thm:onecoset} stops at $|A|=2q+1$.
+For $|A|=2q+2$, a window of length $2q$ omits two terms: the first two, the last two, or the two end terms.
+So an ordering must also control the sums of these three pairs, together with the windows of length $q$.
+\item The bounds $20$, $22$ and $23$ of \cite{CDFV26} need a complete proof.
+Section~\ref{sec:audit} shows that the pruning in the public code needs a justification that the code does not give.
+A proof can justify another pruning rule, or it can use a new complete search.
+One such search branches on every proper interval and closes branches only by integer certificates, as in the proof of Lemma~\ref{lem:small}.
 \end{enumerate}
+
+\paragraph{Versions.}
+Version~1 of this paper (aiXiv:2611.03107v1, 27 November 2026) proved Theorem~\ref{thm:small} for the orders at most $32$, Theorems~\ref{thm:coset} and~\ref{thm:delete}, and the results of Section~\ref{sec:audit}.
+Version~2 adds Theorems~\ref{thm:large} and~\ref{thm:onecoset}, Proposition~\ref{prop:order}, the orders $33$ to $39$ in Theorem~\ref{thm:small}, and Lean proofs of Lemma~\ref{lem:small}, Theorem~\ref{thm:coset} and Theorem~\ref{thm:small} for $\F_2^5$.
 
 \paragraph{AI use.}
 GPT-6.2 Astra (OpenAI) led the first attack.
@@ -865,12 +1374,27 @@ It strengthened two Lean statements so that they state everything the text claim
 GPT-6.2 Astra then read the paper twice as a referee, each time in an empty folder that held only the two PDFs.
 The first review noted that the argument of Theorem~\ref{thm:coset} covers more cases.
 Claude Opus 5.5 then proved the larger bounds stated here and replaced two examples of the audit.
-Claude Opus 5.5 also wrote the search over all abelian groups of order at most $32$ and its Python reference, which prove Theorem~\ref{thm:small}.
+Claude Opus 5.5 also wrote the search over all abelian groups of order at most $32$ and its Python reference, which prove Theorem~\ref{thm:small} for these orders.
+
+For version~2, GPT-6.2 Astra led a second attack.
+It found the bounded exchanges of Lemma~\ref{lem:exchange} and Proposition~\ref{prop:order}, and it assembled the proof of Theorem~\ref{thm:large} from \cite{NTV26} and \cite{BBKMM25}.
+Three GPT-6.2 Astra sub-agents worked under it.
+One found the reserved end vertex and Lemma~\ref{lem:delete-point}.
+One checked the large-set cases against the proof of \cite{KW26} and gave Example~\ref{ex:reserved}.
+One reviewed the proof notes and checked the path counts in \cite{BBKMM25}.
+Two GPT-6.2 Sol sub-agents also worked under Astra.
+One proved the case $|A|=2q+1$ of Theorem~\ref{thm:onecoset} and wrote the Lean statements \code{cosetShortCheck}, \code{appendDistinctPrefixSums} and \code{card_reachablePrefixes} with their proofs.
+The other wrote the orbit search of Section~\ref{sec:orbits} and its Python reference.
+Claude Opus 5.5 wrote the Lean proofs of Lemma~\ref{lem:small}, Theorem~\ref{thm:coset} and Theorem~\ref{thm:small} for $\F_2^5$.
+It checked Theorem~\ref{thm:onecoset} and Proposition~\ref{prop:order} by hand, ran the orbit search again, and wrote version~2 of the paper.
+A Claude Opus 5.5 sub-agent translated the changes into the Chinese copy.
+A Claude Opus 5.5 sub-agent checked Sections~\ref{sec:exchange} and~\ref{sec:reserved} against the original pages of \cite{NTV26} and \cite{BBKMM25}.
 I set the task, coordinated the models and checked the results, and I am responsible for the paper.
 
 \begin{thebibliography}{9}
 \bibitem{AL20} B.~Alspach and G.~Liversidge, On strongly sequenceable abelian groups, \emph{Art Discrete Appl.\ Math.} \textbf{3} (2020), \#P1.02. \url{https://doi.org/10.26493/2590-9770.1291.c54}
 \bibitem{BBKMM25} B.~Bedert, M.~Buci\'c, N.~Kravitz, R.~Montgomery and A.~M\"uyesser, On Graham's rearrangement conjecture over $\mathbb{F}_2^n$, arXiv:2508.18254v1 (2025). \url{https://arxiv.org/abs/2508.18254}
+\bibitem{BE20} S.~R.~Blackburn and T.~Etzion, Block-avoiding point sequencings, arXiv:2001.09103v3 (2020). \url{https://arxiv.org/abs/2001.09103}
 \bibitem{CDFL26} S.~Costa, S.~Della Fiore, T.~Feng and H.~Liu, Kneserized anticoncentration and reverse absorption for Graham's rearrangement conjecture, arXiv:2608.10015v2 (2026). \url{https://arxiv.org/abs/2608.10015}
 \bibitem{CDFV26} S.~Costa, S.~Della Fiore, M.~Fontana and L.~Vena, Graham conjecture on small sets in abelian groups, arXiv:2603.20961v1 (2026). Code: Zenodo record 18997905. \url{https://arxiv.org/abs/2603.20961}
 \bibitem{HOS19} J.~Hicks, M.~A.~Ollis and J.~R.~Schmitt, Distinct partial sums in cyclic groups: polynomial method and constructive approaches, \emph{J.\ Combin.\ Des.} \textbf{27}(6) (2019), 369--385. \url{https://doi.org/10.1002/jcd.21652}. We cite the theorem number of the preprint \url{https://community.middlebury.edu/~jschmitt/papers/HicksOllisSchmitt2018.pdf}.

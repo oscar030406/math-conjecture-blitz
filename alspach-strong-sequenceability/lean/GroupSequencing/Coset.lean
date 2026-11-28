@@ -87,7 +87,7 @@ private theorem weave_blocks {G Q : Type} [AddCommGroup G] [AddCommGroup Q] (f :
   rw [hflat] at hperm
   exact hperm.trans (hp.append_right ys)
 
-/-- Theorem B for a bound `s ≥ 2` on the sequenceable sets: Lemma 4.3 and
+/-- Theorem B for a bound `s ≥ 2` on the sequenceable sets: Lemma 5.1 and
 Corollary 4.2 give at most `m + 1` kernel blocks, and Step 3 weaves them. -/
 private theorem coset_of_small {s : ℕ} (hs : 2 ≤ s)
     (small : ∀ {G : Type} [AddCommGroup G] [DecidableEq G] (A : Finset G),

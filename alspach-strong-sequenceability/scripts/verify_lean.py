@@ -42,10 +42,10 @@ STATEMENTS = {
         "a568d2e4da406fbd1b8a9f2cee51bf8bfafa68b940c45b2e38df6105aedf18ba",
     "GroupSequencing/RotationStatement.lean":
         "2bfa08332f68e27d48495bf94c9f4a914a30afc0933826324f2058139652c469",
-    "GroupSequencing/KernelBlocksStatement.lean":
-        "11d4cfef14de1c5fc77e650f57fd784eb6998af27e8805ddf08f7c4f8eed69de",
+    "GroupSequencing/OpenPath.lean":
+        "3e6bfa98f5ea20cd690c7e337f69a948beaaf1aa44708e2886c378b22fdee106",
     "GroupSequencing/WeaveStatement.lean":
-        "37b49ef07d6308ea682de992627e336708ef3f993a6ac7108aba0a46df7db61f",
+        "e63987589a1e5152268c8c38d4d8a90a733866d8af5d49501e3494050a39a499",
     "GroupSequencing/SmallStatement.lean":
         "91cabf3a5cc99701da72395b2a600790931de72e1b3e68cd529eeab8b63caea0",
     "GroupSequencing/CosetStatement.lean":
