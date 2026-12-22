@@ -19,7 +19,7 @@
 | [`docs/paper.zh-CN.pdf`](docs/paper.zh-CN.pdf)（[源文件](docs/paper.zh-CN.md)） | 论文的中文版 |
 | [`scripts/ds_construction.cpp`](scripts/ds_construction.cpp) | 第 3.2 节：对小参数穷举检查构造 |
 | [`scripts/graph_bounds.py`](scripts/graph_bounds.py) | 第 4 节：定理 4.3 和定理 4.4 的常数 |
-| [`scripts/graph_bounds.cpp`](scripts/graph_bounds.cpp) | 第 4 节：用另一种最小化方法、由第二个程序计算同样的常数 |
+| [`scripts/graph_bounds.cpp`](scripts/graph_bounds.cpp) | 第 4 节：由另行编写的第二个程序计算同样的常数 |
 | [`lean/`](lean/) | 定理 3.5 的 Lean 4 证明。定理 3.5 的形式化陈述在 [`lean/DirectSumDims/Statements.lean`](lean/DirectSumDims/Statements.lean) |
 | [`scripts/verify_lean.py`](scripts/verify_lean.py) | 构建 Lean 证明，并在独立内核中重放 |
 | [`docs/render.py`](docs/render.py) | 重新生成两份 PDF |
@@ -49,14 +49,14 @@ Part 2: pseudo-cube on the 3k product points (Theorem 3.5)
 all checks passed
 ```
 
-第 4 节的常数，Python 约 4 秒：
+第 4 节的常数，Python 约 1 秒：
 
 ```sh
 python direct-sum-dimensions/scripts/graph_bounds.py
 ```
 
 ```text
-lower bound: alpha = 0.212, delta = 0.136, eta = 0.0001, 6520 grid densities, largest cost c = 0.07125 at u = 0.6094, alpha + delta + c = 0.41925, so sigma >= 4.7705
+lower bound: alpha = 0.212, delta = 0.136, eta = 0.0001, 6520 grid densities, largest cost c = 0.0712469 at u = 0.6094 (I = 0.064581, s = 0.53350), alpha + delta + c = 0.4192469, so sigma >= 4.7705
 upper bound: least theta = 0.1192953, so S(k, k) <= 8.3826 k; at theta = 1/8.3826 the inequality fails at u = 0.5220 by 2.89e-06
 ```
 
@@ -68,8 +68,8 @@ g++ -O2 -o graph_bounds direct-sum-dimensions/scripts/graph_bounds.cpp
 ```
 
 ```text
-lower: 6520 grid densities, largest cost 0.07125 at u = 0.6094, total 0.41925 -> sigma >= 4.7705
-upper: least theta = 0.1192953 -> S(k,k) <= 8.3826 k
+lower: 6520 grid densities, largest cost 0.0712469 at u = 0.6094 (I = 0.064581, s = 0.53350), total 0.4192469 -> sigma >= 4.7705
+upper: least theta = 0.1192953 -> S(k,k) <= 8.3826 k; at theta = 1/8.3826, u = 0.522 the gap is 2.89e-06
 ```
 
 ## Lean

@@ -19,7 +19,7 @@ Status check on 22 December 2026: we searched aiXiv, arXiv and Zenodo with eight
 | [`docs/paper.zh-CN.pdf`](docs/paper.zh-CN.pdf) ([source](docs/paper.zh-CN.md)) | Chinese copy of the paper |
 | [`scripts/ds_construction.cpp`](scripts/ds_construction.cpp) | §3.2: exhaustive check of the construction for small parameters |
 | [`scripts/graph_bounds.py`](scripts/graph_bounds.py) | §4: the constants of Theorems 4.3 and 4.4 |
-| [`scripts/graph_bounds.cpp`](scripts/graph_bounds.cpp) | §4: the same constants, computed by a second program with its own minimisation |
+| [`scripts/graph_bounds.cpp`](scripts/graph_bounds.cpp) | §4: the same constants, computed by a second, separately written program |
 | [`lean/`](lean/) | Lean 4 proof of Theorem 3.5. [`lean/DirectSumDims/Statements.lean`](lean/DirectSumDims/Statements.lean) holds the formal statement of Theorem 3.5 |
 | [`scripts/verify_lean.py`](scripts/verify_lean.py) | Builds the Lean proof and replays it in an independent kernel |
 | [`docs/render.py`](docs/render.py) | Rebuilds both PDFs |
@@ -49,14 +49,14 @@ Part 2: pseudo-cube on the 3k product points (Theorem 3.5)
 all checks passed
 ```
 
-The constants of §4, about 4 seconds in Python:
+The constants of §4, about 1 second in Python:
 
 ```sh
 python direct-sum-dimensions/scripts/graph_bounds.py
 ```
 
 ```text
-lower bound: alpha = 0.212, delta = 0.136, eta = 0.0001, 6520 grid densities, largest cost c = 0.07125 at u = 0.6094, alpha + delta + c = 0.41925, so sigma >= 4.7705
+lower bound: alpha = 0.212, delta = 0.136, eta = 0.0001, 6520 grid densities, largest cost c = 0.0712469 at u = 0.6094 (I = 0.064581, s = 0.53350), alpha + delta + c = 0.4192469, so sigma >= 4.7705
 upper bound: least theta = 0.1192953, so S(k, k) <= 8.3826 k; at theta = 1/8.3826 the inequality fails at u = 0.5220 by 2.89e-06
 ```
 
@@ -68,8 +68,8 @@ g++ -O2 -o graph_bounds direct-sum-dimensions/scripts/graph_bounds.cpp
 ```
 
 ```text
-lower: 6520 grid densities, largest cost 0.07125 at u = 0.6094, total 0.41925 -> sigma >= 4.7705
-upper: least theta = 0.1192953 -> S(k,k) <= 8.3826 k
+lower: 6520 grid densities, largest cost 0.0712469 at u = 0.6094 (I = 0.064581, s = 0.53350), total 0.4192469 -> sigma >= 4.7705
+upper: least theta = 0.1192953 -> S(k,k) <= 8.3826 k; at theta = 1/8.3826, u = 0.522 the gap is 2.89e-06
 ```
 
 ## Lean
