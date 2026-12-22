@@ -30,3 +30,8 @@ srcDir = "alspach-strong-sequenceability/lean"
 [[lean_lib]]
 name = "FugledeNine"
 srcDir = "fuglede-f2-9/lean"
+
+# Direct sums of concept classes (COLT 2024 Open Question 6)
+[[lean_lib]]
+name = "DirectSumDims"
+srcDir = "direct-sum-dimensions/lean"
