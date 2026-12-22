@@ -17,6 +17,7 @@ Status check on 22 December 2026: we searched aiXiv, arXiv and Zenodo with eight
 |---|---|
 | [`docs/paper.pdf`](docs/paper.pdf) ([source](docs/paper.md)) | The paper, written for mathematicians (18 pages) |
 | [`docs/paper.zh-CN.pdf`](docs/paper.zh-CN.pdf) ([source](docs/paper.zh-CN.md)) | Chinese copy of the paper |
+| [aiXiv:2612.08523](https://aixiv.online/abs/2612.08523) | The paper on aiXiv, with its timestamp and hash |
 | [`scripts/ds_construction.cpp`](scripts/ds_construction.cpp) | §3.2: exhaustive check of the construction for small parameters |
 | [`scripts/graph_bounds.py`](scripts/graph_bounds.py) | §4: the constants of Theorems 4.3 and 4.4 |
 | [`scripts/graph_bounds.cpp`](scripts/graph_bounds.cpp) | §4: the same constants, computed by a second, separately written program |

@@ -17,6 +17,7 @@
 |---|---|
 | [`docs/paper.pdf`](docs/paper.pdf)（[源文件](docs/paper.md)） | 论文，写给数学工作者（18 页） |
 | [`docs/paper.zh-CN.pdf`](docs/paper.zh-CN.pdf)（[源文件](docs/paper.zh-CN.md)） | 论文的中文版 |
+| [aiXiv:2612.08523](https://aixiv.online/abs/2612.08523) | aiXiv 上的英文版论文，带时间戳和哈希 |
 | [`scripts/ds_construction.cpp`](scripts/ds_construction.cpp) | 第 3.2 节：对小参数穷举检查构造 |
 | [`scripts/graph_bounds.py`](scripts/graph_bounds.py) | 第 4 节：定理 4.3 和定理 4.4 的常数 |
 | [`scripts/graph_bounds.cpp`](scripts/graph_bounds.cpp) | 第 4 节：由另行编写的第二个程序计算同样的常数 |
