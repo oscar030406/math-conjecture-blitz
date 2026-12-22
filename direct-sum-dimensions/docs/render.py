@@ -9,8 +9,9 @@ DOCS = Path(__file__).resolve().parent
 def render(name, font=None):
     # The English text needs no CJK font, which would also widen its apostrophes. For the
     # Chinese copy, smart quotes are off so that an apostrophe stays a Latin character.
+    # Lettered lists are off, so that a paragraph starting with "(b)" stays an ordinary paragraph.
     cjk = ["-V", "CJKmainfont=" + font] if font else []
-    source = "markdown-smart" if font else "markdown"
+    source = "markdown-fancy_lists" + ("-smart" if font else "")
     subprocess.run(
         ["pandoc", name + ".md", "--from=" + source, "--pdf-engine=xelatex",
          "-V", "papersize=a4", "-V", "geometry:margin=25mm", "-V", "fontsize=11pt",
