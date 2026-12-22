@@ -1,79 +1,99 @@
-"""The two constants for the graph dimension of a product, R(a, b) = largest m such that unions of a class
-of VC dimension a and a class of VC dimension b cut out every subset of m points (Dudley's S(a, b)).
+"""The two constants of Section 4 for Dudley's function S(a, b): the largest m such that the unions A u B,
+with A from a family of VC dimension at most a and B from a family of VC dimension at most b, give every
+subset of an m-point set. Standard library only; runs in a few seconds.
 
-Lower bound (cluster codes). A = all sets of size <= alpha m. B = {S \\ D : |D| <= delta m}, where S runs over a
-random codebook that, for every density u of U, contains about 2^(I m) sets of density s = u - a' + d' with
-I = H(s) - u H(a'/u) - (1 - u) H(d'/(1 - u)) (a' <= alpha, d' <= delta). Every U then has a codeword with
-|U \\ S| <= alpha m and |S \\ U| <= delta m, and VC(B) <= (delta + max_u I/log2(1/s) + o(1)) m. The script
-minimises alpha + delta + max_u min I/log2(1/s) and prints m / (a + b).
+Lower bound (Theorem 4.3). With alpha = 0.212, delta = 0.136 and eta = 1e-4, every grid density u = j eta in
+(alpha - eta, 1 - delta) gets the cheapest pair (a, d) with 0 <= a <= alpha - eta and
+0 <= d <= min(delta, 1 - u), where the cost of (a, d) is I / log2(1/s) with s = u - a + d and
+I = H(s) - u H(a/u) - (1 - u) H(d/(1 - u)). The script prints the largest of these costs, c, and the ratio
+the bound sigma >= 2 / (alpha + delta + c). Every pair (a, d) is admissible in the proof, so the search only has to find good
+pairs; the maximum over the finitely many grid densities is exact.
 
-Upper bound (counting). Route each U with |U| = u m through the larger of A and B; U is fixed by that set and
-the trace of the other class on its complement, so C(m, u m) <= 2 m Phi_a(m) Phi_b((1 - u/2) m). For a = b
-this gives H(u) <= H(alpha) + (1 - u/2) H(min(1/2, alpha/(1 - u/2))) for every u. The script prints the
-least admissible alpha and the bound m <= (a + b)/(2 alpha)."""
-import numpy as np
+Upper bound (Theorem 4.4). The script finds by bisection the least theta with
+H(u) <= H(theta) + (1 - u/2) H(min(1/2, theta / (1 - u/2))) at every u = i/20000, and prints a density u at
+which the inequality fails for theta = 1/8.3826, with the size of the failure."""
 from math import log2
 
-
-def H(*p):
-    r = 0.0
-    for x in p:
-        x = np.clip(x, 1e-300, 1.0)
-        r = r - x * np.log2(x)
-    return r
+ALPHA, DELTA, ETA = 0.212, 0.136, 1e-4
+GOLDEN = (5 ** 0.5 - 1) / 2
 
 
-US = np.linspace(0.01, 0.99, 99)
+def H(x):
+    """Binary entropy in bits, 0 at the end points."""
+    if x <= 0 or x >= 1:
+        return 0.0
+    return -(x * log2(x) + (1 - x) * log2(1 - x))
 
 
-def pin(al, de, grid=60):
-    """max over u of the cheapest I / log2(1/s), and the worst u."""
-    worst, wu = 0.0, None
-    for u in US:
-        if u <= al or 1 - u <= de:
+def cost(u, a, d):
+    s = u - a + d
+    return max(H(s) - u * H(a / u) - (1 - u) * H(d / (1 - u)), 0.0) / log2(1 / s)
+
+
+def golden(f, lo, hi, steps=40):
+    """Minimum of f on [lo, hi] by golden-section search; returns (value, point)."""
+    x1, x2 = hi - GOLDEN * (hi - lo), lo + GOLDEN * (hi - lo)
+    f1, f2 = f(x1), f(x2)
+    for _ in range(steps):
+        if f1 <= f2:
+            hi, x2, f2 = x2, x1, f1
+            x1 = hi - GOLDEN * (hi - lo)
+            f1 = f(x1)
+        else:
+            lo, x1, f1 = x1, x2, f2
+            x2 = lo + GOLDEN * (hi - lo)
+            f2 = f(x2)
+    return min((f1, x1), (f2, x2), (f(lo), lo), (f(hi), hi))
+
+
+def cheapest(u, amax, dmax, start):
+    """Smallest cost over the rectangle: the best of a 9 x 9 grid and the previous optimum, then
+    alternating golden-section searches in a and in d."""
+    points = [(amax * i / 8, dmax * j / 8) for i in range(9) for j in range(9)]
+    if start is not None:
+        points.append((min(start[0], amax), min(start[1], dmax)))
+    best, a, d = min((cost(u, a, d), a, d) for a, d in points)
+    for _ in range(6):
+        best, a = golden(lambda x: cost(u, x, d), 0.0, amax)
+        best, d = golden(lambda y: cost(u, a, y), 0.0, dmax)
+    return best, (a, d)
+
+
+def lower(alpha=ALPHA, delta=DELTA, eta=ETA):
+    worst, where, start, count = 0.0, None, None, 0
+    j = 1
+    while j * eta < 1 - delta:
+        u = j * eta
+        j += 1
+        if u <= alpha - eta:
             continue
-        a = np.linspace(0, min(al, u), grid)[:, None]
-        d = np.linspace(0, min(de, 1 - u), grid)[None, :]
-        s = u - a + d
-        info = np.maximum(H(u, 1 - u) + H(s, 1 - s) - H(u - a, a + 0 * d, d + 0 * a, 1 - u - d), 0)
-        cost = np.where(s >= 1 - 1e-9, 0, info / np.log2(1 / np.clip(s, 1e-12, 1 - 1e-12)))
-        if cost.min() > worst:
-            worst, wu = cost.min(), u
-    return worst, wu
+        count += 1
+        c, start = cheapest(u, alpha - eta, min(delta, 1 - u), start)
+        if c > worst:
+            worst, where = c, u
+    total = alpha + delta + worst
+    print(f"lower bound: alpha = {alpha}, delta = {delta}, eta = {eta}, {count} grid densities, "
+          f"largest cost c = {worst:.5f} at u = {where:.4f}, alpha + delta + c = {total:.5f}, "
+          f"so sigma >= {2 / total:.4f}")
 
 
-def lower():
-    best = None
-    for al in np.arange(0.06, 0.30, 0.02):
-        for de in np.arange(0.06, 0.30, 0.02):
-            t = al + de + pin(al, de, 25)[0]
-            if best is None or t < best[0]:
-                best = (t, al, de)
-    _, a0, d0 = best
-    for al in np.arange(a0 - 0.02, a0 + 0.021, 0.004):
-        for de in np.arange(d0 - 0.02, d0 + 0.021, 0.004):
-            t = al + de + pin(al, de)[0]
-            if t < best[0]:
-                best = (t, al, de)
-    t, al, de = best
-    p, wu = pin(al, de)
-    print(f"lower bound: alpha = {al:.3f}, delta = {de:.3f}, max pinning cost {p:.4f} at u = {wu:.2f}, "
-          f"(a + b)/m = {t:.5f}, so R(a, b) >= {1 / t:.4f} (a + b) - o(m)")
-
-
-def h(x):
-    return 0.0 if x <= 0 or x >= 1 else -(x * log2(x) + (1 - x) * log2(1 - x))
+def gap(theta, u):
+    return H(u) - H(theta) - (1 - u / 2) * H(min(0.5, theta / (1 - u / 2)))
 
 
 def upper():
-    def ok(al):
-        return all(h(u) <= h(al) + (1 - u / 2) * h(min(0.5, al / (1 - u / 2))) + 1e-15
-                   for u in (i / 4000 for i in range(1, 4000)))
+    grid = [i / 20000 for i in range(1, 20000)]
     lo, hi = 0.05, 0.2
-    for _ in range(50):
+    for _ in range(60):
         mid = (lo + hi) / 2
-        lo, hi = (lo, mid) if ok(mid) else (mid, hi)
-    print(f"upper bound: alpha >= {hi:.6f}, so R(a, a) <= {1 / (2 * hi):.4f} (a + a) + o(m)")
+        if max(gap(mid, u) for u in grid) <= 0:
+            hi = mid
+        else:
+            lo = mid
+    theta = 1 / 8.3826
+    g, u = max((gap(theta, u), u) for u in grid)
+    print(f"upper bound: least theta = {hi:.7f}, so S(k, k) <= {1 / hi:.4f} k; "
+          f"at theta = 1/8.3826 the inequality fails at u = {u:.4f} by {g:.2e}")
 
 
 if __name__ == "__main__":

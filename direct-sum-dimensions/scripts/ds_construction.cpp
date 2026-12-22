@@ -1,60 +1,188 @@
-// Second check of the DS construction, written independently of the Python check.
+// Exhaustive check of the construction of Section 3.2 for small parameters.
+// Build: g++ -O2 -std=c++20 -o ds_construction ds_construction.cpp. No arguments; a few seconds.
 //
-// Compile with g++ -O2 -std=c++20. The argument selects the cases:
-//   1   exhaustive cases (k, phi, ell) = (2,2,3), (2,2,5), (3,3,3), (3,2,4), (3,3,4)
-//   2   exhaustive case (4,3,5)
-//   3   play for (k, h, phi) = (9,3,7), (16,4,9)
-//   4   play for (25,5,11), (36,6,13)
-//   5   play for (49,7,15), (64,8,17)
+// Labels are Z_ell, the neutral colour is 0, and the c-th phi-subset of [k] has the private colour c + 1.
+// B is the set of colourings t in Z_ell^k that give no phi-set its private colour at all of its indices, and
+// F is the class of Section 3.2 on the colour points tau_i and follower points xi_i (the base point, where every
+// function is 0, lies in no DS-shattered set).
 //
-// Exhaustive part: the largest closed set R of colour pairs is found with a work list (not by repeated
-// sweeps), the pseudo-cube property of P is checked move by move, and DS(F) is found by peeling.
-// Play part: for k = h^2 and phi = 2h + 1 the certificate S of the proof is maintained against an
-// adversary that may recolour any index with any colour (more than the +-1 moves the proof needs). After
-// every move the program checks that every set with h indices of its own colour keeps a witness on the
-// correct side of S, and that no phi-set is completed.
-#include <bits/stdc++.h>
-using namespace std; typedef long long ll; typedef unsigned long long ull;
-static int ipow(int a,int b){int r=1;while(b--)r*=a;return r;}
-void partA(int k,int phi,int l){
-  int N=ipow(l,k); vector<vector<int>> dig(N,vector<int>(k)); for(int a=0;a<N;a++){int x=a; for(int i=0;i<k;i++){dig[a][i]=x%l;x/=l;}}
-  vector<int> pw(k,1); for(int i=1;i<k;i++)pw[i]=pw[i-1]*l;
-  vector<vector<int>> Ks; for(int m=0;m<(1<<k);m++) if(__builtin_popcount(m)==phi){vector<int> K; for(int i=0;i<k;i++) if(m>>i&1)K.push_back(i); Ks.push_back(K);} 
-  if((int)Ks.size()>=l){puts("too few colours");return;}
-  vector<char> B(N,1); for(int a=0;a<N;a++) for(size_t c=0;c<Ks.size();c++){bool all=true; for(int i:Ks[c]) all&=dig[a][i]==(int)c+1; if(all)B[a]=0;}
-  auto mv=[&](int a,int i,int s){int d=dig[a][i],e=(d+s+l)%l; return a+(e-d)*pw[i];};
-  vector<char> R((size_t)N*N); vector<pair<int,int>> st; for(int a=0;a<N;a++)for(int b=0;b<N;b++){R[(size_t)a*N+b]=B[a]&&B[b]; if(!R[(size_t)a*N+b])st.push_back({a,b});}
-  auto dead=[&](int a,int b){for(int i=0;i<k;i++)for(int s=-1;s<=1;s+=2)for(int u=-1;u<=1;u+=2) if(!R[(size_t)mv(a,i,s)*N+b]&&!R[(size_t)a*N+mv(b,i,u)]) return true; return false;};
-  while(!st.empty()){auto [a,b]=st.back(); st.pop_back(); for(int i=0;i<k;i++)for(int s=-1;s<=1;s+=2){int x[2][2]={{mv(a,i,s),b},{a,mv(b,i,s)}}; for(auto&q:x) if(R[(size_t)q[0]*N+q[1]]&&dead(q[0],q[1])){R[(size_t)q[0]*N+q[1]]=0; st.push_back({q[0],q[1]});}}}
-  ll cnt=0; set<int> firsts; for(int a=0;a<N;a++)for(int b=0;b<N;b++) if(R[(size_t)a*N+b]){cnt++;firsts.insert(a);}
-  printf("A k=%d phi=%d l=%d: |R|=%lld start alive=%d",k,phi,l,cnt,(int)R[0]);
-  if(!cnt){puts("");return;}
-  // P closed? every (t,t',x,x') and every one of the 3k directions
-  bool ok=true; for(int a=0;a<N&&ok;a++)for(int b=0;b<N&&ok;b++) if(R[(size_t)a*N+b]) for(int i=0;i<k;i++)for(int e=0;e<2;e++)for(int g=0;g<2;g++){ // x_i=t_i+e, x'_i=t'_i+g
-      int s=e?1:-1,u=g?1:-1; int a2=mv(a,i,s), b2=mv(b,i,u);
-      // legality: x_i in {t2,t2+1}
-      int xi=(dig[a][i]+e)%l, yi=(dig[b][i]+g)%l; bool la=(xi==dig[a2][i]||xi==(dig[a2][i]+1)%l), lb=(yi==dig[b2][i]||yi==(dig[b2][i]+1)%l);
-      if(!la||!lb) ok=false; if(!(R[(size_t)a2*N+b]||R[(size_t)a*N+b2])) ok=false; }
-  // DS of F (coordinates T_1..T_k, X_1..X_k) by peeling each projection
-  int best=0; vector<array<int,2>> F; for(int a:firsts) for(int e=0;e<(1<<k);e++) F.push_back({a,e});
-  for(int m=1;m<(1<<(2*k));m++){ int sz=__builtin_popcount(m); if(sz<=best) continue; vector<int> C; for(int c=0;c<2*k;c++) if(m>>c&1)C.push_back(c);
-    set<vector<int>> Z; for(auto&f:F){vector<int> z; for(int c:C) z.push_back(c<k?dig[f[0]][c]:(dig[f[0]][c-k]+(f[1]>>(c-k)&1))%l); Z.insert(z);} 
-    bool ch=true; while(ch&&!Z.empty()){ch=false; for(size_t j=0;j<C.size();j++){ map<vector<int>,int> L; for(auto&z:Z){auto y=z;y[j]=-1;L[y]++;} for(auto it=Z.begin();it!=Z.end();){auto y=*it;y[j]=-1; if(L[y]==1){it=Z.erase(it);ch=true;}else ++it;}}}
-    if(!Z.empty()) best=sz; }
-  printf(" pseudo-cube on %d points: %s, DS(F)=%d (bound %d)\n",3*k,ok?"yes":"NO",best,k+phi-1); }
-// Part B. colours: a colour is a phi-subset (as bitmask) or 0 = neutral; the cycle visits neutral colours between coloured ones. We let the adversary name the next colour freely (stronger than +-1 steps).
-void partB(int k,int h,int phi,ll steps,unsigned seed){
-  mt19937_64 g(seed); ull full=(k==64)?~0ull:((1ull<<k)-1); vector<ull> t[2]; t[0].assign(k,0);t[1].assign(k,0); ull S=g()&full; int maxh=0; ll newhigh=0;
-  auto high=[&](int s){map<ull,ull> ag; for(int i=0;i<k;i++) if(t[s][i]) ag[t[s][i]]|=1ull<<i; vector<pair<ull,ull>> r; for(auto&p:ag) if(__builtin_popcountll(p.second)>=h) r.push_back(p); for(auto&p:ag) maxh=max(maxh,__builtin_popcountll(p.second)); return r;};
-  auto rsub=[&](int i,ull must){ // random phi-subset containing i, preferring 'must'
-    ull K=1ull<<i; while(__builtin_popcountll(K)<phi){ ull pool=(must&~K)?(must&~K):(full&~K); int r=g()%__builtin_popcountll(pool); while(r--)pool&=pool-1; K|=pool&-pool;} return K;};
-  for(ll it=0;it<steps;it++){ int i=g()%k; ull nc[2]; for(int s=0;s<2;s++){ // greedy adversary: with prob 3/4 continue the largest unfinished pile containing i
-      ull bestK=0;int bv=-1; map<ull,int> c; for(int j=0;j<k;j++) if(t[s][j]) c[t[s][j]]++; for(auto&p:c) if((p.first>>i&1)&&t[s][i]!=p.first&&p.second>bv){bv=p.second;bestK=p.first;} 
-      int r=g()%8; if(bestK&&r<6) nc[s]=bestK; else if(r==6) nc[s]=0; else nc[s]=rsub(i,g()&g()&full);} 
-    int s=(S>>i&1)?1:0; // i in S: move side 2 (index 1); else move side 1 (index 0)
-    t[s][i]=nc[s]; auto after=high(s); auto other=high(1-s);
-    // fixed witnesses of the other side
-    ull W=0; for(auto&p:other){ ull c=p.first&~p.second&(s==1?S:~S); if(!c){printf("B FAIL: other side lost witness\n");return;} W|=c&-c; }
-    for(auto&p:after){ ull c=p.first&~p.second&(s==1?~S:S); if(!c){ newhigh++; ull free=p.first&~p.second&~W; if(!free){printf("B FAIL: no free witness k=%d h=%d phi=%d step %lld\n",k,h,phi,it);return;} ull w=free&-free; if(s==1) S&=~w; else S|=w; } if(p.second==p.first){printf("B FAIL: complete set\n");return;} } }
-  printf("B k=%d h=%d phi=%d: %lld steps survived, new high sets %lld, largest pile %d < phi; gives M(%d,%d)>=%d\n",k,h,phi,steps,newhigh,maxh,k+phi-1,k+phi-1,3*k); }
-int main(int c,char**v){ int part=atoi(v[1]); if(part==1){partA(2,2,3);partA(2,2,5);partA(3,3,3);partA(3,2,4);partA(3,3,4);} if(part==2){partA(4,3,5);} if(part==3){partB(9,3,7,3000000,1);partB(16,4,9,2000000,2);} if(part==4){partB(25,5,11,1500000,3);partB(36,6,13,1000000,4);} if(part==5){partB(49,7,15,800000,5);partB(64,8,17,600000,6);} }
+// Part 1 (Lemma 3.3). DS(F) is computed exactly and compared with k + phi - 1. A set W of points is DS-shattered
+// iff repeatedly deleting the patterns of F|_W that have no neighbour in some direction of W leaves a nonempty set
+// (the largest pseudo-cube inside F|_W survives the deletions, and what survives is a pseudo-cube). Sets are tried
+// from the largest size down, so every larger set has been ruled out when the first shattered set is found.
+//
+// Part 2 (Theorem 3.5, cases with k < h (phi - h)). R is the largest set of pairs (t, t') in B x B such that for
+// every pair in R, every index i and all signs s, s' in {-1, +1}, the pair (t + s e_i, t') or the pair
+// (t, t' + s' e_i) lies in R. It is found by deleting failing pairs with a work list. The pattern set P of the proof
+// (pairs in R with all legal followers) is a pseudo-cube on the 3k points (tau_i, tau_i), (xi_i, *), (*, xi_i)
+// exactly when R is nonempty; the program also checks every move of P directly.
+#include <cstdio>
+#include <map>
+#include <set>
+#include <vector>
+using namespace std;
+
+struct Case {
+    int k, phi, ell;
+    int N;                       // number of colourings, ell^k
+    vector<vector<int>> digit;   // digit[t][i] = t_i
+    vector<int> power;           // ell^i
+    vector<char> inB;
+
+    Case(int k_, int phi_, int ell_) : k(k_), phi(phi_), ell(ell_) {
+        N = 1;
+        for (int i = 0; i < k; i++) N *= ell;
+        power.assign(k, 1);
+        for (int i = 1; i < k; i++) power[i] = power[i - 1] * ell;
+        digit.assign(N, vector<int>(k));
+        for (int t = 0; t < N; t++)
+            for (int i = 0, x = t; i < k; i++, x /= ell) digit[t][i] = x % ell;
+        vector<vector<int>> sets;  // the phi-subsets of [k]
+        for (int m = 0; m < (1 << k); m++)
+            if (__builtin_popcount(m) == phi) {
+                vector<int> K;
+                for (int i = 0; i < k; i++)
+                    if (m >> i & 1) K.push_back(i);
+                sets.push_back(K);
+            }
+        if ((int)sets.size() + 1 > ell) {
+            printf("ell = %d is too small for %zu private colours\n", ell, sets.size());
+            N = 0;
+            return;
+        }
+        inB.assign(N, 1);
+        for (int t = 0; t < N; t++)
+            for (size_t c = 0; c < sets.size(); c++) {
+                bool complete = true;
+                for (int i : sets[c]) complete &= digit[t][i] == (int)c + 1;
+                if (complete) inB[t] = 0;
+            }
+    }
+
+    int step(int t, int i, int s) const {  // t with t_i replaced by t_i + s (mod ell)
+        int d = digit[t][i], e = ((d + s) % ell + ell) % ell;
+        return t + (e - d) * power[i];
+    }
+
+    // Value of f_{t,x} at point c: c < k is the colour point tau_c, c >= k the follower point xi_{c-k};
+    // the follower vector is given by the bits of up: x_i = t_i + (bit i of up).
+    int value(int t, int up, int c) const {
+        return c < k ? digit[t][c] : (digit[t][c - k] + (up >> (c - k) & 1)) % ell;
+    }
+
+    bool shattered(int mask) const {
+        vector<int> W;
+        for (int c = 0; c < 2 * k; c++)
+            if (mask >> c & 1) W.push_back(c);
+        set<vector<int>> Z;
+        for (int t = 0; t < N; t++)
+            if (inB[t])
+                for (int up = 0; up < (1 << k); up++) {
+                    vector<int> z;
+                    for (int c : W) z.push_back(value(t, up, c));
+                    Z.insert(z);
+                }
+        for (bool changed = true; changed && !Z.empty();) {
+            changed = false;
+            for (size_t j = 0; j < W.size(); j++) {
+                map<vector<int>, int> line;  // patterns with coordinate j blanked out
+                for (auto& z : Z) {
+                    auto y = z;
+                    y[j] = -1;
+                    line[y]++;
+                }
+                for (auto it = Z.begin(); it != Z.end();) {
+                    auto y = *it;
+                    y[j] = -1;
+                    if (line[y] == 1) {
+                        it = Z.erase(it);
+                        changed = true;
+                    } else {
+                        ++it;
+                    }
+                }
+            }
+        }
+        return !Z.empty();
+    }
+
+    int ds() const {
+        for (int size = 2 * k; size > 0; size--)
+            for (int mask = 0; mask < (1 << (2 * k)); mask++)
+                if (__builtin_popcount(mask) == size && shattered(mask)) return size;
+        return 0;
+    }
+
+    long long productCheck() const {  // |R|, or -1 if a move of P fails
+        vector<char> R((size_t)N * N);
+        vector<pair<int, int>> work;
+        for (int a = 0; a < N; a++)
+            for (int b = 0; b < N; b++) {
+                R[(size_t)a * N + b] = inB[a] && inB[b];
+                if (!R[(size_t)a * N + b]) work.push_back({a, b});
+            }
+        auto in = [&](int a, int b) { return R[(size_t)a * N + b] != 0; };
+        auto fails = [&](int a, int b) {
+            for (int i = 0; i < k; i++)
+                for (int s = -1; s <= 1; s += 2)
+                    for (int u = -1; u <= 1; u += 2)
+                        if (!in(step(a, i, s), b) && !in(a, step(b, i, u))) return true;
+            return false;
+        };
+        while (!work.empty()) {  // a deleted pair can only make its neighbours fail
+            auto [a, b] = work.back();
+            work.pop_back();
+            for (int i = 0; i < k; i++)
+                for (int s = -1; s <= 1; s += 2) {
+                    int q[2][2] = {{step(a, i, s), b}, {a, step(b, i, s)}};
+                    for (auto& p : q)
+                        if (in(p[0], p[1]) && fails(p[0], p[1])) {
+                            R[(size_t)p[0] * N + p[1]] = 0;
+                            work.push_back({p[0], p[1]});
+                        }
+                }
+        }
+        long long size = 0;
+        for (int a = 0; a < N; a++)
+            for (int b = 0; b < N; b++)
+                if (in(a, b)) {
+                    size++;
+                    // the move at (tau_i, tau_i) for every choice of the followers x_i = t_i + e, x'_i = t'_i + g
+                    for (int i = 0; i < k; i++)
+                        for (int e = 0; e < 2; e++)
+                            for (int g = 0; g < 2; g++) {
+                                int a2 = step(a, i, e ? 1 : -1), b2 = step(b, i, g ? 1 : -1);
+                                int x = (digit[a][i] + e) % ell, y = (digit[b][i] + g) % ell;
+                                bool legal = (x == digit[a2][i] || x == (digit[a2][i] + 1) % ell) &&
+                                             (y == digit[b2][i] || y == (digit[b2][i] + 1) % ell);
+                                if (!legal || !(in(a2, b) || in(a, b2))) return -1;
+                            }
+                }
+        return size;
+    }
+};
+
+int main() {
+    printf("Part 1: DS dimension of the class F (Lemma 3.3)\n");
+    int part1[][3] = {{3, 2, 4}, {3, 3, 3}, {4, 2, 7}, {4, 3, 5}, {5, 5, 2}};
+    for (auto& p : part1) {
+        Case C(p[0], p[1], p[2]);
+        if (!C.N) return 1;
+        int d = C.ds();
+        printf("  k = %d, phi = %d, ell = %d: DS(F) = %d, bound k + phi - 1 = %d\n", p[0], p[1], p[2], d, p[0] + p[1] - 1);
+        if (d > p[0] + p[1] - 1) return 1;
+    }
+    printf("Part 2: pseudo-cube on the 3k product points (Theorem 3.5)\n");
+    int part2[][4] = {{5, 5, 2, 2}, {5, 5, 3, 2}, {6, 6, 2, 3}};  // k, phi, ell, h
+    for (auto& p : part2) {
+        Case C(p[0], p[1], p[2]);
+        if (!C.N) return 1;
+        long long r = C.productCheck();
+        int d = C.ds();
+        printf("  k = %d, phi = %d, ell = %d (h = %d): |R| = %lld, so F (x) F DS-shatters %d points; DS(F) = %d\n", p[0], p[1],
+               p[2], p[3], r, 3 * p[0], d);
+        if (r <= 0 || d > p[0] + p[1] - 1) return 1;
+    }
+    printf("all checks passed\n");
+    return 0;
+}

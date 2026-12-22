@@ -10,14 +10,14 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
 /-!
-# The DS dimension of a product can be close to `2a + b`
+# The DS dimension of a direct sum can be close to `2a + b`
 
 Every set `K` of `φ` indices has a private colour `c K`. The class `cls c φ` consists of the
 colourings `t` of the indices in which no `K` is completely coloured by `c K`, together with a
 follower `x i ∈ {t i, t i + 1}` of every colour and a base point. The follower makes the pairs
 `(t i, x i)` a cycle, which bounds the DS dimension of the class (`card_le_of_shatters`).
 
-In the product, the colours of the two factors share their points. A pair of colourings is kept in
+In the direct sum, the colours of the two factors share their points. A pair of colourings is kept in
 the pseudo-cube if a set `S` of indices certifies it (`Cert`): a set `K` with at least `h` indices
 of its own colour must keep an index of another colour, inside `S` for the first colouring and
 outside `S` for the second. When index `i` has to be recoloured, the colouring that does not use
@@ -333,7 +333,7 @@ theorem change_colour [Fact (1 < N)] {f : Pt ι → ZMod N} (hf : f ∈ cls c φ
 
 end Class
 
-section Product
+section DirectSum
 
 variable {ι κ : Type} [DecidableEq ι] [DecidableEq κ] {N : ℕ}
 
@@ -366,7 +366,7 @@ theorem card_le_of_shatters_plus [Fintype ι] [Fintype κ] [NeZero N] (hφ : 0 <
   have h3 := card_toLeft_add_card_toRight (u := S)
   omega
 
-/-- The points of the product: the colours are shared, the followers and free labels are not. -/
+/-- The points of the direct sum: the colours are shared, the followers and free labels are not. -/
 def pt : ι ⊕ ι ⊕ ι ⊕ κ → Pt ι × (Pt ι ⊕ κ)
   | .inl i => (.T i, .inl (.T i))
   | .inr (.inl i) => (.X i, .inl .base)
@@ -474,10 +474,10 @@ theorem Good.partner [Fintype ι] [Fact (1 < N)] (hc : Function.Injective c)
       · have : (Sum.inr y : Pt ι ⊕ κ) ≠ .inr j := fun e => hy (by rw [Sum.inr.inj e])
         simp [pt, Function.update_of_ne this]
 
-/-- The product DS-shatters `3 k + e` points. -/
-theorem shatters_product [Fintype ι] [Fintype κ] [Fact (1 < N)] (hc : Function.Injective c)
+/-- The direct sum DS-shatters `3 k + e` points. -/
+theorem shatters_directSum [Fintype ι] [Fintype κ] [Fact (1 < N)] (hc : Function.Injective c)
     (hh : 0 < h) (hk : Fintype.card ι < h * (φ - h)) {ν : ZMod N} (hν : ∀ K, c K ≠ ν) :
-    DSShatters (prod (cls c φ) (clsPlus κ c φ)) (univ.map ⟨pt, pt_injective⟩) := by
+    DSShatters (directSum (cls c φ) (clsPlus κ c φ)) (univ.map ⟨pt, pt_injective⟩) := by
   classical
   have : NeZero N := ⟨by have := Fact.out (p := 1 < N); omega⟩
   let Q : Set (Pt ι × (Pt ι ⊕ κ) → ZMod N × ZMod N) :=
@@ -515,15 +515,15 @@ theorem shatters_product [Fintype ι] [Fintype κ] [Fact (1 < N)] (hc : Function
     obtain ⟨f, g, hfg, rfl⟩ := hQ.mem_toFinset.1 hp
     exact ⟨_, ⟨f, hfg.1, g, hfg.2.1, fun _ => rfl⟩, fun _ _ => rfl⟩
 
-end Product
+end DirectSum
 
 /-- For `0 < h` and `k < h (φ - h)` there are finite classes `F` and `G` that DS-shatter no set of
-more than `k + φ - 1` and `k + φ - 1 + e` points, whose product DS-shatters `3 k + e` points. -/
+more than `k + φ - 1` and `k + φ - 1 + e` points, whose direct sum DS-shatters `3 k + e` points. -/
 theorem ds_lower (h k φ e : ℕ) (hh : 0 < h) (hk : k < h * (φ - h)) :
     ∃ (X₁ X₂ Y : Type) (_ : Fintype X₁) (_ : Fintype X₂) (_ : Fintype Y) (F : Set (X₁ → Y))
       (G : Set (X₂ → Y)), (∀ S, DSShatters F S → S.card ≤ k + φ - 1) ∧
         (∀ S, DSShatters G S → S.card ≤ k + φ - 1 + e) ∧
-        ∃ S : Finset (X₁ × X₂), S.card = 3 * k + e ∧ DSShatters (prod F G) S := by
+        ∃ S : Finset (X₁ × X₂), S.card = 3 * k + e ∧ DSShatters (directSum F G) S := by
   classical
   let N := 2 ^ k + 1
   have hN : 1 < N := by
@@ -545,27 +545,12 @@ theorem ds_lower (h k φ e : ℕ) (hh : 0 < h) (hk : k < h * (φ - h)) :
   have hk' : Fintype.card (Fin k) < h * (φ - h) := by simpa using hk
   refine ⟨Pt (Fin k), Pt (Fin k) ⊕ Fin e, ZMod N, inferInstance, inferInstance, inferInstance,
     cls c φ, clsPlus (Fin e) c φ, fun S hS => ?_, fun S hS => ?_,
-    univ.map ⟨pt, pt_injective⟩, ?_, shatters_product hc hh hk' hν⟩
+    univ.map ⟨pt, pt_injective⟩, ?_, shatters_directSum hc hh hk' hν⟩
   · simpa using card_le_of_shatters hφ hS
   · simpa using card_le_of_shatters_plus hφ hS
   · simp
     ring
 
 theorem dsLowerTheorem : DSLowerStatement := ds_lower
-
-/-- The choice `k = n²`, `φ = 2 n + 1`, `h = n`: `d = (n + 1)² - 1` and `3 n² = 3 d - O(√d)`. -/
-theorem ds_lower_square (n e : ℕ) (hn : 0 < n) :
-    ∃ (X₁ X₂ Y : Type) (_ : Fintype X₁) (_ : Fintype X₂) (_ : Fintype Y) (F : Set (X₁ → Y))
-      (G : Set (X₂ → Y)), (∀ S, DSShatters F S → S.card ≤ (n + 1) ^ 2 - 1) ∧
-        (∀ S, DSShatters G S → S.card ≤ (n + 1) ^ 2 - 1 + e) ∧
-        ∃ S : Finset (X₁ × X₂), S.card = 3 * n ^ 2 + e ∧ DSShatters (prod F G) S := by
-  have hk : n ^ 2 < n * (2 * n + 1 - n) := by
-    have : 2 * n + 1 - n = n + 1 := by omega
-    rw [this]
-    nlinarith
-  have hd : n ^ 2 + (2 * n + 1) - 1 = (n + 1) ^ 2 - 1 := by
-    have : (n + 1) ^ 2 = n ^ 2 + (2 * n + 1) := by ring
-    omega
-  simpa only [hd] using ds_lower n (n ^ 2) (2 * n + 1) e hn hk
 
 end DirectSumDims

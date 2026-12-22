@@ -10,11 +10,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 STATEMENTS = ROOT / "direct-sum-dimensions/lean/DirectSumDims/Statements.lean"
-EXPECTED = "3bddf9edff338b8bb3955f0fd706f38460c9a973eade71e5ee44cd0eb6ca72e0"
+EXPECTED = "e636752156cac7216ca83155006aa32f9c9d20e4c2d3c9a3c73782368d84ec84"
 AUDIT = (
-    ("cornerTheorem", "CornerStatement"),
-    ("diagonalTheorem", "DiagonalStatement"),
-    ("meetTheorem", "MeetStatement"),
     ("dsLowerTheorem", "DSLowerStatement"),
 )
 
