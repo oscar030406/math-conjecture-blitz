@@ -5,7 +5,7 @@ The direct sum of two concept classes $\mathcal F$ and $\mathcal G$ is the class
 **Result.**
 
 - *DS dimension.* Let $M(a,b)$ be the largest DS dimension of $\mathcal F\otimes\mathcal G$ over classes of DS dimension at most $a$ and $b$. For all integers $1\le a\le b$, $2a+b-6\sqrt a\le M(a,b)\le 2a+b-1$. So $M(d,d)/d\to3$. The upper bound is Wang's, and the lower bound is new.
-- *Graph dimension.* The largest graph dimension of $\mathcal F\otimes\mathcal G$ over classes of graph dimension at most $a$ and $b$ equals Dudley's $S(a,b)$, the largest VC dimension of the pairwise intersections of two set families of VC dimension at most $a$ and $b$. The limit $\sigma=\lim_k S(k,k)/k$ exists, $4.770<\sigma\le8.3826$, and $S(k,k)\le8.3826\,k$ for every $k\ge1$.
+- *Graph dimension.* The largest graph dimension of $\mathcal F\otimes\mathcal G$ over classes of graph dimension at most $a$ and $b$ equals Dudley's $S(a,b)$, the largest VC dimension of the pairwise intersections of two set families of VC dimension at most $a$ and $b$. The limit $\sigma=\lim_k S(k,k)/k$ exists, $4.770<\sigma\le8.3826$, and $S(k,k)\le8.3826k$ for every $k\ge1$.
 
 **Paper.** [English](docs/paper.pdf), [Chinese](docs/paper.zh-CN.pdf), [aiXiv:2612.08523](https://aixiv.online/abs/2612.08523). Section 1.1 compares the results with earlier work. On 22 December 2026 I searched aiXiv, arXiv, Zenodo, GitHub and the web and found no other work with the constant 3 for the DS dimension or with bounds on $\sigma$.
 

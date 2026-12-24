@@ -8,7 +8,7 @@ The conjecture is false, and two papers came before mine. [Chan](https://aixiv.o
 
 1. A second, independent exact computation shows that $\mu_2>0$ for every $\mathbf b$ in dimensions 3 to 13.
 2. For $n=20$, $b_8=b_{14}=1+k$ and all other $b_i=1$, both $\mu_2$ and $e_2$ are negative for every integer $k\ge1$. The case $k=1$ is already in Chan's paper.
-3. For $\mathbf b\in\{1,2\}^n$, $\mu_2$ is positive in dimensions 3 to 18. In dimension 19 it can be negative, which needs at least four entries equal to 2. In dimension 20 two such entries suffice.
+3. For $\mathbf b\in\lbrace1,2\rbrace^n$, $\mu_2$ is positive in dimensions 3 to 18. In dimension 19 it can be negative, which needs at least four entries equal to 2. In dimension 20 two such entries suffice.
 
 **Paper.** [English](docs/counterexample.pdf), [Chinese](docs/counterexample-zh.pdf), [aiXiv:2611.03108](https://aixiv.online/abs/2611.03108).
 
@@ -28,4 +28,4 @@ Schubr, Route 1: (b_6, b_10) = (188, 228), mu_2 = -15899536567/50450400
 Schubr, Route 1: (b_6, b_10) = (209, 253), e_2 = -516371122/525525
 ```
 
-Route 1 uses the closed formulas from Theorem 5.9 of Hill et al. Route 2 counts lattice points from the inequalities of their Theorem 2.2 and interpolates. Both routes give the values for $n=20$, the exceptional block of coefficients for $n=13$ and the example for $n=14$ in Theorem 2. The other coefficients and the search over $\{1,2\}^n$ come from Route 1 alone.
+Route 1 uses the closed formulas from Theorem 5.9 of Hill et al. Route 2 counts lattice points from the inequalities of their Theorem 2.2 and interpolates. Both routes give the values for $n=20$, the exceptional block of coefficients for $n=13$ and the example for $n=14$ in Theorem 2. The other coefficients and the search over $\lbrace1,2\rbrace^n$ come from Route 1 alone.

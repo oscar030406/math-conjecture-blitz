@@ -1,15 +1,15 @@
 # Alspach's conjecture: strong sequencings in finite abelian groups
 
-A *sequencing* of a set $A$ of nonzero elements of an abelian group is an ordering of $A$ in which no block of consecutive terms sums to 0, except possibly the whole ordering. A finite abelian group $G$ is *strongly sequenceable* if every subset of $G\setminus\{0\}$ has a sequencing. Alspach conjectured that every finite abelian group is strongly sequenceable ([Ollis, Electron. J. Combin. 32(1) (2025), #DS10v3, Conjecture 38](https://doi.org/10.37236/30)).
+A *sequencing* of a set $A$ of nonzero elements of an abelian group is an ordering of $A$ in which no block of consecutive terms sums to 0, except possibly the whole ordering. A finite abelian group $G$ is *strongly sequenceable* if every subset of $G\setminus\lbrace0\rbrace$ has a sequencing. Alspach conjectured that every finite abelian group is strongly sequenceable ([Ollis, Electron. J. Combin. 32(1) (2025), #DS10v3, Conjecture 38](https://doi.org/10.37236/30)).
 
 **Result.** The conjecture stays open in general. The paper proves these cases and tools:
 
 | | Statement | Lean |
 |---|---|---|
 | Theorem A | Every abelian group of order at most 43 is strongly sequenceable. | $\mathbb F_2^5$ only: `BinaryFive.binaryFiveGroup`, `BinaryFive.sequenceableByExtensions` |
-| Theorem B | Let $A\subseteq(H\setminus\{0\})\cup(c+H)$ for a subgroup $H$, where $c+H$ has order $q$ in $G/H$. If $A$ has $m$ elements in $c+H$ with $1\le m<q$ and fewer than $15\cdot2^{m-1}$ elements in $H$, then $A$ has an ordering in which every block, including the whole, has a nonzero sum. | whole theorem: `GroupSequencing.cosetSequencing` |
+| Theorem B | Let $A\subseteq(H\setminus\lbrace0\rbrace)\cup(c+H)$ for a subgroup $H$, where $c+H$ has order $q$ in $G/H$. If $A$ has $m$ elements in $c+H$ with $1\le m<q$ and fewer than $15\cdot2^{m-1}$ elements in $H$, then $A$ has an ordering in which every block, including the whole, has a nonzero sum. | whole theorem: `GroupSequencing.cosetSequencing` |
 | Theorem C | Take an ordering with sum 0 and pairwise distinct nonempty partial sums. Delete a term and start with the term after it. Then no block sums to 0. | whole theorem: `GroupSequencing.deleteAtCut` |
-| Theorem D | There is an absolute constant $N_0$ such that every subset of $G\setminus\{0\}$ with at least $N_0$ elements has a sequencing. | two steps: `GroupSequencing.card_reachablePrefixes`, `GroupSequencing.appendDistinctPrefixSums` |
+| Theorem D | There is an absolute constant $N_0$ such that every subset of $G\setminus\lbrace0\rbrace$ with at least $N_0$ elements has a sequencing. | two steps: `GroupSequencing.card_reachablePrefixes`, `GroupSequencing.appendDistinctPrefixSums` |
 | Theorem E | If a homomorphism maps every element of $A$ to the same element of order $q\ge2$ and $\lvert A\rvert\le2q+1$, then $A$ has a sequencing. | one step: `GroupSequencing.cosetShortCheck` |
 | Proposition F | If a set of $k$ nonzero elements has no sequencing, then some subset without one generates a subgroup of order at most $(k+1)^{(k+1)/2}/2^k$. | none |
 | Theorem G | Every set of at most 12 nonzero elements of an abelian group has a sequencing, and so does every set of 13 nonzero elements with sum 0. | sets of at most 7 elements: `GroupSequencing.smallSequenceable`. One step: `GroupSequencing.fiberAssignment` |
