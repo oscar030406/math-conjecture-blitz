@@ -16,7 +16,7 @@ A *sequencing* of a set $A$ of nonzero elements of an abelian group is an orderi
 | Theorem H | $\mathbb F_2^6$ is strongly sequenceable, and every set of at most 53 nonzero vectors over $\mathbb F_2$ has a sequencing. | two steps: `GroupSequencing.BinaryLift.disjointEdges`, `GroupSequencing.BinaryLift.fiberPair` |
 | Theorem I | Every set of at most 22 nonzero vectors over $\mathbb F_3$ has a sequencing. | none |
 
-Theorems D and G depend on published results that I did not check again:
+Theorems D and G depend on results of other authors that I did not check again:
 
 - Theorem D uses Lemma A.1 of [Bedert, Bucić, Kravitz, Montgomery and Müyesser](https://arxiv.org/abs/2508.18254) and the proofs of [Nguyen, Tran and Vu](https://arxiv.org/abs/2610.40712). The constant $N_0$ is not explicit.
 - Theorem G uses the result of [Alspach and Liversidge](https://doi.org/10.26493/2590-9770.1291.c54) for sets of 8 and 9 elements. For 12 elements it also uses the determinants of $\pm1$ matrices of order 13 listed by [Brent, Orrick, Osborn and Zimmermann](https://arxiv.org/abs/1112.4160).
@@ -27,7 +27,7 @@ Theorem B also holds with fewer than $19\cdot2^{m-1}$ elements in $H$, by the re
 
 **Paper.** [English](docs/strong-sequencings.pdf), [Chinese](docs/strong-sequencings-zh.pdf). [aiXiv:2611.03107v1](https://aixiv.online/abs/2611.03107) is version 1, which has only Theorem A up to order 32, Theorems B and C, and the four gaps. The PDF here is version 2.
 
-**Earlier work.** Before this paper, Rao and Simnitt checked the cyclic groups of order at most 31 and at most 41 by computer. Alspach and Liversidge proved the case of at most 9 elements. Sections 1.1 and 3.2 of the paper compare the results in detail. On 28 November 2026 I searched aiXiv, arXiv, Zenodo, GitHub and the web and found no other source for these results.
+**Earlier work.** Before this paper, Rao and Simnitt checked the cyclic groups of order at most 31 and at most 41 by computer. Alspach and Liversidge proved the case of at most 9 elements. Sections 1.1 and 3.2 of the paper compare the results in detail. On 28 November 2026 I searched aiXiv, arXiv, Zenodo, GitHub and the web and, apart from the work cited in the paper, found no source for these results.
 
 ## Lean
 
