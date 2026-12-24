@@ -1,40 +1,32 @@
 # math-conjecture-blitz
 
-[English](README.md)
+[English](README.md) · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24593180.svg)](https://doi.org/10.5281/zenodo.24593180)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24593180.svg)](https://doi.org/10.5281/zenodo.24593180)
+这里放六个组合与离散数学公开问题的论文、Lean 4 证明和验证程序。其中三个问题在这里解决，两个有部分结果，还有一个猜想已由别人先推翻，我补充了反例的计算。
 
-这里收录近期数学论文中公开猜想的证明和反例。每个结果都附有能在普通电脑上运行的检查：有形式化证明的给出 Lean 4 代码，其余给出独立的验证脚本。
+| 问题 | 论文证了什么 | 论文 | 机器核对了什么 |
+|---|---|---|---|
+| [Zhan–Bie 猜想 1](zhan-bie-conjecture-1/)：先过一只避开循环模式的栈，再过 West 栈，哪些排列能排好（[出处](https://math.colgate.edu/~integers/aa15/aa15.pdf)） | **已证明。** 对每个 $n\ge1$，能排好的长度为 $n$ 的排列有 $R_{n-1}$ 个，$R$ 是大 Schröder 数。 | [PDF](zhan-bie-conjecture-1/docs/proof.zh-CN.pdf) · [aiXiv](https://aixiv.online/abs/2611.03105) | Lean：整个猜想。 |
+| [Zhan–Bie 猜想 2](zhan-bie-conjecture-2/)：连续循环栈的哪个输出最接近恒等排列（[出处](https://math.colgate.edu/~integers/aa15/aa15.pdf)） | **已证明。** 当 $n\ge3$ 时，输出和恒等排列至多有前 $m=\lfloor n/2\rfloor$ 个字母相同，只有 $1,\ldots,m,n,\ldots,m+1$ 达到 $m$。 | [PDF](zhan-bie-conjecture-2/docs/proof.zh-CN.pdf) · [aiXiv](https://aixiv.online/abs/2611.03167) | 没有 Lean 证明。程序对 $3\le n\le10$ 检查了全部排列。 |
+| [$\mathbb F_2^9$ 中的 Fuglede 猜想](fuglede-f2-9/)：谱集恰好就是能平移铺砌的集合（[出处](https://arxiv.org/abs/2610.30712)） | **已证明。** 每个 64 点谱集都能铺砌。其余情形由 Ferguson 和 Iosevich 解决，所以猜想在 $\mathbb F_2^9$ 中成立。 | [PDF](fuglede-f2-9/docs/proof.zh-CN.pdf) · [aiXiv](https://aixiv.online/abs/2611.03171) | 程序：证明中的有限枚举。Lean：三个辅助引理。 |
+| [Alspach 猜想](alspach-strong-sequenceability/)：每个有限交换群都是强可序列化的（[出处](https://doi.org/10.37236/30)，猜想 38） | **部分结果。** 阶不超过 43 的交换群和 $\mathbb F_2^6$ 都是强可序列化的。至多含 12 个非零元素的集合都可序列化。足够大的集合也可序列化，但这一条依赖一个引用的引理，我没有核对它的证明。 | [PDF](alspach-strong-sequenceability/docs/strong-sequencings-zh.pdf) · [aiXiv 第 1 版](https://aixiv.online/abs/2611.03107) | 程序：各个群中的搜索。Lean：群 $\mathbb F_2^5$、至多 7 个元素的集合、定理 B 和 C，以及定理 D、E、G、H 的个别步骤。 |
+| [学习理论中的直和](direct-sum-dimensions/)：$\mathcal F\otimes\mathcal G$ 的 DS 维数和图维数怎样增长（[出处](https://proceedings.mlr.press/v247/hanneke24c.html)，公开问题 6） | **部分结果。** 当 $1\le a\le b$ 时，最大 DS 维数在 $2a+b-6\sqrt a$ 和 $2a+b-1$ 之间。最大图维数等于 Dudley 的 $S(a,b)$，并且 $4.770<\lim_k S(k,k)/k\le8.3826$。 | [PDF](direct-sum-dimensions/docs/paper.zh-CN.pdf) · [aiXiv](https://aixiv.online/abs/2612.08523) | Lean：DS 维数下界所用的构造。程序：图维数的常数。 |
+| [Hill–Luo–Trinh–Vindas-Meléndez 猜想 8.1](parking-polytope-magic-positivity/)：广义停车函数多面体都是 magic positive（[出处](https://arxiv.org/abs/2607.15503)） | **[Chan](https://aixiv.online/abs/2611.03093) 最先推翻。** 我独立复算了第二个 magic 系数 $\mu_2$，给出 20 维的一族无穷多个反例，并找出 $\mathbf b\in\{1,2\}^n$ 时 $\mu_2$ 从哪一维起可以为负。 | [PDF](parking-polytope-magic-positivity/docs/counterexample-zh.pdf) · [aiXiv](https://aixiv.online/abs/2611.03108) | 没有 Lean 证明。程序重算论文中的数。 |
 
-**作者：** Zexin Lin。数学工作由语言模型 GPT-6.2 Astra（OpenAI）、Claude Opus 5.5 和 Claude Opus 5.6（Anthropic）完成。每篇论文末尾写明了它们的用途，每个提交都把参与其中工作的模型列为共同作者。
-
-## 结果
-
-| 问题 | 结果 | 证明 | Lean 定理 | 检查 |
-|---|---|---|---|---|
-| [Zhan–Bie 猜想 1](zhan-bie-conjecture-1/README.zh-CN.md)：循环避型栈接 West 栈能排好的排列（[Integers 26 (2026) A15](https://math.colgate.edu/~integers/aa15/aa15.pdf)） | 已证明：个数是大 Schröder 数 $R_{n-1}$ | [论文](zhan-bie-conjecture-1/docs/proof.zh-CN.pdf) · [aiXiv](https://aixiv.online/abs/2611.03105) | `CyclicStack.ConjectureOne.zhan_bie_conjecture_one` | `python zhan-bie-conjecture-1/scripts/verify_lean.py --cache` |
-| [Zhan–Bie 猜想 2](zhan-bie-conjecture-2/README.zh-CN.md)：连续循环栈最接近恒等排列的输出（[Integers 26 (2026) A15](https://math.colgate.edu/~integers/aa15/aa15.pdf)） | 已证明：最长公共前缀为 $\lfloor n/2\rfloor$，只有 $1,\ldots,m,n,\ldots,m+1$ 达到 | [论文](zhan-bie-conjecture-2/docs/proof.zh-CN.pdf) · [aiXiv](https://aixiv.online/abs/2611.03167) | — | `cd zhan-bie-conjecture-2 && python scripts/check_prefix.py` |
-| [Hill–Luo–Trinh–Vindas-Meléndez 猜想 8.1](parking-polytope-magic-positivity/README.zh-CN.md)：广义停车函数多面体的 magic positivity（[arXiv:2607.15503](https://arxiv.org/abs/2607.15503)） | [Chan](https://aixiv.online/abs/2611.03093) 于 11 月 26 日 11:19 UTC 给出反例。[Schubr](https://doi.org/10.5281/zenodo.24575627) 于 27 日 02:50 UTC 证明了 3 至 13 维的正性及 14 维的全参数阈值。本文给出 $\mu_2$ 的独立精确复算、20 维族中 $k\ge2$ 的证明及 $\mathbf b\in\{1,2\}^n$ 的结果。 | [论文](parking-polytope-magic-positivity/docs/counterexample-zh.pdf) · [aiXiv](https://aixiv.online/abs/2611.03108) | — | `cd parking-polytope-magic-positivity && python scripts/verify.py` |
-| [Alspach 猜想](alspach-strong-sequenceability/README.zh-CN.md)：每个有限交换群都是强可序列化的（[Electron. J. Combin. 32(1) (2025) #DS10v3，猜想 38](https://doi.org/10.37236/30)） | 部分结果：阶不超过 43 的全部交换群和 F₂⁶ 都是强可序列化的。至多含 12 个元素的集合和大集合（只差一个引用的引理）都可序列化。 | [论文](alspach-strong-sequenceability/docs/strong-sequencings-zh.pdf) · [aiXiv](https://aixiv.online/abs/2611.03107) | `GroupSequencing.smallSequenceable`、`GroupSequencing.cosetSequencing`、`GroupSequencing.deleteAtCut`、`BinaryFive.binaryFiveGroup`，以及其 README 列出的另外八个定理 | `cd alspach-strong-sequenceability && python scripts/replay.py`，以及[其 README 第 2 步](alspach-strong-sequenceability/README.zh-CN.md#怎样检验这些结果)的 C++ 搜索 |
-| [九维二元向量空间中的 Fuglede 猜想](fuglede-f2-9/README.zh-CN.md)：$\mathbb F_2^9$ 的子集是谱集当且仅当它铺砌（[arXiv:2610.30712](https://arxiv.org/abs/2610.30712)，定理 1.2 留下的 64 点情形） | 已证明：每个 64 点谱集都铺砌，猜想在 $\mathbb F_2^9$ 中成立 | [论文](fuglede-f2-9/docs/proof.zh-CN.pdf) · [aiXiv](https://aixiv.online/abs/2611.03171) | 三个辅助引理：`FugledeNine.fourBitPacking`、`FugledeNine.walshRectangle`、`FugledeNine.centeredMoment` | `python fuglede-f2-9/scripts/general.py`，以及[其 README](fuglede-f2-9/README.zh-CN.md#检查) 中的其他命令 |
-| [学习理论中的直和](direct-sum-dimensions/README.zh-CN.md)：直和 $\mathcal F\otimes\mathcal G$ 的 DS 维数和图维数怎样随 $\mathcal F$ 与 $\mathcal G$ 的维数增长（[Hanneke、Moran 和 Waknine，COLT 2024，公开问题 6](https://proceedings.mlr.press/v247/hanneke24c.html)） | 部分结果：$a\le b$ 时最大 DS 维数介于 $2a+b-6\sqrt a$ 与 $2a+b-1$ 之间，维数相等时常数为 3。最大图维数等于 Dudley 函数 $S(a,b)$，且 $4.770<\lim_k S(k,k)/k\le8.3826$。Natarajan 维数已由 Shmalo 和 Wang 解决，Littlestone 维数已由 Wang 解决。 | [论文](direct-sum-dimensions/docs/paper.zh-CN.pdf) · [aiXiv](https://aixiv.online/abs/2612.08523) | `DirectSumDims.dsLowerTheorem` | `python direct-sum-dimensions/scripts/graph_bounds.py`，以及[其 README](direct-sum-dimensions/README.zh-CN.md#检查) 中的其他命令 |
-
-## 目录结构
-
-每个猜想一个文件夹，用猜想命名。文件夹里有 `README.md`、`docs/` 下的证明（英文为主，附中文副本）、`scripts/` 下的检查脚本，有形式化证明时另有 `lean/` 下的 Lean 源码。
-
-所有 Lean 证明共用仓库根目录的一个 Lake 工程，锁定 Lean 4.35.0-rc4 和 Mathlib `v4.35.0-rc4`。每个猜想在 `lakefile.toml` 里加一个库。
+每个文件夹里，`docs/` 是论文（英文版和中文版），`lean/` 是 Lean 源码（有形式化证明时才有），`scripts/` 是程序，`README.md` 列出核对结果用的命令（英文）。
 
 ## 运行环境
 
-- Python 3.10 或更高版本。脚本只用标准库。
-- 部分文件夹要编译 C++ 程序（例如 Fuglede 猜想的检查和 Alspach 猜想的搜索），需要 C++20 编译器（`g++` 或 `clang++`）。
-- Lean 证明需要安装 [elan](https://github.com/leanprover/elan)。各文件夹的 README 写明怎样取得已编译的 Mathlib 文件（`verify_lean.py --cache` 或 `lake exe cache get`）。
+- Python 3.10 或更高版本，各项检查只用标准库。
+- C++ 程序需要支持 C++20 的编译器（`g++` 或 `clang++`）。
+- Lean 证明需要 [elan](https://github.com/leanprover/elan)。所有证明共用本目录的 Lake 工程，版本锁定为 Lean 4.35.0-rc4 和 Mathlib `v4.35.0-rc4`。先在本目录运行一次 `lake exe cache get`，下载编译好的 Mathlib，再运行各文件夹的 `verify_lean.py`。
 
-## 引用
+每个 `verify_lean.py` 先把形式化命题和记录的哈希比较，再构建证明，最后用独立检查器 Nanoda 重放。它只接受 `propext`、`Classical.choice` 和 `Quot.sound` 三个公理。
 
-见 [`CITATION.cff`](CITATION.cff)。GitHub 页面的 "Cite this repository" 也会显示它。
+重新生成 PDF 时，Markdown 写的论文运行 `python render.py`（需要 Pandoc、XeLaTeX 和一种中文字体），LaTeX 写的论文在 `docs/` 里用 `pdflatex` 编译，中文版用 `xelatex`。
 
-## 许可证
+## 作者和 AI 使用
 
-[MIT](LICENSE)。
+我是 Zexin Lin。数学工作由语言模型 GPT-6.2 Astra、GPT-6.2 Sol（OpenAI）、Claude Opus 5.5 和 Claude Opus 5.6（Anthropic）完成。我设定任务，协调这些模型，核对结果，并对论文负责。每篇论文末尾写明了哪个模型做了什么。
+
+引用本仓库请用 [`CITATION.cff`](CITATION.cff)。许可证是 [MIT](LICENSE)。
