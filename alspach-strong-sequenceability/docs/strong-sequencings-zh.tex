@@ -28,7 +28,6 @@ Alspach 和 Liversidge 对至多含 $9$ 个元素的集合证明了第一条结�
 对 $12$ 元集合，证明还用到 Brent、Orrick、Osborn 和 Zimmermann 借助计算机证明的一个定理，该定理给出了 $13$ 阶 $\pm1$ 矩阵的行列式取值 \cite[定理~5]{BOOZ11}。
 Costa 等人给出上界 $20$ \cite[定理~1.4]{CDFV26}，第~\ref{sec:audit}~节记录了他们的搜索代码中的缺口。
 \item 定理~\ref{thm:binary}：群 $\F_2^6$ 是强可序列化的，$\F_2$ 上的向量空间中每个至多含 $53$ 个互异非零向量的集合都可序列化。
-第~\ref{sec:further}~节列出的一篇笔记用更大的计算机检查把第二条结论推广到 $64$ 个向量，本文没有收入那个证明。
 \item 定理~\ref{thm:ternary}：$\F_3$ 上的向量空间中，每个至多含 $22$ 个互异非零向量的集合都可序列化。
 我们的证明不依赖 Costa 等人给出的界 \cite[定理~1.4 至~1.6]{CDFV26}。
 结合推论~\ref{cor:reduce}，这些界覆盖满足 $s\ne0$ 且 $-s\notin A$、含 $21$ 个向量的集合，以及一部分满足 $s\ne0$、含 $22$ 个向量的集合。
@@ -3414,65 +3413,6 @@ $\Z_2$ 中的取值 $(0,1,1,1)$ 满足这三行，却不满足 $e_2$，所以 $e
 这些缺口涉及完备性论证，不涉及这些上界是否成立。
 我们没有重新检验上界 $20$、$22$ 和 $23$。
 
-\section{其他结果}\label{sec:further}
-
-下面列出的笔记证明的结果，本文的定理都不用。
-它们不属于本文，措辞保持仓库在提交 \code{acd18fd} 时的样子。
-每一项链接到一篇笔记。
-\href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-anchored-pairs.zh-CN.md}{关于用 33 个可用顶点做二元提升的笔记}把定理~\ref{thm:binary} 的第二个结论从 $53$ 个向量推广到 $64$ 个向量。
-另有四篇笔记的主要结果已在本文中证明，但它们还含有本文不用的结果。
-\href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/independent-blocks.zh-CN.md}{关于核插入的笔记}有两个分离块、极小反例的超出量，以及三个独立块。
-\href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/minimal-obstructions.zh-CN.md}{关于极小反例的笔记}描述二元极小反例的关系码。
-\href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-lift.zh-CN.md}{关于二元提升的笔记}逐层为阿贝尔 $2$-群中的集合排序。
-\href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/ternary-orders.zh-CN.md}{关于三元排序的笔记}给出最小三元反例维数的上界。
-\begin{itemize}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-anchored-pairs.zh-CN.md}{用 33 个可用顶点提升二元群的强排序}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-circuit-complements.zh-CN.md}{删除至多有一个独立线性关系的二元向量}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-hyperplane-coset.zh-CN.md}{在二元超平面的陪集上加入一个已排序的子集}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-hyperplane-slice.zh-CN.md}{至多有两个例外元素的二元超平面}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-intervals.zh-CN.md}{21 个二元向量的强排序}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-rank-pairs.zh-CN.md}{二元仿射陪集的奇数边界}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-rank-tails.zh-CN.md}{在二元独立配对之后追加元素}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-rectangle-margins.zh-CN.md}{在二元矩形上加入两条已排序的坐标轴}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-sidon-near-linear.zh-CN.md}{锚定 Sidon 差的一个最优阶的界}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-subspace-complements.zh-CN.md}{二元向量空间中子空间补集的排序}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-ten-holes.zh-CN.md}{至多缺十个二元向量}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-two-relations.zh-CN.md}{在二元向量空间中删去至多有两个独立关系的向量集}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-zero-packing.zh-CN.md}{强排序与不交零和子集}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/cartesian-amplification.zh-CN.md}{哪些投影游走能提升为笛卡尔积的强环}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/coset-polygons.zh-CN.md}{用乘法陪集构造强排序}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/cyclic-kernel-fibers.zh-CN.md}{循环核的多个纤维中的逆元对排序}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/cyclic-two-turns.zh-CN.md}{循环群强排序的两个判据}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/few-outside.zh-CN.md}{子群外有三个或四个元素时的强排序}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/forbidden-prefixes.zh-CN.md}{删去三项后的强排序}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/full-fiber-cycles.zh-CN.md}{任意奇数阶核上零和简单环的提升}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/high-rank-block-review.zh-CN.md}{保证强排序的一个充分秩}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/inverse-coset-lifts.zh-CN.md}{循环子群两个陪集中的逆元对}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/inverse-pairs.zh-CN.md}{循环群中相反数对的排序}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/logarithmic-obstruction.zh-CN.md}{极小障碍的一个对数检验}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/marked-zero-subsets.zh-CN.md}{极小障碍的每种颜色都经过许多零和子集}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/one-target-circle.zh-CN.md}{只禁止一个正和时怎样切开圆}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/open-full-fibers.zh-CN.md}{总和非零的路径及其完整纤维}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/packing-one-shadows.zh-CN.md}{装填数为一的零和子集族的删除下影}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/packing-two-swaps.zh-CN.md}{两个无零和块与至多两个不交零和子集}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/pair-sums-and-rank.zh-CN.md}{从初等交换商群构造强排序}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/plane-line-orderings.zh-CN.md}{有限平面中直线并集的强排序}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/prime-multiplicative-cosets.zh-CN.md}{素域中乘法陪集的强排序}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/quotient-edge-expansions.zh-CN.md}{展开商群排序中的一步}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/quotient-rank-tails.zh-CN.md}{在独立配对之后接上尾段}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/space-line-orderings.zh-CN.md}{有限向量空间中直线并集的排序}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/sparse-length-forest.zh-CN.md}{由零和子集的大小得到强排序}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/ternary-extremal-dimension.zh-CN.md}{接近解离维数三进制上界的集合}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/ternary-nullity-two.zh-CN.md}{三元向量空间中缺项至多有两个独立关系的补集}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/three-translated-cycles.zh-CN.md}{在三阶核上提升给定的商词}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/three-turn-minimum.zh-CN.md}{三圈与小于总和余数的步长}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/three-unpaired.zh-CN.md}{循环群中的三个未配对元素}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/two-block-fiber-cycles.zh-CN.md}{把一个环接入一条路径}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/two-opposite-steps.zh-CN.md}{加入商像相反的两个元素}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/weak-kernel.zh-CN.md}{提升核与商中的弱排序}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/zero-block-lengths.zh-CN.md}{只有少数长度可能零和时的强排序}
-\end{itemize}
-
 \section{证明状态与复算}\label{sec:status}
 
 下面的列表给出每个结果的证明类型和检验方式。
@@ -3503,15 +3443,13 @@ $\Z_2$ 中的取值 $(0,1,1,1)$ 满足这三行，却不满足 $e_2$，所以 $e
 
 这些文件在仓库 \url{https://github.com/oscar030406/math-conjecture-blitz} 的文件夹 \code{alspach-strong-sequenceability} 中。
 Zenodo 为这个仓库的每个 GitHub 版本分别存档并分配 DOI，概念 DOI 是 \url{https://doi.org/10.5281/zenodo.24593180}。
-包含本文这一版的那个版本固定了全部文件的修订。
-它的程序、证书和 Lean 文件就是提交 \code{acd18fd} 中的那些，只去掉了本文不用的文件、检验和 Lean 定理，第~\ref{sec:further}~节的笔记也在这个提交中。
-其中的 \code{README.md} 文件为每项检验给出一条命令，并列出预期输出和运行时间。
+该文件夹中的 \code{README.md} 文件给出每项检验的命令，并列出预期输出和运行时间。
 命令 \code{python scripts/replay.py} 约用十秒。
 它重放引理~\ref{lem:small} 的七棵证书树和 $\F_2^5$ 的证书中的 $1{,}372$ 个排列，并检查 Lean 证书文件与这些证书一致。
 它还检验推论~\ref{cor:plusone} 在 $\F_2^6$ 中的 $2{,}016$ 个排列，重放陪集例子和审计见证，并把表~\ref{tab:audit} 和第~\ref{sec:brute}~节的计数与文件夹 \code{certificates} 中的日志比较。
 除了这些证书和第~\ref{sec:sm-profiles}~节的系数文件，这些搜索不把找到的排列或填入顺序写入文件，所以只有重新运行这些程序才能检验它们。
 Python 3.10 或更高版本即可，各项 Python 检验只用标准库。
-这些 C++ 程序需要 C++17 编译器。
+这些 C++ 程序需要支持 C++20 的编译器，例如 GCC 或 Clang。
 阶不超过 $32$ 的直接搜索用 $24$ 个线程约需五分钟。
 用 $8$ 个线程时，阶 $33$ 到 $39$ 的轨道搜索约需六分钟，阶 $40$ 到 $43$ 的轨道搜索约需 $95$ 分钟。
 在一个处理器核心上，定理~\ref{thm:twelve} 中 $11$ 元集合的检查约需 $12$ 分钟。
@@ -3546,44 +3484,25 @@ Python 3.10 或更高版本即可，各项 Python 检验只用标准库。
 第~2~版新增了定理~\ref{thm:large}、定理~\ref{thm:onecoset}、定理~\ref{thm:twelve}、定理~\ref{thm:binary}、定理~\ref{thm:ternary} 和命题~\ref{prop:order}，并将阶 $33$ 到 $43$ 纳入定理~\ref{thm:small}。
 这一版还增加了引理~\ref{lem:small}、定理~\ref{thm:coset} 和 $\F_2^5$ 情形下定理~\ref{thm:small} 的 Lean 证明。
 第~2~版补引了 Rao \cite{Rao26} 和 Simnitt \cite{Sim26} 此前对循环群所做的计算机检验，第~1~版没有引用这些工作。
+2026 年 12 月 25 日的修订删去了一份指向其他笔记的链接列表，并压缩了 AI 使用说明，定理和证明没有改动。
 
 \paragraph{AI 使用说明。}
-GPT-6.2 Astra（OpenAI）主导了最初的攻关。
-它找到了定理~\ref{thm:coset} 的陪集构造（当时的界是 $t<2^{m+2}$）和删项引理，并写了它们的 Lean 证明和 Python 检查脚本。
-Astra 调度了两个 GPT-6.2 Sol（OpenAI）子代理。
-一个构造了 $\F_2^5$ 的证书证明，并写了它的 Python 检查脚本和 Lean 文件。
-另一个找出了 Costa 等人代码中的四处缺口（第~\ref{sec:audit}~节）。
-Claude Opus 5.5（Anthropic）核对了这些结果，重跑了全部检查。
-它加强了两条 Lean 陈述，使它们完整表达正文的论断，并写了英文论文和这份中文副本。
-之后 GPT-6.2 Astra 以审稿人身份读了两遍论文，每次都在只放两份 PDF 的空文件夹里读。
-第一次审稿指出，定理~\ref{thm:coset} 的论证能覆盖更多情形。
-随后，Claude Opus 5.5 证明了本文给出的更大上界，并替换了审计中的两个例子。
-Claude Opus 5.5 还写了对阶不超过 $32$ 的全部交换群的搜索和它的 Python 参考实现，它们对这些阶证明了定理~\ref{thm:small}。
-
-为准备第~2~版，GPT-6.2 Astra 于 11 月 27 日和 28 日主导了第二次攻关。
-它找到了引理~\ref{lem:exchange} 中的有界交换，并根据 \cite{NTV26} 和 \cite{BBKMM25} 给出了定理~\ref{thm:large} 的证明。
-三个 GPT-6.2 Astra 子代理参与了这个定理的证明。
-第一个找到了预留终点的做法和引理~\ref{lem:delete-point}。
-第二个对照 \cite{KW26} 的证明检查了大集合的各种情形，并给出了例~\ref{ex:reserved}。
-第三个审阅了证明笔记，并核对了 \cite{BBKMM25} 中路的计数。
-Astra 还调度了两个 GPT-6.2 Sol 子代理。
-一个证明了定理~\ref{thm:onecoset} 的情形 $|A|=2q+1$，并写了 Lean 陈述 \code{cosetShortCheck}、\code{appendDistinctPrefixSums} 和 \code{card_reachablePrefixes} 及其证明。
-另一个写了第~\ref{sec:orbits}~节的轨道搜索和它的 Python 参考实现。
-随后，GPT-6.2 Astra 推导了命题~\ref{prop:order} 的上界以及第~\ref{sec:sm}~节、第~\ref{sec:binary}~节和第~\ref{sec:ternary}~节中的归约。
-它找到了第~\ref{sec:qp}~节中的整数系数，把轨道搜索扩展到阶 $40$ 至 $43$，并运行了各项检验。
-另一些 GPT-6.2 Astra 子代理证明了九种和十种颜色的匹配引理、指数为二的情形以及 $p$ 群的形式坐标公式。
-它们分别为 $\F_2^6$、商群中的重数配置、素数 $37$、$41$ 和 $43$ 以及三元空间中的重数配置编写了轨道程序，并再次审读了证明。
-Astra 和这些子代理写出了引理~\ref{lem:bin-greedy} 的 Lean 证明，也在 Lean 中证明了引理~\ref{lem:qp-fiber} 和引理~\ref{lem:bin-pairs} 中的选择步骤。
-第~\ref{sec:further}~节的结果也出自这次工作。
-Claude Opus 5.5 写了引理~\ref{lem:small}、定理~\ref{thm:coset} 和 $\F_2^5$ 情形下定理~\ref{thm:small} 的 Lean 证明。
-它手工核对了定理~\ref{thm:onecoset} 和命题~\ref{prop:order}，重跑了这一版的每项检验，并写成第~2~版论文。
-十五个 Claude Opus 5.5 子代理对照程序核查了第二次攻关的笔记，Claude Opus 5.5 修正了它们发现的错误。
-两个 Claude Opus 5.5 子代理依据这些笔记写出第~\ref{sec:mo}~节至第~\ref{sec:ternary}~节的初稿，Claude Opus 5.5 再对照笔记和程序输出核查了这些章节。
-GPT-6.2 Astra 把第~2~版的新增部分译成中文版，并对英文稿中的九个句子提出疑问。
-Claude Opus 5.5 核对了译文，并修正了这九个句子。
-一个 Claude Opus 5.5 子代理对照 \cite{NTV26} 和 \cite{BBKMM25} 的原始页面，检查了第~\ref{sec:exchange}~节和第~\ref{sec:reserved}~节。
-GPT-6.2 Astra 以审稿人身份审读了四遍第~2~版，每次都在一个空文件夹中进行，文件夹里只有这两份 PDF，从第二遍起还有它上一遍的报告。
-Claude Opus 5.5 在正文中修改或回应了它提出的每一点。
+语言模型 GPT-6.2 Astra、GPT-6.2 Sol（OpenAI）和 Claude Opus 5.5（Anthropic）完成了数学工作，编写了程序，也撰写了正文。
+\begin{itemize}
+\item \emph{证明。}GPT-6.2 Astra 找到了定理~\ref{thm:coset} 的构造（界为 $t<2^{m+2}$）、定理~\ref{thm:delete}、由 \cite{NTV26} 和 \cite{BBKMM25} 得到的定理~\ref{thm:large} 的证明、命题~\ref{prop:order}，以及定理~\ref{thm:twelve}、定理~\ref{thm:binary} 和定理~\ref{thm:ternary} 的归约与整数系数。
+Claude Opus 5.5 证明了本文所述的定理~\ref{thm:coset} 的更大上界。
+GPT-6.2 Sol 构造了 $\F_2^5$ 的证书证明，证明了定理~\ref{thm:onecoset} 的情形 $|A|=2q+1$，并找出了第~\ref{sec:audit}~节的四处缺口。
+\item \emph{程序。}Claude Opus 5.5 写了阶不超过 $32$ 的直接搜索和它的 Python 参考实现。
+GPT-6.2 Sol 写了第~\ref{sec:orbits}~节的轨道搜索和它的 Python 参考实现，GPT-6.2 Astra 把这个搜索扩展到阶 $40$ 至 $43$。
+GPT-6.2 Astra 写了定理~\ref{thm:twelve}、定理~\ref{thm:binary} 和定理~\ref{thm:ternary} 的搜索程序。
+\item \emph{Lean。}Claude Opus 5.5 写了引理~\ref{lem:small}、定理~\ref{thm:coset} 和 $\F_2^5$ 情形下定理~\ref{thm:small} 的证明，并加强了两条 Lean 陈述。
+GPT-6.2 Astra 写了定理~\ref{thm:delete} 和引理~\ref{lem:bin-greedy} 的证明，以及引理~\ref{lem:qp-fiber} 和引理~\ref{lem:bin-pairs} 中选择步骤的证明。
+GPT-6.2 Sol 写了引理~\ref{lem:cover} 和引理~\ref{lem:complement} 的证明，以及 \code{cosetShortCheck}、\code{appendDistinctPrefixSums} 和 \code{card_reachablePrefixes} 的证明。
+\item \emph{正文和核对。}Claude Opus 5.5 写了英文论文，GPT-6.2 Astra 翻译了中文版的一部分。
+Claude Opus 5.5 重跑了全部检验，手工核对了定理~\ref{thm:onecoset} 和命题~\ref{prop:order}，对照 \cite{NTV26} 和 \cite{BBKMM25} 检查了第~\ref{sec:exchange}~节和第~\ref{sec:reserved}~节，并对照程序输出检查了第~\ref{sec:mo}~节至第~\ref{sec:ternary}~节。
+GPT-6.2 Astra 再次审读了证明，并审阅了论文。
+Claude Opus 5.6 完成了 2026 年 12 月 25 日的修订。
+\end{itemize}
 我设定任务，协调这些模型，核对结果，并对论文负责。
 
 \begin{thebibliography}{99}

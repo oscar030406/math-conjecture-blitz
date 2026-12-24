@@ -28,7 +28,6 @@ Alspach and Liversidge prove the first statement for at most $9$ elements \cite[
 For $12$ elements, the proof also uses a computer-assisted theorem of Brent, Orrick, Osborn and Zimmermann on the determinants of $\pm1$ matrices of order $13$ \cite[Theorem~5]{BOOZ11}.
 Costa et al.\ state the bound $20$ \cite[Theorem~1.4]{CDFV26}, and Section~\ref{sec:audit} records gaps in their search code.
 \item Theorem~\ref{thm:binary}: the group $\F_2^6$ is strongly sequenceable, and every set of at most $53$ distinct nonzero vectors in a vector space over $\F_2$ is sequenceable.
-A note listed in Section~\ref{sec:further} extends the second statement to $64$ vectors with a larger computer check, and this paper does not include that proof.
 \item Theorem~\ref{thm:ternary}: every set of at most $22$ distinct nonzero vectors in a vector space over $\F_3$ is sequenceable.
 Our proof does not use the bounds of Costa et al.\ \cite[Theorems~1.4 to~1.6]{CDFV26}.
 With Corollary~\ref{cor:reduce}, these bounds cover the sets of $21$ vectors with $s\ne0$ and $-s\notin A$, and some sets of $22$ vectors with $s\ne0$.
@@ -3403,65 +3402,6 @@ Because of Gaps 1 to 3, a finished run of the public code does not by itself pro
 The gaps concern the completeness argument, not the truth of the bounds.
 We did not check the bounds $20$, $22$ and $23$ a second time.
 
-\section{Further results}\label{sec:further}
-
-The notes listed here prove results that the theorems of this paper do not use.
-They are not part of this paper, and they keep the wording of the notes in the repository at commit \code{acd18fd}.
-Each item links to one note.
-The \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-anchored-pairs.md}{note on binary lifting with 33 available vertices} extends the second statement of Theorem~\ref{thm:binary} from $53$ to $64$ vectors.
-Four notes whose main results this paper proves also contain results that the paper does not use.
-The \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/independent-blocks.md}{note on kernel insertion} has two dissociated blocks, the excess of a minimal counterexample, and three independent blocks.
-The \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/minimal-obstructions.md}{note on minimal counterexamples} describes the relation code of a binary minimal counterexample.
-The \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-lift.md}{note on binary lifting} orders sets in abelian $2$-groups level by level.
-The \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/ternary-orders.md}{note on ternary orders} bounds the dimension of a smallest ternary counterexample.
-\begin{itemize}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-anchored-pairs.md}{Binary lifting with 33 available vertices}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-circuit-complements.md}{Deleting binary vectors with at most one independent relation}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-hyperplane-coset.md}{Adding an ordered subset to a binary hyperplane coset}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-hyperplane-slice.md}{A binary hyperplane with at most two exceptions}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-intervals.md}{Strong orderings of 21 binary vectors}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-rank-pairs.md}{The odd boundary in a binary affine coset}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-rank-tails.md}{Extra elements after an independent binary pairing}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-rectangle-margins.md}{Adding two ordered axes to a binary rectangle}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-sidon-near-linear.md}{A bound of optimal order for anchored Sidon differences}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-subspace-complements.md}{Ordering the complement of a binary subspace}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-ten-holes.md}{At most ten missing binary vectors}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-two-relations.md}{Deleting binary vectors with at most two independent relations}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/binary-zero-packing.md}{Strong orderings and disjoint zero-sum subsets}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/cartesian-amplification.md}{Which projected walks lift to a strong Cartesian cycle?}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/coset-polygons.md}{Strong orderings from multiplicative cosets}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/cyclic-kernel-fibers.md}{Ordering inverse pairs in several fibers of a cyclic kernel}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/cyclic-two-turns.md}{Two criteria for strong orderings in a cyclic group}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/few-outside.md}{Strong orderings with three or four elements outside a subgroup}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/forbidden-prefixes.md}{Strong orderings after three deletions}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/full-fiber-cycles.md}{Lifting a simple zero-sum cycle through any odd kernel}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/high-rank-block-review.md}{A sufficient rank for a strong ordering}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/inverse-coset-lifts.md}{Inverse pairs in two cosets of a cyclic subgroup}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/inverse-pairs.md}{Ordering opposite pairs in cyclic groups}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/logarithmic-obstruction.md}{A logarithmic test for a minimal obstruction}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/marked-zero-subsets.md}{Many zero subsets through every color of a minimal obstruction}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/one-target-circle.md}{Cutting a circle when only one positive sum is forbidden}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/open-full-fibers.md}{A path of nonzero total and its complete fibers}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/packing-one-shadows.md}{Deletion shadows of zero-sum subsets with packing number one}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/packing-two-swaps.md}{Two zero-sum-free blocks and a bound of two on disjoint zero sums}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/pair-sums-and-rank.md}{Strong orderings from an elementary quotient}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/plane-line-orderings.md}{Strong orderings of unions of lines in a finite plane}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/prime-multiplicative-cosets.md}{Strong orderings of multiplicative cosets in a prime field}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/quotient-edge-expansions.md}{Expanding one step of a quotient ordering}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/quotient-rank-tails.md}{Appending a tail to an independent pairing}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/space-line-orderings.md}{Ordering a union of lines in a finite vector space}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/sparse-length-forest.md}{Strong orders from the sizes of zero-sum subsets}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/ternary-extremal-dimension.md}{Sets close to the ternary bound for dissociated dimension}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/ternary-nullity-two.md}{Complements whose omitted ternary vectors have at most two independent relations}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/three-translated-cycles.md}{Lifting a fixed quotient word through a kernel of order three}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/three-turn-minimum.md}{Three turns and the steps below the residue of the total}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/three-unpaired.md}{Three unpaired elements in a cyclic group}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/two-block-fiber-cycles.md}{Joining a cycle to a path}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/two-opposite-steps.md}{Two new steps with opposite quotient images}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/weak-kernel.md}{Lifting weak orderings in a kernel and a quotient}
-\item \href{https://github.com/oscar030406/math-conjecture-blitz/blob/acd18fd8338d0d486c06b76bf417a5734298b9d5/alspach-strong-sequenceability/docs/zero-block-lengths.md}{Strong orderings when few lengths can sum to zero}
-\end{itemize}
-
 \section{Proof status and reproduction}\label{sec:status}
 
 The list below gives the proof type and the check of each result.
@@ -3492,15 +3432,13 @@ The largest of them treats about $2\cdot10^{11}$ orbit representatives.
 
 The files are in the folder \code{alspach-strong-sequenceability} of the repository \url{https://github.com/oscar030406/math-conjecture-blitz}.
 Zenodo archives each GitHub release of this repository with its own DOI, under the concept DOI \url{https://doi.org/10.5281/zenodo.24593180}.
-The release that contains this version of the paper fixes the revision of all files.
-Its programs, certificates and Lean files are those of commit \code{acd18fd}, which also holds the notes of Section~\ref{sec:further}, without the files, checks and Lean theorems that this paper does not use.
-Its file \code{README.md} gives one command for each check, with the expected output and the run time.
+The file \code{README.md} in that folder gives the commands for each check, with the expected output and the run time.
 The command \code{python scripts/replay.py} takes about ten seconds.
 It replays the seven certificate trees of Lemma~\ref{lem:small} and the $1{,}372$ orderings of the certificate for $\F_2^5$, and it checks that the Lean certificate files agree with these certificates.
 It also checks the $2{,}016$ orderings of Corollary~\ref{cor:plusone} in $\F_2^6$, replays the coset examples and the audit witnesses, and it compares Table~\ref{tab:audit} and the counts of Section~\ref{sec:brute} with the logs in the folder \code{certificates}.
 Apart from these certificates and the coefficient files of Section~\ref{sec:sm-profiles}, the searches do not write the orderings or schedules that they find to files, so only a new run of their programs checks them.
 Python 3.10 or later suffices, and the Python checks use only the standard library.
-The C++ programs need a C++17 compiler.
+The C++ programs need a compiler with C++20 support, such as GCC or Clang.
 The direct search for the orders at most $32$ takes about five minutes with $24$ threads.
 With $8$ threads, the orbit search for the orders $33$ to $39$ takes about six minutes, and the orbit search for the orders $40$ to $43$ takes about $95$ minutes.
 On one processor core, the check for $11$ elements in Theorem~\ref{thm:twelve} takes about $12$ minutes.
@@ -3535,44 +3473,26 @@ Version~1 of this paper (aiXiv:2611.03107v1, 27 November 2026) proved Theorem~\r
 Version~2 adds Theorems~\ref{thm:large}, \ref{thm:onecoset}, \ref{thm:twelve}, \ref{thm:binary} and~\ref{thm:ternary}, Proposition~\ref{prop:order}, and the orders $33$ to $43$ in Theorem~\ref{thm:small}.
 It also adds Lean proofs of Lemma~\ref{lem:small}, Theorem~\ref{thm:coset} and Theorem~\ref{thm:small} for $\F_2^5$.
 Version~2 credits the earlier computer checks of cyclic groups by Rao \cite{Rao26} and by Simnitt \cite{Sim26}, which version~1 did not cite.
+The revision of 25 December 2026 removes a list of links to further notes and shortens the statement on AI use.
+The theorems and proofs are unchanged.
 
 \paragraph{AI use.}
-GPT-6.2 Astra (OpenAI) led the first attack.
-It found the coset construction of Theorem~\ref{thm:coset} with the bound $t<2^{m+2}$ and the deletion lemma, and it wrote their Lean proofs and Python checks.
-Two GPT-6.2 Sol (OpenAI) sub-agents worked under Astra.
-One built the certificate proof for $\F_2^5$ with its Python checks and its Lean file.
-The other found the four gaps in the code of Costa et al.\ (Section~\ref{sec:audit}).
-Claude Opus 5.5 (Anthropic) checked these results and ran every check again.
-It strengthened two Lean statements so that they state everything the text claims, and it wrote this paper and its Chinese copy.
-GPT-6.2 Astra then read the paper twice as a referee, each time in an empty folder that held only the two PDFs.
-The first review noted that the argument of Theorem~\ref{thm:coset} covers more cases.
-Claude Opus 5.5 then proved the larger bounds stated here and replaced two examples of the audit.
-Claude Opus 5.5 also wrote the search over all abelian groups of order at most $32$ and its Python reference, which prove Theorem~\ref{thm:small} for these orders.
-
-For version~2, GPT-6.2 Astra led a second attack on 27 and 28 November.
-It found the bounded exchanges of Lemma~\ref{lem:exchange}, and it assembled the proof of Theorem~\ref{thm:large} from \cite{NTV26} and \cite{BBKMM25}.
-Three GPT-6.2 Astra sub-agents worked on this theorem.
-One found the reserved end vertex and Lemma~\ref{lem:delete-point}.
-One checked the large-set cases against the proof of \cite{KW26} and gave Example~\ref{ex:reserved}.
-One reviewed the proof notes and checked the path counts in \cite{BBKMM25}.
-Two GPT-6.2 Sol sub-agents also worked under Astra.
-One proved the case $|A|=2q+1$ of Theorem~\ref{thm:onecoset} and wrote the Lean statements \code{cosetShortCheck}, \code{appendDistinctPrefixSums} and \code{card_reachablePrefixes} with their proofs.
-The other wrote the orbit search of Section~\ref{sec:orbits} and its Python reference.
-GPT-6.2 Astra then derived the bound of Proposition~\ref{prop:order} and the reductions of Sections~\ref{sec:sm}, \ref{sec:binary} and~\ref{sec:ternary}.
-It found the integer coefficients of Section~\ref{sec:qp}, extended the orbit search to the orders $40$ to $43$, and ran the checks.
-Further GPT-6.2 Astra sub-agents proved the matching lemmas for nine and ten colours, the case of index two and the formal coordinates for $p$-groups.
-They wrote the orbit programs for $\F_2^6$, for the quotient profiles, for the primes $37$, $41$ and $43$ and for the ternary profiles, and they read the proofs a second time.
-Astra and these sub-agents wrote the Lean proofs of Lemma~\ref{lem:bin-greedy} and of the choice steps of Lemmas~\ref{lem:qp-fiber} and~\ref{lem:bin-pairs}.
-The results of Section~\ref{sec:further} come from the same work.
-Claude Opus 5.5 wrote the Lean proofs of Lemma~\ref{lem:small}, Theorem~\ref{thm:coset} and Theorem~\ref{thm:small} for $\F_2^5$.
-It checked Theorem~\ref{thm:onecoset} and Proposition~\ref{prop:order} by hand, ran every check of this version again, and wrote version~2 of the paper.
-Fifteen Claude Opus 5.5 sub-agents compared the notes of the second attack with the programs, and Claude Opus 5.5 fixed the errors that they found.
-Two Claude Opus 5.5 sub-agents wrote first versions of Sections~\ref{sec:mo} to~\ref{sec:ternary} from these notes, and Claude Opus 5.5 checked these sections against the notes and the outputs of the programs.
-GPT-6.2 Astra translated the new parts of version~2 into the Chinese copy and queried nine sentences of the English text.
-Claude Opus 5.5 checked the translation and fixed these nine sentences.
-A Claude Opus 5.5 sub-agent checked Sections~\ref{sec:exchange} and~\ref{sec:reserved} against the original pages of \cite{NTV26} and \cite{BBKMM25}.
-GPT-6.2 Astra read the two PDFs of version~2 four times as a referee, in an empty folder that held only these PDFs and, from the second reading on, its previous report.
-Claude Opus 5.5 revised or answered each of its points in the text.
+The language models GPT-6.2 Astra and GPT-6.2 Sol (OpenAI) and Claude Opus 5.5 (Anthropic) did the mathematical work, wrote the programs and wrote the text.
+\begin{itemize}
+\item \emph{Proofs.} GPT-6.2 Astra found the construction of Theorem~\ref{thm:coset} with the bound $t<2^{m+2}$, Theorem~\ref{thm:delete}, the proof of Theorem~\ref{thm:large} from \cite{NTV26} and \cite{BBKMM25}, Proposition~\ref{prop:order}, and the reductions and integer coefficients for Theorems~\ref{thm:twelve}, \ref{thm:binary} and~\ref{thm:ternary}.
+Claude Opus 5.5 proved the larger bounds of Theorem~\ref{thm:coset} stated here.
+GPT-6.2 Sol built the certificate proof for $\F_2^5$, proved the case $|A|=2q+1$ of Theorem~\ref{thm:onecoset}, and found the four gaps of Section~\ref{sec:audit}.
+\item \emph{Programs.} Claude Opus 5.5 wrote the direct search for the orders at most $32$ and its Python reference.
+GPT-6.2 Sol wrote the orbit search of Section~\ref{sec:orbits} and its Python reference, and GPT-6.2 Astra extended this search to the orders $40$ to $43$.
+GPT-6.2 Astra wrote the searches for Theorems~\ref{thm:twelve}, \ref{thm:binary} and~\ref{thm:ternary}.
+\item \emph{Lean.} Claude Opus 5.5 wrote the proofs of Lemma~\ref{lem:small}, Theorem~\ref{thm:coset} and Theorem~\ref{thm:small} for $\F_2^5$, and strengthened two Lean statements.
+GPT-6.2 Astra wrote the proofs of Theorem~\ref{thm:delete}, of Lemma~\ref{lem:bin-greedy} and of the choice steps of Lemmas~\ref{lem:qp-fiber} and~\ref{lem:bin-pairs}.
+GPT-6.2 Sol wrote the proofs of Lemmas~\ref{lem:cover} and~\ref{lem:complement}, of \code{cosetShortCheck}, \code{appendDistinctPrefixSums} and \code{card_reachablePrefixes}.
+\item \emph{Text and checks.} Claude Opus 5.5 wrote the paper, and GPT-6.2 Astra translated part of it into the Chinese copy.
+Claude Opus 5.5 ran every check again, checked Theorem~\ref{thm:onecoset} and Proposition~\ref{prop:order} by hand, and compared Sections~\ref{sec:exchange} and~\ref{sec:reserved} with \cite{NTV26} and \cite{BBKMM25} and Sections~\ref{sec:mo} to~\ref{sec:ternary} with the outputs of the programs.
+GPT-6.2 Astra read the proofs a second time and reviewed the paper.
+Claude Opus 5.6 made the revision of 25 December 2026.
+\end{itemize}
 I set the task, coordinated the models and checked the results, and I am responsible for the paper.
 
 \begin{thebibliography}{99}
