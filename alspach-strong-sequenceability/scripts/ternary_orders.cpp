@@ -1,5 +1,5 @@
 // Strong orders in F3^3 for the projected fiber profiles of sets in F3^4.
-// Build: g++ -std=c++17 -O3 -march=native ternary_orders.cpp -o ternary_orders
+// Build: g++ -std=c++20 -O3 -march=native ternary_orders.cpp -o ternary_orders
 // Run: ternary_orders 10 22
 // Point labels use three base-three digits, least significant coordinate first.
 #include <array>

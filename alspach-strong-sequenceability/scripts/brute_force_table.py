@@ -1,4 +1,4 @@
-"""Write Table 1 of the write-up (English and Chinese) from certificates/brute-force.txt.
+"""Write Table 1 of the paper (English and Chinese) from certificates/brute-force.txt.
 
 The log is the output of scripts/brute_force_abelian.cpp for all 55 groups.
 With --check, compare the generated text with docs/brute-force-table.tex and

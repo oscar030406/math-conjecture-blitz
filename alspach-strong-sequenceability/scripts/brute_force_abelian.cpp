@@ -3,8 +3,8 @@
 // searches every subset A of G \ {0} for a sequencing. A separate routine checks every
 // ordering it finds against the definition. The program uses no symmetry and no certificate.
 //
-// Build and run (C++17):
-//   g++ -std=c++17 -O2 -march=native scripts/brute_force_abelian.cpp -o brute-force
+// Build and run (C++20):
+//   g++ -std=c++20 -O2 -march=native scripts/brute_force_abelian.cpp -o brute-force
 //   ./brute-force                  the 55 groups of order 1 to 32, all hardware threads
 //   ./brute-force 22 32            the groups of order 22 to 32
 //   ./brute-force --group 2,4,4    one group, given by its invariant factors

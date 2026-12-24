@@ -1,4 +1,4 @@
-"""Check the frozen statements, build their proofs and replay each theorem in Nanoda."""
+"""Compare the statement files with their recorded hashes, build the proofs and replay each theorem in Nanoda."""
 
 import hashlib
 import json
@@ -37,7 +37,7 @@ def check_export(path, theorem, statement):
 def main():
     content = STATEMENTS.read_bytes().replace(b"\r\n", b"\n")
     if hashlib.sha256(content).hexdigest() != EXPECTED:
-        raise SystemExit("Statements.lean differs from the audited text.")
+        raise SystemExit("Statements.lean differs from the recorded text.")
     subprocess.run(["lake", "build", "DirectSumDims"], cwd=ROOT, check=True)
     probe = "import DirectSumDims\nopen DirectSumDims\n" + "".join(
         f"example : {statement} := {theorem}\n#print axioms {theorem}\n"

@@ -1,6 +1,6 @@
 """Build the all-size theorem and replay its full dependency closure in Nanoda.
 
-The script first checks that StackStatement.lean is the audited statement. It then
+The script first compares StackStatement.lean with its recorded hash. It then
 checks in the kernel export that the theorem proves exactly that statement.
 """
 import argparse
@@ -19,8 +19,8 @@ LEAN = Path(__file__).resolve().parents[1] / "lean"
 MODULE = "StackConjectureOne"
 THEOREM = "CyclicStack.ConjectureOne.zhan_bie_conjecture_one"
 STATEMENT = "CyclicStack.StackMachine.conjectureOne"
-# SHA-256 of StackStatement.lean with LF line endings. Change it only after a new
-# audit of the statement against the paper.
+# SHA-256 of StackStatement.lean with LF line endings. Change it only when the
+# statement itself is meant to change.
 STATEMENT_SHA256 = "7006164fcab78b2b33efdf4b265c3f51325c6c5e8f1df3ac6306f32e262f3a9e"
 
 
@@ -28,7 +28,7 @@ def check_statement():
     text = (LEAN / "StackStatement.lean").read_bytes().replace(b"\r\n", b"\n")
     digest = hashlib.sha256(text).hexdigest()
     if digest != STATEMENT_SHA256:
-        raise SystemExit(f"StackStatement.lean differs from the audited statement (sha256 {digest})")
+        raise SystemExit(f"StackStatement.lean differs from the recorded statement (sha256 {digest})")
 
 
 def confirm_export(proof):

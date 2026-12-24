@@ -1,5 +1,5 @@
 // Enumerate missing sets in F_2^r up to GL(r,2), then check their complements.
-// g++ -std=c++17 -O3 -march=native binary_six_orbits.cpp -o binary_six_orbits
+// g++ -std=c++20 -O3 -march=native binary_six_orbits.cpp -o binary_six_orbits
 // binary_six_orbits R MAX_MISSING [DFS_NODES_PER_RESTART [RESTARTS]]
 // Exit 0 means every requested layer was verified. An exhausted witness
 // search stops the run and prints the missing set.

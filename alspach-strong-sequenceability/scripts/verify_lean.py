@@ -1,6 +1,6 @@
 """Build the Lean library GroupSequencing and replay its main theorems in Nanoda.
 
-The script first checks that its statement files are the audited statements.
+The script first compares the statement files with their recorded hashes.
 It then checks in each kernel export that the theorem proves exactly its statement.
 """
 import argparse
@@ -17,8 +17,8 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 LEAN = Path(__file__).resolve().parents[1] / "lean"
 LIBRARY = "GroupSequencing"
-# SHA-256 of each statement file with LF line endings. Change a value only after a
-# new audit of that statement against the write-up.
+# SHA-256 of each statement file with LF line endings. Change a value only when
+# the statement itself is meant to change.
 STATEMENTS = {
     "GroupSequencing/FiberAssignmentStatement.lean":
         "f7295a5f85b082f7952dbf608902cb79ab2d4baa189959a8bb72195616793c07",
@@ -67,7 +67,7 @@ def check_statements():
         text = (LEAN / name).read_bytes().replace(b"\r\n", b"\n")
         digest = hashlib.sha256(text).hexdigest()
         if digest != expected:
-            raise SystemExit(f"{name} differs from the audited statement (sha256 {digest})")
+            raise SystemExit(f"{name} differs from the recorded statement (sha256 {digest})")
 
 
 def confirm_export(proof):

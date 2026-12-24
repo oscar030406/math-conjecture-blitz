@@ -1,4 +1,4 @@
-"""Check the frozen statements, build their proofs and replay each theorem in Nanoda."""
+"""Compare the statement files with their recorded hashes, build the proofs and replay each theorem in Nanoda."""
 
 import hashlib
 import json
@@ -42,7 +42,7 @@ def main():
     for name, expected, _, _ in AUDIT:
         content = (LEAN / (name + ".lean")).read_bytes().replace(b"\r\n", b"\n")
         if hashlib.sha256(content).hexdigest() != expected:
-            raise SystemExit(f"{name}.lean differs from the audited text.")
+            raise SystemExit(f"{name}.lean differs from the recorded text.")
     subprocess.run(["lake", "build", "FugledeNine"], cwd=ROOT, check=True)
     probe = "import FugledeNine\nopen FugledeNine\n" + "".join(
         f"example : {statement} := {theorem}\n#print axioms {theorem}\n"

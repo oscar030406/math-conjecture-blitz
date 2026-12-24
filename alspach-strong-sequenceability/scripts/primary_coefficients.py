@@ -1,4 +1,4 @@
-"""Recompute the content of the strong-ordering polynomial on the three grids in the notes."""
+"""Recompute the content of the strong-ordering polynomial on the three grids of Table 3 of the paper."""
 
 from math import gcd, prod
 
