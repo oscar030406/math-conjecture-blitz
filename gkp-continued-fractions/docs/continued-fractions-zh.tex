@@ -29,7 +29,7 @@
 \maketitle
 
 \begin{abstract}
-Salas 与 Sokal 猜想，对 Graham--Knuth--Patashnik 递推 $T(n,k)=(\alpha n+\beta k+\gamma)T(n-1,k)+(\alpha'n+\beta'k+\gamma')T(n-1,k-1)$ 中他们称为 9a 和 9b 的两个互为对偶的族，行多项式的普通生成函数有一个 T-分式和一个与之等价的 J-分式，系数是明确的多项式。本文证明这两个猜想，由此行多项式构成逐系数 Hankel 全正的序列。主要的一步是一个代换：它把族 9a 的行多项式用 Zhu 的一个三角形的行多项式表示，而这个三角形的 J-分式是已知的。这个代换还直接说明，虽然递推的系数有正有负，每个 $T(n,k)$ 都是参数的非负系数多项式。第二个证明不用 Zhu 的结果：它把指数型生成函数写成一个明确的形式幂级数的幂，这是 Maier 的一个公式的特例。最后考虑族 $\alpha=0$，$\beta'=-2\alpha'$，$\beta\alpha'\ne0$。它含有族 9a，伸缩之后成为一个平面。在这个平面上，生成函数恰好在三条直线上有系数是 $x$ 的多项式的 J-分式。这在这个族上回答了 Salas 与 Sokal 的一个分类问题。
+Salas 与 Sokal 猜想，对 Graham--Knuth--Patashnik 递推 $T(n,k)=(\alpha n+\beta k+\gamma)T(n-1,k)+(\alpha'n+\beta'k+\gamma')T(n-1,k-1)$ 中他们称为 9a 和 9b 的两个互为对偶的族，行多项式的普通生成函数有一个 T-分式和一个与之等价的 J-分式，系数是明确的多项式。本文证明这两个猜想，由此行多项式构成逐系数 Hankel 全正的序列。主要的一步是一个代换：它把族 9a 的行多项式用 Zhu 的一个三角形的行多项式表示，而这个三角形的 J-分式是已知的。这个代换还直接说明，虽然递推的系数有正有负，每个 $T(n,k)$ 都是参数的非负系数多项式。第二个证明不用 Zhu 的结果：它把指数型生成函数写成一个明确的形式幂级数的幂，这是 Maier 的一个公式的特例。最后考虑族 $\alpha=0$，$\beta'=-2\alpha'$，$\beta\alpha'\ne0$。它含有族 9a 中 $\beta\alpha'\ne0$ 的部分，伸缩之后成为一个平面。在这个平面上，生成函数恰好在三条直线上有系数是 $x$ 的多项式的 J-分式。这在这个族上回答了 Salas 与 Sokal 的一个分类问题。
 
 \medskip\noindent
 \textit{数学主题分类：}05A15, 30B70, 15B48, 05A05\\
@@ -81,7 +81,7 @@ Salas 与 Sokal 指出，(b) 蕴含下面的推论 \cite[Conjecture 5.6 后的�
 对族 9a，序列 $(P_n(x))_{n\ge0}$ 对 $x,\beta,\ah,\kappa$ 逐系数 Hankel 全正。特别地，每个 $T(n,k)$ 都是 $\beta,\ah,\kappa$ 的非负整系数多项式。对族 9b 和 $x,\alpha,\alpha',\kappa$ 同样成立。
 \end{corollary}
 
-Salas 与 Sokal 对 $n\le20$ 验证了他们的猜想 5.5，并指出两个猜想等价：这两个 T-分式在所有偶数层 $i$ 上 $d_i=0$，因而可以收缩成 J-分式 \cite[Proposition 4.2]{SS}。我们没有找到这两个猜想更早的证明。下面的命题说明，它们可以由 Zhu 的一个 J-分式 \cite[(4.10)]{Zhu} 推出，这个 J-分式和 \cite{SS} 大约同时发表。
+Salas 与 Sokal 对 $n\le20$ 验证了他们的猜想 5.5，并指出两个猜想等价：这两个 T-分式在所有偶数层 $i$ 上 $d_i=0$，因而可以收缩成 J-分式 \cite[Proposition 4.2]{SS}。据我们所知，此前没有这两个猜想的证明。下面的命题说明，它们可以由 Zhu 的一个 J-分式 \cite[(4.10)]{Zhu} 推出，这个 J-分式和 \cite{SS} 大约同时发表。
 
 设三角形 $Z(n,j)$ 满足 $Z(0,j)=\delta_{j0}$ 和
 \begin{equation}\label{eq:Z}
@@ -97,7 +97,7 @@ Salas 与 Sokal 对 $n\le20$ 验证了他们的猜想 5.5，并指出两个猜�
 即 $T(n,k)=\beta^{n-k}\ah^k\sum_j\binom{n-2j}{k-2j}Z(n,j)$。
 \end{proposition}
 
-对 $n$ 归纳可知 $2j>n$ 时 $Z(n,j)=0$，因为 $2j=n+1$ 时因子 $n-2j+1$ 为零。所以 \eqref{eq:Z} 中含 $Z(n-1,j-1)$ 的项只在 $n-2j+1\ge0$ 时可能不为零，每个 $Z(n,j)$ 都是 $\kappa$ 的非负整系数多项式。于是 \eqref{eq:subst} 从一个系数非负的递推直接得到推论 \ref{cor:tp} 中 $T(n,k)$ 的正性。$\kappa=0$ 时，$Z(n,j)$ 是 $\{1,\dots,n\}$ 上恰有 $j$ 个左峰的排列的个数；$\kappa=1$ 时，它是 $\{1,\dots,n+1\}$ 上恰有 $j$ 个内峰的排列的个数，因为这时 \eqref{eq:Z} 正是这些数满足的递推 \cite[Example 7.6]{Zhu}。
+对 $n$ 归纳可知 $2j>n$ 时 $Z(n,j)=0$，因为 $2j=n+1$ 时因子 $n-2j+1$ 为零。所以只要 $Z(n-1,j-1)\ne0$，\eqref{eq:Z} 中的因子 $n-2j+1$ 就非负；再对 $n$ 归纳，每个 $Z(n,j)$ 都是 $\kappa$ 的非负整系数多项式。于是 \eqref{eq:subst} 从一个系数非负的递推直接得到推论 \ref{cor:tp} 中 $T(n,k)$ 的正性。对排列 $\pi_1\cdots\pi_n$，约定 $\pi_0=0$，满足 $\pi_{i-1}<\pi_i>\pi_{i+1}$ 的下标 $1\le i\le n-1$ 称为左峰，左峰中 $i\ge2$ 的称为内峰。$\kappa=0$ 时，$Z(n,j)$ 是 $\{1,\dots,n\}$ 上恰有 $j$ 个左峰的排列的个数；$\kappa=1$ 时，它是 $\{1,\dots,n+1\}$ 上恰有 $j$ 个内峰的排列的个数，因为这时 \eqref{eq:Z} 正是这些数满足的递推 \cite[Example 7.6]{Zhu}。
 
 \begin{example}
 取 $\kappa=0$，$\beta=\ah=1$，递推 \eqref{eq:9a} 是 $T(n,k)=(k+1)T(n-1,k)+(2k-n)T(n-1,k-1)$，前几行是
@@ -107,7 +107,7 @@ Salas 与 Sokal 对 $n\le20$ 验证了他们的猜想 5.5，并指出两个猜�
 左峰数 $Z(3,0)=1$，$Z(3,1)=5$ 按 \eqref{eq:subst} 给出 $P_3=(1+x)^3+5x^2(1+x)$。定理 \ref{thm:main}(a) 给出 $e_n=(2n+1)(1+x)$，$f_n=n^2x^2$。三步的 Motzkin 路共四条，它们给出 J-分式中 $t^3$ 的系数 $e_0^3+2e_0f_1+e_1f_1=(1+x)^3+5x^2(1+x)$（见引理 \ref{lem:production} 的证明）。
 \end{example}
 
-第 \ref{sec:plane} 节讨论 \cite{SS} 的 Problem 6.2。若 $f(x,t)$ 有一个 $f_1\ne0$ 的 J-分式，则它的系数 $e_1$ 由 $P_1$、$P_2$、$P_3$ 决定，引理 \ref{lem:e1} 用 $\mu$ 给出它的公式。仅仅要求 $e_1$ 是多项式就已经是很强的条件。族 $\alpha=0$，$\beta'=-2\alpha'$，$\beta\alpha'\ne0$ 含有族 9a，伸缩之后成为一个平面。在这个平面上，这个条件挑出三条直线，而每条直线上都有系数为多项式的 J-分式（定理 \ref{thm:plane}）。一条直线是族 9a，一条由 Zhu 的 J-分式（引理 \ref{lem:zhu}）中的三角形组成，第三条由第二条经变量替换得到。所以这三个 J-分式是同一个 J-分式的三种形式（注 \ref{rem:lines}）。
+第 \ref{sec:plane} 节讨论 \cite{SS} 的 Problem 6.2。若 $f(x,t)$ 有一个 $f_1\ne0$ 的 J-分式，则它的系数 $e_1$ 由 $P_1$、$P_2$、$P_3$ 决定，引理 \ref{lem:e1} 用 $\mu$ 给出它的公式。仅仅要求 $e_1$ 是多项式就已经是很强的条件。族 $\alpha=0$，$\beta'=-2\alpha'$，$\beta\alpha'\ne0$ 含有族 9a 中 $\beta\ah\ne0$ 的部分，伸缩之后成为一个平面。在这个平面上，这个条件挑出三条直线，而每条直线上都有系数为多项式的 J-分式（定理 \ref{thm:plane}）。一条直线是族 9a，一条由 Zhu 的 J-分式（引理 \ref{lem:zhu}）中的三角形组成。第三条由第二条经变量替换得到，Zhu 也求出了它上面的 J-分式 \cite[Theorem 1.3(vii) 的证明]{Zhu}。所以这三个 J-分式是同一个 J-分式的三种形式（注 \ref{rem:lines}）。
 
 第 \ref{sec:prelim} 节汇集本文用到的递推和连分式的事实。第 \ref{sec:reduction} 节把定理 \ref{thm:main} 归结为 (a) 在 $\beta=\ah=1$ 时的情形，并证明推论 \ref{cor:tp}。第 \ref{sec:first} 节证明命题 \ref{prop:subst}，并由 Zhu 的 J-分式推出这一情形。第 \ref{sec:egf} 节通过指数型生成函数给出第二个证明，它不用 \cite{Zhu}。第 \ref{sec:plane} 节讨论族 9a 所在的平面，第 \ref{sec:computation} 节介绍计算机核验。
 
@@ -115,7 +115,7 @@ Salas 与 Sokal 对 $n\le20$ 验证了他们的猜想 5.5，并指出两个猜�
 本节汇集指数型生成函数满足的微分方程、参数的伸缩与对偶，以及关于连分式的两个引理。
 
 \subsection{微分方程}
-参数取自一个交换 $\QQ$-代数 $A$，例如 $\CC$ 或 $\QQ[\kappa]$；多项式和级数的系数在 $A[x]$ 中，撇号表示 $d/dx$。把 \eqref{eq:gkp} 乘以 $x^k$ 再对 $k$ 求和，得到 \cite[(1.5)]{SS}
+参数取自一个交换 $\QQ$-代数 $A$，例如 $\CC$ 或 $\QQ[\kappa]$。行多项式在 $A[x]$ 中，它们的生成函数在 $A[x][[t]]$ 中。撇号表示多项式对其变量的导数，没有另外指明时变量是 $x$。把 \eqref{eq:gkp} 乘以 $x^k$ 再对 $k$ 求和，得到 \cite[(1.5)]{SS}
 \begin{equation}\label{eq:rows}
   P_n(x)=\bigl[n(\alpha+\alpha'x)+\gamma+(\beta'+\gamma')x\bigr]P_{n-1}(x)+x(\beta+\beta'x)P_{n-1}'(x)\qquad(n\ge1).
 \end{equation}
@@ -150,7 +150,7 @@ Salas 与 Sokal 对 $n\le20$ 验证了他们的猜想 5.5，并指出两个猜�
 \]
 \eqref{eq:JT} 中的 J-分式指的就是 $R_0$。类似地，T-分式指的是满足 $V_i=1/(1-d_it-c_itV_{i+1})$ 的唯一序列 $(V_i)_{i\ge1}$ 中的 $V_1$。唯一性：若 $(V_i)$ 和 $(\tilde V_i)$ 都满足这个递推，则 $V_i-\tilde V_i=c_itV_i\tilde V_i(V_{i+1}-\tilde V_{i+1})$，所以 $V_i-\tilde V_i$ 被每个 $t^m$ 整除；J-分式同理。存在性：从 $V_N=1$ 出发依次算出 $V_{N-1},\dots,V_1$；$N>i+m$ 之后 $V_i$ 中 $t^m$ 的系数不再改变，极限满足递推。由唯一性，对 J-分式的系数施加一个环同态，得到系数为 $e_k$、$f_k$ 的像的 J-分式；把 $t$ 换成 $\lambda t$，得到系数为 $\lambda e_k$、$\lambda^2f_k$ 的 J-分式。反过来，若 $B$ 是域且所有 $f_k\ne0$，则 $R_0$ 决定全部系数：$e_k$ 是 $R_k$ 中 $t$ 的系数，再由 $1-e_kt-1/R_k=f_{k+1}t^2R_{k+1}$ 和 $R_{k+1}\in1+tB[[t]]$ 得到 $f_{k+1}$ 与 $R_{k+1}$。
 
-下面的引理是 Flajolet 的 J-分式组合理论 \cite[Theorem 1]{Flajolet} 对指数型生成函数的写法。它的条件是说，下三角阵列 $a(n,k)=n!\,[t^n]L_k$ 满足 $a(n+1,k)=\sum_ja(n,j)\,p_{j,k}$，其中三对角矩阵满足 $p_{k-1,k}=1$，$p_{k,k}=e_k$，$p_{k+1,k}=f_{k+1}$；按 \cite{DFR} 的说法，这是阵列的产生矩阵。Zhu 用这个引理对普通生成函数的版本证明他的 J-分式 \cite[Theorem 2.1(i)]{Zhu}。
+下面的引理是 Flajolet 的 J-分式组合理论 \cite[Theorem 1]{Flajolet} 对指数型生成函数的写法。它的条件是说，下三角阵列 $a(n,k)=n!\,[t^n]L_k$ 满足 $a(n+1,k)=\sum_ja(n,j)\,p_{j,k}$，其中 $p_{k-1,k}=1$，$p_{k,k}=e_k$，$p_{k+1,k}=f_{k+1}$，其余的 $p_{j,k}$ 为零。按 \cite{DFR} 的说法，这个三对角矩阵是阵列的产生矩阵。Zhu 给出了这个引理对普通生成函数的版本 \cite[Theorem 2.1(i)]{Zhu}。
 
 \begin{lemma}\label{lem:production}
 设 $B$ 是交换 $\QQ$-代数，$e_k,f_k\in B$，且对 $k\ge0$，$L_k\in t^k/k!+t^{k+1}B[[t]]$ 满足
@@ -252,8 +252,6 @@ $\beta\ah\ne0$ 时，参数为 $(\beta,\ah,\kappa)$ 的族 9a 是 $\sigma_{\beta
 $\beta\ne0$ 时，参数为 $(\beta,\ah,\kappa)$ 的族 9a 是 $\sigma_{\beta,\ah}$ 作用在参数为 $(1,1,\kappa)$ 的族 9a 上的结果，\eqref{eq:scaling} 给出 $P_n(x)=\beta^n(1+\ah x/\beta)^nZ_n\bigl((\ah x/\beta)^2/(1+\ah x/\beta)^2\bigr)$，这就是 \eqref{eq:subst}。由于 $2j>n$ 时 $Z(n,j)=0$，\eqref{eq:subst} 中的和是 $x,\beta,\ah,\kappa$ 的多项式，所以 \eqref{eq:subst} 对 $\beta=0$ 也成立。用二项式定理展开 $(\beta+\ah x)^{n-2j}$，就得到 $T(n,k)$ 的公式。
 \end{proof}
 
-Zhu 用同一类代换 $x\mapsto 2a_1x/\bigl(b_0(1+x)^2\bigr)$，把下一个引理中的三角形与一个对称的三角形联系起来 \cite[Theorem 1.3 证明中的 Claim 4]{Zhu}。
-
 \begin{lemma}[Zhu {\cite[(4.10) 和 (4.11)]{Zhu}}]\label{lem:zhu}
 设 $a_1,a_2,b_0$ 是参数，$\tilde Z(0,j)=\delta_{j0}$，且
 \[
@@ -262,7 +260,7 @@ Zhu 用同一类代换 $x\mapsto 2a_1x/\bigl(b_0(1+x)^2\bigr)$，把下一个引
 记 $\tilde Z_n(y)=\sum_j\tilde Z(n,j)y^j$。则 $\sum_n\tilde Z_n(y)\,t^n$ 等于 $e_n=a_1n+a_2$，$f_n=\tfrac12b_0\bigl(a_1(n-1)+2a_2\bigr)n\,y$ 的 J-分式。
 \end{lemma}
 
-Zhu 在 \cite[Theorem 1.3(vi)]{Zhu} 的证明中证明了这个 J-分式。两边 $t$ 的每个幂次的系数都是 $a_1,a_2,b_0,y$ 的多项式，所以只要等式对一般的参数成立，它就对参数的所有取值成立。
+Zhu 在 \cite[Theorem 1.3(vi)]{Zhu} 的证明中证明了这个 J-分式。在那里他用与命题 \ref{prop:subst} 同一类的代换 $x\mapsto 2a_1x/\bigl(b_0(1+x)^2\bigr)$，把这个三角形与一个对称的三角形联系起来 \cite[Theorem 1.3 证明中的 Claim 4]{Zhu}。两边 $t$ 的每个幂次的系数都是 $a_1,a_2,b_0,y$ 的多项式，所以只要等式对一般的参数成立，它就对参数的所有取值成立。
 
 \begin{proof}[\eqref{eq:core} 的第一个证明]
 取 $a_1=2$，$a_2=\kappa+1$，$b_0=1$，引理 \ref{lem:zhu} 中的三角形就是 \eqref{eq:Z}，引理 \ref{lem:zhu} 说 $\sum_nZ_n(y)\,t^n$ 等于 $e_n=2n+\kappa+1$，$f_n=n(n+\kappa)\,y$ 的 J-分式。代入 $y=x^2/(1+x)^2$，并把 $t$ 换成 $(1+x)t$。由命题 \ref{prop:subst}，左边变成 $\sum_n(1+x)^nZ_n(y)\,t^n=f(x,t)$。由第 \ref{sec:prelim} 节，右边变成 $e_n=(\kappa+2n+1)(1+x)$，$f_n=n(n+\kappa)(1+x)^2y=n(\kappa+n)x^2$ 的 J-分式。
@@ -364,14 +362,14 @@ $W$ 的常数项为 $1$，所以 $W$ 可逆。由引理 \ref{lem:CS} 和 $W_t=sS
 按 \cite{DFR} 的术语，级数 $L_k=FH^k/k!$ 是由 $F$ 和 $H$ 确定的指数型 Riordan 阵列的各列。等式 \eqref{eq:Hriccati} 和 \eqref{eq:logderiv} 把 $H_t$ 与 $F_t/F$ 写成 $H$ 的多项式，而 \cite[Proposition 4.1 和 (23)]{DFR} 由这两个多项式算出产生矩阵。上面的计算就是这个公式在本例中的情形。
 
 \begin{remark}\label{rem:stieltjes}
-令 $\tau=t\sqrt s$，$2b+1=(1+x)/\sqrt s$，则 $W=e^{-\tau}\bigl(1-b(e^{2\tau}-1)\bigr)$，所以 $F=e^{at}\bigl(1-b(e^{ct}-1)\bigr)^{-(\kappa+1)}$，其中 $a=(\kappa+1)\sqrt s$，$c=2\sqrt s$。Salas 与 Sokal 给出了这种级数的 J-分式，并把这个论证追溯到 Stieltjes \cite[\S6.3, footnote 14]{SS}。代入这些值，它再一次给出 \eqref{eq:core}。这条路要用 $\sqrt{1+2x}$，而上面的证明始终在 $\QQ[\kappa,x][[t]]$ 中。
+令 $\tau=t\sqrt s$，$2b+1=(1+x)/\sqrt s$，则 $W=e^{-\tau}\bigl(1-b(e^{2\tau}-1)\bigr)$，所以 $F=e^{at}\bigl(1-b(e^{ct}-1)\bigr)^{-(\kappa+1)}$，其中 $a=(\kappa+1)\sqrt s$，$c=2\sqrt s$。对 $e^{at}\bigl(1-b(e^{ct}-1)\bigr)^{-\lambda}$，Salas 与 Sokal 给出了 $e_n=a+bc\lambda+nc(2b+1)$，$f_n=nb(b+1)(\lambda+n-1)c^2$ 的 J-分式，并把这个论证追溯到 Stieltjes \cite[\S6.3, footnote 14]{SS}。取 $\lambda=\kappa+1$ 和上面的值，由 $\sqrt s\,(2b+1)=1+x$ 和 $b(b+1)=x^2/(4s)$，它再一次给出 \eqref{eq:core}。这条路要用 $\sqrt{1+2x}$，而上面的证明始终在 $\QQ[\kappa,x][[t]]$ 中。
 \end{remark}
 
 \section{族 9a 所在平面上的 J-分式}\label{sec:plane}
-本节先给出 J-分式的系数为多项式的一个必要条件，它对每个 $\mu$ 适用（引理 \ref{lem:e1}），然后在族 9a 所在的平面上找出所有这样的 J-分式（定理 \ref{thm:plane}）。
+本节先给出 J-分式的系数为多项式的一个必要条件，它对每个 $G\ne0$ 的 $\mu$ 适用（引理 \ref{lem:e1}，$G=0$ 的情形见引理之后），然后在族 9a 所在的平面上找出所有这样的 J-分式（定理 \ref{thm:plane}）。
 
 \begin{lemma}\label{lem:e1}
-设 $\mu\in\CC^6$，$G\ne0$。若 $f(x,t)$ 等于一个系数在 $\CC(x)$ 中的 J-分式，则 $e_0=P_1$，$f_1=G$，且
+设 $\mu\in\CC^6$，$\ell$、$q$、$P_1$ 如 \eqref{eq:rows} 之后所设，$G$ 如 \eqref{eq:G}，且 $G\ne0$。若 $f(x,t)$ 等于一个系数在 $\CC(x)$ 中的 J-分式，则 $e_0=P_1$，$f_1=G$，且
 \begin{equation}\label{eq:e1}
   e_1=P_1+2\ell+q\,G'/G.
 \end{equation}
@@ -383,12 +381,14 @@ $W$ 的常数项为 $1$，所以 $W$ 可逆。由引理 \ref{lem:CS} 和 $W_t=sS
 \begin{equation}\label{eq:ypde}
   (1-\ell t)\phi_t-\ell\phi=q\phi_x.
 \end{equation}
-写 $\phi=\phi_0+\phi_1t+\phi_2t^2+\cdots$。由 $F=1+P_1t+P_2t^2/2+P_3t^3/6+\cdots$ 得 $\phi_0=P_1$，$\phi_1=P_2-P_1^2=G$，$2\phi_2=P_3-3P_1P_2+2P_1^3$。\eqref{eq:ypde} 中 $t$ 的系数给出 $2\phi_2-2\ell\phi_1=q\phi_1'$，即 $2\phi_2=2\ell G+qG'$。另一方面，J-分式中的系数 $P_1,P_2,P_3$ 由 \eqref{eq:moments} 给出。所以 $e_0=P_1$，$f_1=P_2-P_1^2=G$，且 $P_3-3P_1P_2+2P_1^3=f_1(e_1-e_0)$。因此 $G(e_1-P_1)=2\ell G+qG'$，由 $G\ne0$ 即得 \eqref{eq:e1}。
+写 $\phi=\phi_0+\phi_1t+\phi_2t^2+\cdots$。由 $F=1+P_1t+P_2t^2/2+P_3t^3/6+\cdots$ 得 $\phi_0=P_1$，$\phi_1=P_2-P_1^2=G$，$2\phi_2=P_3-3P_1P_2+2P_1^3$。\eqref{eq:ypde} 中 $t^m$ 的系数给出 $(m+1)(\phi_{m+1}-\ell\phi_m)=q\phi_m'$（$m\ge0$），$m=1$ 时即 $2\phi_2=2\ell G+qG'$。另一方面，J-分式中的系数 $P_1,P_2,P_3$ 由 \eqref{eq:moments} 给出。所以 $e_0=P_1$，$f_1=P_2-P_1^2=G$，且 $P_3-3P_1P_2+2P_1^3=f_1(e_1-e_0)$。因此 $G(e_1-P_1)=2\ell G+qG'$，由 $G\ne0$ 即得 \eqref{eq:e1}。
 
 若 $e_1$ 是多项式，则 $qG'/G$ 也是。$G$ 的一个 $m\ge1$ 重根 $r$ 在 $G'/G$ 的部分分式展开中给出一项 $m/(x-r)$，所以只有 $q(r)=0$ 时 $qG'/G$ 才可能是多项式。
 \end{proof}
 
-现在设 $\alpha=0$，$\beta'=-2\alpha'$，$\beta\alpha'\ne0$。这个四参数族含有族 9a。在伸缩意义下，它就是 Maier 的族 (C\,II)，Maier 给出了它的指数型生成函数的闭式（注 \ref{rem:lines}(4)）。取 $c=1/\beta$，$d=1/(2\alpha')$，伸缩 $\sigma_{c,d}$ 把它映到平面 $\mu=(0,1,\gamma,\tfrac12,-1,\gamma')$；由第 \ref{sec:symmetries} 小节，伸缩不改变是否存在系数为多项式的 J-分式。我们用坐标 $u=\gamma$，$v=\gamma'-\tfrac12$。
+若 $G=0$，同一递推给出对所有 $m\ge1$ 有 $\phi_m=0$，所以 $F=e^{P_1t}$，$f(x,t)=1/(1-P_1t)$，这是一个系数为多项式的 J-分式。
+
+现在设 $\alpha=0$，$\beta'=-2\alpha'$，$\beta\alpha'\ne0$。这个四参数族含有族 9a 中 $\beta\ah\ne0$ 的部分；在伸缩意义下，它就是 Maier 的族 (C\,II)，Maier 给出了它的指数型生成函数的闭式（注 \ref{rem:lines}(4)）。我们因为这两点研究这个族。对其他参数，\cite{SS} 的 Problem 6.2 仍未解决，引理 \ref{lem:e1} 给出一个必要条件。取 $c=1/\beta$，$d=1/(2\alpha')$，伸缩 $\sigma_{c,d}$ 把它映到平面 $\mu=(0,1,\gamma,\tfrac12,-1,\gamma')$；由第 \ref{sec:symmetries} 小节，伸缩不改变是否存在系数为多项式的 J-分式。我们用坐标 $u=\gamma$，$v=\gamma'-\tfrac12$。
 
 \begin{theorem}\label{thm:plane}
 设 $\mu=(0,1,\gamma,\tfrac12,-1,\gamma')$。则 $f(x,t)$ 等于一个系数为 $x$ 的多项式的 J-分式，当且仅当 $(\gamma,\gamma')$ 在三条直线
@@ -424,7 +424,11 @@ $W$ 的常数项为 $1$，所以 $W$ 可逆。由引理 \ref{lem:CS} 和 $W_t=sS
 由于 $Q_0=1$，归纳得 $Q_n=P_n(x;\mu_2)$。
 \end{proof}
 
-参数 $\mu_2$ 由 $\mu_1$ 经 Salas 与 Sokal 所说的 Riordan 对合 \cite[\S2.1]{SS} 再作 $\sigma_{1,-1}$ 得到，引理 \ref{lem:L1L2} 也可以由他们的公式推出。
+用 Salas 与 Sokal 的记号，$\mu_2=\sigma_{1,-1}R\mu_1$，其中 $R$ 是他们的 Riordan 对合 \cite[(2.14)]{SS}
+\[
+  R(\alpha,\beta,\gamma,\alpha',\beta',\gamma')=\Bigl(\alpha,\beta,\gamma,\alpha'+\beta'-\frac{\beta'\alpha}{\beta},-\beta',\gamma'+\beta'-\frac{\beta'\gamma}{\beta}\Bigr).
+\]
+引理 \ref{lem:L1L2} 也可以由他们关于 $P_n(x;R\mu)$ 的公式 \cite[(2.16)]{SS} 推出。
 
 \begin{proof}[定理 \ref{thm:plane} 的证明]
 唯一性由第 \ref{sec:prelim} 节得到。点 $(\gamma,\gamma')=(0,\tfrac12)$ 在三条直线上。在这一点 $P_1=0$，所以由 \eqref{eq:rows}，$n\ge1$ 时 $P_n=0$，$f(x,t)=1$。表中的 J-分式在这一点有 $e_0=f_1=0$，所以它们也等于 $1$。下面设 $(\gamma,\gamma')\ne(0,\tfrac12)$。这时 $\ell=x/2$，$q=x(1-x)$，$P_1=u+vx$，由 \eqref{eq:G}
@@ -435,22 +439,26 @@ $W$ 的常数项为 $1$，所以 $W$ 可逆。由引理 \ref{lem:CS} 和 $W_t=sS
 
 设 $f(x,t)$ 等于一个系数为多项式的 J-分式。由引理 \ref{lem:e1}，$G$ 的每个根都是 $0$ 或 $1$。若 $v=0$，这个点在 $\Lambda_1$ 上。若 $v\ne0$，$G$ 的根 $(u+2v)/v$ 是 $0$ 或 $1$，所以 $u+2v=0$ 或 $u+v=0$，这个点在 $\Lambda_3$ 或 $\Lambda_2$ 上。
 
-反过来，在 $\Lambda_3$ 上令 $\kappa=\gamma-1$。则 $\gamma'=-\kappa/2$，所以 $\mu=(0,1,\kappa+1,\tfrac12,-1,-\kappa/2)$ 是 $\beta=1$、$\ah=-\tfrac12$ 的族 9a。定理 \ref{thm:main}(a) 给出 $e_n=(\kappa+2n+1)(1-\tfrac12x)$，$f_n=n(\kappa+n)\tfrac14x^2$，即表中的系数。在 $\Lambda_1$ 上，\eqref{eq:gkp} 成为 $T(n,k)=(k+\gamma)T(n-1,k)+\tfrac12(n-2k+1)T(n-1,k-1)$。这是 $a_1=1$、$a_2=\gamma$、$b_0=\tfrac12$ 时引理 \ref{lem:zhu} 中的三角形，所以引理 \ref{lem:zhu} 给出表中的 J-分式。（注 \ref{rem:lines}(3) 不用 \cite{Zhu}，由 $\Lambda_3$ 推出它。）在 $\Lambda_2$ 上，引理 \ref{lem:L1L2} 给出 $f(x,t;\mu_2)=f\bigl(x/(x-1),(1-x)t;\mu_1\bigr)$。所以 $\Lambda_1$ 上的 J-分式变成 $e_n=(1-x)(n+\gamma)$，$f_n=(1-x)^2\cdot\tfrac14n(n+2\gamma-1)\,x/(x-1)=\tfrac14n(n+2\gamma-1)\,x(x-1)$ 的 J-分式。
+反过来，在 $\Lambda_3$ 上令 $\kappa=\gamma-1$。则 $\gamma'=-\kappa/2$，所以 $\mu=(0,1,\kappa+1,\tfrac12,-1,-\kappa/2)$ 是 $\beta=1$、$\ah=-\tfrac12$ 的族 9a。定理 \ref{thm:main}(a) 给出 $e_n=(\kappa+2n+1)(1-\tfrac12x)$，$f_n=n(\kappa+n)\tfrac14x^2$，即表中的系数。在 $\Lambda_1$ 上，\eqref{eq:gkp} 成为 $T(n,k)=(k+\gamma)T(n-1,k)+\tfrac12(n-2k+1)T(n-1,k-1)$。这是 $a_1=1$、$a_2=\gamma$、$b_0=\tfrac12$ 时引理 \ref{lem:zhu} 中的三角形，所以引理 \ref{lem:zhu} 给出表中的 J-分式。（由注 \ref{rem:zhu}，这个 J-分式也可以不用 \cite{Zhu}，由定理 \ref{thm:main} 推出。）在 $\Lambda_2$ 上，引理 \ref{lem:L1L2} 给出 $f(x,t;\mu_2)=f\bigl(x/(x-1),(1-x)t;\mu_1\bigr)$。所以 $\Lambda_1$ 上的 J-分式变成 $e_n=(1-x)(n+\gamma)$，$f_n=(1-x)^2\cdot\tfrac14n(n+2\gamma-1)\,x/(x-1)=\tfrac14n(n+2\gamma-1)\,x(x-1)$ 的 J-分式。
 \end{proof}
 
 \begin{remark}\label{rem:lines}
 \begin{enumerate}
 \item $\Lambda_1$ 上的 J-分式是 Zhu 的 \cite[(4.10)]{Zhu}。$\gamma=\tfrac12$ 和 $\gamma=1$ 时，$\Lambda_1$ 上的行多项式乘以 $2^n$ 后，就是引言中的左峰多项式和内峰多项式 \cite[Example 7.6]{Zhu}，\cite[\S6]{Maier}。
 \item 直线 $\Lambda_2$ 是 \cite[Theorem 1.3(vii)]{Zhu} 中的族 $(0,a_1,a_2,-b_0,2b_0,b_0(2a_2-a_1)/a_1)$ 在 $a_1=1$、$a_2=\gamma$、$b_0=-\tfrac12$ 时的情形。Zhu 在这个定理的证明中推出了它的 J-分式。
-\item 直线 $\Lambda_1$ 和 $\Lambda_3$ 由命题 \ref{prop:subst} 联系起来。由注 \ref{rem:zhu} 中的齐次性，$\Lambda_1$ 上参数为 $\gamma$ 时 $P_n=2^{-n}Z_n$，其中 $Z_n$ 属于 $\kappa=2\gamma-1$ 的三角形 \eqref{eq:Z}。由于 $\Lambda_3$ 是 $\beta=1$、$\ah=-\frac12$ 的族 9a，命题 \ref{prop:subst} 给出 $P_n(x;\Lambda_3,\gamma)=(2-x)^nP_n\bigl(x^2/(2-x)^2;\Lambda_1,\gamma/2\bigr)$。所以三条直线上的 J-分式是同一个 J-分式的三种形式。
-\item Maier 的递推在 $n$ 和 $k$ 上都平移了一位。在他的记号下，这个平面是 \cite[Definition 6.1]{Maier} 中 $b=1$、$c_0=u$、$c_\infty=v$ 的族 (C\,II)。由 \cite[Theorem 6.2]{Maier} 和齐次性 \cite[(6.1)]{Maier}，$F=A^vB^{-(u+v)}$，其中 $A$、$B$ 是两个明确的 $t$ 的级数，常数项为 $1$，系数只依赖于 $x$。三条直线恰好是某个指数为零或两个指数相等的地方。在 $\Lambda_3$ 上两个指数相等，$F$ 是 $AB$ 的幂；与命题 \ref{prop:egf} 和注 \ref{rem:general} 比较可知 $AB=W^2$，其中 $W$ 取 $\beta=1$、$\ah=-\frac12$。级数 $W$ 就是这样来的。
-\item 在三条直线上，$e_n$ 与 $f_n/n$ 都是 $n$ 的仿射函数。这正是 Meixner 分类的 Sheffer 型正交多项式的递推系数 \cite{Meixner}。
+\item 记 $P_n(x;\Lambda_i,\gamma)$ 为 $\Lambda_i$ 上第一个坐标为 $\gamma$ 的点的行多项式。直线 $\Lambda_1$ 和 $\Lambda_3$ 由命题 \ref{prop:subst} 联系起来。事实上，由注 \ref{rem:zhu} 中的齐次性，$P_n(x;\Lambda_1,\gamma)=2^{-n}Z_n(x)$，其中 $Z_n$ 属于 $\kappa=2\gamma-1$ 的三角形 \eqref{eq:Z}。由于 $\Lambda_3$ 是 $\beta=1$、$\ah=-\frac12$ 的族 9a，命题 \ref{prop:subst} 给出 $P_n(x;\Lambda_3,\gamma)=(2-x)^nP_n\bigl(x^2/(2-x)^2;\Lambda_1,\gamma/2\bigr)$。引理 \ref{lem:L1L2} 把 $\Lambda_1$ 和 $\Lambda_2$ 联系起来。所以三条直线上的 J-分式是同一个 J-分式的三种形式。
+\item Maier 的递推在 $n$ 和 $k$ 上都平移了一位，所以在 \eqref{eq:gkp} 的记号下，他的两个常数项是 $\alpha+\gamma$ 和 $\alpha'+\beta'+\gamma'$。因此这个平面是 \cite[Definition 6.1]{Maier} 中 Maier 的参数取 $b=1$、$c_0=u$、$c_\infty=v$ 的族 (C\,II)。设 $C(t)$、$S(t)$ 是把 \eqref{eq:CS} 中的 $1+2x$ 换成 $s=1-x$ 得到的级数。由 \cite[Theorem 6.2]{Maier} 和齐次性 \cite[(6.1)]{Maier}，
+\[
+  F=\mathcal A^v\mathcal B^{-(u+v)},\qquad \mathcal A=\bigl(C(t/2)-sS(t/2)\bigr)^2,\quad \mathcal B=\bigl(C(t/2)-S(t/2)\bigr)^2.
+\]
+这也可以直接验证：像命题 \ref{prop:W} 那样可得 $(1-\tfrac12xt)\mathcal A_t-x(1-x)\mathcal A_x=(x-1)\mathcal A$ 和 $(1-\tfrac12xt)\mathcal B_t-x(1-x)\mathcal B_x=-\mathcal B$，再像命题 \ref{prop:egf} 那样得到 $F$ 的公式。三条直线恰好是某个指数为零或两个指数相等的地方。在 $\Lambda_3$ 上两个指数相等，由恒等式 $C(t/2)^2+sS(t/2)^2=C(t)$ 和 $2C(t/2)S(t/2)=S(t)$ 得 $\mathcal A\mathcal B=W^2$，其中 $W=C(t)-(1-\tfrac12x)S(t)$ 是注 \ref{rem:general} 中取 $\beta=1$、$\ah=-\frac12$ 的级数。级数 $W$ 就是这样来的。
+\item 在三条直线上，$e_n$ 与 $f_n/n$ 都是 $n$ 的仿射函数。这种形状的系数正是 Sheffer 型正交多项式的递推系数，Meixner 对这些多项式作了分类 \cite{Meixner}。
 \item 三条直线交于点 $(0,\tfrac12)$，在这一点 $f(x,t)=1$。在族 9a 中，这一点对应 $\kappa=-1$。
 \end{enumerate}
 \end{remark}
 
 \begin{corollary}\label{cor:dual}
-设 $\mu=(0,1,\gamma,\tfrac12,-1,\gamma')$。则 $f(x,t;D\mu)$ 等于一个系数为多项式的 J-分式，当且仅当 $(\gamma,\gamma')$ 在 $\Lambda_1$、$\Lambda_2$ 或 $\Lambda_3$ 上。在伸缩意义下，这些 $D\mu$ 就是参数 $(\alpha,-2\alpha,\gamma,\alpha',-\alpha',\gamma')$，$\alpha\alpha'\ne0$；这个族含有族 9b。
+设 $\mu=(0,1,\gamma,\tfrac12,-1,\gamma')$。则 $f(x,t;D\mu)$ 等于一个系数为多项式的 J-分式，当且仅当 $(\gamma,\gamma')$ 在 $\Lambda_1$、$\Lambda_2$ 或 $\Lambda_3$ 上。在伸缩意义下，这些 $D\mu$ 就是参数 $(\alpha,-2\alpha,\delta,\alpha',-\alpha',\delta')$，$\alpha\alpha'\ne0$；这个族含有族 9b 中 $\alpha\alpha'\ne0$ 的部分。
 \end{corollary}
 
 \begin{proof}
@@ -462,10 +470,10 @@ $W$ 的常数项为 $1$，所以 $W$ 可逆。由引理 \ref{lem:CS} 和 $W_t=sS
 \end{proof}
 
 \section{计算机核验}\label{sec:computation}
-一个只用精确有理数运算的程序在前若干行上核验本文的等式。对 $\beta=\ah=1$、$31$ 个整数 $\kappa=-3,\dots,27$ 和 $n\le30$，它核验命题 \ref{prop:subst}、$a_1=2$、$a_2=\kappa+1$、$b_0=1$ 时的引理 \ref{lem:zhu}、命题 \ref{prop:egf}、定理 \ref{thm:main} 和对偶 \eqref{eq:duality}。这些等式两边都是 $\kappa$ 的不超过 $n$ 次的多项式，所以这些 $\kappa$ 值涵盖了所有 $\kappa$。对 $n\le14$，它在 $20$ 个随机整数点 $(\beta,\ah,\kappa)$ 上重复这些核验，在 $20$ 个随机整数点 $(a_1,a_2,b_0)$ 上核验引理 \ref{lem:zhu}，并在 $13$ 个 $\gamma$ 值上核验定理 \ref{thm:plane}、推论 \ref{cor:dual} 中的 J-分式和引理 \ref{lem:L1L2}。它还在 $20$ 个随机点 $\mu\in\QQ^6$、$x\in\QQ$ 上核验引理 \ref{lem:e1} 中的公式，并对平面及其对偶核验 $e_1$ 在三条直线上是多项式、在直线外的 $20$ 个随机点上不是多项式。程序只需要 Python 标准库，几秒内运行完毕。它在仓库 \url{https://github.com/oscar030406/math-conjecture-blitz} 的 \texttt{gkp-continued-fractions} 文件夹中，存档于 \href{https://doi.org/10.5281/zenodo.24593180}{doi:10.5281/zenodo.24593180}。
+一个只用精确有理数运算的程序在前若干行上核验本文的等式。对 $\beta=\ah=1$、$31$ 个整数 $\kappa=-3,\dots,27$ 和 $n\le30$，它核验命题 \ref{prop:subst}、$a_1=2$、$a_2=\kappa+1$、$b_0=1$ 时的引理 \ref{lem:zhu}、命题 \ref{prop:egf}、定理 \ref{thm:main} 和对偶 \eqref{eq:duality}。这些等式两边都是 $\kappa$ 的不超过 $n$ 次的多项式，所以对 $n\le30$，这些 $\kappa$ 值涵盖了所有 $\kappa$。对 $n\le14$，它在 $20$ 个随机整数点 $(\beta,\ah,\kappa)$ 上重复这些核验，在 $20$ 个随机整数点 $(a_1,a_2,b_0)$ 上核验引理 \ref{lem:zhu}，并在 $13$ 个 $\gamma$ 值上核验定理 \ref{thm:plane}、推论 \ref{cor:dual} 中的 J-分式和引理 \ref{lem:L1L2}。它还在 $20$ 个随机点 $\mu\in\QQ^6$、$x\in\QQ$ 上核验引理 \ref{lem:e1} 中的公式，并对平面及其对偶核验 $e_1$ 在三条直线上是多项式、在直线外的 $20$ 个随机点上不是多项式。程序只需要 Python 标准库，几秒内运行完毕。它在仓库 \url{https://github.com/oscar030406/math-conjecture-blitz} 的 \texttt{gkp-continued-fractions} 文件夹中，存档于 \href{https://doi.org/10.5281/zenodo.24593180}{doi:10.5281/zenodo.24593180}。
 
 \section*{AI 使用说明}
-Claude Sonnet 5.6（Anthropic）在筛查论文中的公开问题时发现了这两个猜想。Claude Opus 5.5（Anthropic）选定了这个问题，并找到了第 \ref{sec:egf} 节的证明。另一个 Claude Opus 5.5 实例检索了文献，第三个实例审读这个证明，查找其中的错误。两个 Claude Opus 5.6（Anthropic）实例各自只拿到 PDF 文件，审稿并重算了文中的等式。它们发现了命题 \ref{prop:subst} 及其与 Zhu 的 J-分式的联系、引理 \ref{lem:e1}、引理 \ref{lem:L1L2}、注 \ref{rem:stieltjes} 的证明途径，以及注 \ref{rem:lines} 中与 Maier 的族的联系。Claude Opus 5.5 写出了现在形式的证明，写了第 \ref{sec:computation} 节的程序，并写了英文论文和这份中文副本。我设定任务，协调这些模型，核对结果，并对论文负责。
+Claude Sonnet 5.6（Anthropic）在筛查论文中的公开问题时发现了这两个猜想。Claude Opus 5.5（Anthropic）选定了这个问题，并找到了第 \ref{sec:egf} 节的证明。另一个 Claude Opus 5.5 实例检索了文献，第三个实例审读这个证明，查找其中的错误。两个 Claude Opus 5.6（Anthropic）实例各自只拿到 PDF 文件，审稿并重算了文中的等式。它们发现了命题 \ref{prop:subst} 及其与 Zhu 的 J-分式的联系、引理 \ref{lem:e1}、引理 \ref{lem:L1L2}、注 \ref{rem:stieltjes} 的证明途径，以及注 \ref{rem:lines} 中与 Maier 的族的联系。另外两个 Claude Opus 5.6 实例审读了修订稿，给出了注 \ref{rem:lines}(4) 中的级数 $\mathcal A$、$\mathcal B$ 和第 \ref{sec:plane} 节中 $G=0$ 的情形。现在形式的证明、第 \ref{sec:computation} 节的程序、英文论文和这份中文副本由 Claude Opus 5.5 写成。我设定任务，协调这些模型，核对结果，并对论文负责。
 
 \begin{thebibliography}{99}
 \bibitem{BSV} J. F. Barbero G., J. Salas and E. J. S. Villase\~nor, Bivariate generating functions for a class of linear recurrences: general structure, \emph{J. Combin. Theory Ser. A} 125 (2014), 146--165.
