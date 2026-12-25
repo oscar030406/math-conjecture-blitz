@@ -1,0 +1,401 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\definecolor{link}{HTML}{125866}
+\hypersetup{colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdftitle={Continued fractions for two families of Graham-Knuth-Patashnik recurrences}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{example}{Running example}
+\numberwithin{equation}{section}
+\newcommand{\ah}{\widehat\alpha'}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\KK}{\mathbb K}
+\title{Continued fractions for two families\\ of Graham--Knuth--Patashnik recurrences}
+\author{Zexin Lin}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Salas and Sokal conjectured that for two dual families of the Graham--Knuth--Patashnik recurrence $T(n,k)=(\alpha n+\beta k+\gamma)T(n-1,k)+(\alpha'n+\beta'k+\gamma')T(n-1,k-1)$, which they call 9a and 9b, the generating function of the row polynomials has a T-fraction and an equivalent J-fraction with explicit polynomial coefficients. We prove both conjectures. The coefficients of the T-fractions are polynomials with nonnegative coefficients, so the row polynomials form a coefficientwise Hankel-totally positive sequence. In particular each $T(n,k)$ is a polynomial with nonnegative coefficients in the parameters, although the recurrence has coefficients of both signs. The proof writes the exponential generating function as a power of an explicit formal power series, a special case of a formula of Maier, and reads off the J-fraction from the production matrix of an exponential Riordan array. The same method gives a partial answer to the problem of Salas and Sokal of classifying the recurrences with J-fractions. In the plane $\alpha=0$, $\beta'=-2\alpha'$ that contains family 9a, the J-fractions whose coefficients $e_n$ and $f_n/n$ are affine functions of $n$ occur exactly on three lines through a common point.
+\end{abstract}
+
+\section{Introduction}
+Graham, Knuth and Patashnik \cite[Problem 6.94]{GKP} asked for the solution of the recurrence
+\begin{equation}\label{eq:gkp}
+  T(n,k)=(\alpha n+\beta k+\gamma)\,T(n-1,k)+(\alpha'n+\beta'k+\gamma')\,T(n-1,k-1)\qquad(n\ge1),
+\end{equation}
+with $T(0,k)=\delta_{k0}$ and $T(n,k)=0$ for $k<0$ or $k>n$. Its special cases include the binomial coefficients, the Stirling numbers of both kinds and the Eulerian numbers. Barbero, Salas and Villase\~nor \cite{BSV} described the exponential generating function of the solution through a first-order partial differential equation. Salas and Sokal \cite{SS} then studied the row polynomials $P_n(x)=\sum_{k=0}^nT(n,k)x^k$ and asked for which parameters $\mu=(\alpha,\beta,\gamma,\alpha',\beta',\gamma')$ the ordinary generating function
+\[
+  f(x,t)=\sum_{n\ge0}P_n(x)\,t^n
+\]
+has a T-fraction or a J-fraction, as in \eqref{eq:JT} below, whose coefficients are polynomials in $x$ \cite[Problems 6.1 and 6.2]{SS}. Such expansions with nonnegative coefficients imply strong positivity. By a theorem of P\'etr\'eolle, Sokal and Zhu \cite[\S9]{PSZ}, stated as \cite[Theorem 6.7]{SS}, a T-fraction whose coefficients are polynomials with nonnegative coefficients makes the sequence $(P_n)_{n\ge0}$ coefficientwise Hankel-totally positive: every minor of the infinite Hankel matrix $(P_{i+j})_{i,j\ge0}$ is a polynomial with nonnegative coefficients.
+
+Salas and Sokal found such expansions for several families and stated two conjectures for the families they call 9a and 9b \cite[\S5.2.2]{SS}. Family 9a has $\mu=(0,\beta,(\kappa+1)\beta,-\ah,2\ah,\kappa\ah)$, so that \eqref{eq:gkp} reads
+\begin{equation}\label{eq:9a}
+  T(n,k)=(k+\kappa+1)\beta\,T(n-1,k)+(2k-n+\kappa)\ah\,T(n-1,k-1).
+\end{equation}
+Family 9b is its dual, with $\mu=(\alpha,-2\alpha,\kappa\alpha,\alpha',-\alpha',(\kappa+1)\alpha')$ and
+\begin{equation}\label{eq:9b}
+  T(n,k)=(n-2k+\kappa)\alpha\,T(n-1,k)+(n-k+\kappa+1)\alpha'\,T(n-1,k-1).
+\end{equation}
+The factors $2k-n+\kappa$ and $n-2k+\kappa$ take both signs, so the recurrences do not show that $T(n,k)$ is a polynomial with nonnegative coefficients in the parameters.
+
+We write J-fractions and T-fractions as
+\begin{equation}\label{eq:JT}
+  \cfrac{1}{1-e_0t-\cfrac{f_1t^2}{1-e_1t-\cfrac{f_2t^2}{1-\cdots}}}
+  \qquad\text{and}\qquad
+  \cfrac{1}{1-d_1t-\cfrac{c_1t}{1-d_2t-\cfrac{c_2t}{1-\cdots}}}\,.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+\textup{(a)} \cite[Conjecture 5.6]{SS} For family 9a, $f(x,t)$ equals the J-fraction in \eqref{eq:JT} with
+\[
+  e_n=(\kappa+2n+1)(\beta+\ah x),\qquad f_n=n(\kappa+n)(\ah x)^2.
+\]
+For family 9b, $f(x,t)$ equals the J-fraction with $e_n=(\kappa+2n+1)(\alpha+\alpha'x)$ and $f_n=n(\kappa+n)\alpha^2$.
+
+\textup{(b)} \cite[Conjecture 5.5]{SS} For family 9a, $f(x,t)$ equals the T-fraction in \eqref{eq:JT} with
+\[
+  c_{2k-1}=(\kappa+k)\ah x,\qquad c_{2k}=k\ah x,\qquad d_{2k-1}=(\kappa+2k-1)\beta,\qquad d_{2k}=0\qquad(k\ge1).
+\]
+For family 9b, $f(x,t)$ equals the T-fraction with $c_{2k-1}=(\kappa+k)\alpha$, $c_{2k}=k\alpha$, $d_{2k-1}=(\kappa+2k-1)\alpha'x$ and $d_{2k}=0$.
+
+All four identities hold in $\ZZ[x,\beta,\ah,\kappa][[t]]$, respectively $\ZZ[x,\alpha,\alpha',\kappa][[t]]$.
+\end{theorem}
+
+\begin{corollary}\label{cor:tp}
+For family 9a, the sequence $(P_n(x))_{n\ge0}$ is coefficientwise Hankel-totally positive in $x,\beta,\ah,\kappa$. In particular, every $T(n,k)$ is a polynomial in $\beta,\ah,\kappa$ with nonnegative integer coefficients. The same holds for family 9b with $x,\alpha,\alpha',\kappa$.
+\end{corollary}
+
+\begin{example}
+For $\kappa=0$ and $\beta=\ah=1$, recurrence \eqref{eq:9a} is $T(n,k)=(k+1)T(n-1,k)+(2k-n)T(n-1,k-1)$, and its first rows are
+\[
+  P_0=1,\quad P_1=1+x,\quad P_2=1+2x+2x^2,\quad P_3=1+3x+8x^2+6x^3.
+\]
+Theorem~\ref{thm:main}(a) gives $e_n=(2n+1)(1+x)$ and $f_n=n^2x^2$. Expanding the J-fraction to third order gives $e_0^3+2e_0f_1+e_1f_1=(1+x)^3+5x^2(1+x)=P_3$.
+\end{example}
+
+Salas and Sokal checked their Conjecture 5.5 for $n\le20$ and observed that the two conjectures are equivalent, because the T-fractions have $d_i=0$ at all even levels $i$ and can therefore be contracted to J-fractions \cite[Proposition 4.2]{SS}.
+
+Our proof has three steps. First, for $\beta=\ah=1$ the exponential generating function $F(x,t)=\sum_nP_n(x)t^n/n!$ equals $W^{-(\kappa+1)}$ for an explicit formal power series $W$ (Proposition~\ref{prop:egf}). This is a special case of a closed form of Maier \cite[Theorem 6.2]{Maier} for the exponential generating functions of a two-parameter family of recurrences that contains family 9a up to scaling. We give a short proof in formal power series that uses no square roots. Second, the quotient $H=S/W$, where $S$ is a second explicit series, satisfies a Riccati equation, and $F_t/F$ is an affine function of $H$ (Lemma~\ref{lem:riccati}). Hence the series $FH^k/k!$ satisfy a three-term differential recurrence, which gives the J-fraction (Section~\ref{sec:proofs}). Third, the even contraction of T-fractions turns the J-fraction into the T-fraction. Scaling gives general $\beta$ and $\ah$, and duality gives family 9b.
+
+The same method gives a partial answer to Problem 6.2 of \cite{SS}. We say that a J-fraction is of Meixner form if $e_n$ and $f_n/n$ are affine functions of $n$ (Definition~\ref{def:meixner}). The J-fractions of Theorem~\ref{thm:main} and of \cite[Corollary 5.3 and Proposition 5.7]{SS} have this form. Section~\ref{sec:plane} characterizes the J-fractions of Meixner form by a Riccati equation for $F_t/F$. It then shows that in the plane $\alpha=0$, $\beta'=-2\alpha'$ with $\beta\alpha'\ne0$, which contains family 9a, these J-fractions occur exactly on three lines (Theorem~\ref{thm:plane}). One line is family 9a, and another carries a J-fraction proved by Zhu \cite[Theorem 1.3(vii)]{Zhu}.
+
+Section~\ref{sec:prelim} collects the facts we use about the recurrence and about continued fractions. Section~\ref{sec:egf} computes the exponential generating function of family 9a, Section~\ref{sec:proofs} proves Theorem~\ref{thm:main} and Corollary~\ref{cor:tp}, Section~\ref{sec:plane} treats the plane of family 9a, and Section~\ref{sec:computation} describes a computer check.
+
+\section{Preliminaries}\label{sec:prelim}
+This section collects the differential equation for $F$, the scaling and duality of the parameters, and two lemmas on continued fractions. Section~\ref{sec:proofs} uses all of them, and Section~\ref{sec:plane} uses the first three.
+
+\subsection{The differential equation}
+Multiplying \eqref{eq:gkp} by $x^k$ and summing over $k$ gives \cite[(1.5)]{SS}
+\begin{equation}\label{eq:rows}
+  P_n(x)=\bigl[n(\alpha+\alpha'x)+\gamma+(\beta'+\gamma')x\bigr]P_{n-1}(x)+x(\beta+\beta'x)P_{n-1}'(x)\qquad(n\ge1),
+\end{equation}
+where the prime denotes $d/dx$. We write
+\[
+  \ell=\alpha+\alpha'x,\qquad q=x(\beta+\beta'x),\qquad P_1=\alpha+\gamma+(\alpha'+\beta'+\gamma')x
+\]
+for the coefficients in \eqref{eq:rows} and the first row. Multiplying \eqref{eq:rows} by $t^{n-1}/(n-1)!$, summing over $n\ge1$ and using $n=(n-1)+1$ gives \cite[(1.6)]{SS}
+\begin{equation}\label{eq:pde}
+  (1-\ell t)\,F_t=q\,F_x+P_1F,\qquad F(x,0)=1.
+\end{equation}
+Conversely, comparing the coefficients of $t^{n-1}/(n-1)!$ in \eqref{eq:pde} gives back \eqref{eq:rows}. So $F$ is the only formal power series in $t$ with constant term $1$ that satisfies \eqref{eq:pde}. This holds over every field $\KK\supseteq\QQ(x)$ that contains the parameters, and we use it in that form. By \eqref{eq:rows} with $n=2$,
+\begin{equation}\label{eq:G}
+  P_2=(\ell+P_1)P_1+qP_1',\qquad\text{so}\qquad G:=P_2-P_1^2=\ell P_1+qP_1'.
+\end{equation}
+
+\subsection{Scaling and duality}\label{sec:symmetries}
+For $c,d\in\CC$ put $S_{c,d}\mu=(c\alpha,c\beta,c\gamma,d\alpha',d\beta',d\gamma')$. Then $T(n,k;S_{c,d}\mu)=c^{n-k}d^kT(n,k;\mu)$, so for $c\ne0$
+\begin{equation}\label{eq:scaling}
+  P_n(x;S_{c,d}\mu)=c^nP_n(dx/c;\mu)
+\end{equation}
+\cite[\S2.1]{SS}, that is, $f(x,t;S_{c,d}\mu)=f(dx/c,ct;\mu)$. So if $f(x,t;\mu)$ has a J-fraction with coefficients $e_n(x)$ and $f_n(x)$, then $f(x,t;S_{c,d}\mu)$ has the J-fraction with coefficients $c\,e_n(dx/c)$ and $c^2f_n(dx/c)$. Likewise, T-fraction coefficients $c_i(x)$ and $d_i(x)$ become $c\,c_i(dx/c)$ and $c\,d_i(dx/c)$. For the dual parameter $D\mu=(\alpha'+\beta',-\beta',\gamma',\alpha+\beta,-\beta,\gamma)$ one has $T(n,k;D\mu)=T(n,n-k;\mu)$ \cite[\S2.1]{SS}, so
+\begin{equation}\label{eq:duality}
+  P_n(x;D\mu)=x^nP_n(1/x;\mu),
+\end{equation}
+that is, $f(x,t;D\mu)=f(1/x,xt;\mu)$. So J-fraction coefficients $e_n(x)$ and $f_n(x)$ for $\mu$ give the coefficients $xe_n(1/x)$ and $x^2f_n(1/x)$ for $D\mu$, and T-fraction coefficients $c_i(x)$ and $d_i(x)$ give $xc_i(1/x)$ and $xd_i(1/x)$. The dual of family 9a with parameters $(\beta,\ah,\kappa)$ is family 9b with $\alpha=\ah$, $\alpha'=\beta$ and the same $\kappa$.
+
+\subsection{Continued fractions}
+Let $A$ be a commutative ring and let $e_k,f_k,c_k,d_k\in A$. There is exactly one sequence $(R_k)_{k\ge0}$ in $A[[t]]$ with
+\[
+  R_k=\frac{1}{1-e_kt-f_{k+1}t^2R_{k+1}}\qquad(k\ge0),
+\]
+and the J-fraction in \eqref{eq:JT} means $R_0$. Similarly, the T-fraction means $T_1$ for the only sequence $(T_i)_{i\ge1}$ with $T_i=1/(1-d_it-c_itT_{i+1})$. For uniqueness, if $(T_i)$ and $(\tilde T_i)$ both satisfy the recursion, then $T_i-\tilde T_i=c_itT_i\tilde T_i(T_{i+1}-\tilde T_{i+1})$. So $T_i-\tilde T_i$ is divisible by $t^m$ for every $m$, and the same argument applies to J-fractions. For existence, start from $T_N=1$ and compute $T_{N-1},\dots,T_1$. The coefficient of $t^m$ in $T_i$ does not change once $N>i+m$, and the limits satisfy the recursion.
+
+The next lemma is Flajolet's combinatorial theory of J-fractions \cite[Theorem 1]{Flajolet}, written for exponential generating functions. In the language of exponential Riordan arrays, its hypothesis says that the array $(n!\,[t^n]L_k)_{n,k\ge0}$ has a tridiagonal production matrix \cite{DFR}. Zhu proves J-fractions for triangles in the same way \cite[Theorem 2.1]{Zhu}.
+
+\begin{lemma}\label{lem:production}
+Let $A$ be a commutative $\QQ$-algebra, let $e_k,f_k\in A$, and let $L_k\in t^k/k!+t^{k+1}A[[t]]$ for $k\ge0$ satisfy
+\begin{equation}\label{eq:production}
+  \partial_tL_k=L_{k-1}+e_kL_k+f_{k+1}L_{k+1}\qquad(k\ge0),\qquad L_{-1}=0.
+\end{equation}
+Then $\sum_{n\ge0}(n!\,[t^n]L_0)\,t^n$ equals the J-fraction in \eqref{eq:JT} with these $e_k$ and $f_k$.
+\end{lemma}
+
+\begin{proof}
+Put $a(n,k)=n!\,[t^n]L_k$. Then $a(n,k)=0$ for $n<k$, $a(k,k)=1$, and \eqref{eq:production} says that
+\[
+  a(n+1,k)=a(n,k-1)+e_k\,a(n,k)+f_{k+1}\,a(n,k+1).
+\]
+By induction on $n$, $a(n,k)$ is the total weight of the paths with $n$ steps from height $0$ to height $k$ that use rises $(1,1)$ of weight $1$, level steps $(1,0)$ at height $h$ of weight $e_h$, and falls $(1,-1)$ from height $h$ of weight $f_h$, and never go below height $0$. For $k\ge0$ let $M_k\in A[[t]]$ count, by number of steps, the paths of this kind from height $k$ to height $k$ that never go below $k$. Cutting such a path at its visits to height $k$ splits it into level steps at height $k$ and pieces consisting of a rise, a path counted by $M_{k+1}$ and a fall. Hence $M_k=1/(1-e_kt-f_{k+1}t^2M_{k+1})$. By uniqueness, $M_0$ is the J-fraction, and $M_0=\sum_na(n,0)t^n$.
+\end{proof}
+
+\begin{lemma}[{\cite[Proposition 4.2]{SS}}]\label{lem:contraction}
+If $d_{2k}=0$ for all $k\ge1$, then the T-fraction in \eqref{eq:JT} equals the J-fraction with
+\[
+  e_0=c_1+d_1,\qquad e_k=c_{2k}+c_{2k+1}+d_{2k+1},\qquad f_k=c_{2k-1}c_{2k}\qquad(k\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+For $a,b,d\in A$ and $X\in A[[t]]$ let $Z=1/(1-dt-btX)$. Then $1-atZ=(1-(a+d)t-btX)Z$, and therefore
+\begin{equation}\label{eq:twostep}
+  \frac{1}{1-atZ}=\frac{1-dt-btX}{1-(a+d)t-btX}=1+\frac{at}{1-(a+d)t-btX}.
+\end{equation}
+Let $(T_i)_{i\ge1}$ be the tails of the T-fraction and, for $k\ge1$,
+\[
+  R_k=\frac{1}{1-(c_{2k}+d_{2k+1})t-c_{2k+1}tT_{2k+2}}.
+\]
+Since $d_{2k}=0$, we have $T_{2k}=1/(1-c_{2k}tT_{2k+1})$ and $T_{2k+1}=1/(1-d_{2k+1}t-c_{2k+1}tT_{2k+2})$, so \eqref{eq:twostep} gives $T_{2k}=1+c_{2k}tR_k$. Substituting $T_{2k+2}=1+c_{2k+2}tR_{k+1}$ into the definition of $R_k$, and $T_2=1+c_2tR_1$ into $T_1=1/(1-d_1t-c_1tT_2)$, gives
+\[
+  R_k=\frac{1}{1-(c_{2k}+c_{2k+1}+d_{2k+1})t-c_{2k+1}c_{2k+2}t^2R_{k+1}},\qquad
+  T_1=\frac{1}{1-(c_1+d_1)t-c_1c_2t^2R_1}.
+\]
+So $T_1,R_1,R_2,\dots$ satisfy the recursion of the J-fraction with the stated coefficients, and $T_1$ is that J-fraction by uniqueness.
+\end{proof}
+
+\section{The exponential generating function of family 9a}\label{sec:egf}
+This section proves that the exponential generating function of family 9a is $W^{-(\kappa+1)}$ (Proposition~\ref{prop:egf}) and that $H=S/W$ satisfies a Riccati equation (Lemma~\ref{lem:riccati}). Section~\ref{sec:proofs} builds the J-fraction from these two facts.
+
+In this section and in Section~\ref{sec:proofs} up to the scaling step, $\beta=\ah=1$, $\kappa$ is an indeterminate, and all series have coefficients in $\QQ[\kappa,x]$. Family 9a is then $\mu=(0,1,\kappa+1,-1,2,\kappa)$, with $\ell=-x$, $q=x(1+2x)$ and $P_1=(\kappa+1)(1+x)$, and \eqref{eq:pde} reads
+\begin{equation}\label{eq:pde9a}
+  (1+xt)F_t=x(1+2x)F_x+(\kappa+1)(1+x)F.
+\end{equation}
+Let $s=1+2x$ and define
+\begin{equation}\label{eq:CS}
+  C=\sum_{m\ge0}\frac{s^m\,t^{2m}}{(2m)!},\qquad S=\sum_{m\ge0}\frac{s^m\,t^{2m+1}}{(2m+1)!}.
+\end{equation}
+Formally $C=\cosh(t\sqrt s)$ and $S=\sinh(t\sqrt s)/\sqrt s$. Only integral powers of $s$ occur in \eqref{eq:CS}, so $C$ and $S$ have coefficients in $\QQ[x]$, and no square root is used below.
+
+\begin{lemma}\label{lem:CS}
+$C_t=sS$, $S_t=C$, $C_x=tS$, $sS_x=tC-S$ and $C^2-sS^2=1$.
+\end{lemma}
+
+\begin{proof}
+The first four identities follow by differentiating \eqref{eq:CS} term by term. For the fourth, the coefficient of $t^{2m+1}$ is $2m\,s^m/(2m+1)!$ on both sides. For the last, the $t$-derivative of $C^2-sS^2$ is $2C\cdot sS-2sS\cdot C=0$, and its constant term is $1$.
+\end{proof}
+
+\begin{proposition}\label{prop:W}
+The series $W=C-(1+x)S$ has constant term $1$ and satisfies
+\begin{equation}\label{eq:Wpde}
+  (1+xt)W_t=x(1+2x)W_x-(1+x)W.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:CS}, $W_t=sS-(1+x)C$ and $W_x=tS-S-(1+x)S_x$, so $x(1+2x)W_x=xs(t-1)S-x(1+x)(tC-S)$. Hence
+\begin{align*}
+  &(1+xt)W_t-x(1+2x)W_x+(1+x)W\\
+  &\qquad=(1+xt)\bigl(sS-(1+x)C\bigr)-xs(t-1)S+x(1+x)(tC-S)+(1+x)C-(1+x)^2S.
+\end{align*}
+The coefficient of $C$ is $-(1+xt)(1+x)+x(1+x)t+(1+x)=0$. The coefficient of $S$ is $(1+xt)s-xs(t-1)-x(1+x)-(1+x)^2=s(1+x)-(1+x)(1+2x)=0$.
+\end{proof}
+
+\begin{proposition}[Maier {\cite[Theorem 6.2]{Maier}}]\label{prop:egf}
+For family 9a with $\beta=\ah=1$, $F=W^{-(\kappa+1)}$, where $W^{-(\kappa+1)}=\exp(-(\kappa+1)\log W)$ and $\log W\in t\,\QQ[x][[t]]$.
+\end{proposition}
+
+\begin{proof}
+The series $U=W^{-(\kappa+1)}$ has constant term $1$, and $U_t=-(\kappa+1)W^{-\kappa-2}W_t$, $U_x=-(\kappa+1)W^{-\kappa-2}W_x$. By \eqref{eq:Wpde} in Proposition~\ref{prop:W},
+\[
+  (1+xt)U_t-x(1+2x)U_x=-(\kappa+1)W^{-\kappa-2}\cdot\bigl(-(1+x)W\bigr)=(\kappa+1)(1+x)U.
+\]
+So $U$ satisfies \eqref{eq:pde9a}, and $U=F$ by uniqueness.
+\end{proof}
+
+\begin{example}
+For $\kappa=0$, $F=1/W$. At $x=0$ we have $s=1$ and $W=\cosh t-\sinh t=e^{-t}$, so $F=e^t$ and $P_n(0)=T(n,0)=1$. At $x=-1/2$ we have $s=0$, $C=1$ and $S=t$, so $W=1-t/2$ and $P_n(-1/2)=n!/2^n$. For example, $P_3(-1/2)=1-\tfrac32+2-\tfrac34=\tfrac34$.
+\end{example}
+
+\begin{remark}\label{rem:general}
+By \eqref{eq:scaling}, for general $\beta$ and $\ah$ the same formula holds with $s=\beta^2+2\beta\ah x$ in \eqref{eq:CS} and $W=C-(\beta+\ah x)S$.
+\end{remark}
+
+\begin{lemma}\label{lem:riccati}
+The series $H=S/W$ has constant term $0$, and
+\begin{align}
+  H_t&=1+2(1+x)H+x^2H^2,\label{eq:Hriccati}\\
+  F_t/F&=(\kappa+1)\bigl((1+x)+x^2H\bigr).\label{eq:logderiv}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The series $W$ is invertible because its constant term is $1$. By Lemma~\ref{lem:CS} and $W_t=sS-(1+x)C$,
+\[
+  H_t=\frac{S_tW-SW_t}{W^2}=\frac{C^2-(1+x)CS-sS^2+(1+x)CS}{W^2}=\frac{1}{W^2}.
+\]
+Since $W+(1+x)S=C$,
+\[
+  \bigl(1+2(1+x)H+x^2H^2\bigr)W^2=W^2+2(1+x)SW+x^2S^2=C^2-\bigl((1+x)^2-x^2\bigr)S^2=C^2-sS^2=1,
+\]
+which proves \eqref{eq:Hriccati}. By Proposition~\ref{prop:egf}, $F_t/F=-(\kappa+1)W_t/W=(\kappa+1)\bigl((1+x)C-sS\bigr)/W$, and $(1+x)C-sS=(1+x)W+\bigl((1+x)^2-s\bigr)S=(1+x)W+x^2S$.
+\end{proof}
+
+\section{Proofs of Theorem~\ref{thm:main} and Corollary~\ref{cor:tp}}\label{sec:proofs}
+The J-fraction follows from Lemma~\ref{lem:riccati} and Lemma~\ref{lem:production}, and the T-fraction from the J-fraction and Lemma~\ref{lem:contraction}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a)]
+Let first $\beta=\ah=1$. For $k\ge0$ put $L_k=FH^k/k!$. By \eqref{eq:Hriccati}, $H=t+O(t^2)$, so $L_k\in t^k/k!+t^{k+1}\QQ[\kappa,x][[t]]$. By \eqref{eq:Hriccati} and \eqref{eq:logderiv},
+\begin{align*}
+  \partial_tL_k&=\frac{F_t}{F}L_k+\frac{FH^{k-1}H_t}{(k-1)!}\\
+  &=(\kappa+1)(1+x)L_k+(\kappa+1)x^2\frac{FH^{k+1}}{k!}+L_{k-1}+2k(1+x)L_k+kx^2\frac{FH^{k+1}}{k!}\\
+  &=L_{k-1}+(\kappa+2k+1)(1+x)L_k+(k+1)(\kappa+k+1)x^2L_{k+1},
+\end{align*}
+where for $k=0$ the terms with $H^{k-1}$ are absent. In the running example $\kappa=0$ this reads $\partial_tL_k=L_{k-1}+(2k+1)(1+x)L_k+(k+1)^2x^2L_{k+1}$. Lemma~\ref{lem:production} with $e_k=(\kappa+2k+1)(1+x)$ and $f_{k+1}=(k+1)(\kappa+k+1)x^2$ shows that $\sum_n(n!\,[t^n]F)\,t^n=f(x,t)$ equals the J-fraction with $e_n=(\kappa+2n+1)(1+x)$ and $f_n=n(\kappa+n)x^2$.
+
+For $\beta\ah\ne0$, family 9a with parameters $(\beta,\ah,\kappa)$ is $S_{\beta,\ah}$ applied to family 9a with parameters $(1,1,\kappa)$. By Section~\ref{sec:symmetries}, its J-fraction has the coefficients $\beta(\kappa+2n+1)(1+\ah x/\beta)=(\kappa+2n+1)(\beta+\ah x)$ and $\beta^2n(\kappa+n)(\ah x/\beta)^2=n(\kappa+n)(\ah x)^2$. For each $n$, the coefficient of $t^n$ on either side is a polynomial in $x,\beta,\ah,\kappa$ with integer coefficients, and the two polynomials agree whenever $\beta\ah\ne0$. So they are equal, and the identity holds in $\ZZ[x,\beta,\ah,\kappa][[t]]$.
+
+By Section~\ref{sec:symmetries}, family 9b with parameters $(\alpha,\alpha',\kappa)$ is the dual of family 9a with $\beta=\alpha'$ and $\ah=\alpha$. The substitution $x\mapsto1/x$, $t\mapsto xt$ turns the J-fraction of family 9a into one with coefficients $x(\kappa+2n+1)(\alpha'+\alpha/x)=(\kappa+2n+1)(\alpha+\alpha'x)$ and $x^2n(\kappa+n)(\alpha/x)^2=n(\kappa+n)\alpha^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b)]
+For family 9a, $d_{2k}=0$, and Lemma~\ref{lem:contraction} gives the J-fraction with
+\begin{align*}
+  e_0&=(\kappa+1)\ah x+(\kappa+1)\beta,\\
+  e_k&=k\ah x+(\kappa+k+1)\ah x+(\kappa+2k+1)\beta=(\kappa+2k+1)(\beta+\ah x),\\
+  f_k&=(\kappa+k)\ah x\cdot k\ah x=k(\kappa+k)(\ah x)^2.
+\end{align*}
+This is the J-fraction of part (a), so the T-fraction equals $f(x,t)$. For family 9b, the same lemma gives $e_k=k\alpha+(\kappa+k+1)\alpha+(\kappa+2k+1)\alpha'x=(\kappa+2k+1)(\alpha+\alpha'x)$, also for $k=0$, and $f_k=k(\kappa+k)\alpha^2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:tp}]
+The coefficients $c_i$ and $d_i$ of the T-fractions in Theorem~\ref{thm:main}(b) are polynomials with nonnegative integer coefficients in $x,\beta,\ah,\kappa$, respectively in $x,\alpha,\alpha',\kappa$. By \cite[Theorem 6.7]{SS}, proved in \cite[\S9]{PSZ}, the coefficients of such a T-fraction form a coefficientwise Hankel-totally positive sequence. The $1\times1$ minors are the polynomials $P_n(x)$, so every $T(n,k)$ has nonnegative coefficients. They are integers because the expansion of a T-fraction has integer coefficients in the $c_i$ and $d_i$.
+\end{proof}
+
+\section{J-fractions of Meixner form in the plane of family 9a}\label{sec:plane}
+This section characterizes the J-fractions of Meixner form for every $\mu$ (Propositions~\ref{prop:criterion} and~\ref{prop:compatibility}) and then finds them in the plane of family 9a (Theorem~\ref{thm:plane}). Throughout, $\mu\in\CC^6$ is fixed, and $\KK=\CC(x)$.
+
+\begin{definition}\label{def:meixner}
+A J-fraction with coefficients in $\KK$ is of \emph{Meixner form} if there are $a_0,a_1,b_0,b_1\in\KK$ with $b_0\ne0$ such that $e_n=a_0+na_1$ for $n\ge0$ and $f_n=n\bigl(b_0+(n-1)b_1\bigr)$ for $n\ge1$.
+\end{definition}
+
+These are the recurrence coefficients of the orthogonal polynomials of Sheffer type classified by Meixner \cite{Meixner}. The next two propositions characterize J-fractions of Meixner form through the logarithmic derivative $y=F_t/F$. By \eqref{eq:pde} and \eqref{eq:G}, $y$ has constant term $P_1$, and the coefficient of $t$ in $y$ is $P_2-P_1^2=G$.
+
+\begin{proposition}\label{prop:criterion}
+Suppose $G\ne0$. Then $f(x,t)$ equals a J-fraction of Meixner form if and only if $y_t=p_0+p_1y+p_2y^2$ for some $p_0,p_1,p_2\in\KK$. In this case one such J-fraction has
+\begin{equation}\label{eq:meixnercoeff}
+  e_n=P_1+n(p_1+2p_2P_1),\qquad f_n=nG\bigl(1+(n-1)p_2\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $R(Y)=p_0+p_1Y+p_2Y^2$. Suppose first that $y_t=R(y)$. Comparing constant terms gives $R(P_1)=G$. Put $H=(y-P_1)/G$, so that $H$ has constant term $0$ and $y=P_1+GH$. Then
+\[
+  H_t=\frac{R(P_1+GH)}{G}=\frac{R(P_1)+R'(P_1)GH+p_2G^2H^2}{G}=1+uH+p_2GH^2,\qquad u=p_1+2p_2P_1,
+\]
+and $L_k=FH^k/k!$ lies in $t^k/k!+t^{k+1}\KK[[t]]$. As in the proof of Theorem~\ref{thm:main}(a),
+\[
+  \partial_tL_k=(P_1+GH)L_k+\frac{FH^{k-1}}{(k-1)!}\bigl(1+uH+p_2GH^2\bigr)=L_{k-1}+(P_1+ku)L_k+(k+1)G(1+kp_2)L_{k+1},
+\]
+and Lemma~\ref{lem:production} gives the J-fraction \eqref{eq:meixnercoeff}. It is of Meixner form with $b_0=G\ne0$.
+
+Conversely, let $f(x,t)$ equal a J-fraction of Meixner form with $a_0,a_1,b_0,b_1$. Let $\tilde H\in\KK[[t]]$ be the solution of $\tilde H_t=1+a_1\tilde H+b_1\tilde H^2$ with constant term $0$, and let $\tilde F=\exp\int_0^t(a_0+b_0\tilde H)$. The computation above shows that $\tilde L_k=\tilde F\tilde H^k/k!$ satisfies
+\[
+  \partial_t\tilde L_k=\tilde L_{k-1}+(a_0+ka_1)\tilde L_k+(k+1)(b_0+kb_1)\tilde L_{k+1}.
+\]
+By Lemma~\ref{lem:production}, $\sum_n(n!\,[t^n]\tilde F)\,t^n$ equals the given J-fraction, which is $f(x,t)$. Hence $\tilde F=F$ and $y=a_0+b_0\tilde H$. Then $y_t=b_0(1+a_1\tilde H+b_1\tilde H^2)$ with $\tilde H=(y-a_0)/b_0$, which is a quadratic polynomial in $y$ with coefficients in $\KK$.
+\end{proof}
+
+\begin{proposition}\label{prop:compatibility}
+Suppose $G\ne0$, let $p_0,p_1,p_2\in\KK$ and $R(Y)=p_0+p_1Y+p_2Y^2$. Then $y_t=R(y)$ if and only if
+\begin{enumerate}
+\item[\textup{(i)}] $qp_2'=0$, $\ell p_1+qp_1'=0$ and $2\ell p_0+qp_0'=0$, and
+\item[\textup{(ii)}] $R(P_1)=G$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For any $z\in\KK[[t]]$ that satisfies $z_t=R(z)$, put $\Phi(z)=(1-\ell t)R(z)-\ell z-qz_x$. Since $(z_t)_x=R_x(z)+R'(z)z_x$, where $R_x(Y)=p_0'+p_1'Y+p_2'Y^2$, a direct computation gives
+\begin{equation}\label{eq:Phi}
+  \partial_t\Phi(z)=R'(z)\,\Phi(z)+E(z),\qquad E(Y)=-(2\ell p_0+qp_0')-(\ell p_1+qp_1')Y-qp_2'Y^2.
+\end{equation}
+Indeed, $\partial_t\Phi(z)=-2\ell R(z)+R'(z)\bigl((1-\ell t)R(z)-qz_x\bigr)-qR_x(z)$, and $(1-\ell t)R(z)-qz_x=\Phi(z)+\ell z$, while $\ell zR'(z)-2\ell R(z)=-2\ell p_0-\ell p_1z$.
+
+Dividing \eqref{eq:pde} by $F$ gives $(1-\ell t)y=q(\log F)_x+P_1$, and differentiating in $t$ gives
+\begin{equation}\label{eq:ypde}
+  (1-\ell t)y_t-\ell y=qy_x.
+\end{equation}
+Suppose that $y_t=R(y)$. Then $\Phi(y)=0$ by \eqref{eq:ypde}, so $E(y)=0$ by \eqref{eq:Phi}. If the polynomial $E$ were nonzero, $y$ would be algebraic over $\KK$. Let $m$ be its minimal polynomial over $\KK$. Then $0=\partial_t m(y)=m'(y)y_t$, and $m'(y)\ne0$ because $m'$ is a nonzero polynomial of smaller degree. So $y_t=0$, which contradicts $G\ne0$. Hence $E=0$, which is (i). Comparing constant terms in $y_t=R(y)$ gives (ii).
+
+Conversely, assume (i) and (ii). Let $z\in\KK[[t]]$ be the solution of $z_t=R(z)$ with constant term $P_1$. By (i), $E=0$, so $\partial_t\Phi(z)=R'(z)\Phi(z)$. The constant term of $\Phi(z)$ is $R(P_1)-\ell P_1-qP_1'=0$ by (ii) and \eqref{eq:G}, so $\Phi(z)=0$. Let $\tilde F=\exp\int_0^tz$ and $\Psi=(1-\ell t)z-q\int_0^tz_x-P_1$, so that $(1-\ell t)\tilde F_t-q\tilde F_x-P_1\tilde F=\Psi\tilde F$. The constant term of $\Psi$ is $0$, and $\partial_t\Psi=(1-\ell t)z_t-\ell z-qz_x=\Phi(z)=0$. Hence $\Psi=0$, so $\tilde F$ satisfies \eqref{eq:pde}, and $\tilde F=F$ by uniqueness. Therefore $y=z$ and $y_t=R(y)$.
+\end{proof}
+
+Now let $\alpha=0$ and $\beta'=-2\alpha'$ with $\beta\alpha'\ne0$. The scaling $S_{c,d}$ with $c=1/\beta$ and $d=1/(2\alpha')$ preserves this plane and J-fractions of Meixner form, so we may assume $\beta=1$ and $\alpha'=1/2$. Then $\mu=(0,1,\gamma,\tfrac12,-1,\gamma')$. At the point $(\gamma,\gamma')=(0,\tfrac12)$ we have $P_1=0$ and $F=1$, and we exclude it.
+
+\begin{theorem}\label{thm:plane}
+Let $\mu=(0,1,\gamma,\tfrac12,-1,\gamma')$ with $(\gamma,\gamma')\ne(0,\tfrac12)$. Then $f(x,t)$ equals a J-fraction of Meixner form if and only if $(\gamma,\gamma')$ lies on one of the three lines
+\[
+  \Lambda_1\colon\ \gamma'=\tfrac12,\qquad\Lambda_2\colon\ \gamma+\gamma'=\tfrac12,\qquad\Lambda_3\colon\ \gamma+2\gamma'=1.
+\]
+On these lines one has
+\[
+\begin{array}{lll}
+  \Lambda_1\quad& e_n=n+\gamma, & f_n=\tfrac14n(n+2\gamma-1)\,x,\\[2pt]
+  \Lambda_2& e_n=(n+\gamma)(1-x), & f_n=\tfrac14n(n+2\gamma-1)\,x(x-1),\\[2pt]
+  \Lambda_3& e_n=(2n+\gamma)(1-\tfrac12x),\quad & f_n=\tfrac14n(n+\gamma-1)\,x^2.
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+Put $a=\gamma$ and $b=\gamma'-\tfrac12$. Then $\ell=x/2$, $q=x(1-x)$, $P_1=a+bx$, and by \eqref{eq:G}
+\[
+  G=\tfrac12x(a+bx)+x(1-x)b=x\bigl(\tfrac12a+b-\tfrac12bx\bigr).
+\]
+Since $(a,b)\ne(0,0)$, $G\ne0$. The three lines are $b=0$, $a+b=0$ and $a+2b=0$. By Propositions~\ref{prop:criterion} and~\ref{prop:compatibility}, $f(x,t)$ equals a J-fraction of Meixner form if and only if some $p_0,p_1,p_2\in\KK$ satisfy (i) and (ii).
+
+The three equations in (i) become $p_2'=0$, $2(1-x)p_1'=-p_1$ and $(1-x)p_0'=-p_0$. So $p_2\in\CC$. Next, $(p_1^2/(1-x))'=p_1\bigl(2(1-x)p_1'+p_1\bigr)/(1-x)^2=0$, so $p_1^2=c'(1-x)$ with $c'\in\CC$. Since $1-x$ is not a square in $\KK$, $p_1=0$. Finally, $(p_0/(1-x))'=0$, so $p_0=c(1-x)$ with $c\in\CC$. Condition (ii) is now $c(1-x)+p_2(a+bx)^2=(\tfrac12a+b)x-\tfrac12bx^2$. Comparing the coefficients of $1$, $x$ and $x^2$ gives
+\[
+  c+p_2a^2=0,\qquad -c+2p_2ab=\tfrac12a+b,\qquad p_2b^2=-\tfrac12b.
+\]
+If $b\ne0$, the last equation gives $p_2=-1/(2b)$, the first gives $c=a^2/(2b)$, and the middle one becomes $-a^2/(2b)-a=\tfrac12a+b$, that is, $(a+b)(a+2b)=0$. If $b=0$, then $a\ne0$, and $c=-\tfrac12a$, $p_2=1/(2a)$ solve all three equations. So a solution exists if and only if $b(a+b)(a+2b)=0$.
+
+With $p_1=0$, \eqref{eq:meixnercoeff} reads $e_n=P_1(1+2np_2)$ and $f_n=nG(1+(n-1)p_2)$. On $\Lambda_1$, $p_2=1/(2\gamma)$, $P_1=\gamma$ and $G=\tfrac12\gamma x$. On $\Lambda_2$, $b=-\gamma$, so $p_2=1/(2\gamma)$, $P_1=\gamma(1-x)$ and $G=\tfrac12\gamma x(x-1)$. On $\Lambda_3$, $b=-\tfrac12\gamma$, so $p_2=1/\gamma$, $P_1=\gamma(1-\tfrac12x)$ and $G=\tfrac14\gamma x^2$. Substituting these values gives the stated coefficients.
+\end{proof}
+
+\begin{remark}\label{rem:lines}
+In the coordinates $a=\gamma$ and $b=\gamma'-\tfrac12$ of the proof, the three lines pass through the excluded point $(a,b)=(0,0)$.
+\begin{enumerate}
+\item The line $\Lambda_3$ is family 9a. Scaling family 9a to $\beta=1$ and $\alpha'=-\ah=\tfrac12$ gives $\gamma=\kappa+1$ and $\gamma'=-\kappa/2$, and the coefficients on $\Lambda_3$ become $e_n=(\kappa+2n+1)(1-\tfrac12x)$ and $f_n=\tfrac14n(\kappa+n)x^2$, as in Theorem~\ref{thm:main}(a). So Theorem~\ref{thm:plane} gives a second proof of Theorem~\ref{thm:main}(a), first for $\kappa\ne-1$ and then for all $\kappa$ because both sides are polynomial in $\kappa$. This proof does not use the closed form of $F$.
+\item The line $\Lambda_2$ is the family $\mu=(0,a_1,a_2,-b_0,2b_0,b_0(2a_2-a_1)/a_1)$ of Zhu \cite[Theorem 1.3(vii)]{Zhu} with $a_1=1$, $a_2=\gamma$ and $b_0=-\tfrac12$. The lines $\Lambda_2$ and $\Lambda_3$ meet only at the excluded point, which corresponds to $\kappa=-1$ in family 9a, where $P_n=0$ for $n\ge1$.
+\item The line $\Lambda_1$ contains, up to scaling, the triangles that count permutations of $\{1,\dots,n\}$ by left peaks ($\gamma=\tfrac12$) and permutations of $\{1,\dots,n+1\}$ by peaks ($\gamma=1$) \cite[\S6]{Maier}.
+\end{enumerate}
+\end{remark}
+
+\section{Computer check}\label{sec:computation}
+A program that uses only exact rational arithmetic checks the identities of this paper for $n\le30$. For $\beta=\ah=1$ and the $31$ integers $\kappa=-3,\dots,27$, it compares the rows computed from \eqref{eq:gkp} with the closed form of Proposition~\ref{prop:egf}, with the J-fractions and T-fractions of Theorem~\ref{thm:main} for families 9a and 9b, and with the duality \eqref{eq:duality}. For each $n$, both sides of each identity are polynomials of degree at most $n$ in $\kappa$, so these values of $\kappa$ prove the identities for all $\kappa$ and all $n\le30$. The program also checks the same identities for $n\le14$ at $20$ random integer points $(\beta,\ah,\kappa)$, including the closed form of Remark~\ref{rem:general}. It checks the three J-fractions of Theorem~\ref{thm:plane} for $n\le14$ at $13$ values of $\gamma$. Finally, at $20$ random rational points off the three lines and a random rational value of $x$, it computes $e_0,\dots,e_3$ and $f_1,\dots,f_4$ from the moments and finds that they are not of Meixner form. The program needs only the Python standard library and runs in a few seconds. It is in the folder \texttt{gkp-continued-fractions} of the repository \url{https://github.com/oscar030406/math-conjecture-blitz}, whose README gives the command.
+
+\section*{AI use}
+Claude Sonnet 5.6 (Anthropic) found these conjectures while screening papers for open problems. Claude Opus 5.5 (Anthropic) chose the problem and found the proof. A second instance of Claude Opus 5.5 checked that the conjectures were open, and a third read the proof critically. Claude Opus 5.5 also proved Theorem~\ref{thm:plane}, wrote the program of Section~\ref{sec:computation}, and wrote this paper and its Chinese copy. I set the task, coordinated the models and checked the results, and I am responsible for the paper.
+
+\begin{thebibliography}{99}
+\bibitem{BSV} J. F. Barbero G., J. Salas and E. J. S. Villase\~nor, Bivariate generating functions for a class of linear recurrences: general structure, \emph{J. Combin. Theory Ser. A} 125 (2014), 146--165.
+\bibitem{DFR} E. Deutsch, L. Ferrari and S. Rinaldi, Production matrices and Riordan arrays, \emph{Ann. Comb.} 13 (2009), 65--85.
+\bibitem{Flajolet} P. Flajolet, Combinatorial aspects of continued fractions, \emph{Discrete Math.} 32 (1980), 125--161.
+\bibitem{GKP} R. L. Graham, D. E. Knuth and O. Patashnik, \emph{Concrete Mathematics}, 2nd ed., Addison-Wesley, Reading, MA, 1994.
+\bibitem{Maier} R. S. Maier, Triangular recurrences, generalized Eulerian numbers, and related number triangles, \emph{Adv. in Appl. Math.} 146 (2023), 102485. arXiv:2207.10224.
+\bibitem{Meixner} J. Meixner, Orthogonale Polynomsysteme mit einer besonderen Gestalt der erzeugenden Funktion, \emph{J. London Math. Soc.} 9 (1934), 6--13.
+\bibitem{PSZ} M. P\'etr\'eolle, A. D. Sokal and B.-X. Zhu, Lattice paths and branched continued fractions: an infinite sequence of generalizations of the Stieltjes--Rogers and Thron--Rogers polynomials, with coefficientwise Hankel-total positivity, \emph{Mem. Amer. Math. Soc.} 291 (2023), no.~1450. arXiv:1807.03271.
+\bibitem{SS} J. Salas and A. D. Sokal, The Graham--Knuth--Patashnik recurrence: symmetries and continued fractions, \emph{Electron. J. Combin.} 28(2) (2021), \#P2.18. arXiv:2008.03070.
+\bibitem{Zhu} B.-X. Zhu, Stieltjes moment properties and continued fractions from combinatorial triangles, \emph{Adv. in Appl. Math.} 130 (2021), 102232. arXiv:2007.14924.
+\end{thebibliography}
+\end{document}
