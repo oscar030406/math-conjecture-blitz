@@ -29,11 +29,11 @@ The second theorem lists the inputs that produce $y_n$. Call the letters $1,\ldo
 
 For example, the inputs of $y_5=12543$ are $31425$, $31452$ and $34152$.
 
-For $n\ge4$ the counts in Theorem 2 are Conjectures 3 and 4 of [ZB]. The Omega Institute proved them, with a proof formalized in Lean, in its public repository [Om]. Their argument uses the same barrier as Section 4: a high letter cannot leave the stack while a low letter of the target is still due. Theorem 1 is new. It concerns all outputs, not only the fibre of $y_n$. Section 2 collects two facts about the stack. Section 3 proves the bound $\operatorname{pre}\le m$. Section 4 proves Theorem 2 and completes the proof of Theorem 1.
+For $n\ge4$ the counts in Theorem 2 are Conjectures 3 and 4 of [ZB]. The Omega Institute proved them, with a proof formalized in Lean, in its public repository [Om]. Their argument uses the same barrier as Section 4: a high letter cannot leave the stack while a low letter of the target is still due. Theorem 1 is new. It concerns all outputs, not only the fibre of $y_n$.
 
 ## 2 Two facts about the stack
 
-Both facts follow from the rule that the machine only pops the top entry.
+This section proves two facts that Sections 3 and 4 use. Both follow from the rule that the machine only pops the top entry.
 
 **Lemma 2.1.** *The first letter $p_1$ stays at the bottom of the stack until the input ends, and it is the last letter of $\underline{s}(p)$.*
 
@@ -44,6 +44,8 @@ Both facts follow from the rule that the machine only pops the top entry.
 *Proof.* The machine removes entries only from the top. Once $z$ is above $y$, it must remove $z$ before it can remove $y$. $\square$
 
 ## 3 At most $m$ letters of the identity
+
+This section proves the bound $\operatorname{pre}(\underline{s}(p))\le m$ of Theorem 1 (Corollary 3.3). Section 4 starts from the form of the input that Corollary 3.3 gives.
 
 Fix $p$ and put $q=\underline{s}(p)$ and $k=\operatorname{pre}(q)$. In this section the letters $1,\ldots,k$ are *low* and the letters $k+1,\ldots,n$ are *high*. Since $q$ begins with $1,\ldots,k$, we have:
 
@@ -67,7 +69,7 @@ Fix $p$ and put $q=\underline{s}(p)$ and $k=\operatorname{pre}(q)$. In this sect
 
 ## 4 The inputs of $y_n$
 
-In this section $n\ge3$ and $\operatorname{pre}(\underline{s}(p))=k=m=\lfloor n/2\rfloor$, so the low letters are $1,\ldots,m$ and the high letters are $m+1,\ldots,n$. Let $h_1,h_2,\ldots,h_{n-m}$ be the high letters in the order in which they occur in $p$. By Corollary 3.3,
+This section proves Theorem 2 and completes the proof of Theorem 1. Throughout, $n\ge3$ and $\operatorname{pre}(\underline{s}(p))=k=m=\lfloor n/2\rfloor$, so the low letters are $1,\ldots,m$ and the high letters are $m+1,\ldots,n$. Let $h_1,h_2,\ldots,h_{n-m}$ be the high letters in the order in which they occur in $p$. By Corollary 3.3,
 $$
 p=h_1\,w_1\,h_2\,w_2\cdots h_{n-m}\,w_{n-m},
 $$

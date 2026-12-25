@@ -53,19 +53,10 @@ The main idea is that $\mu_2$ depends only on $e_1$ and $e_2$, the two lowest no
 
 \paragraph{Relation to the papers of Chan and Schubr.} Chan \cite{Chan} disproved Conjecture 8.1 first. That paper gives examples with $n=14$ where $\mu_2<0$ and where $e_2<0$, and its Table 1 contains the case $k=1$ of Theorem~\ref{thm:main} with the same two values. Route 1 of Section~\ref{sec:route1} reproduces all six rows of that table. In the family $b_6=1+a$, $b_{10}=1+c$ with all other entries $1$, Chan shows that $\mu_2<0$ requires a largest entry of at least $228$. The witness in Theorem~\ref{thm:small} has largest entry $230$. For $n=13$, Chan gives the coefficient $-842231/69300$ of $x_6x_{10}$ in $\mu_2$. It equals $2Q_{6,10}$ in the notation of Section~\ref{sec:small}. Theorem 1.1 of Schubr \cite{Schubr} states that all magic coefficients are positive for $3\le n\le13$, except $\mu_3=0$ for $n=3$ and $\bb=(1,1,1)$. So the first part of Theorem~\ref{thm:small} is the case $j=2$ of that theorem, and we do not claim it as new. The proof here has the same structure as Schubr's: every coefficient of $\mu_2$ in $\bb-\one$ is nonnegative, except for one positive definite binary form when $n=13$, which is the same in both proofs. Theorem 1.2 of \cite{Schubr} shows that, over all of $\ZZ_{>0}^{14}$, the smallest largest entry of a vector with $\mu_2<0$ is $228$, and with $e_2<0$ it is $253$. Route 1 gives the same values of $e_2$ and $\mu_2$ at the two witnesses of that theorem. This note adds three things: a second exact computation of the $\mu_2$ part, in which Route 2 verifies the decisive values without Theorem 5.9 of \cite{HLTV}, the case $k\ge2$ of Theorem~\ref{thm:main}, and the results for $\bb\in\{1,2\}^n$ in Section~\ref{sec:small}. Neither paper contains the last two.
 
-\paragraph{Roadmap.}
-\begin{enumerate}
-\item Section~\ref{sec:setup}: $e_1$ and $e_2$ determine $\mu_2$ (Lemma~\ref{lem:basis}).
-\item Section~\ref{sec:route1} (Route 1): Theorem 5.9 of \cite{HLTV} gives closed formulas for $e_1$ and $e_2$ (Lemma~\ref{lem:low}). Evaluating them gives the two values in Theorem~\ref{thm:main} for $k=1$.
-\item Section~\ref{sec:route2} (Route 2): an independent count of lattice points (Lemmas~\ref{lem:sorted} and~\ref{lem:recurrence}) gives the same $e_1$ and $e_2$.
-\item Section~\ref{sec:mechanism}: a Minkowski decomposition and McMullen's theorem make $\mu_2$ and $e_2$ polynomials of degree at most two in $k$ with a negative $k^2$ coefficient (Lemma~\ref{lem:quadratic}). Both are positive at $k=0$ and negative at $k=1$, so concavity proves Theorem~\ref{thm:main} for all $k\ge1$.
-\item Section~\ref{sec:small}: a table of the exact coefficients of $\mu_2$ proves Theorem~\ref{thm:small}.
-\item Section~\ref{sec:computation}: how to recompute the numbers.
-\end{enumerate}
 We follow one small case through Sections~\ref{sec:setup}--\ref{sec:mechanism}: $n=2$ and $\bb=(1,1)$.
 
 \section{Setup}\label{sec:setup}
-Throughout, $S_i=b_1+\cdots+b_i$, $[n]=\{1,\dots,n\}$, $\ehr=\ehr_{\X_n(\bb)}$ and $e_i=e_i(\X_n(\bb))$. By \cite[Theorem 2.2, p.~4]{HLTV},
+This section recalls the inequalities that define $\X_n(\bb)$ and proves that $e_1$ and $e_2$ determine $\mu_2$ (Lemma~\ref{lem:basis}). The later sections use both. Throughout, $S_i=b_1+\cdots+b_i$, $[n]=\{1,\dots,n\}$, $\ehr=\ehr_{\X_n(\bb)}$ and $e_i=e_i(\X_n(\bb))$. By \cite[Theorem 2.2, p.~4]{HLTV},
 \begin{equation}
   \X_n(\bb)=\Bigl\{x\in\mathbb R^n:\ x_i\ge1\ \text{for all}\ i,\ \ \sum_{i\in I}x_i\le\sum_{i=n-|I|+1}^{n}S_i\ \text{for every nonempty}\ I\subseteq[n]\Bigr\}. \tag{1}
 \end{equation}
@@ -83,6 +74,8 @@ For $\bb=(1,1)$, (1) reads $x_1,x_2\ge1$, $x_1,x_2\le2$, $x_1+x_2\le3$. This is 
 \end{example}
 
 \section{Route 1: the low-order terms of Theorem 5.9}\label{sec:route1}
+This section derives closed formulas for $e_1$ and $e_2$ from Theorem 5.9 of \cite{HLTV} (Lemma~\ref{lem:low}) and evaluates them at the vector of Theorem~\ref{thm:main} with $k=1$. Sections~\ref{sec:mechanism} and~\ref{sec:small} use these formulas.
+
 Following \cite[equation (3), p.~14]{HLTV}, define
 \[
   w_1=b_1-1,\qquad w_a=\sum_{\ell=0}^{a-2}(-1)^\ell\binom{a-2}{\ell}b_{a-\ell}\quad(2\le a\le n).
@@ -130,7 +123,7 @@ Here $[a=2]$ is $1$ if $a=2$ and $0$ otherwise, and $\binom mj=0$ for $j>m\ge0$.
 Lemma~\ref{lem:basis} then gives the value of $\mu_2$ in Theorem~\ref{thm:main}.
 
 \section{Route 2: counting lattice points}\label{sec:route2}
-This route uses only (1) and Ehrhart's theorem. All of $t,v,k,s$ below are integers. Fix $t\ge0$ and translate $t\X_n(\bb)$ by the lattice vector $-t\one$. This preserves the number of lattice points. By (1), the translate is the set of $y\in\mathbb R^n$ with $y\ge0$ and $\sum_{i\in I}y_i\le C_{|I|}$ for all nonempty $I$, where
+This section counts the lattice points of $t\X_n(\bb)$ by a recurrence (Lemma~\ref{lem:recurrence}), using only (1) and Ehrhart's theorem. It recomputes the two values of Theorem~\ref{thm:main} for $k=1$ without Theorem 5.9 of \cite{HLTV}, and Section~\ref{sec:mechanism} applies the recurrence to a second polytope. All of $t,v,k,s$ below are integers. Fix $t\ge0$ and translate $t\X_n(\bb)$ by the lattice vector $-t\one$. This preserves the number of lattice points. By (1), the translate is the set of $y\in\mathbb R^n$ with $y\ge0$ and $\sum_{i\in I}y_i\le C_{|I|}$ for all nonempty $I$, where
 \[
   C_0=0,\qquad C_k=t\sum_{i=n-k+1}^{n}(S_i-1)\quad(1\le k\le n).
 \]
@@ -173,6 +166,8 @@ Expanding $\binom tj$ in powers of $t$ gives $e_1$ and $e_2$. In the running exa
 and these values agree with Section~\ref{sec:route1}.
 
 \section{The sign of $\mu_2$ and $e_2$ along a line}\label{sec:mechanism}
+This section proves Theorem~\ref{thm:main}. Along the line of that theorem, the Minkowski decomposition (5) of $\X_n(\bb)$ and Lemma~\ref{lem:quadratic} make $\mu_2$ and $e_2$ polynomials of degree at most two in $k$ with a negative $k^2$ coefficient. Both are positive at $k=0$ and negative at $k=1$, so they are negative for every $k\ge1$.
+
 Let $I_{r,n}=\{x\in[0,1]^n:\sum_ix_i\le r\}$, the independence polytope of the uniform matroid of rank $r$ on $n$ elements, and let $\mathrm{PF}_n=\X_n(\one)$ be the classical parking-function polytope. Liu and Thawinrak use a second notion of parking function \cite[p.~1]{LT}. Let $u\in\mathbb R^n_{\ge0}$ be nondecreasing with $u\ne0$. A vector $a\in\mathbb R^n_{\ge0}$ is a $u$-parking function when its nondecreasing rearrangement $a'$ satisfies $a'_i\le u_i$ for all $i$, and $\mathrm{PF}(u)$ is the convex hull of these vectors. Their Proposition 5.24 \cite[p.~30]{LT} shows that $\mathrm{PF}(u)$ consists of the $y\ge0$ whose $k$ largest coordinates sum to at most $u_n+u_{n-1}+\cdots+u_{n-k+1}$, for each $k$. Write $0^p1^q$ for $p$ zeros followed by $q$ ones. For $u=0^{n-r}1^r$ with $1\le r\le n$, the bound for $k$ is $\min(k,r)$. The bounds for $k=1$ and $k=n$ say $y_i\le1$ and $\sum_iy_i\le r$, and these imply the others. So $\mathrm{PF}(0^{n-r}1^r)=I_{r,n}$. Their Proposition 7.2 \cite[p.~36]{LT} reads
 \[
   \mathrm{PF}(u)=u_1\,\mathrm{PF}(1^n)+\sum_{i=2}^{n}(u_i-u_{i-1})\,\mathrm{PF}(0^{i-1}1^{n-i+1}).

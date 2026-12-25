@@ -60,19 +60,10 @@ Hill、Luo、Trinh 与 Vindas-Mel\'endez 猜想，每个 $n\ge3$ 的 $\bb$-停�
 
 \paragraph{与 Chan 和 Schubr 论文的关系。}Chan \cite{Chan} 最先推翻了猜想 8.1。该文给出了 $n=14$ 时 $\mu_2<0$ 和 $e_2<0$ 的例子，其表 1 含有定理 \ref{thm:main} 中 $k=1$ 的情形，两个值相同。第 \ref{sec:route1} 节的路线 1 复算了这张表的全部六行，结果一致。在 $b_6=1+a$、$b_{10}=1+c$、其余分量为 $1$ 的族里，Chan 证明 $\mu_2<0$ 要求最大分量至少为 $228$。定理 \ref{thm:small} 中例子的最大分量是 $230$。对 $n=13$，Chan 给出 $\mu_2$ 中 $x_6x_{10}$ 的系数 $-842231/69300$，它等于第 \ref{sec:small} 节记号下的 $2Q_{6,10}$。Schubr \cite{Schubr} 的定理 1.1 说，$3\le n\le13$ 时全部 magic 系数都为正，唯一的例外是 $n=3$、$\bb=(1,1,1)$ 时 $\mu_3=0$。所以定理 \ref{thm:small} 的前半部分是该定理中 $j=2$ 的情形，本文不把它当作新结果。这里的证明和 Schubr 的结构相同：$\mu_2$ 作为 $\bb-\one$ 的多项式，除 $n=13$ 时的一个正定二元二次型外，系数都非负，两个证明中的这个二次型也相同。\cite{Schubr} 的定理 1.2 证明，在整个 $\ZZ_{>0}^{14}$ 上，使 $\mu_2<0$ 的向量的最大分量至少为 $228$，使 $e_2<0$ 的至少为 $253$。路线 1 在该定理的两个例子上给出相同的 $e_2$ 和 $\mu_2$。新增的内容有三点。第一，对 $\mu_2$ 部分做了第二种精确计算，其中路线 2 不用 \cite{HLTV} 的定理 5.9 就能核对关键的数值。第二，给出定理 \ref{thm:main} 中 $k\ge2$ 的情形。第三，给出第 \ref{sec:small} 节中关于 $\bb\in\{1,2\}^n$ 的结果。两篇论文都没有后两点。
 
-\paragraph{证明路线。}
-\begin{enumerate}
-\item 第 \ref{sec:setup} 节：$e_1$ 和 $e_2$ 确定 $\mu_2$（引理 \ref{lem:basis}）。
-\item 第 \ref{sec:route1} 节（路线 1）：\cite{HLTV} 的定理 5.9 给出 $e_1$ 和 $e_2$ 的闭式（引理 \ref{lem:low}）。代入后得到定理 \ref{thm:main} 中 $k=1$ 的两个值。
-\item 第 \ref{sec:route2} 节（路线 2）：独立地数格点（引理 \ref{lem:sorted} 和引理 \ref{lem:recurrence}），得到同样的 $e_1$ 和 $e_2$。
-\item 第 \ref{sec:mechanism} 节：Minkowski 分解和 McMullen 定理说明，$\mu_2$ 和 $e_2$ 都是 $k$ 的至多二次的多项式，且 $k^2$ 系数为负（引理 \ref{lem:quadratic}）。二者在 $k=0$ 处为正，在 $k=1$ 处为负，所以凹性证明了定理 \ref{thm:main} 对所有 $k\ge1$ 成立。
-\item 第 \ref{sec:small} 节：一张 $\mu_2$ 精确系数表证明定理 \ref{thm:small}。
-\item 第 \ref{sec:computation} 节：怎样复算文中的数。
-\end{enumerate}
 第 \ref{sec:setup} 至 \ref{sec:mechanism} 节用同一个小例子贯穿：$n=2$，$\bb=(1,1)$。
 
 \section{记号与换基}\label{sec:setup}
-下文记 $S_i=b_1+\cdots+b_i$，$[n]=\{1,\dots,n\}$，$\ehr=\ehr_{\X_n(\bb)}$，$e_i=e_i(\X_n(\bb))$。由 \cite[定理 2.2，第 4 页]{HLTV}，
+本节回顾定义 $\X_n(\bb)$ 的不等式，并证明 $e_1$ 和 $e_2$ 确定 $\mu_2$（引理 \ref{lem:basis}）。后面各节都要用到这两点。下文记 $S_i=b_1+\cdots+b_i$，$[n]=\{1,\dots,n\}$，$\ehr=\ehr_{\X_n(\bb)}$，$e_i=e_i(\X_n(\bb))$。由 \cite[定理 2.2，第 4 页]{HLTV}，
 \begin{equation}
   \X_n(\bb)=\Bigl\{x\in\mathbb R^n:\ \text{对所有}\ i\ \text{有}\ x_i\ge1,\ \ \text{对每个非空}\ I\subseteq[n]\ \text{有}\ \sum_{i\in I}x_i\le\sum_{i=n-|I|+1}^{n}S_i\Bigr\}. \tag{1}
 \end{equation}
@@ -90,6 +81,8 @@ $\mu_0=1$，$\mu_1=e_1-n$，$\mu_2=e_2-(n-1)e_1+\binom n2$。
 \end{example}
 
 \section{路线 1：定理 5.9 的低次项}\label{sec:route1}
+本节由 \cite{HLTV} 的定理 5.9 推出 $e_1$ 和 $e_2$ 的闭式（引理 \ref{lem:low}），并在定理 \ref{thm:main} 中 $k=1$ 的向量处求值。第 \ref{sec:mechanism} 节和第 \ref{sec:small} 节要用到这些公式。
+
 按 \cite[式 (3)，第 14 页]{HLTV}，定义
 \[
   w_1=b_1-1,\qquad w_a=\sum_{\ell=0}^{a-2}(-1)^\ell\binom{a-2}{\ell}b_{a-\ell}\quad(2\le a\le n).
@@ -137,7 +130,7 @@ $\mu_0=1$，$\mu_1=e_1-n$，$\mu_2=e_2-(n-1)e_1+\binom n2$。
 再由引理 \ref{lem:basis} 得到定理 \ref{thm:main} 中的 $\mu_2$。
 
 \section{路线 2：直接数格点}\label{sec:route2}
-这条路线只用式 (1) 和 Ehrhart 定理。下文的 $t,v,k,s$ 都是整数。固定 $t\ge0$，把 $t\X_n(\bb)$ 平移格点向量 $-t\one$，格点数不变。由式 (1)，平移后的多面体是满足 $y\ge0$ 且对所有非空 $I$ 有 $\sum_{i\in I}y_i\le C_{|I|}$ 的 $y\in\mathbb R^n$ 的集合，其中
+本节用一个递推数出 $t\X_n(\bb)$ 的格点（引理 \ref{lem:recurrence}），只用式 (1) 和 Ehrhart 定理。它不借助 \cite{HLTV} 的定理 5.9，重新算出定理 \ref{thm:main} 中 $k=1$ 的两个值。第 \ref{sec:mechanism} 节还把这个递推用于另一个多面体。下文的 $t,v,k,s$ 都是整数。固定 $t\ge0$，把 $t\X_n(\bb)$ 平移格点向量 $-t\one$，格点数不变。由式 (1)，平移后的多面体是满足 $y\ge0$ 且对所有非空 $I$ 有 $\sum_{i\in I}y_i\le C_{|I|}$ 的 $y\in\mathbb R^n$ 的集合，其中
 \[
   C_0=0,\qquad C_k=t\sum_{i=n-k+1}^{n}(S_i-1)\quad(1\le k\le n).
 \]
@@ -180,6 +173,8 @@ $\mu_0=1$，$\mu_1=e_1-n$，$\mu_2=e_2-(n-1)e_1+\binom n2$。
 这两个值与第 \ref{sec:route1} 节一致。
 
 \section{$\mu_2$ 和 $e_2$ 沿一条直线的符号}\label{sec:mechanism}
+本节证明定理 \ref{thm:main}。沿该定理中的直线，$\X_n(\bb)$ 的 Minkowski 分解（式 (5)）和引理 \ref{lem:quadratic} 说明 $\mu_2$ 和 $e_2$ 都是 $k$ 的至多二次的多项式，且 $k^2$ 系数为负。二者在 $k=0$ 处为正，在 $k=1$ 处为负，所以对所有 $k\ge1$ 都为负。
+
 令 $I_{r,n}=\{x\in[0,1]^n:\sum_ix_i\le r\}$，即 $n$ 个元素上秩为 $r$ 的均匀拟阵的独立集多面体。令 $\mathrm{PF}_n=\X_n(\one)$ 为经典停车函数多面体。Liu 与 Thawinrak 用的是另一种停车函数 \cite[第 1 页]{LT}。设 $u\in\mathbb R^n_{\ge0}$ 非降且 $u\ne0$。若 $a\in\mathbb R^n_{\ge0}$ 的非降重排 $a'$ 对所有 $i$ 满足 $a'_i\le u_i$，就称 $a$ 为 $u$-停车函数。$\mathrm{PF}(u)$ 是这些向量的凸包。他们的命题 5.24 \cite[第 30 页]{LT} 说明，$\mathrm{PF}(u)$ 是满足下面条件的 $y\ge0$ 的集合：对每个 $k$，最大的 $k$ 个坐标之和不超过 $u_n+u_{n-1}+\cdots+u_{n-k+1}$。记 $0^p1^q$ 为 $p$ 个 $0$ 后接 $q$ 个 $1$。当 $u=0^{n-r}1^r$、$1\le r\le n$ 时，$k$ 对应的上界是 $\min(k,r)$。$k=1$ 和 $k=n$ 的上界就是 $y_i\le1$ 和 $\sum_iy_i\le r$，它们推出其余上界。所以 $\mathrm{PF}(0^{n-r}1^r)=I_{r,n}$。他们的命题 7.2 \cite[第 36 页]{LT} 为
 \[
   \mathrm{PF}(u)=u_1\,\mathrm{PF}(1^n)+\sum_{i=2}^{n}(u_i-u_{i-1})\,\mathrm{PF}(0^{i-1}1^{n-i+1}).
