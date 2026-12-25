@@ -253,7 +253,7 @@ $n$ & $c$ & $\min_ig_i$ & $\min_{i\le j}Q_{ij}$\\
 \]
 $Q_{10,10}$ 是沿另一条轴的同样的二阶差分。每个值都由引理 \ref{lem:recurrence} 在 $t=0,\dots,13$ 处计数再插值得到。路线 2 给出的这三个系数与路线 1 相同。
 
-当 $n=14$ 时，取 $P_1=I_{9,14}$、$P_2=I_{5,14}$，其余 $x_i$ 取 $0$，做同样的六点计算，在 $x_6$、$x_{10}$ 所在的平面上得到
+当 $n=14$ 时，取 $P_0=\mathrm{PF}_{14}-\one$、$P_1=I_{9,14}$、$P_2=I_{5,14}$，其余 $x_i$ 取 $0$，对 $t=0,\dots,14$ 做同样的六点计算，在 $x_6$、$x_{10}$ 所在的平面上得到
 \[
   \mu_2=\frac{29211}{4}+\frac{4675327}{3080}x_6+\frac{13052033}{11088}x_{10}+\frac{1364174419}{16816800}x_6^2-2\cdot\frac{109013957}{1552320}x_6x_{10}+\frac{100519943}{2018016}x_{10}^2 .
 \]
@@ -266,7 +266,7 @@ $Q_{10,10}$ 是沿另一条轴的同样的二阶差分。每个值都由引理 \
 \end{itemize}
 
 \section{怎样复算文中的数}\label{sec:computation}
-全部算术都用整数和有理数精确进行。对给定的 $\bb$，路线 1 计算式 (3) 和式 (4) 中对 $1\le a,c\le n$ 和可取的 $h$ 的有限和，再由引理 \ref{lem:basis} 得到 $\mu_2$。对给定的 $\bb$ 和 $t$，引理 \ref{lem:recurrence} 的递推至多有 $(C_1+2)(n+1)(C_n+1)$ 个状态，路线 2 对 $t=0,\dots,n$ 运行它并插值。两条路线都给出了定理 \ref{thm:main} 在 $b_8=b_{14}=2$ 处的值，这条直线上的 $k^2$ 系数 $q$，$n=13$ 时的 $Q_{6,6}$、$Q_{6,10}$、$Q_{10,10}$，以及 $n=14$ 时 $\mu_2$ 在 $x_6$、$x_{10}$ 平面上的限制。表 \ref{tab:coeff} 的其余部分和在 $\{1,2\}^n$ 中的搜索只用了路线 1。要独立复算，可以在任何计算机代数系统中实现式 (3)、式 (4) 和引理 \ref{lem:basis}，与表 \ref{tab:coeff} 比较，也可以运行引理 \ref{lem:recurrence} 的递推，与表 \ref{tab:diff} 比较。一个只用 Python 标准库实现两条路线、复算定理 \ref{thm:main} 和定理 \ref{thm:small}、第 \ref{sec:mechanism} 节和第 \ref{sec:small} 节以及表 \ref{tab:coeff} 和表 \ref{tab:diff} 中精确值的程序，放在仓库 \url{https://github.com/oscar030406/math-conjecture-blitz} 的 \texttt{parking-polytope-magic-positivity} 文件夹中，运行命令见该文件夹的 README。
+全部算术都用整数和有理数精确进行。对给定的 $\bb$，路线 1 计算式 (3) 和式 (4) 中对 $1\le a,c\le n$ 和可取的 $h$ 的有限和，再由引理 \ref{lem:basis} 得到 $\mu_2$。对给定的 $\bb$ 和 $t$，引理 \ref{lem:recurrence} 的递推至多有 $(C_1+2)(n+1)(C_n+1)$ 个状态，路线 2 对 $t=0,\dots,n$ 运行它并插值。两条路线都给出了定理 \ref{thm:main} 在 $b_8=b_{14}=2$ 处的值，这条直线上的 $k^2$ 系数 $q$，$n=13$ 时的 $Q_{6,6}$、$Q_{6,10}$、$Q_{10,10}$，以及 $n=14$ 时 $\mu_2$ 在 $x_6$、$x_{10}$ 平面上的限制。第 \ref{sec:mechanism} 节的 $f(0)$ 和 $g(0)$、表 \ref{tab:coeff}，以及在 $\{1,2\}^n$ 中的搜索只用了路线 1。要独立复算，可以在任何计算机代数系统中实现式 (3)、式 (4) 和引理 \ref{lem:basis}，与表 \ref{tab:coeff} 比较，也可以运行引理 \ref{lem:recurrence} 的递推，与表 \ref{tab:diff} 比较。一个只用 Python 标准库实现两条路线、复算定理 \ref{thm:main} 和定理 \ref{thm:small}、第 \ref{sec:mechanism} 节和第 \ref{sec:small} 节以及表 \ref{tab:coeff} 和表 \ref{tab:diff} 中精确值的程序，放在仓库 \url{https://github.com/oscar030406/math-conjecture-blitz} 的 \texttt{parking-polytope-magic-positivity} 文件夹中，运行命令见该文件夹的 README。
 
 \section*{AI 使用说明}
 GPT-6.2 Astra（OpenAI）找到了定理 \ref{thm:main} 的反例、$b_8=b_{14}=1+k$ 这一族和背后的 Minkowski 分解，并写了第 \ref{sec:computation} 节程序的第一版。Claude Opus 5.5（Anthropic）用自己写的程序复现了这些数，证明了定理 \ref{thm:small}，找到了 $n=14$ 的例子，扩充了这个程序，并写了英文论文和这份中文副本。GPT-6.2 Astra 以审稿人身份审阅了论文的早先几稿，还找到了 Chan 的论文，Claude Opus 5.5 把它和本文的结果做了比对。GPT-6.3 Astra（OpenAI）审阅了这次修订。我设定任务，协调这些模型，核对结果，并对论文负责。
