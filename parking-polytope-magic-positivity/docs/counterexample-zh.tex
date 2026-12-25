@@ -27,7 +27,7 @@
 \maketitle
 
 \begin{abstract}
-Hill、Luo、Trinh 与 Vindas-Mel\'endez 猜想，每个 $n\ge3$ 的 $\bb$-停车函数多面体 $\X_n(\bb)$ 都是 magic positive。Chan 用 $n=14$ 的例子推翻了这个猜想。之后 Schubr 证明猜想在 $3\le n\le13$ 时成立，并证明 $n=14$ 的每个反例都有一个分量不小于 $228$。本文对这些结果中关于第二个 magic 系数 $\mu_2$ 的部分，给出第二种独立的精确计算。$\mu_2$ 只依赖两个最低的 Ehrhart 系数。本文证明，$3\le n\le13$ 时 $\mu_2$ 对每个 $\bb$ 都为正，而 $n=14$ 时 $\mu_2$ 可以为负。取 $n=20$、$b_8=b_{14}=1+k$、其余分量为 $1$，本文证明对每个整数 $k\ge1$，$\mu_2$ 和 Ehrhart 多项式的 $t^2$ 系数都为负。Chan 的论文也含有 $k=1$ 的情形。对 $\bb\in\{1,2\}^n$，$3\le n\le18$ 时 $\mu_2$ 为正，$n=19$ 时 $\mu_2$ 可以为负。第二个 magic 系数是 $\bb$ 的至多二次的多项式。它的二次部分等于若干均匀拟阵独立集多面体的 Minkowski 组合的 $t^2$ 系数，而 $I_{13,20}+I_{7,20}$ 的这个系数为负。全部算术都是精确的。
+Hill、Luo、Trinh 与 Vindas-Mel\'endez 猜想，每个 $n\ge3$ 的 $\bb$-停车函数多面体 $\X_n(\bb)$ 都是 magic positive。Chan 用 $n=14$ 的例子推翻了这个猜想。之后 Schubr 证明猜想在 $3\le n\le13$ 时成立，并证明 $n=14$ 的每个反例都有一个分量不小于 $228$。本文对第二个 magic 系数 $\mu_2$ 给出第二种独立的精确计算。$\mu_2$ 只依赖两个最低的非常数 Ehrhart 系数。本文证明，$3\le n\le13$ 时 $\mu_2$ 对每个 $\bb$ 都为正，而 $n=14$ 时 $\mu_2$ 可以为负。取 $n=20$、$b_8=b_{14}=1+k$、其余分量为 $1$，本文证明对每个整数 $k\ge1$，$\mu_2$ 和 Ehrhart 多项式的 $t^2$ 系数都为负。Chan 的论文也含有 $k=1$ 的情形。对 $\bb\in\{1,2\}^n$，$3\le n\le18$ 时 $\mu_2$ 为正，$n=19$ 时 $\mu_2$ 可以为负。第二个 magic 系数是 $\bb$ 的至多二次的多项式。它的二次部分等于若干均匀拟阵独立集多面体的 Minkowski 组合的 $t^2$ 系数，而 $I_{13,20}+I_{7,20}$ 的这个系数为负。全部算术都是精确的。
 \end{abstract}
 
 \section{猜想与结果}
@@ -56,14 +56,14 @@ Hill、Luo、Trinh 与 Vindas-Mel\'endez 猜想，每个 $n\ge3$ 的 $\bb$-停�
 若 $3\le n\le13$，则每个 $\bb\in\ZZ_{>0}^n$ 都有 $\mu_2(\bb)>0$。取 $n=14$，令 $b_6=182$，$b_{10}=230$，其余分量为 $1$，则 $\mu_2(\bb)=-15146619883/50450400$。
 \end{theorem}
 
-主要思路是：$\mu_2$ 只依赖两个最低的非常数 Ehrhart 系数 $e_1$ 和 $e_2$，而它们都有 $\bb$ 的闭式。增大 $b_i$ 相当于给 $\X_n(\bb)$ 添一个 Minkowski 加项。$\mu_2$ 的二次部分等于所添加项的 $e_2$，定理 \ref{thm:main} 的例子里这个数为负。
+主要思路是：$\mu_2$ 只依赖两个最低的非常数 Ehrhart 系数 $e_1$ 和 $e_2$，而它们都有 $\bb$ 的闭式。增大 $b_i$ 相当于给 $\X_n(\bb)$ 添一个 Minkowski 加项。$\mu_2$ 的二次部分等于所添加项的 Minkowski 和的 $e_2$，定理 \ref{thm:main} 的例子里这个数为负。
 
-\paragraph{与 Chan 和 Schubr 论文的关系。}Chan \cite{Chan} 最先推翻了猜想 8.1。该文给出了 $n=14$ 时 $\mu_2<0$ 和 $e_2<0$ 的例子，其表 1 含有定理 \ref{thm:main} 中 $k=1$ 的情形，两个值相同。第 \ref{sec:route1} 节的路线 1 复算了这张表的全部六行，结果一致。在 $b_6=1+a$、$b_{10}=1+c$、其余分量为 $1$ 的族里，Chan 证明 $\mu_2<0$ 要求最大分量至少为 $228$。定理 \ref{thm:small} 中例子的最大分量是 $230$。对 $n=13$，Chan 给出 $\mu_2$ 中 $x_6x_{10}$ 的系数 $-842231/69300$，它等于第 \ref{sec:small} 节记号下的 $2Q_{6,10}$。Schubr \cite{Schubr} 的定理 1.1 说，$3\le n\le13$ 时全部 magic 系数都为正，唯一的例外是 $n=3$、$\bb=(1,1,1)$ 时 $\mu_3=0$。所以定理 \ref{thm:small} 的前半部分是该定理中 $j=2$ 的情形，本文不把它当作新结果。这里的证明和 Schubr 的结构相同：$\mu_2$ 作为 $\bb-\one$ 的多项式，除 $n=13$ 时的一个正定二元二次型外，系数都非负，两个证明中的这个二次型也相同。\cite{Schubr} 的定理 1.2 证明，在整个 $\ZZ_{>0}^{14}$ 上，使 $\mu_2<0$ 的向量的最大分量至少为 $228$，使 $e_2<0$ 的至少为 $253$。路线 1 在该定理的两个例子上给出相同的 $e_2$ 和 $\mu_2$。新增的内容有三点。第一，对 $\mu_2$ 部分做了第二种精确计算，其中路线 2 不用 \cite{HLTV} 的定理 5.9 就能核对关键的数值。第二，给出定理 \ref{thm:main} 中 $k\ge2$ 的情形。第三，给出第 \ref{sec:small} 节中关于 $\bb\in\{1,2\}^n$ 的结果。两篇论文都没有后两点。
+\paragraph{与 Chan 和 Schubr 论文的关系。}Chan \cite{Chan} 最先推翻了猜想 8.1。该文给出了 $n=14$ 时 $\mu_2<0$ 和 $e_2<0$ 的例子，其表 1 含有定理 \ref{thm:main} 中 $k=1$ 的情形，两个值相同。对 $n=14$，在 $b_6=1+a$、$b_{10}=1+c$、其余分量为 $1$ 的族里，Chan 证明 $\mu_2<0$ 要求最大分量至少为 $228$。定理 \ref{thm:small} 中例子的最大分量是 $230$。对 $n=13$，Chan 给出 $\mu_2$ 中 $x_6x_{10}$ 的系数 $-842231/69300$（$x=\bb-\one$），它等于第 \ref{sec:small} 节记号下的 $2Q_{6,10}$。Schubr \cite{Schubr} 的定理 1.1 说，$3\le n\le13$ 时全部 magic 系数都为正，唯一的例外是 $n=3$、$\bb=(1,1,1)$ 时 $\mu_3=0$。所以定理 \ref{thm:small} 的前半部分是该定理中 $j=2$ 的情形，本文不把它当作新结果。这里的证明和 Schubr 的结构相同：$\mu_2$ 作为 $x$ 的多项式，系数都非负，只有 $n=13$ 时 $x_6x_{10}$ 的系数例外，这时含 $x_6^2$、$x_6x_{10}$、$x_{10}^2$ 的三项合起来是正定二元二次型，两个证明中的这个二次型相同。\cite{Schubr} 的定理 1.2 证明，在整个 $\ZZ_{>0}^{14}$ 上，使 $\mu_2<0$ 的向量的最大分量的最小可能值是 $228$，使 $e_2<0$ 的是 $253$。由该文的定理 1.3，$n=14$ 时其余的 magic 系数和 Ehrhart 系数都为正。新增的内容有三点。第一，对定理 \ref{thm:small} 做了第二种精确计算，其中路线 2 不用 \cite{HLTV} 的定理 5.9，核对了 $n=13$ 时的 $Q_{6,6}$、$Q_{6,10}$、$Q_{10,10}$ 和 $n=14$ 的例子。第二，给出定理 \ref{thm:main} 中 $k\ge2$ 的情形。第三，给出第 \ref{sec:small} 节中关于 $\bb\in\{1,2\}^n$ 的结果。两篇论文都没有后两点。
 
 第 \ref{sec:setup} 至 \ref{sec:mechanism} 节用同一个小例子贯穿：$n=2$，$\bb=(1,1)$。
 
 \section{记号与换基}\label{sec:setup}
-本节回顾定义 $\X_n(\bb)$ 的不等式，并证明 $e_1$ 和 $e_2$ 确定 $\mu_2$（引理 \ref{lem:basis}）。后面各节都要用到这两点。下文记 $S_i=b_1+\cdots+b_i$，$[n]=\{1,\dots,n\}$，$\ehr=\ehr_{\X_n(\bb)}$，$e_i=e_i(\X_n(\bb))$。由 \cite[定理 2.2，第 4 页]{HLTV}，
+本节回顾定义 $\X_n(\bb)$ 的不等式，并证明 $e_1$ 和 $e_2$ 确定 $\mu_2$（引理 \ref{lem:basis}）。后面各节用到这两点。下文记 $S_i=b_1+\cdots+b_i$，$[n]=\{1,\dots,n\}$，$\ehr=\ehr_{\X_n(\bb)}$，$e_i=e_i(\X_n(\bb))$。由 \cite[定理 2.2，第 4 页]{HLTV}，
 \begin{equation}
   \X_n(\bb)=\Bigl\{x\in\mathbb R^n:\ \text{对所有}\ i\ \text{有}\ x_i\ge1,\ \ \text{对每个非空}\ I\subseteq[n]\ \text{有}\ \sum_{i\in I}x_i\le\sum_{i=n-|I|+1}^{n}S_i\Bigr\}. \tag{1}
 \end{equation}
@@ -106,7 +106,7 @@ $\mu_0=1$，$\mu_1=e_1-n$，$\mu_2=e_2-(n-1)e_1+\binom n2$。
 \[
   \binom{y+m-1}{m}=\frac{y}{m}\prod_{i=1}^{m-1}\Bigl(1+\frac yi\Bigr)=\frac ym+\frac{H_{m-1}}{m}\,y^2+O(y^3).
 \]
-每个 $\alpha_A\ge1$ 的因子都含因子 $t$。所以，若式 (2) 的某一项中有 $r$ 个子集带正重数，这一项就能被 $t^r$ 整除。因此 $e_1$ 只来自支撑在一个集合上的 $\alpha$，$e_2$ 来自支撑在一个或两个集合上的 $\alpha$。对这样的 $\alpha$，条件 $\alpha\in D(n)$ 只需检查由支撑集合组成的族。往族里添一个 $\alpha_A=0$ 的集合，左边不变，并集只会变大。
+每个 $\alpha_A\ge1$ 的因子都含因子 $t$。所以，若式 (2) 的某一项中有 $r$ 个子集带正重数，这一项就能被 $t^r$ 整除。因此 $e_1$ 只来自支撑在一个集合上的 $\alpha$，$e_2$ 来自支撑在一个或两个集合上的 $\alpha$。对这样的 $\alpha$，条件 $\alpha\in D(n)$ 只需检查由支撑集合组成的族。往族里添一个 $\alpha_A=0$ 的集合，左边不变，并集不会缩小。
 
 \emph{一个集合。}若只有 $A$ 带重数 $\alpha_A=m\ge1$，则 $\alpha\in D(n)$ 当且仅当 $m\le|A|$。这一项给 $e_1$ 贡献 $w_{|A|}/m$，给 $e_2$ 贡献 $w_{|A|}^2H_{m-1}/m$。对 $m\le a$ 求 $1/m$ 的和得 $H_a$，大小为 $a$ 的集合有 $\binom na$ 个。这证明了式 (3)。
 
@@ -116,7 +116,7 @@ $\mu_0=1$，$\mu_1=e_1-n$，$\mu_2=e_2-(n-1)e_1+\binom n2$。
 \end{proof}
 
 \begin{example}
-当 $\bb=(1,1)$ 时，$w_1=0$，$w_2=1$。式 (3) 给出 $e_1=\binom22H_2=3/2$。式 (4) 中只剩 $a=c=h=2$ 一项，其中 $\binom22\binom22\binom00=1$，$\kappa(2,2,2)=1$（只有 $i=j=1$），所以 $e_2=1/2$。两者都与第 \ref{sec:setup} 节一致。
+当 $\bb=(1,1)$ 时，$w_1=0$，$w_2=1$。式 (3) 给出 $e_1=\binom22H_2=3/2$。式 (4) 中只剩 $a=c=h=2$ 一项，其中 $\binom22\binom22\binom00=1$，$\kappa(2,2,2)=1$（只有 $i=j=1$），所以 $e_2=1/2$。
 \end{example}
 
 对定理 \ref{thm:main} 中 $k=1$ 的向量，$\bb-\one$ 只在第 8 和第 14 个坐标为 $1$，其余为 $0$。在 $w_a$ 的定义式中，$b_8$ 出现在 $\ell=a-8$ 处，$b_{14}$ 出现在 $\ell=a-14$ 处。当 $a\ge3$ 时 $\sum_\ell(-1)^\ell\binom{a-2}{\ell}=0$，所以 $w_1=0$，且当 $a\ge2$ 时
@@ -168,9 +168,8 @@ $\mu_0=1$，$\mu_1=e_1-n$，$\mu_2=e_2-(n-1)e_1+\binom n2$。
 \]
 把 $\binom tj$ 按 $t$ 的幂展开，就得到 $e_1$ 和 $e_2$。在贯穿例中，$\Delta\ehr(0)=2$，$\Delta^2\ehr(0)=1$，所以 $\ehr(t)=1+2t+\tfrac12t(t-1)=1+\tfrac32t+\tfrac12t^2$。对定理 \ref{thm:main} 中 $k=1$ 的向量，本文对 $t=0,\dots,20$ 运行这个递推。例如 $\ehr(1)=267400338971938072668319778$。附录的表 \ref{tab:diff} 列出全部 $d_j=\Delta^j\ehr(0)$。因为 $[t]\binom tj=(-1)^{j-1}/j$，$[t^2]\binom tj=(-1)^jH_{j-1}/j$，所以
 \[
-  e_1=\sum_{j=1}^{20}\frac{(-1)^{j-1}}{j}\,d_j,\qquad e_2=\sum_{j=2}^{20}\frac{(-1)^jH_{j-1}}{j}\,d_j ,
+  e_1=\sum_{j=1}^{20}\frac{(-1)^{j-1}}{j}\,d_j,\qquad e_2=\sum_{j=2}^{20}\frac{(-1)^jH_{j-1}}{j}\,d_j .
 \]
-这两个值与第 \ref{sec:route1} 节一致。
 
 \section{$\mu_2$ 和 $e_2$ 沿一条直线的符号}\label{sec:mechanism}
 本节证明定理 \ref{thm:main}。沿该定理中的直线，$\X_n(\bb)$ 的 Minkowski 分解（式 (5)）和引理 \ref{lem:quadratic} 说明 $\mu_2$ 和 $e_2$ 都是 $k$ 的至多二次的多项式，且 $k^2$ 系数为负。二者在 $k=0$ 处为正，在 $k=1$ 处为负，所以对所有 $k\ge1$ 都为负。
@@ -197,14 +196,14 @@ $\mu_0=1$，$\mu_1=e_1-n$，$\mu_2=e_2-(n-1)e_1+\binom n2$。
 \[
   \X_{20}(\bb(k))-\one=(\mathrm{PF}_{20}-\one)+k\,(I_{13,20}+I_{7,20}).
 \]
-由引理 \ref{lem:quadratic}（取 $m=1$），$e_1$ 是 $k$ 的一次式，$g$ 是至多二次的多项式，其 $k^2$ 系数为 $q=e_2(I_{13,20}+I_{7,20})$。由引理 \ref{lem:basis}，$f$ 也是至多二次的多项式，$k^2$ 系数也是 $q$。取 $u=(0^7,1^6,2^7)$，它最大的 $k'$ 个分量之和为 $\min(k',13)+\min(k',7)$。由 \cite{LT} 的命题 5.24 和命题 7.2，$I_{13,20}+I_{7,20}=\mathrm{PF}(u)$。它是对每个 $k'$ 满足一条上界的 $y\ge0$ 的集合。这条上界是：最大的 $k'$ 个坐标之和不超过 $\min(k',13)+\min(k',7)$。这些上界都是整数，$C_0=0$，增量非负且不增，所以引理 \ref{lem:recurrence} 适用，取 $C_{k'}=t(\min(k',13)+\min(k',7))$。对 $t=0,\dots,20$ 计数并插值，得到
+由引理 \ref{lem:quadratic}（取 $m=1$），$e_1$ 是 $k$ 的至多一次的多项式，$g$ 是至多二次的多项式，其 $k^2$ 系数为 $q=e_2(I_{13,20}+I_{7,20})$。由引理 \ref{lem:basis}，$f$ 也是至多二次的多项式，$k^2$ 系数也是 $q$。取 $u=(0^7,1^6,2^7)$，它最大的 $k'$ 个分量之和为 $\min(k',13)+\min(k',7)$。由 \cite{LT} 的命题 5.24 和命题 7.2，$I_{13,20}+I_{7,20}=\mathrm{PF}(u)$。它是对每个 $k'$ 满足一条上界的 $y\ge0$ 的集合。这条上界是：最大的 $k'$ 个坐标之和不超过 $\min(k',13)+\min(k',7)$。这些上界都是整数，$C_0=0$，增量非负且不增，所以引理 \ref{lem:recurrence} 适用，取 $C_{k'}=t(\min(k',13)+\min(k',7))$。对 $t=0,\dots,20$ 计数并插值，得到
 \[
   q=e_2(I_{13,20}+I_{7,20})=-\frac{921733126997069}{15437822400}<0 .
 \]
 路线 1 由 $\tfrac12\bigl(f(2)-2f(1)+f(0)\bigr)$ 和 $\tfrac12\bigl(g(2)-2g(1)+g(0)\bigr)$ 两次得到同一个数。所以 $f$ 和 $g$ 都是凹函数。$k=0$ 时多面体是 $\mathrm{PF}_{20}$，$f(0)=137655/4>0$，$g(0)=158555/4>0$。由第 \ref{sec:route1}、\ref{sec:route2} 节，$k=1$ 时二者都为负。当 $k\ge1$ 时，凹性给出 $f(k)\le k\,f(1)-(k-1)\,f(0)<0$，$g$ 同理。
 \end{proof}
 
-同样的论证适用于每个 $\bb$。记 $x=\bb-\one$，$P(x)=\sum_ix_iI_{n-i+1,n}$。由式 (5)，$\X_n(\bb)-\one=(\mathrm{PF}_n-\one)+P(x)$。所以由引理 \ref{lem:quadratic}（取 $m=n$），$\mu_2$ 关于 $x$ 的二次齐次部分是 $e_2(P(x))$。Li 与 St.~Dizier 在超单纯形 $\Delta_{r,n}=\{x\in[0,1]^n:\sum_ix_i=r\}$ 上发现了同样的符号现象。在他们的工作中，$\Delta_{7,14}+\Delta_{3,14}$ 的 $t^2$ 系数为负，推翻了 Schubitope 的 Ehrhart 正性 \cite[第 4--5 页]{LS}。
+同样的论证对每个 $\bb$ 描述 $\mu_2$。记 $x=\bb-\one$，$P(x)=\sum_ix_iI_{n-i+1,n}$。由式 (5)，$\X_n(\bb)-\one=(\mathrm{PF}_n-\one)+P(x)$。所以由引理 \ref{lem:quadratic}（取 $m=n$），$\mu_2$ 关于 $x$ 的二次齐次部分是 $e_2(P(x))$。Li 与 St.~Dizier 在超单纯形 $\Delta_{r,n}=\{x\in[0,1]^n:\sum_ix_i=r\}$ 上发现了同样的符号现象。在他们的工作中，$\Delta_{7,14}+\Delta_{3,14}$ 的 $t^2$ 系数为负，推翻了 Schubitope 的 Ehrhart 正性 \cite[第 4--5 页]{LS}。
 
 \section{定理 \ref{thm:small} 的证明}\label{sec:small}
 由引理 \ref{lem:low}，$e_1=\sum_ah_aw_a$，$e_2=\sum_{a,c}M_{ac}w_aw_c$，其中 $h_a=\binom naH_a$。对每个有序对 $(a,c)$，$M_{ac}$ 是式 (4) 中对 $h$ 的内层和（连同其中的二项式系数和 $\kappa$）的 $\tfrac12$。于是 $M_{ac}=M_{ca}$，而当 $a\ne c$ 时，单项式 $w_aw_c$ 在式 (4) 中的系数是 $2M_{ac}$。例如 $n=2$ 时 $M_{12}=1$。每个 $w_a$ 都是 $\bb$ 的仿射函数。记 $x=\bb-\one\in\ZZ_{\ge0}^n$，写 $w_a=w_a(\one)+\sum_iT_{ai}x_i$，其中 $T_{ai}=w_a(\one+\mathbf e_i)-w_a(\one)$。代入引理 \ref{lem:basis} 得
@@ -233,13 +232,13 @@ $n$ & $c$ & $\min_ig_i$ & $\min_{i\le j}Q_{ij}$\\
 13 & $21021/4$ & $1103951/3432$ & $186173/92400^{\dagger}$\\
 \bottomrule
 \end{tabular}
-\caption{$\mu_2$ 关于 $x=\bb-\one$ 的精确系数。$^{\dagger}n=13$ 时，最小值取自 $i\le j$ 且 $(i,j)\ne(6,10)$ 的系数，在 $(7,11)$ 处取到。在 $i\le j$ 的对中，只有 $(6,10)$ 使 $Q_{ij}<0$。}
+\caption{$\mu_2$ 关于 $x=\bb-\one$ 的常数项 $c$、最小的一次项系数，以及 $i\le j$ 时最小的 $Q_{ij}$。$^{\dagger}n=13$ 时，最小值取自 $i\le j$ 且 $(i,j)\ne(6,10)$ 的系数，在 $(7,11)$ 处取到。在 $i\le j$ 的对中，只有 $(6,10)$ 使 $Q_{ij}<0$。}
 \label{tab:coeff}
 \end{table}
 
 当 $3\le n\le12$ 时，表中每一项都为正。所以 $c>0$，每个 $g_i>0$，每个 $Q_{ij}>0$。对 $x\ge0$，每一项都非负，因此 $\mu_2\ge c>0$。
 
-当 $n=13$ 时，唯一的负系数是 $Q_{6,10}$，且
+当 $n=13$ 时，在 $c$、各 $g_i$ 和 $i\le j$ 的 $Q_{ij}$ 中，只有 $Q_{6,10}$ 为负，且
 \[
   Q_{6,6}=\frac{9383387}{138600},\qquad Q_{6,10}=-\frac{842231}{138600},\qquad Q_{10,10}=\frac{1243723}{34650},
 \]
@@ -252,13 +251,13 @@ $n$ & $c$ & $\min_ig_i$ & $\min_{i\le j}Q_{ij}$\\
 \[
   Q_{6,6}=\tfrac12\bigl(F(2,0)-2F(1,0)+F(0,0)\bigr),\qquad 2Q_{6,10}=F(1,1)-F(1,0)-F(0,1)+F(0,0),
 \]
-$Q_{10,10}$ 是沿另一条轴的同样的二阶差分。每个值都由引理 \ref{lem:recurrence} 在 $t=0,\dots,13$ 处计数再插值得到。这六个系数与路线 1 一致。
+$Q_{10,10}$ 是沿另一条轴的同样的二阶差分。每个值都由引理 \ref{lem:recurrence} 在 $t=0,\dots,13$ 处计数再插值得到。路线 2 给出的这三个系数与路线 1 相同。
 
 当 $n=14$ 时，取 $P_1=I_{9,14}$、$P_2=I_{5,14}$，其余 $x_i$ 取 $0$，做同样的六点计算，在 $x_6$、$x_{10}$ 所在的平面上得到
 \[
   \mu_2=\frac{29211}{4}+\frac{4675327}{3080}x_6+\frac{13052033}{11088}x_{10}+\frac{1364174419}{16816800}x_6^2-2\cdot\frac{109013957}{1552320}x_6x_{10}+\frac{100519943}{2018016}x_{10}^2 .
 \]
-在 $(x_6,x_{10})=(181,229)$ 处，它等于 $-15146619883/50450400$，与路线 1 一致。这证明了定理 \ref{thm:small}。
+在 $(x_6,x_{10})=(181,229)$ 处，它等于 $-15146619883/50450400$。这证明了定理 \ref{thm:small}。
 
 关于 $\mu_2$ 的符号，用路线 1 穷举计算还得到两个事实。
 \begin{itemize}
@@ -267,10 +266,10 @@ $Q_{10,10}$ 是沿另一条轴的同样的二阶差分。每个值都由引理 \
 \end{itemize}
 
 \section{怎样复算文中的数}\label{sec:computation}
-全部算术都用整数和有理数精确进行。对给定的 $\bb$，路线 1 计算式 (3) 和式 (4) 中对 $1\le a,c\le n$ 和可取的 $h$ 的有限和，再由引理 \ref{lem:basis} 得到 $\mu_2$。对给定的 $\bb$ 和 $t$，引理 \ref{lem:recurrence} 的递推至多有 $(C_1+2)(n+1)(C_n+1)$ 个状态，路线 2 对 $t=0,\dots,n$ 运行它并插值。两条路线都给出了 $n=20$、$b_8=b_{14}=2$ 处的值，这条直线上的二次系数，$n=13$ 的那一块系数，以及 $n=14$ 用到的平面。表 \ref{tab:coeff} 的其余各项和在 $\{1,2\}^n$ 中的搜索只用了路线 1。要独立复算，可以在任何计算机代数系统中实现式 (3)、式 (4) 和引理 \ref{lem:basis}，与表 \ref{tab:coeff} 比较，也可以运行引理 \ref{lem:recurrence} 的递推，与表 \ref{tab:diff} 比较。一个只用 Python 标准库实现两条路线、复算文中全部数字的程序，放在仓库 \url{https://github.com/oscar030406/math-conjecture-blitz} 的 \texttt{parking-polytope-magic-positivity} 文件夹中，运行命令见该文件夹的 README。
+全部算术都用整数和有理数精确进行。对给定的 $\bb$，路线 1 计算式 (3) 和式 (4) 中对 $1\le a,c\le n$ 和可取的 $h$ 的有限和，再由引理 \ref{lem:basis} 得到 $\mu_2$。对给定的 $\bb$ 和 $t$，引理 \ref{lem:recurrence} 的递推至多有 $(C_1+2)(n+1)(C_n+1)$ 个状态，路线 2 对 $t=0,\dots,n$ 运行它并插值。两条路线都给出了定理 \ref{thm:main} 在 $b_8=b_{14}=2$ 处的值，这条直线上的 $k^2$ 系数 $q$，$n=13$ 时的 $Q_{6,6}$、$Q_{6,10}$、$Q_{10,10}$，以及 $n=14$ 时 $\mu_2$ 在 $x_6$、$x_{10}$ 平面上的限制。表 \ref{tab:coeff} 的其余部分和在 $\{1,2\}^n$ 中的搜索只用了路线 1。要独立复算，可以在任何计算机代数系统中实现式 (3)、式 (4) 和引理 \ref{lem:basis}，与表 \ref{tab:coeff} 比较，也可以运行引理 \ref{lem:recurrence} 的递推，与表 \ref{tab:diff} 比较。一个只用 Python 标准库实现两条路线、复算定理 \ref{thm:main} 和定理 \ref{thm:small}、第 \ref{sec:mechanism} 节和第 \ref{sec:small} 节以及表 \ref{tab:coeff} 和表 \ref{tab:diff} 中精确值的程序，放在仓库 \url{https://github.com/oscar030406/math-conjecture-blitz} 的 \texttt{parking-polytope-magic-positivity} 文件夹中，运行命令见该文件夹的 README。
 
 \section*{AI 使用说明}
-GPT-6.2 Astra（OpenAI）找到了定理 \ref{thm:main} 的反例、$b_8=b_{14}=1+k$ 这一族和背后的 Minkowski 分解，并写了第 \ref{sec:computation} 节程序的第一版。Claude Opus 5.5（Anthropic）用自己写的程序复现了这些数，证明了定理 \ref{thm:small}，找到了 $n=14$ 的例子，扩充了这个程序，并写了英文论文和这份中文副本。GPT-6.2 Astra 以审稿人身份审阅了论文的早先几稿，还找到了 Chan 的论文，Claude Opus 5.5 把它和本文的结果做了比对。我设定任务，协调这些模型，核对结果，并对论文负责。
+GPT-6.2 Astra（OpenAI）找到了定理 \ref{thm:main} 的反例、$b_8=b_{14}=1+k$ 这一族和背后的 Minkowski 分解，并写了第 \ref{sec:computation} 节程序的第一版。Claude Opus 5.5（Anthropic）用自己写的程序复现了这些数，证明了定理 \ref{thm:small}，找到了 $n=14$ 的例子，扩充了这个程序，并写了英文论文和这份中文副本。GPT-6.2 Astra 以审稿人身份审阅了论文的早先几稿，还找到了 Chan 的论文，Claude Opus 5.5 把它和本文的结果做了比对。GPT-6.3 Astra（OpenAI）审阅了这次修订。我设定任务，协调这些模型，核对结果，并对论文负责。
 
 \clearpage
 \appendix

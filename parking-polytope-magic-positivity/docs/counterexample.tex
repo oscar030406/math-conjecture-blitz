@@ -20,7 +20,7 @@
 \maketitle
 
 \begin{abstract}
-Hill, Luo, Trinh and Vindas-Mel\'endez conjectured that every $\bb$-parking-function polytope $\X_n(\bb)$ with $n\ge3$ is magic positive. Chan disproved the conjecture with examples for $n=14$. Schubr then proved that the conjecture holds for $3\le n\le13$ and that every counterexample with $n=14$ has an entry of at least $228$. This note gives a second, independent exact computation of the part of these results that concerns the second magic coefficient $\mu_2$, which depends only on the two lowest Ehrhart coefficients. We prove that $\mu_2>0$ for every $\bb$ when $3\le n\le13$, and that $\mu_2$ can be negative when $n=14$. For $n=20$, $b_8=b_{14}=1+k$ and all other entries equal to $1$, we prove that $\mu_2$ and the $t^2$ coefficient of the Ehrhart polynomial are negative for every integer $k\ge1$. Chan's paper also contains the case $k=1$. For $\bb\in\{1,2\}^n$, $\mu_2$ is positive when $3\le n\le18$ and can be negative when $n=19$. The second magic coefficient is a polynomial of degree at most two in $\bb$. Its quadratic part is the $t^2$ Ehrhart coefficient of a Minkowski combination of independence polytopes of uniform matroids, and for $I_{13,20}+I_{7,20}$ this coefficient is negative. All arithmetic is exact.
+Hill, Luo, Trinh and Vindas-Mel\'endez conjectured that every $\bb$-parking-function polytope $\X_n(\bb)$ with $n\ge3$ is magic positive. Chan disproved the conjecture with examples for $n=14$. Schubr then proved that the conjecture holds for $3\le n\le13$ and that every counterexample with $n=14$ has an entry of at least $228$. This note gives a second, independent exact computation for the second magic coefficient $\mu_2$, which depends only on the two lowest nonconstant Ehrhart coefficients. We prove that $\mu_2>0$ for every $\bb$ when $3\le n\le13$, and that $\mu_2$ can be negative when $n=14$. For $n=20$, $b_8=b_{14}=1+k$ and all other entries equal to $1$, we prove that $\mu_2$ and the $t^2$ coefficient of the Ehrhart polynomial are negative for every integer $k\ge1$. Chan's paper also contains the case $k=1$. For $\bb\in\{1,2\}^n$, $\mu_2$ is positive when $3\le n\le18$ and can be negative when $n=19$. The second magic coefficient is a polynomial of degree at most two in $\bb$. Its quadratic part is the $t^2$ Ehrhart coefficient of a Minkowski combination of independence polytopes of uniform matroids, and for $I_{13,20}+I_{7,20}$ this coefficient is negative. All arithmetic is exact.
 \end{abstract}
 
 \section{The conjecture and the results}
@@ -49,9 +49,9 @@ For every integer $k\ge1$, both $\mu_2(\bb)$ and $e_2(\X_{20}(\bb))$ are negativ
 If $3\le n\le13$, then $\mu_2(\bb)>0$ for every $\bb\in\ZZ_{>0}^n$. For $n=14$, $b_6=182$, $b_{10}=230$ and all other entries equal to $1$, $\mu_2(\bb)=-15146619883/50450400$.
 \end{theorem}
 
-The main idea is that $\mu_2$ depends only on $e_1$ and $e_2$, the two lowest nonconstant Ehrhart coefficients, and these have closed forms in $\bb$. Raising $b_i$ adds a Minkowski summand to $\X_n(\bb)$. The quadratic part of $\mu_2$ is the $e_2$ of the added summands, and in the example of Theorem~\ref{thm:main} this number is negative.
+The main idea is that $\mu_2$ depends only on $e_1$ and $e_2$, the two lowest nonconstant Ehrhart coefficients, and these have closed forms in $\bb$. Raising $b_i$ adds a Minkowski summand to $\X_n(\bb)$. The quadratic part of $\mu_2$ is the $e_2$ of the Minkowski sum of the added summands, and in the example of Theorem~\ref{thm:main} this number is negative.
 
-\paragraph{Relation to the papers of Chan and Schubr.} Chan \cite{Chan} disproved Conjecture 8.1 first. That paper gives examples with $n=14$ where $\mu_2<0$ and where $e_2<0$, and its Table 1 contains the case $k=1$ of Theorem~\ref{thm:main} with the same two values. Route 1 of Section~\ref{sec:route1} reproduces all six rows of that table. In the family $b_6=1+a$, $b_{10}=1+c$ with all other entries $1$, Chan shows that $\mu_2<0$ requires a largest entry of at least $228$. The witness in Theorem~\ref{thm:small} has largest entry $230$. For $n=13$, Chan gives the coefficient $-842231/69300$ of $x_6x_{10}$ in $\mu_2$. It equals $2Q_{6,10}$ in the notation of Section~\ref{sec:small}. Theorem 1.1 of Schubr \cite{Schubr} states that all magic coefficients are positive for $3\le n\le13$, except $\mu_3=0$ for $n=3$ and $\bb=(1,1,1)$. So the first part of Theorem~\ref{thm:small} is the case $j=2$ of that theorem, and we do not claim it as new. The proof here has the same structure as Schubr's: every coefficient of $\mu_2$ in $\bb-\one$ is nonnegative, except for one positive definite binary form when $n=13$, which is the same in both proofs. Theorem 1.2 of \cite{Schubr} shows that, over all of $\ZZ_{>0}^{14}$, the smallest largest entry of a vector with $\mu_2<0$ is $228$, and with $e_2<0$ it is $253$. Route 1 gives the same values of $e_2$ and $\mu_2$ at the two witnesses of that theorem. This note adds three things: a second exact computation of the $\mu_2$ part, in which Route 2 verifies the decisive values without Theorem 5.9 of \cite{HLTV}, the case $k\ge2$ of Theorem~\ref{thm:main}, and the results for $\bb\in\{1,2\}^n$ in Section~\ref{sec:small}. Neither paper contains the last two.
+\paragraph{Relation to the papers of Chan and Schubr.} Chan \cite{Chan} disproved Conjecture 8.1 first. That paper gives examples with $n=14$ where $\mu_2<0$ and where $e_2<0$, and its Table 1 contains the case $k=1$ of Theorem~\ref{thm:main} with the same two values. For $n=14$, in the family $b_6=1+a$, $b_{10}=1+c$ with all other entries $1$, Chan shows that $\mu_2<0$ requires a largest entry of at least $228$. The witness in Theorem~\ref{thm:small} has largest entry $230$. For $n=13$, Chan gives the coefficient $-842231/69300$ of $x_6x_{10}$ in $\mu_2$, where $x=\bb-\one$. It equals $2Q_{6,10}$ in the notation of Section~\ref{sec:small}. Theorem 1.1 of Schubr \cite{Schubr} states that all magic coefficients are positive for $3\le n\le13$, except $\mu_3=0$ for $n=3$ and $\bb=(1,1,1)$. So the first part of Theorem~\ref{thm:small} is the case $j=2$ of that theorem, and we do not claim it as new. The proof here has the same structure as Schubr's: every coefficient of $\mu_2$ in $x$ is nonnegative except, for $n=13$, that of $x_6x_{10}$, and the terms in $x_6^2$, $x_6x_{10}$ and $x_{10}^2$ then form a positive definite binary form, the same in both proofs. Theorem 1.2 of \cite{Schubr} shows that, over all of $\ZZ_{>0}^{14}$, the smallest largest entry of a vector with $\mu_2<0$ is $228$, and with $e_2<0$ it is $253$. By Theorem 1.3 there, all other magic and Ehrhart coefficients are positive when $n=14$. This note adds three things: a second exact computation for Theorem~\ref{thm:small}, in which Route 2 checks the entries $Q_{6,6}$, $Q_{6,10}$, $Q_{10,10}$ for $n=13$ and the example for $n=14$ without Theorem 5.9 of \cite{HLTV}, the case $k\ge2$ of Theorem~\ref{thm:main}, and the results for $\bb\in\{1,2\}^n$ in Section~\ref{sec:small}. Neither paper contains the last two.
 
 We follow one small case through Sections~\ref{sec:setup}--\ref{sec:mechanism}: $n=2$ and $\bb=(1,1)$.
 
@@ -109,7 +109,7 @@ Each factor with $\alpha_A\ge1$ is divisible by $t$. So a term of (2) in which $
 \end{proof}
 
 \begin{example}
-For $\bb=(1,1)$, $w_1=0$ and $w_2=1$. Formula (3) gives $e_1=\binom22H_2=3/2$. In (4), only $a=c=h=2$ survives, with $\binom22\binom22\binom00=1$ and $\kappa(2,2,2)=1$ (only $i=j=1$), so $e_2=1/2$. Both agree with Section~\ref{sec:setup}.
+For $\bb=(1,1)$, $w_1=0$ and $w_2=1$. Formula (3) gives $e_1=\binom22H_2=3/2$. In (4), only $a=c=h=2$ survives, with $\binom22\binom22\binom00=1$ and $\kappa(2,2,2)=1$ (only $i=j=1$), so $e_2=1/2$.
 \end{example}
 
 For the vector of Theorem~\ref{thm:main} with $k=1$, $\bb-\one$ has entries $1$ in positions $8$ and $14$ and $0$ elsewhere. In the sum defining $w_a$, the entry $b_8$ appears at $\ell=a-8$ and the entry $b_{14}$ at $\ell=a-14$. Since $\sum_\ell(-1)^\ell\binom{a-2}{\ell}=0$ for $a\ge3$, we get $w_1=0$ and, for $a\ge2$,
@@ -161,9 +161,8 @@ Since $\ehr$ has degree $n$, its values at $t=0,1,\dots,n$ determine it through 
 \]
 Expanding $\binom tj$ in powers of $t$ gives $e_1$ and $e_2$. In the running example, $\Delta\ehr(0)=2$ and $\Delta^2\ehr(0)=1$, so $\ehr(t)=1+2t+\tfrac12t(t-1)=1+\tfrac32t+\tfrac12t^2$. For the vector of Theorem~\ref{thm:main} with $k=1$, we run the recurrence for $t=0,\dots,20$. For example, $\ehr(1)=267400338971938072668319778$. Table~\ref{tab:diff} in the appendix lists all $d_j=\Delta^j\ehr(0)$. Since $[t]\binom tj=(-1)^{j-1}/j$ and $[t^2]\binom tj=(-1)^jH_{j-1}/j$,
 \[
-  e_1=\sum_{j=1}^{20}\frac{(-1)^{j-1}}{j}\,d_j,\qquad e_2=\sum_{j=2}^{20}\frac{(-1)^jH_{j-1}}{j}\,d_j ,
+  e_1=\sum_{j=1}^{20}\frac{(-1)^{j-1}}{j}\,d_j,\qquad e_2=\sum_{j=2}^{20}\frac{(-1)^jH_{j-1}}{j}\,d_j .
 \]
-and these values agree with Section~\ref{sec:route1}.
 
 \section{The sign of $\mu_2$ and $e_2$ along a line}\label{sec:mechanism}
 This section proves Theorem~\ref{thm:main}. Along the line of that theorem, the Minkowski decomposition (5) of $\X_n(\bb)$ and Lemma~\ref{lem:quadratic} make $\mu_2$ and $e_2$ polynomials of degree at most two in $k$ with a negative $k^2$ coefficient. Both are positive at $k=0$ and negative at $k=1$, so they are negative for every $k\ge1$.
@@ -172,7 +171,7 @@ Let $I_{r,n}=\{x\in[0,1]^n:\sum_ix_i\le r\}$, the independence polytope of the u
 \[
   \mathrm{PF}(u)=u_1\,\mathrm{PF}(1^n)+\sum_{i=2}^{n}(u_i-u_{i-1})\,\mathrm{PF}(0^{i-1}1^{n-i+1}).
 \]
-Take $u_i=S_i-1$, which is nonzero because $u_n\ge n-1\ge1$. Comparing with (1) shows $\X_n(\bb)-\one=\mathrm{PF}(u)$. Since $u_1=b_1-1$ and $u_i-u_{i-1}=b_i$ for $i\ge2$,
+Take $u_i=S_i-1$. Then $u\ne0$, because $u_n\ge n-1\ge1$. Comparing with (1) shows $\X_n(\bb)-\one=\mathrm{PF}(u)$. Since $u_1=b_1-1$ and $u_i-u_{i-1}=b_i$ for $i\ge2$,
 \begin{equation}
   \X_n(\bb)-\one=(b_1-1)\,I_{n,n}+\sum_{i=2}^{n}b_i\,I_{n-i+1,n}. \tag{5}
 \end{equation}
@@ -226,13 +225,13 @@ $n$ & $c$ & $\min_ig_i$ & $\min_{i\le j}Q_{ij}$\\
 13 & $21021/4$ & $1103951/3432$ & $186173/92400^{\dagger}$\\
 \bottomrule
 \end{tabular}
-\caption{Exact coefficients of $\mu_2$ in $x=\bb-\one$. $^{\dagger}$For $n=13$, the minimum is over $i\le j$ with $(i,j)\ne(6,10)$ and is attained at $(7,11)$. The pair $(6,10)$ is the only pair with $i\le j$ and $Q_{ij}<0$.}
+\caption{The constant term $c$, the smallest linear coefficient and the smallest entry $Q_{ij}$ with $i\le j$ of $\mu_2$ in $x=\bb-\one$. $^{\dagger}$For $n=13$, the minimum is over $i\le j$ with $(i,j)\ne(6,10)$ and is attained at $(7,11)$. The pair $(6,10)$ is the only pair with $i\le j$ and $Q_{ij}<0$.}
 \label{tab:coeff}
 \end{table}
 
 For $3\le n\le12$, every entry of the table is positive. So $c>0$, every $g_i>0$ and every $Q_{ij}>0$, and for $x\ge0$ each term is nonnegative. Hence $\mu_2\ge c>0$.
 
-For $n=13$, the only negative coefficient is $Q_{6,10}$, and
+For $n=13$, the only negative value among $c$, the $g_i$ and the $Q_{ij}$ with $i\le j$ is $Q_{6,10}$, and
 \[
   Q_{6,6}=\frac{9383387}{138600},\qquad Q_{6,10}=-\frac{842231}{138600},\qquad Q_{10,10}=\frac{1243723}{34650},
 \]
@@ -245,13 +244,13 @@ We verify these three entries by Route 2. Apply Lemma~\ref{lem:quadratic} with $
 \[
   Q_{6,6}=\tfrac12\bigl(F(2,0)-2F(1,0)+F(0,0)\bigr),\qquad 2Q_{6,10}=F(1,1)-F(1,0)-F(0,1)+F(0,0),
 \]
-and $Q_{10,10}$ is the same second difference along the other axis. Each value comes from Lemma~\ref{lem:recurrence} at $t=0,\dots,13$ followed by interpolation. The six coefficients agree with Route 1.
+and $Q_{10,10}$ is the same second difference along the other axis. Each value comes from Lemma~\ref{lem:recurrence} at $t=0,\dots,13$ followed by interpolation. Route 2 gives the same three entries as Route 1.
 
 For $n=14$, the same six-point computation with $P_1=I_{9,14}$ and $P_2=I_{5,14}$ and all other $x_i=0$ gives, on the plane of $x_6$ and $x_{10}$,
 \[
   \mu_2=\frac{29211}{4}+\frac{4675327}{3080}x_6+\frac{13052033}{11088}x_{10}+\frac{1364174419}{16816800}x_6^2-2\cdot\frac{109013957}{1552320}x_6x_{10}+\frac{100519943}{2018016}x_{10}^2 .
 \]
-At $(x_6,x_{10})=(181,229)$ this equals $-15146619883/50450400$, in agreement with Route 1. This proves Theorem~\ref{thm:small}.
+At $(x_6,x_{10})=(181,229)$ this equals $-15146619883/50450400$. This proves Theorem~\ref{thm:small}.
 
 Two further facts about the sign of $\mu_2$ follow from exhaustive computation with Route 1.
 \begin{itemize}
@@ -260,10 +259,10 @@ Two further facts about the sign of $\mu_2$ follow from exhaustive computation w
 \end{itemize}
 
 \section{Recomputing the numbers}\label{sec:computation}
-All arithmetic is exact, with integers and rationals. For a given $\bb$, Route 1 evaluates the finite sums (3) and (4) over $1\le a,c\le n$ and the admissible $h$, and Lemma~\ref{lem:basis} then gives $\mu_2$. For a given $\bb$ and $t$, the recurrence of Lemma~\ref{lem:recurrence} has at most $(C_1+2)(n+1)(C_n+1)$ states, and Route 2 runs it for $t=0,\dots,n$ and interpolates. Both routes give the values for $n=20$ at $b_8=b_{14}=2$, the quadratic coefficient along this line, the block of coefficients for $n=13$ and the plane used for $n=14$. The other entries of Table~\ref{tab:coeff} and the search over $\{1,2\}^n$ use Route 1 only. To recompute the values independently, implement (3), (4) and Lemma~\ref{lem:basis} in any computer algebra system and compare with Table~\ref{tab:coeff}, or run the recurrence of Lemma~\ref{lem:recurrence} and compare with Table~\ref{tab:diff}. A program that implements both routes with the Python standard library and recomputes every number in this note is in the folder \texttt{parking-polytope-magic-positivity} of the repository \url{https://github.com/oscar030406/math-conjecture-blitz}. The README of that folder gives the commands.
+All arithmetic is exact, with integers and rationals. For a given $\bb$, Route 1 evaluates the finite sums (3) and (4) over $1\le a,c\le n$ and the admissible $h$, and Lemma~\ref{lem:basis} then gives $\mu_2$. For a given $\bb$ and $t$, the recurrence of Lemma~\ref{lem:recurrence} has at most $(C_1+2)(n+1)(C_n+1)$ states, and Route 2 runs it for $t=0,\dots,n$ and interpolates. Both routes give the values of Theorem~\ref{thm:main} at $b_8=b_{14}=2$, the $k^2$ coefficient $q$ along this line, the entries $Q_{6,6}$, $Q_{6,10}$ and $Q_{10,10}$ for $n=13$, and the restriction of $\mu_2$ to the plane of $x_6$ and $x_{10}$ for $n=14$. The rest of Table~\ref{tab:coeff} and the search over $\{1,2\}^n$ use Route 1 only. To recompute the values independently, implement (3), (4) and Lemma~\ref{lem:basis} in any computer algebra system and compare with Table~\ref{tab:coeff}, or run the recurrence of Lemma~\ref{lem:recurrence} and compare with Table~\ref{tab:diff}. A program that implements both routes with the Python standard library and recomputes the exact values of Theorems~\ref{thm:main} and~\ref{thm:small}, of Sections~\ref{sec:mechanism} and~\ref{sec:small} and of Tables~\ref{tab:coeff} and~\ref{tab:diff} is in the folder \texttt{parking-polytope-magic-positivity} of the repository \url{https://github.com/oscar030406/math-conjecture-blitz}. The README of that folder gives the commands.
 
 \section*{AI use}
-GPT-6.2 Astra (OpenAI) found the counterexample of Theorem~\ref{thm:main}, the family $b_8=b_{14}=1+k$ and the Minkowski decomposition behind it, and wrote the first version of the program of Section~\ref{sec:computation}. Claude Opus 5.5 (Anthropic) reproduced these numbers with its own programs, proved Theorem~\ref{thm:small} and found the witness for $n=14$, extended the program, and wrote this paper and its Chinese copy. GPT-6.2 Astra refereed earlier drafts of the paper and found Chan's paper, which Claude Opus 5.5 compared with the results of this note. I set the task, coordinated the models and checked the results, and I am responsible for the paper.
+GPT-6.2 Astra (OpenAI) found the counterexample of Theorem~\ref{thm:main}, the family $b_8=b_{14}=1+k$ and the Minkowski decomposition behind it, and wrote the first version of the program of Section~\ref{sec:computation}. Claude Opus 5.5 (Anthropic) reproduced these numbers with its own programs, proved Theorem~\ref{thm:small} and found the witness for $n=14$, extended the program, and wrote this paper and its Chinese copy. GPT-6.2 Astra refereed earlier drafts of the paper and found Chan's paper, which Claude Opus 5.5 compared with the results of this note. GPT-6.3 Astra (OpenAI) refereed this revision. I set the task, coordinated the models and checked the results, and I am responsible for the paper.
 
 \clearpage
 \appendix
