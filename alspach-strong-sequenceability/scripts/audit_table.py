@@ -1,4 +1,4 @@
-"""Write Table 9 of the paper (English and Chinese) from certificates/source-audit.txt.
+"""Write Table 4 of the paper (English and Chinese) from certificates/source-audit.txt.
 
 With --check, compare the generated text with docs/audit-table.tex and
 docs/audit-table-zh.tex instead, and fail if a file differs.

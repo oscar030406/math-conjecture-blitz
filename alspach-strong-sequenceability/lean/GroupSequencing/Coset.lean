@@ -106,11 +106,11 @@ theorem cosetSequencing : CosetStatement :=
   fun f c K ys hzero hK hy hn hm hc => coset_of_small (s := 7) (by norm_num)
     (fun A => smallSequenceable A) f c K ys hzero hK hy hn hm hc
 
-theorem cosetSequencingNine : CosetNineStatement :=
-  fun nine _ _ _ _ f c K ys hzero hK hy hn hm hc =>
-    coset_of_small (s := 9) (by norm_num) nine f c K ys hzero hK hy hn hm hc
+theorem cosetSequencingOfSmall : CosetOfSmallStatement :=
+  fun _ hs small _ _ _ _ f c K ys hzero hK hy hn hm hc =>
+    coset_of_small hs small f c K ys hzero hK hy hn hm hc
 
 #print axioms cosetSequencing
-#print axioms cosetSequencingNine
+#print axioms cosetSequencingOfSmall
 
 end GroupSequencing

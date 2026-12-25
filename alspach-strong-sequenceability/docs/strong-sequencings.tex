@@ -5,10 +5,12 @@
 
 \section*{Summary}
 
-Ollis records Alspach's conjecture as follows \cite[Conjecture~38, p.~31]{Ollis25}: ``Every finite abelian group is strongly sequenceable.''
-Alspach and Liversidge published the underlying problem \cite[Definition~1.1 and Research problem~1.2, p.~2]{AL20}.
+Ollis records the following conjecture \cite[Conjecture~38, p.~31]{Ollis25}: ``Every finite abelian group is strongly sequenceable.''
 A finite abelian group $G$ is strongly sequenceable if every subset $A\subseteq G\setminus\{0\}$ has a sequencing.
 A sequencing is an ordering in which no block of consecutive terms sums to $0$, except possibly the whole ordering (Definition~\ref{def:seq}).
+Alspach and Kalinowski posed the problem of determining the strongly sequenceable groups, and Alspach and Liversidge published it \cite[Definition~1.1 and Research problem~1.2, p.~2]{AL20}.
+Costa, Morini, Pasotti and Pellegrini observed that earlier questions and conjectures on partial sums in cyclic groups extend to all abelian groups \cite{CMPP18}.
+Costa, Della Fiore, Ollis and Rovner-Frydman combined these questions into the conjecture that every finite subset of an abelian group that does not contain $0$ is sequenceable \cite{CDORF22}.
 
 We prove eight theorems and one proposition.
 The general conjecture stays open.
@@ -23,9 +25,8 @@ This includes the sets $A$ whose sum $s$ satisfies $s\ne0$ and $-s\in A$.
 The earlier results on large sets cover only some of these sets.
 The proof is complete modulo one cited lemma: Lemma~A.1 of Bedert et al.\ \cite{BBKMM25}, which is part of Lemma~6.22 of M\"uyesser and Pokrovskiy \cite{MP25}.
 We use this lemma in the form in which their proof of Theorem~A.2 uses it, and we did not check its proof.
-\item Theorem~\ref{thm:twelve}: every set of at most $12$ nonzero elements of an abelian group is sequenceable, and so is every set of $13$ nonzero elements with the sum $0$.
-Alspach and Liversidge prove the first statement for at most $9$ elements \cite[Corollary~5.2]{AL20}, and our proof uses their result for $8$ and $9$ elements.
-For $12$ elements, the proof also uses a computer-assisted theorem of Brent, Orrick, Osborn and Zimmermann on the determinants of $\pm1$ matrices of order $13$ \cite[Theorem~5]{BOOZ11}.
+\item Theorem~\ref{thm:thirteen}: every set of at most $13$ nonzero elements of an abelian group is sequenceable, and so is every set of $14$ nonzero elements with the sum $0$.
+Alspach and Liversidge prove the first statement for at most $9$ elements \cite[Corollary~5.2]{AL20}, and our proof does not use their result.
 Costa et al.\ state the bound $20$ \cite[Theorem~1.4]{CDFV26}, and Section~\ref{sec:audit} records gaps in their search code.
 \item Theorem~\ref{thm:binary}: the group $\F_2^6$ is strongly sequenceable, and every set of at most $53$ distinct nonzero vectors in a vector space over $\F_2$ is sequenceable.
 \item Theorem~\ref{thm:ternary}: every set of at most $22$ distinct nonzero vectors in a vector space over $\F_3$ is sequenceable.
@@ -46,21 +47,21 @@ This reduces a set with sum $s\ne 0$ and $-s\notin A$ to a set with sum $0$.
 So the question whether all sets of at most $k$ elements are sequenceable needs only a finite search.
 With Theorem~\ref{thm:large}, only the sizes $k<N_0$ remain, but $N_0$ is not explicit.
 \end{enumerate}
-The main idea of each proof fits in one sentence.
+The main ideas of the proofs are as follows.
 For Theorem~\ref{thm:small}, a computer search finds a sequencing of every subset of $G\setminus\{0\}$ in each of the $55$ groups of order at most $32$.
 For the $16$ groups of order $33$ to $43$, a second search treats one set in each orbit of the automorphism group on two classes of sets, and Theorem~\ref{thm:delete} reduces the other sets to sets with sum $0$.
 A separate routine checks each sequencing.
 The group $\F_2^5$ is the elementary abelian group of order $32$.
 For $G=\F_2^5$, a second proof uses invertible linear maps to reduce the $2^{31}$ subsets to $686$ representatives and their complements, and a Lean proof checks this certificate.
 For Theorem~\ref{thm:large}, we change two constructions of Nguyen, Tran and Vu \cite{NTV26}: we bound the probability that their local exchanges create a zero prefix, and we reserve the end vertex $s$ in their rainbow path.
-For Theorem~\ref{thm:twelve}, a minimal counterexample generates a group whose order divides the determinant of a matrix with entries $0$ and $1$, and computations in the quotients of the remaining groups give a sequencing.
+For Theorem~\ref{thm:thirteen}, a finite tree of orderings, found and checked by computer, adds one integer relation among the elements at each step, until every branch ends in an ordering that must be a sequencing.
 For Theorem~\ref{thm:binary}, a quotient by a line $\langle d\rangle$ merges each pair $\{x,x+d\}\subseteq A$ into one point, and disjoint edges at the partial sums of a sequencing of the quotient set put the pairs back.
 For Theorem~\ref{thm:ternary}, a quotient by a line maps $A$ to a multiset in a space of smaller dimension, and a computer search orders all such multisets in dimension three.
 For Theorem~\ref{thm:coset}, the quotient map $G\to G/H$ separates the coset elements, and greedy blocks of subgroup elements fill the gaps between them.
 For Theorem~\ref{thm:delete}, we read the zero-sum ordering as a cycle and cut the cycle at the deleted term.
 For Theorem~\ref{thm:onecoset}, a random ordering has on average at most one window of length $q$ with sum $0$, and one more ordering with two such windows shows that some ordering has none.
 For $|A|=2q+1$, an element placed in the middle also controls the two windows of length $2q$.
-For Proposition~\ref{prop:order}, the zero-sum subsets of a minimal counterexample satisfy $k$ linearly independent relations, and Hadamard's inequality bounds their determinant.
+For Proposition~\ref{prop:order}, a minimal counterexample has as many zero-sum subsets with linearly independent relations as it has elements, and Hadamard's inequality bounds their determinant.
 Section~\ref{sec:audit} records four gaps in the public search code of Costa, Della Fiore, Fontana and Vena \cite{CDFV26}.
 We did not check their bounds $20$, $22$ and $23$ a second time.
 
@@ -139,7 +140,10 @@ A set $D$ is \emph{dissociated} if its subset sums are pairwise distinct.
 Kuang and Wang prove a sufficient condition with an absolute constant $c$ \cite[Theorem~1.8]{KW26}.
 If $k\ge3$ and $A$ contains a dissociated subset of size at least $c(\log k)^2/\log\log k$, then $A$ is sequenceable.
 Bedert, Buci\'c, Kravitz, Montgomery and M\"uyesser treat subsets of $\F_2^n\setminus\{0\}$ of size at least an absolute constant \cite{BBKMM25}.
-Nguyen, Tran and Vu state this result as the existence of a valid ordering \cite[Theorem~1.4]{NTV26}.
+Nguyen, Tran and Vu state this result as follows: every such subset has a valid ordering \cite[Theorem~1.4]{NTV26}.
+For each $\alpha\in(0,1)$, Pham and Sauermann prove that there is a constant $C$ such that, for every prime $p$, every set $S\subseteq\Z_p\setminus\{0\}$ with $C\le|S|\le p^{1-\alpha}$ has a valid ordering \cite[Theorem~1.2]{PS26}.
+With earlier results, this settles Graham's rearrangement conjecture, the existence of a valid ordering of every subset of $\Z_p\setminus\{0\}$, for all sufficiently large primes $p$ \cite[p.~2]{PS26}.
+Every sequencing is a valid ordering, so Theorem~\ref{thm:thirteen} gives the case $|S|\le13$ of this conjecture for every prime $p$.
 Costa, Della Fiore, Feng and Liu use small strongly sequenceable groups as input \cite[Corollary~1.6]{CDFL26}.
 Let $t\ge2$ and let $\Z_t$ be strongly sequenceable.
 Then, for every sufficiently large prime $p\nmid t$, every subset of $\Z_{tp}\setminus\{0\}$ has a valid ordering.
@@ -225,27 +229,25 @@ Then some subset of $A$ without a sequencing generates a subgroup of order at mo
 \end{proposition}
 
 Its proof takes a subset $A'\subseteq A$ that has no sequencing, while every proper subset of $A'$ has one (Section~\ref{sec:mo}).
-The zero-sum subsets of $A'$ give linearly independent integer relations, so the order of the generated group divides the determinant of a matrix with entries $0$ and $1$.
+Some $|A'|$ zero-sum subsets of $A'$ give linearly independent integer relations (Lemma~\ref{lem:mo-obstruction}), so the order of the generated group divides the determinant of a matrix with entries $0$ and $1$.
 Hadamard's inequality bounds this determinant.
 
-\begin{theorem}\label{thm:twelve}
-Every set of at most $12$ nonzero elements of an abelian group is sequenceable.
-Every set of $13$ nonzero elements of an abelian group with the sum $0$ is sequenceable.
+\begin{theorem}\label{thm:thirteen}
+Every set of at most $13$ nonzero elements of an abelian group is sequenceable.
+Every set of $14$ nonzero elements of an abelian group with the sum $0$ is sequenceable.
 \end{theorem}
 
 Here the group can be infinite.
-The proof uses the result of Alspach and Liversidge for the sets of $8$ and $9$ elements \cite[Corollary~5.2]{AL20} (Remark~\ref{rem:sm-base}).
-For $12$ elements, it also uses the list of determinants of $\pm1$ matrices of order $13$ of Brent et al.\ \cite[Theorem~5]{BOOZ11} (Lemma~\ref{lem:mo-spectrum}).
-The proof has four steps (Sections~\ref{sec:mo} to~\ref{sec:sm}).
+The proof has four steps (Section~\ref{sec:thirteen}).
 \begin{enumerate}
-\item A minimal counterexample with $10$, $11$ or $12$ elements generates a group of order at most $521$, $1458$ or $3645$ (Lemmas~\ref{lem:mo-det} and~\ref{lem:mo-spectrum}).
-So each such group has a quotient from a short list, or it is a $p$-group, a group $P\times\Z_2$ with a $p$-group $P$ for an odd prime $p$, or a group $\Z_p\times H$ with a small group $H$.
-\item For each quotient $Q$ in the list, a computation certifies every distribution of the $k$ elements over the cosets of the kernel.
-A certificate is an ordering of the nonzero quotient labels, with their multiplicities, that lifts by the kernel insertion of Lemma~\ref{lem:kernel-insertion}, or a schedule for the choice of the elements in the cosets (Lemma~\ref{lem:qp-fiber}).
-For three prime quotients, an integer height also serves as a certificate: it shows that a minimal counterexample cannot have this distribution, without an ordering or a schedule (Lemma~\ref{lem:sm-primes}).
-\item For the $p$-groups, the groups $P\times\Z_2$ and the remaining distributions in $\Z_p\times H$, a polynomial coefficient that is not divisible by $p$ gives a sequencing (Lemmas~\ref{lem:qp-coef}, \ref{lem:qp-primary}, \ref{lem:qp-index2} and~\ref{lem:sm-coef}).
-This criterion needs a product $G=P\times Q$ with a $p$-group $P$, and it uses the projection onto $Q$.
-\item A set of $13$ elements with the sum $0$ follows from its subsets of $12$ elements (Lemma~\ref{lem:zero-sum}).
+\item A minimal counterexample $A$ has a nonzero sum, and its elements can be labelled so that a few integer combinations of them vanish and many others do not (Lemma~\ref{lem:th-config}).
+The $3+\lfloor(k-1)/2\rfloor$ cases for $k$ elements depend on the number of pairs $\{x,-x\}\subseteq A$ and on whether $s$ or $-s$ lies in $A$.
+\item A finite tree of orderings of the labels shows that a case cannot occur (Lemma~\ref{lem:th-descent} and Corollary~\ref{cor:th-tree}).
+Each node holds a lattice of integer relations among the elements, and its ordering is a sequencing unless one of a few further relations holds.
+If one of them holds, the first of them that holds gives a child whose lattice also contains this relation.
+\item A computer search finds such a tree for each of the $68$ cases with at most $13$ elements whose relations do not contradict each other, and a separate program checks the trees (Lemma~\ref{lem:th-trees}).
+In the remaining case, which has $3$ elements, the relations already contradict each other.
+\item A set of $14$ elements with the sum $0$ follows from its subsets of $13$ elements (Lemma~\ref{lem:zero-sum}).
 \end{enumerate}
 
 \begin{theorem}\label{thm:binary}
@@ -285,7 +287,7 @@ It also gives the Lean theorem or the program that checks the result.
 By the structure theorem, every finite abelian group is isomorphic to exactly one group $\Z_{d_1}\times\dots\times\Z_{d_r}$ with $d_1\ge2$ and $d_1\mid d_2\mid\dots\mid d_r$.
 Its order is $n=d_1\cdots d_r$, and the trivial group has $r=0$.
 For $n\le32$ there are $55$ such groups.
-The program \code{scripts/brute_force_abelian.cpp} lists them and treats each of them in turn.
+A C++ program lists them and treats each of them in turn.
 It writes the element with coordinates $(c_1,\dots,c_r)$, where $0\le c_i<d_i$, as the integer $c_1+d_1(c_2+d_2(c_3+\cdots))$, so the element $0$ is the integer $0$.
 A set $A\subseteq G\setminus\{0\}$ becomes the integer $S=\sum_{a\in A}2^a$.
 So the subsets of $G\setminus\{0\}$ correspond exactly to the even integers $S=2i$ with $0\le i<2^{n-1}$.
@@ -312,7 +314,8 @@ It then adds the elements coordinate by coordinate, without the tables of the se
 For each group and each size $k$, the program also checks that exactly $\binom{n-1}{k}$ subsets of size $k$ have a checked sequencing.
 Finally, it adds the integers $S$ of all treated subsets.
 Each nonzero element lies in $2^{n-2}$ subsets, so this total must be $2^{n-2}(2^n-2)$.
-A subset treated twice and a missing subset of the same size would pass the count by size, but they change this total.
+One subset treated twice together with one missing subset of the same size would pass the count by size, but it changes this total.
+Several such errors could cancel in both counts, so the counts only check the bookkeeping of the program; that every subset is treated rests on the loop over all values of $i$.
 On a computer with $24$ hardware threads, the run for all $55$ groups takes about five minutes.
 It reports no failure.
 This proves Theorem~\ref{thm:small} for the orders at most $32$.
@@ -320,7 +323,6 @@ Before us, Rao checked the cyclic groups of order at most $31$ \cite{Rao26}, and
 We know no earlier complete check of the $12$ noncyclic groups of order $22$ to $32$.
 
 Table~\ref{tab:brute} gives the $23$ groups of order $22$ to $32$.
-The $32$ groups of order at most $21$ take less than one second together.
 The group $\Z_2^5=\F_2^5$ needs by far the most search steps.
 Sections~\ref{sec:cover} and~\ref{sec:certificate} give a second proof for this group.
 
@@ -330,7 +332,7 @@ Sections~\ref{sec:cover} and~\ref{sec:certificate} give a second proof for this 
 \caption{The direct search for the abelian groups of order $22$ to $32$. The column ``retried'' counts the subsets whose first search reached its limit. The column ``most steps'' gives the largest number of search steps for one subset. The times are for $24$ hardware threads.}\label{tab:brute}
 \end{table}
 
-The script \code{scripts/brute_force_reference.py} checks the program in two ways.
+A Python script checks this program in two ways.
 First, it builds the abelian groups of each order $n\le32$ from elementary divisors.
 Their number for each $n$ agrees with the sequence A000688 of the OEIS \cite{OEIS}, and the groups agree with the list of the program.
 Second, it counts the sequencings of every subset in each of the $9$ groups of order $8$ to $12$, directly from the definition.
@@ -352,7 +354,7 @@ A sequencing of $B$ is valid, and Corollary~\ref{cor:reduce} turns it into a lin
 
 Second, automorphisms map sequencings to sequencings (Remark~\ref{rem:hom}), and they preserve both classes.
 So it suffices to sequence one set in each orbit of the automorphism group.
-For $G=\Z_{d_1}\times\dots\times\Z_{d_r}$ with $d_1\mid\dots\mid d_r$, the program \code{scripts/check_group_orbits.cpp} lists the automorphisms as follows.
+For $G=\Z_{d_1}\times\dots\times\Z_{d_r}$ with $d_1\mid\dots\mid d_r$, a C++ program lists the automorphisms as follows.
 A homomorphism is determined by the images $x_1,\dots,x_r$ of the coordinate generators, with $d_ix_i=0$.
 The program chooses $x_1,x_2,\dots$ in turn.
 It keeps the partial choice $x_1,\dots,x_i$ only if the $d_1\cdots d_i$ sums $c_1x_1+\dots+c_ix_i$ with $0\le c_j<d_j$ are pairwise distinct.
@@ -372,11 +374,12 @@ If the search finds no checked sequencing within its node limit, the program sto
 
 Two counts check that the representatives cover all sets of the two classes.
 For each representative, the program adds the size of the stabilizer of $s$ divided by the size of the stabilizer of the set.
+The second stabilizer lies in the first, because an automorphism that fixes the set fixes its sum.
 This is the size of the orbit of the set under the stabilizer of $s$.
 The automorphisms map the sets with the sum $s$ to the sets with the other sums in the orbit of $s$, so the program multiplies these numbers by the size of the orbit of $s$ when it adds up all sets.
 An independent dynamic program counts the sets of each size with each sum, adding one element at a time.
 Both counts agree for each size and each representative sum.
-The script \code{scripts/check_group_orbits_reference.py} computes the number of orbits a second time, by Burnside's lemma over the stabilizer of each sum.
+A Python script computes the number of orbits a second time, by Burnside's lemma over the stabilizer of each sum.
 A set that an automorphism fixes is a union of its cycles, so the script counts these sets by their sums.
 For the $16$ groups, the searches sequence $202{,}117{,}375{,}004$ representatives.
 Their orbits contain $5{,}117{,}144{,}683{,}678$ sets, and the reduction to the first class covers the other $4{,}877{,}244{,}214{,}114$ of the $9{,}994{,}388{,}897{,}792$ subsets.
@@ -452,10 +455,10 @@ So the hypothesis of Lemma~\ref{lem:cover} holds.
 Lemma~\ref{lem:complement} then needs only $10$ sequencings: the $5$ representatives and their $5$ complements.
 \end{example}
 
-\subsection{The certificate for \texorpdfstring{$\F_2^5$}{F2\textasciicircum 5}}\label{sec:certificate}
+\subsection{The certificate for \texorpdfstring{$\F_2^5$}{F\_2\textasciicircum 5}}\label{sec:certificate}
 
 We apply Lemmas~\ref{lem:cover} and~\ref{lem:complement} with $V=\F_2^5$, $U=\F_2^5\setminus\{0\}$ and $N=15$, so $|U|=31=2N+1$.
-The certificate file \code{certificates/binary_five.json} lists the representatives.
+The certificate lists the representatives.
 Table~\ref{tab:reps} gives their number for each size $n$.
 The total is $686$.
 
@@ -475,7 +478,7 @@ For each such pair $(B,b)$, the certificate gives a $5\times5$ matrix over $\F_2
 There are $\sum_{n=0}^{14}|\mathcal R_n|\,(31-n)=10{,}495$ such pairs $(B,b)$.
 The certificate also gives one ordering of each representative and one ordering of each complement $U\setminus B$, which makes $1{,}372$ orderings.
 
-The checker \code{scripts/binary_five_verify.py} reads only the certificate file.
+A Python checker reads only the certificate.
 It checks five properties:
 \begin{enumerate}
 \item Each member of $\mathcal R_n$ is an $n$-element subset of $U$, and $\mathcal R_0=\{\varnothing\}$.
@@ -491,7 +494,7 @@ Property 5 gives the hypothesis of Lemma~\ref{lem:complement}.
 So Lemma~\ref{lem:complement} proves Theorem~\ref{thm:small} for $G=\F_2^5$ a second time.
 
 The Lean theorem \code{BinaryFive.binaryFiveGroup} checks the same certificate in the Lean kernel and proves Theorem~\ref{thm:small} for $\F_2^5$.
-The script \code{scripts/lean_certificates.py} writes the certificate file as a Lean module.
+A Python script writes the certificate as a Lean module.
 A checker in Lean, written as a Boolean function, tests properties 2, 3 and~5, and for each pair $(B,b)$ it tests that the certificate names an extension.
 The Lean kernel evaluates this function on the certificate, and a proof in Lean shows that an accepted certificate satisfies the hypotheses of Lemmas~\ref{lem:cover} and~\ref{lem:complement}.
 So the Lean proof does not depend on the Python checker.
@@ -503,7 +506,7 @@ A subset that the map fixes is a union of cycles, so the map fixes exactly $[z^n
 Here $[z^n]$ denotes the coefficient of $z^n$.
 The program averages this number over all maps.
 Its counts equal Table~\ref{tab:reps}, so no two representatives lie in the same orbit.
-The generator \code{scripts/binary_five_generate.py} uses a fixed random seed, and it reproduces the certificate file byte for byte.
+The program that found the certificate uses a fixed random seed, and a new run writes the same certificate.
 
 \subsection{Consequences}\label{sec:consequences}
 
@@ -541,7 +544,6 @@ In $\F_2^6$, take a hyperplane $H$, the set $K=H\setminus\{0\}$ and a vector $x\
 The $63$ hyperplanes and the $32$ vectors outside each hyperplane give $63\cdot32=2{,}016$ sets $K\cup\{x\}$ of $32$ elements.
 These sets are distinct, because two hyperplanes share only $15$ nonzero vectors, so $K\cup\{x\}$ determines $H$.
 Each of these sets has sum $s=x$, so it contains its own sum.
-The checker examines the $2{,}016$ orderings of Corollary~\ref{cor:plusone} directly.
 
 \begin{remark}\label{rem:cdfl}
 Theorem~\ref{thm:small} supplies the hypothesis of \cite[Corollary~1.6]{CDFL26} (Section~\ref{sec:known}) for every $t$ with $2\le t\le43$.
@@ -552,7 +554,7 @@ This consequence depends on \cite{CDFL26}, which we did not check.
 
 \subsection{The sets that contain their own sum}\label{sec:hard}
 
-Sets with $s\ne0$ and $-s\in A$ are the sets that Corollary~\ref{cor:reduce} below does not reduce.
+Among the sets with $s\ne0$, those with $-s\in A$ are the sets that Corollary~\ref{cor:reduce} below does not reduce.
 The counts below describe this class, and the proof of Theorem~\ref{thm:small} does not use them.
 In $\F_2^5$ we have $-s=s$, so these are the sets with $s\ne0$ and $s\in A$.
 For $k=21$, there are $29{,}138{,}109$ such sets among the $\binom{31}{21}=44{,}352{,}165$ subsets.
@@ -574,7 +576,7 @@ Every set $A\subseteq G\setminus\{0\}$ with $|A|\le7$ is sequenceable.
 \end{lemma}
 
 Alspach and Liversidge prove the same statement for $|A|\le9$ \cite[Corollary~5.2]{AL20}.
-We include a separate proof by certificate, so that Theorem~\ref{thm:coset} uses only material that a reader can check with the files of this project.
+The certificate below gives a separate proof, so that Theorem~\ref{thm:coset} does not depend on \cite{AL20}.
 
 \begin{proof}[Proof by certificate]
 Fix $k\le7$ and label the elements of $A$ as $x_1,\dots,x_k$.
@@ -584,7 +586,7 @@ Then every ordering has a proper interval with sum $0$.
 Such an interval with label set $I\subseteq\{1,\dots,k\}$ gives the relation $\sum_{i\in I}x_i=0$.
 We record this relation as the $0/1$ vector $\mathbf 1_I\in\Z^k$.
 
-The certificate \code{certificates/universal-}$k$\code{.json} describes a finite tree of nodes.
+The certificate for this $k$ describes a finite tree of nodes.
 The file stores each distinct node once, and a node can have several parents, so the stored object is a directed acyclic graph.
 Each node holds a set of recorded vectors.
 The root holds only the vector $\mathbf 1_\varnothing=0$.
@@ -592,7 +594,7 @@ At a node, the certificate either names an ordering or gives an integer combinat
 In the second case, the combination must equal $\pm e_i$ or $e_i-e_j$ with $i\ne j$, where $e_i$ is a unit vector.
 Then the relations give $x_i=0$ or $x_i=x_j$, which contradicts the assumptions.
 
-If the node names an ordering, the checker \code{scripts/check_tree.py} lists all proper intervals of this ordering.
+If the node names an ordering, a Python checker lists all proper intervals of this ordering.
 For each interval $I$, one of the following two cases must hold.
 \begin{enumerate}
 \item The vector $\mathbf 1_I$ minus a recorded vector equals $\pm e_i$ or $e_i-e_j$ with $i\ne j$.
@@ -620,7 +622,7 @@ For example, one node for $k=7$ uses the label sets $\{2,3\}$, $\{5,6\}$ and $\{
 Then $(e_2+e_3)+(e_5+e_6)-(e_2+e_3+e_5+e_6+e_7)=-e_7$, which gives $x_7=0$.
 
 The Lean theorem \code{GroupSequencing.smallSequenceable} proves Lemma~\ref{lem:small}.
-The script \code{scripts/lean_certificates.py} writes the seven certificates as Lean modules, and the Lean kernel evaluates a checker on them.
+A Python script writes the seven certificates as Lean modules, and the Lean kernel evaluates a checker on them.
 For each interval of a named ordering, the Lean module stores which of the two cases applies, so the kernel does not search for the recorded vector of case~1.
 The checker requires that each child holds one more vector than its parent, and the Lean proof is an induction on the number of recorded vectors.
 The kernel needs about $13$ minutes and $8.5$~GB of memory for the $25{,}961$ nodes of $k=7$.
@@ -677,7 +679,8 @@ By induction, some ordering of $R$ is the concatenation of at most $g-1$ path li
 We put the linear sequencing of $W$ in front of these blocks, and we get at most $g$ path lists.
 \end{proof}
 
-The Lean lemma \code{GroupSequencing.kernelBlocksTwo} proves the second statement of Lemma~\ref{lem:greedy}, with Corollary~\ref{cor:two} in place of the case $g=0$.
+The Lean lemma \code{GroupSequencing.kernelBlocksTwo} proves a variant of the second statement of Lemma~\ref{lem:greedy} by the same induction on $g$: if every set of at most $b$ nonzero elements has an ordering that is the concatenation of at most $2$ path lists, then every finite set $X\subseteq G\setminus\{0\}$ with $|X|<(b+1)2^g$ has an ordering that is the concatenation of at most $g+2$ path lists.
+Corollary~\ref{cor:two} gives this hypothesis for $b=14$.
 The Lean proof adds elements at the front of the block instead of the end, which is the same argument in reverse order.
 
 \begin{lemma}[Weaving]\label{lem:weave}
@@ -757,13 +760,11 @@ These nine elements are pairwise distinct, so the ordering is a linear sequencin
 \begin{remark}[Variants]\label{rem:variants}
 \begin{enumerate}[label=(\alph*)]
 \item If $t<2^{m+1}$, then the second statement of Lemma~\ref{lem:greedy} alone splits $K$ into at most $m+1$ blocks, and Lemma~\ref{lem:small} is not needed.
-\item Alspach and Liversidge prove the statement of Lemma~\ref{lem:small} for $|A|\le9$ \cite[Corollary~5.2]{AL20}.
-With their result, the proof of Corollary~\ref{cor:two} works for $|X|\le18$, with $9$ in place of $7$ and $10$ candidates for $x$.
-Then the proof of Theorem~\ref{thm:coset} gives the bound $t<19\cdot2^{m-1}$.
-The Lean theorem \code{GroupSequencing.cosetSequencingNine} proves this bound under the hypothesis that every set of at most $9$ nonzero elements is sequenceable.
-We did not check the proof in \cite{AL20}.
-Theorem~\ref{thm:twelve} proves the statement of Lemma~\ref{lem:small} for $|A|\le12$, and its proof uses \cite{AL20} and \cite{BOOZ11}.
-With it, the proof of Corollary~\ref{cor:two} works for $|X|\le24$, with $12$ in place of $7$ and $13$ candidates for $x$, and the proof of Theorem~\ref{thm:coset} gives the bound $t<25\cdot2^{m-1}$.
+\item Theorem~\ref{thm:thirteen} proves the statement of Lemma~\ref{lem:small} for $|A|\le13$.
+With it, the proof of Corollary~\ref{cor:two} works for $|X|\le26$, with $13$ in place of $7$ and $14$ candidates for $x$.
+Then the proof of Theorem~\ref{thm:coset} gives the bound $t<27\cdot2^{m-1}$.
+For every integer $r\ge2$, the Lean theorem \code{GroupSequencing.cosetSequencingOfSmall} proves the bound $t<(2r+1)\cdot2^{m-1}$ under the hypothesis that every set of at most $r$ nonzero elements is sequenceable.
+Theorem~\ref{thm:thirteen} gives this hypothesis for $r=13$.
 \item Nguyen, Tran and Vu prove a result for large sets \cite[Theorem~1.5]{NTV26}, and Kuang and Wang prove it independently \cite[Theorem~1.6]{KW26}.
 There is an absolute constant $C$ such that every subset of $G\setminus\{0\}$ with at least $C$ elements has a valid ordering.
 With this result and Theorem~\ref{thm:large}, the conclusion of Theorem~\ref{thm:coset} also holds when $t+m+1\ge C$ or $t+m\ge N_0$.
@@ -776,9 +777,8 @@ If $t+m\ge N_0$, then Theorem~\ref{thm:large} gives a sequencing of $A$.
 If $t+m+1\ge C$, take an integer $M>m+1$, and lift each $x\in K$ to $(x,0)$ and each $y\in Y$ to $(y,1)$ in $G\times\Z_M$.
 The lifted set $A'$ has the sum $s'=(s,m)$, and $-s'\notin A'\cup\{0\}$, because the last coordinate $-m$ of $-s'$ is neither $0$ nor $1$ in $\Z_M$.
 So $A'\cup\{-s'\}$ has a valid ordering, and Corollary~\ref{cor:reduce} gives a linear sequencing of $A'$.
-Its projection to $G$ is a sequencing of $A$.
-Indeed, an interval of elements of $K$ has a lifted sum $(\sigma,0)\ne0$, so $\sigma\ne0$, and every other interval has a nonzero image in $G/H$.
-With item~(b), these arguments leave open only the sets with $25\cdot2^{m-1}\le t$, $t+m+1<C$ and $t+m<N_0$, and item~(d) settles these sets when $H$ is strongly sequenceable.
+Its projection to $G$ is a sequencing of $A$, because an interval of elements of $K$ has a lifted sum $(\sigma,0)\ne0$, so $\sigma\ne0$, and every other interval has a nonzero image in $G/H$.
+With item~(b), these arguments leave open only the sets with $27\cdot2^{m-1}\le t$, $t+m+1<C$ and $t+m<N_0$, and item~(d) settles these sets when $H$ is strongly sequenceable.
 \item If $H$ is strongly sequenceable, for example if $|H|\le43$ or $H\cong\F_2^6$, then Theorem~\ref{thm:coset} holds for every $t$.
 Let $(h_1,\dots,h_t)$ be a sequencing of a nonempty $K$.
 The blocks $(h_1)$ and $(h_2,\dots,h_t)$ are path lists, because every interval of the second block is a proper interval of the sequencing.
@@ -799,7 +799,7 @@ So this interval sum is nonzero modulo $101$.
 An interval that contains $j$ coset elements has the first coordinate $j\in\{1,2,3\}$ modulo $4$.
 \end{example}
 
-The script \code{scripts/coset_paths.py} runs the construction of Theorem~\ref{thm:coset} in groups $\Z_q\times\Z_h$, with $H=\{0\}\times\Z_h$ and $c=(1,0)$.
+A Python script runs the construction of Theorem~\ref{thm:coset} in groups $\Z_q\times\Z_h$, with $H=\{0\}\times\Z_h$ and $c=(1,0)$.
 An input is a set $K\subseteq H\setminus\{0\}$ and a set $Y\subseteq c+H$ with $1\le|Y|<q$.
 The script lists $Y$ in increasing order of the second coordinate, and it checks every interval of every output.
 \begin{itemize}
@@ -828,7 +828,7 @@ These $n$ elements are pairwise distinct, so the list is a path list.
 
 The Lean theorem \code{GroupSequencing.deleteAtCut} proves Theorem~\ref{thm:delete} for lists of the form $l\mathbin{+\!\!+}[x]\mathbin{+\!\!+}r$.
 It states that every nonempty interval of $r\mathbin{+\!\!+}l$, including the whole list, has a nonzero sum.
-Hicks, Ollis and Schmitt use the same deletion for rotational sequencings of the cyclic group $\Z_n$ \cite[Theorem~4.3]{HOS19}.
+For the cyclic group $\Z_n$ of odd order, Hicks, Ollis and Schmitt use the same deletion for rotational sequencings, in a result that they credit to Bode and Harborth \cite[Theorem~4.3]{HOS19}.
 
 \begin{corollary}\label{cor:reduce}
 Let $A\subseteq G\setminus\{0\}$ have the sum $s\ne0$, and let $-s\notin A$.
@@ -857,7 +857,7 @@ This is a linear sequencing of $A$.
 \end{example}
 
 The next lemma reduces a set with the sum $0$ to a smaller set with a nonzero sum.
-Sections~\ref{sec:sm}, \ref{sec:binary} and~\ref{sec:ternary} use it, also in infinite abelian groups.
+Sections~\ref{sec:thirteen}, \ref{sec:binary} and~\ref{sec:ternary} use it, also in infinite abelian groups.
 
 \begin{lemma}\label{lem:zero-sum}
 Let $A\subseteq G\setminus\{0\}$ have the sum $0$, and let $a\in A$.
@@ -922,7 +922,7 @@ Then the probability that some $b$-local $\pi$ gives an ordering $\sigma\circ\pi
 Fix $j$ with $1\le j<k$.
 The prefix of length $j$ of $\sigma\circ\pi$ consists of the entries of $\sigma$ at the positions in $\pi(\{1,\dots,j\})$.
 If $\pi$ is $b$-local, this set contains every position $i\le j-b$ and no position $i>j+b$.
-So it is determined by its intersection with the at most $2b$ positions between $j-b$ and $j+b$, and there are at most $2^{2b}$ such sets.
+So it is determined by its intersection with the at most $2b$ positions $i$ with $j-b<i\le j+b$, and there are at most $2^{2b}$ such sets.
 This family of sets depends only on $j$ and $b$, not on $\sigma$.
 For each fixed set $T$ of $j$ positions, the entries of $\sigma$ at $T$ form a uniformly random $j$-subset of $A$.
 So their sum is $0$ with the probability $\Pr(P_j(\sigma)=0)$.
@@ -1189,7 +1189,7 @@ The vertex sets have $2\ell+(t-1)(2\ell-1)=2t\ell-t+1=k+1-w$ elements, and $(H\s
 Each target size differs from $zh$ by $O(h^{1-\gamma}+t)$, where $z$ is the probability of the corresponding random set, and this random set has $zh\pm h^{0.6}$ elements.
 The set $A\setminus\operatorname{col}(P_0)$ misses at most $h^{1-\gamma}+2t$ elements of $H$, and $P_0$ has at most $2t$ vertices.
 Take the random sets, delete the vertices of $P_0$ other than $x'$ and the colours outside $A\setminus\operatorname{col}(P_0)$, and put $x'$ into $V'_{\mathrm{str}}$ and $y$ into $V'_{\mathrm{end}}$.
-Then move elements between the sets, or out of the vertex sets, until the sets have the sizes above.
+Then move elements between the sets, or out of the vertex sets, until the sets have the sizes above, and keep $x'$ in $V'_{\mathrm{str}}$ and $y$ in $V'_{\mathrm{end}}$.
 Each primed set then differs from its random set in at most $m_0$ elements, where $m_0=O(h^{1-\gamma}+h^{0.6}+t)$.
 Since $\gamma=2^{-20}$ and $q\ge1/(4(\log h)^7)$, we have $m_0+6\le h^{1-\gamma/2}$, and $m_0+2$ is less than the number $\Omega(q^3h)$ of disjoint triples above, for $h$ large enough.
 
@@ -1200,7 +1200,7 @@ Let $Z$ be one of the six random sets and $Z'$ its primed set.
 Each element of $Z\setminus Z'$, and each of $x'$ and $y$, lies in at most one of the disjoint triples of $Z$ with a given sum.
 So, for every $g\in H$, some triple of $Z$ with the sum $g$ lies in $Z'\setminus\{x',y\}$.
 Take such a triple in $V'_{\mathrm{str}}$ with any sum $g$, and such a triple in $V'_{\mathrm{mid},1}$ with the sum $g-\sum(V'_{\mathrm{str}}\setminus\{x'\})$, and swap them.
-Do the same with $V'_{\mathrm{end}}$ and $V'_{\mathrm{mid},2}$, and then with $C'_1$ and $C'_0$.
+Do the same with $V'_{\mathrm{end}}$ and $V'_{\mathrm{mid},2}$, with $\sum(V'_{\mathrm{end}}\setminus\{y\})$ in place of $\sum(V'_{\mathrm{str}}\setminus\{x'\})$, and then with $C'_1$ and $C'_0$, with $\sum C'_1$.
 This gives
 \[
 \textstyle\sum(V'_{\mathrm{str}}\setminus\{x'\})=\sum(V'_{\mathrm{end}}\setminus\{y\})=\sum C'_1=0.
@@ -1263,7 +1263,7 @@ The vertices of $P_M$ lie in $V_M$, the vertices of $P_R$ other than $v$ lie in 
 So the concatenation is a rainbow path from $w$ that uses all colours of $A$ except at most one \cite[proof of Proposition~5.16]{NTV26}.
 
 We take $w=0$.
-So we require $0\in V_M$ and $s\in V_T$, an event of probability $(1-2p)p\ge h^{-2\gamma}/4$.
+So we require $0\in V_M$ and $s\in V_T$, an event of probability $(1-2p)p\ge h^{-2\gamma}/4$ for $h$ large enough.
 We also replace (T3) by the same statement for $V_T\setminus\{s\}$.
 By Lemma~\ref{lem:delete-point}, applied given each choice of $E$ with $|E|\ge h/16$, the new statement fails with probability at most $1/(h(1-p))$ given this choice.
 The other statements fail with the total probability at most $e^{-h/192}+9/h+(1+h)(2p)^{h-1}$.
@@ -1355,15 +1355,16 @@ So Corollary~\ref{cor:reduce} does not apply, and $|A|\ge q$ puts it outside The
 Theorem~\ref{thm:onecoset} applies with the projection onto $\Z_q$.
 \end{example}
 
-The script \code{scripts/check_proof_examples.py} checks the bound of the case $m=2q+1$ by exact enumeration for $q=2,3,4,5$.
+For $q=2,3,4,5$, a Python script computes the union bound of this proof exactly in the group $\Z_q\times\Z_{2q+3}$: for every set $A\subseteq\{1\}\times\Z_{2q+3}$ with $2q+1$ elements and $s\in A$, it confirms that the bound is at most $\frac1{q+1}+\frac q{q+2}$.
 It also checks Examples~\ref{ex:exchange} and~\ref{ex:reserved}.
 
 \section{Minimal obstructions and the generated group}\label{sec:mo}
 
 This section shows that an inclusion-minimal set without a sequencing generates a finite group, and that the order of this group divides the determinant of a matrix with entries $0$ and $1$.
-It proves Proposition~\ref{prop:order}, and Section~\ref{sec:sm} uses the bound to reduce the minimal counterexamples of $10$, $11$ and $12$ elements to finitely many groups.
+It proves Proposition~\ref{prop:order}.
+Section~\ref{sec:thirteen} uses the minimal counterexamples defined here.
 
-In Sections~\ref{sec:mo} to~\ref{sec:sm}, $G$ is an arbitrary abelian group, and $G$ can be infinite.
+In Sections~\ref{sec:mo} and~\ref{sec:thirteen}, $G$ is an arbitrary abelian group, and $G$ can be infinite.
 The definitions of Section~\ref{sec:defs} and Remarks~\ref{rem:partial} and~\ref{rem:hom} hold without change in this setting.
 A finite set $A\subseteq G\setminus\{0\}$ is a \emph{minimal counterexample} if $A$ has no sequencing and every proper subset of $A$ has a sequencing.
 The empty set is sequenceable.
@@ -1518,36 +1519,6 @@ Hadamard's inequality gives $|\det M|\le(k+1)^{(k+1)/2}$, and so $|\det B|\le(k+
 (c) This follows from Lemma~\ref{lem:mo-obstruction}(c).
 \end{proof}
 
-For $k=10$ and $k=11$, Lemma~\ref{lem:mo-det}(b) gives
-\[
-D_{10}\le 11^{11/2}/2^{10}<522,\qquad D_{11}\le12^6/2^{11}=1458 .
-\]
-For $k=12$ it gives only $D_{12}\le13^{13/2}/2^{12}<4249$.
-Section~\ref{sec:sm-twelve} needs the exact values for $k=12$.
-
-\begin{lemma}\label{lem:mo-spectrum}
-Let $B$ be a $12\times12$ matrix with entries $0$ and $1$.
-Then $|\det B|\le3645$.
-If $|\det B|\ge2491$, then $|\det B|$ is one of the numbers
-\[
-2496,2511,2520,2538,2560,2583,2592,2619,2646,2673,2835,2916,3159,3645,
-\]
-and each of these numbers is divisible by $2$ or by $3$.
-\end{lemma}
-
-\begin{proof}
-Let $M$ be a $13\times13$ matrix with entries $\pm1$.
-We multiply each row of $M$ by its first entry, and then each column by its new first entry.
-These changes keep $|\det M|$, and the result has $1$ in every entry of its first row and first column.
-So the result is the bordered matrix of a $12\times12$ matrix $B$ with entries $0$ and $1$.
-By the proof of Lemma~\ref{lem:mo-det}(b), $|\det M|=2^{12}|\det B|$.
-So the values of $|\det B|$ are the values of $|\det M|/2^{12}$.
-Brent, Orrick, Osborn and Zimmermann determine all values of $|\det M|$ for these matrices \cite[Theorem~5, p.~20]{BOOZ11}.
-Their proof of this theorem is computer-assisted.
-Divided by $2^{12}$, their list has the maximum $3645$, and its values of at least $2491$ are the $14$ numbers above.
-Direct division shows that each of these numbers is divisible by $2$ or by $3$.
-\end{proof}
-
 \begin{proof}[Proof of Proposition~\ref{prop:order}]
 Let $A\subseteq G\setminus\{0\}$ have $k$ elements and no sequencing.
 The empty set is sequenceable, so $A$ contains a minimal counterexample $A'$ with $k'\le k$ elements.
@@ -1558,1068 +1529,281 @@ By Theorem~\ref{thm:large}, every minimal counterexample has fewer than $N_0$ el
 So Alspach's conjecture holds if every abelian group of order at most $D_{N_0-1}$ is strongly sequenceable.
 This is a finite check, but $N_0$ is not explicit.
 
-\section{Tools for quotient profiles}\label{sec:qp}
+\section{Sets of at most thirteen elements}\label{sec:thirteen}
 
-This section gives the tools that build a sequencing of $A$ from data in a quotient group of $G$.
-Section~\ref{sec:sm} applies them to the quotients of the finitely many groups that Section~\ref{sec:mo} leaves.
-Lemma~\ref{lem:kernel-insertion} combines a sequencing of the elements in a subgroup with a sequencing of the images of the other elements.
-Lemma~\ref{lem:qp-fiber} chooses the elements of the fibres of a quotient map one at a time.
-Lemma~\ref{lem:qp-coef} replaces this choice by the coefficient of a polynomial when $G=P\times Q$ for a $p$-group $P$ and the quotient map is the projection onto $Q$.
-It needs a coefficient that is not divisible by $p$.
-Lemmas~\ref{lem:qp-primary} and~\ref{lem:qp-index2} apply Lemma~\ref{lem:qp-coef} to $p$-groups and to the groups $P\times\Z_2$ with a $p$-group $P$ for an odd prime $p$.
+This section proves Theorem~\ref{thm:thirteen}.
+Let $A$ be a minimal counterexample (Section~\ref{sec:mo}).
+Lemma~\ref{lem:th-config} labels the elements of $A$ so that a few integer combinations of them vanish and many others do not.
+A node of a refinement tree (Definition~\ref{def:th-tree}) describes the sets in which further combinations vanish.
+Its ordering is a sequencing of each of these sets unless one of a few more combinations vanishes, and then the first of these combinations that vanishes leads to a child that describes the same set.
+So, by Lemma~\ref{lem:th-descent} and Corollary~\ref{cor:th-tree}, the labelled elements of a minimal counterexample cannot have a configuration with a refinement tree.
+A computer search finds such a tree for each of the $68$ configurations with at most $13$ elements whose root lattice contains no target (Definition~\ref{def:th-config}), and a second program checks the trees (Lemma~\ref{lem:th-trees}).
+The remaining configuration has $3$ elements, and its root lattice contains a target, so it cannot occur.
+The proof uses the definitions of Section~\ref{sec:defs}, Remark~\ref{rem:partial} and Lemma~\ref{lem:zero-sum}, and it works in every abelian group.
 
-\subsection{Lists, words and fibres}\label{sec:qp-words}
+\subsection{Relations and configurations}\label{sec:th-config}
 
-Section~\ref{sec:defs} defines partial sums and intervals for every finite list, also for a list with repeated entries.
-We call a list $(x_1,\dots,x_n)$ a \emph{sequencing list} if every proper interval of it has a nonzero sum.
-For a list without repeated entries, this is Definition~\ref{def:seq}(a).
-Every path list is a sequencing list.
-A sequencing list with a nonzero sum is a path list.
-As in Remark~\ref{rem:partial}, a list is a sequencing list exactly when its partial sums $p_0,\dots,p_n$ are pairwise distinct, except that $p_0=p_n$ is allowed.
-We call the partial sums of a list its \emph{vertices}.
-
-Let $\pi\colon G\to Q$ be a surjective homomorphism onto a finite abelian group $Q$, and let $A\subseteq G\setminus\{0\}$ have $k$ elements.
-For $h\in Q$, the \emph{fibre} $A_h=\{a\in A:\pi(a)=h\}$ has $m_h$ elements, and $h$ is the \emph{label} of these elements.
-A \emph{word} for $A$ is a list $(h_1,\dots,h_k)$ of elements of $Q$ that contains each $h$ exactly $m_h$ times.
-An ordering $(a_1,\dots,a_k)$ of $A$ \emph{realizes} the word if $\pi(a_i)=h_i$ for every $i$.
-For $1\le i\le j\le k$, we write $[i,j]$ for the set of positions $i,i+1,\dots,j$.
-A \emph{test interval} of the word is a set $[i,j]$ with $i<j$, $[i,j]\ne[1,k]$ and $h_i+\dots+h_j=0$.
-
-\begin{remark}\label{rem:qp-test}
-Let an ordering $(a_1,\dots,a_k)$ of $A$ realize a word, and consider a proper interval with the positions $[i,j]$.
-If $i=j$, its sum $a_i$ is nonzero.
-If $[i,j]$ is not a test interval and $i<j$, then $\pi$ maps its sum to $h_i+\dots+h_j\ne0$.
-So the ordering is a sequencing if the sum over every test interval is nonzero.
-\end{remark}
-
-\subsection{Kernel insertion}\label{sec:qp-kernel}
-
-The first tool lifts a sequencing list in a quotient group.
-Section~\ref{sec:sm} uses it for the profiles that pass the path test.
-
-\begin{lemma}[Kernel insertion]\label{lem:kernel-insertion}
-Let $H$ be a subgroup of $G$, let $A\subseteq G\setminus\{0\}$ be finite, and put $K=A\cap H$ and $E=A\setminus K$.
-Suppose that $K$ is sequenceable.
-Suppose also that $E$ has an ordering $(e_1,\dots,e_m)$ such that $(e_1+H,\dots,e_m+H)$ is a sequencing list in $G/H$.
-Then $A$ is sequenceable.
-\end{lemma}
-
-The cosets $e_i+H$ can repeat, so distinct elements of $E$ can have the same image.
-
-\begin{proof}
-If $E=\varnothing$, then $A=K$.
-If $K=\varnothing$, then $\pi\colon G\to G/H$ maps the sum of each proper interval of $(e_1,\dots,e_m)$ to a nonzero sum, so this ordering is a sequencing.
-Now let $K$ and $E$ be nonempty, and let $q_0,\dots,q_m$ be the vertices of the list of cosets.
-These vertices are pairwise distinct, except that $q_0=q_m$ is possible.
-We call the list \emph{closed} if $q_0=q_m$ and \emph{open} otherwise.
-A closed list has $m\ge2$, because its entries are nonzero.
-
-We build an ordering of $A$ by placing blocks of elements of $K$ into the gaps of $(e_1,\dots,e_m)$.
-Gap $0$ is the place before $e_1$, and gap $t$, for $1\le t\le m$, is the place after $e_t$.
-A vertex of the new ordering that comes after exactly $t$ elements of $E$ lies in the coset $q_t$.
-We say that this vertex lies \emph{over gap $t$}.
-Two vertices over different gaps lie in different cosets, except for the gaps $0$ and $m$ of a closed list.
-By Remark~\ref{rem:partial}, it suffices to show that the vertices are pairwise distinct, except for the first and the last vertex.
-
-\emph{Case 1: $\sum K\ne0$.}
-Then a sequencing of $K$ is linear by Remark~\ref{rem:partial}, so its vertices are pairwise distinct.
-We insert it into one gap $t$: any gap if the list is open, and a gap with $0<t<m$ if it is closed.
-The vertices over gap $t$ are a translate of the vertices of the sequencing of $K$, so they are pairwise distinct.
-Every other gap carries one vertex.
-For a closed list, gaps $0$ and $m$ carry only the first and the last vertex.
-
-\emph{Case 2: $\sum K=0$, and the list is open or has $m\ge3$.}
-Then $K$ has at least two elements.
-We cut a sequencing $(h_1,\dots,h_r)$ of $K$ into the two nonempty pieces $(h_1,\dots,h_c)$ and $(h_{c+1},\dots,h_r)$.
-Every interval of a piece is a proper interval of the sequencing, so each piece is a path list.
-For an open list, we insert the first piece into gap $0$ and the second piece into gap $m$.
-For a closed list, we insert them into the gaps $1$ and $2$, which are different from $0$ and $m$.
-Over each of these two gaps, the vertices are a translate of the vertices of a path list, so they are pairwise distinct.
-The argument of Case~1 covers the other gaps.
-
-\emph{Case 3: $\sum K=0$, and the list is closed with $m=2$.}
-The sum of $A$ is $s=e_1+e_2$.
-The set $K$ has at least two elements, so some $x\in K$ differs from $s$.
-A rotation of a sequencing with the sum $0$ is again a sequencing.
-Indeed, a proper interval of the rotation is a proper interval of the original, or its complement is one, and then its sum is the negative of a nonzero sum.
-So $K$ has a sequencing $(x,y_2,\dots,y_r)$ with the first entry $x$.
-The list $R=(y_2,\dots,y_r)$ is a path list, because each of its intervals is a proper interval of this sequencing.
-We use the ordering $(x,e_1,y_2,\dots,y_r,e_2)$.
-The vertices over the gaps $0$ and $2$ are $0$, $x$ and $s$.
-Here $x\ne0$ and $x\ne s$, and $0$ and $s$ are the first and the last vertex.
-The vertices over gap $1$ are the vertices of $R$, translated by $x+e_1$, so they are pairwise distinct.
-\end{proof}
-
-\begin{example}\label{ex:qp-kernel}
-In $\F_2^3$, with vectors written as integers as in Section~\ref{sec:defs}, take $H=\{0,1,2,3\}$, $K=\{1,2,3\}$ and $(e_1,e_2)=(4,5)$.
-Both images are the nonzero element of $G/H$, so the list of cosets is closed with $m=2$, and Case~3 applies.
-Here $s=1$, and the proof can use $x=2$ and the sequencing $(2,1,3)$ of $K$.
-The ordering $(2,4,1,3,5)$ has the vertices $0,2,6,7,4,1$.
-\end{example}
-
-\subsection{Fibre choices}\label{sec:qp-fiber}
-
-The second tool chooses the elements of each fibre in a fixed order of the positions.
-Section~\ref{sec:sm} uses it for the profiles that pass the assignment test or the fibre-sum test.
-
-Fix a word $(h_1,\dots,h_k)$ for $A$.
-A \emph{schedule} is an ordering $(\tau_1,\dots,\tau_k)$ of the positions $1,\dots,k$.
-At step $t$ we choose the element $a_{\tau_t}$ among the unused elements of $A_{h_{\tau_t}}$.
-Before step $t$, let $U^t_h$ be the set of positions with label $h$ that are still free.
-The set $U^{k+1}_h$ is empty.
-For a set $J$ of positions, the \emph{$h$-part} of $J$ is the sum of the $a_i$ with $i\in J$ and $h_i=h$.
-Before step $t$, the $h$-part of $J$ is \emph{known} if $J\cap U^t_h=\varnothing$ or $U^t_h\setminus J=\varnothing$.
-In the first case, the $h$-part is a sum of chosen elements.
-In the second case, it is $\sum A_h$ minus the chosen elements with label $h$ outside $J$, because every element of $A_h$ occurs once.
-A set $J$ is \emph{determined} before step $t$ if its $h$-part is known for every $h$.
-A known $h$-part stays known, and its value does not change at later steps.
-
-\begin{lemma}[Fibre choices]\label{lem:qp-fiber}
-Fix a word for $A$ and a schedule.
-For each step $t$, let $h$ be the label of $\tau_t$.
-Suppose that one of the following two conditions holds.
-\begin{enumerate}[label=(\alph*)]
-\item No test interval is determined before step~$1$.
-At every step $t$, fewer than $|U^t_h|$ test intervals are determined before step $t+1$ but not before step $t$.
-\item At every step $t$, fewer than $|U^t_h|$ test intervals have $\tau_t$ as their last position in the schedule.
-\end{enumerate}
-Then $A$ has a sequencing that realizes the word.
-\end{lemma}
-
-\begin{proof}
-Under condition~(a), we \emph{charge} each test interval to the step at which it becomes determined.
-Under condition~(b), we charge it to the step that chooses its last position.
-In both cases every test interval is charged to exactly one step.
-Under condition~(a), this holds because every set is determined after step $k$.
-
-We choose the elements in the order of the schedule.
-Consider step $t$, let $J$ be a test interval charged to step $t$, and put $U=U^t_h$.
-We claim that the sum over $J$ in the final ordering is $c+a_{\tau_t}$ or $c-a_{\tau_t}$, where $c$ depends only on the choices before step $t$.
-Under condition~(b), every other position of $J$ is chosen before step $t$, and the sum is $c+a_{\tau_t}$.
-Under condition~(a), $J$ is determined after step $t$ but not before step $t$.
-Step $t$ changes only the free positions of label $h$.
-So for every $h'\ne h$ the $h'$-part of $J$ is known before step $t$, and its value depends only on earlier choices.
-The $h$-part is not known before step $t$, so $J\cap U$ and $U\setminus J$ are both nonempty.
-After step $t$ the free positions with label $h$ form the set $U\setminus\{\tau_t\}$, so $J\cap U$ or $U\setminus J$ lies in $\{\tau_t\}$.
-Both sets are nonempty, so one of them is $\{\tau_t\}$.
-If $J\cap U=\{\tau_t\}$, the $h$-part is the sum of the chosen elements with label $h$ in $J$, plus $a_{\tau_t}$.
-If $U\setminus J=\{\tau_t\}$, the $h$-part is $\sum A_h$ minus the chosen elements with label $h$ outside $J$, minus $a_{\tau_t}$.
-This proves the claim.
-
-So each test interval charged to step $t$ forbids at most one value of $a_{\tau_t}$.
-There are $|U|$ unused elements of $A_h$ at step $t$, one for each free position with label $h$.
-Fewer than $|U|$ values are forbidden, so some unused element avoids all of them.
-We choose such an element.
-At the end, every test interval has a nonzero sum, and Remark~\ref{rem:qp-test} shows that the ordering is a sequencing.
-\end{proof}
-
-A fibre with one free position has a known part in every set $J$, because its free position is either in $J$ or outside $J$.
-So a step that chooses the last free position of a fibre charges no interval under condition~(a), and it has one choice.
-The program of Section~\ref{sec:sm-profiles} therefore leaves the positions of fibres with $m_h=1$ out of the schedule under condition~(a).
-
-The Lean theorem \code{GroupSequencing.fiberAssignment} proves the finite choice step of Lemma~\ref{lem:qp-fiber}.
-At step $t$ the choices are all elements of $A_h$.
-The chosen elements of $A_h$ forbid $|A_h|-|U^t_h|$ values, and the test intervals charged to step $t$ forbid at most one value each.
-Each forbidden value depends only on the earlier choices.
-The Lean theorem states that a choice from the allowed values exists at every step if, at every step, fewer values are forbidden than there are choices.
-The proof above identifies the group constraints with these forbidden values.
-
-\begin{example}\label{ex:qp-five}
-Let $Q=\Z_5$, and suppose that each fibre $A_h$ has two elements.
-We use the word $(0,1,1,2,0,4,3,2,4,3)$.
-Its vertices are $0,0,1,2,4,4,3,1,3,2,0$.
-The equal pairs of vertices give the test intervals $[2,10]$, $[3,7]$, $[4,9]$ and $[7,8]$.
-The schedule takes the positions $1,7,8,6,3$ and then their partners $5,10,4,9,2$ in the same fibres.
-The four test intervals become determined at the steps $1$, $5$, $2$ and $3$, in this order.
-For example, after step~$1$ the sum over $[2,10]$ is $\sum A-a_1$, because the fibres of the labels $1,2,3,4$ lie inside $[2,10]$.
-At each of the first five steps, two elements are free and at most one interval becomes determined.
-At each of the last five steps, one element is free and no interval becomes determined.
-So Lemma~\ref{lem:qp-fiber}(a) applies, and every such set of $10$ elements is sequenceable.
-The script \code{scripts/check_proof_examples.py} recomputes the test intervals and the four steps.
-\end{example}
-
-\subsection{A coefficient criterion}\label{sec:qp-coef}
-
-The third tool applies to a product $G=P\times Q$ with a finite abelian $p$-group $P$, and to the projection of $G$ onto $Q$, whose kernel is $P$.
-It reduces the choice of the elements to one integer coefficient of a polynomial, and it needs this coefficient to be nonzero modulo $p$.
-A quotient map whose kernel is a $p$-group need not have this form, for example the map $\Z_{p^2}\to\Z_p$.
-Section~\ref{sec:sm} uses it for the profiles that the first two tools do not cover.
-
-Let $p$ be a prime and let $P$ be a finite abelian $p$-group.
-We need coordinates on $P$ in which the group law becomes a power series.
-
-\begin{lemma}[Formal coordinates]\label{lem:qp-formal}
-There are a complete discrete valuation ring $R$ with maximal ideal $\mathfrak m$ and residue field of characteristic $p$, a power series $F(X,Y)\in R[[X,Y]]$ and an injective map $z\colon P\to\mathfrak m$ with the following properties.
-\begin{enumerate}[label=(\alph*)]
-\item $F(X,0)=X$ and $F(0,Y)=Y$, and $F(X,Y)-X-Y$ has only terms of degree at least $2$.
-\item $z(0)=0$, and $z(a+b)=F(z(a),z(b))$ for all $a,b\in P$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-If $P=0$, take for $R$ the ring of $p$-adic integers, $F=X+Y$ and $z(0)=0$.
-Now let $P\ne0$ have $r\ge1$ cyclic factors and exponent $p^e$.
-Then $P$ embeds in $(\Z/p^e\Z)^r$.
-Let $K$ be the unramified extension of $\mathbb{Q}_p$ of degree $r$, with ring of integers $\mathcal O_K$.
-The element $p$ is a uniformizer of $\mathcal O_K$, and $\mathcal O_K$ is free of rank $r$ over the ring of $p$-adic integers, so $\mathcal O_K/p^e\mathcal O_K\cong(\Z/p^e\Z)^r$.
-The series $f(T)=pT+T^{p^r}$ satisfies $f(T)\equiv pT$ modulo $T^2$ and $f(T)\equiv T^{p^r}$ modulo $p$.
-Let $F$ be the Lubin--Tate formal group law over $\mathcal O_K$ that belongs to $f$.
-Its points of order dividing $p^e$ in the maximal ideal of the valuation ring of an algebraic closure $\overline K$ of $K$ form, with the addition $F$, an $\mathcal O_K$-module isomorphic to $\mathcal O_K/p^e\mathcal O_K$ \cite{LT65}, \cite[Chapter~I, Proposition~3.4]{Mil20}.
-So this torsion group contains a copy of $P$.
-The copy of $P$ is finite, so it lies in the maximal ideal $\mathfrak m$ of the ring of integers $R$ of a finite extension of $K$.
-The ring $R$ is a complete discrete valuation ring, and $F$ has its coefficients in $\mathcal O_K\subseteq R$.
-A formal group law satisfies (a), and its zero element is $0$.
-So the embedding gives a map $z$ with (a) and (b).
-\end{proof}
-
-For a list $(Y_1,\dots,Y_n)$ of variables, the \emph{formal sum} is $F_1=Y_1$ and $F_n=F(F_{n-1},Y_n)$.
-By Lemma~\ref{lem:qp-formal}(a), $F_n$ is $Y_1+\dots+Y_n$ plus terms of degree at least $2$.
-The series $F$ converges at points of $\mathfrak m$.
-By induction on $n$, Lemma~\ref{lem:qp-formal}(b) gives $F_n(z(b_1),\dots,z(b_n))=z(b_1+\dots+b_n)$ for $b_1,\dots,b_n\in P$.
-
-\begin{lemma}[Grid lemma]\label{lem:qp-grid}
-Let $R$ be a complete discrete valuation ring with maximal ideal $\mathfrak m$, and let $\alpha\in\Z_{\ge0}^n$.
-For each $i$, let $E_i\subseteq\mathfrak m$ have $\alpha_i+1$ elements.
-Let $\Phi\in R[[X_1,\dots,X_n]]$ have a unit as its coefficient of $X^\alpha$.
-Then $\Phi(e)\ne0$ for some $e\in E_1\times\dots\times E_n$.
-\end{lemma}
-
-\begin{proof}
-For a finite set $E$ with $b$ elements and a function $g$ on $E$, put
+Let $G$ be an abelian group, and let $a_1,\dots,a_k\in G$.
+We write $e_1,\dots,e_k$ for the unit vectors of $\Z^k$, $\mathbf 1=e_1+\dots+e_k$ for the vector with all entries $1$, and $\mathbf 1_I=\sum_{i\in I}e_i$ for $I\subseteq\{1,\dots,k\}$.
+The \emph{relation lattice} of $(a_1,\dots,a_k)$ is
 \[
-L_E(g)=\sum_{x\in E}\frac{g(x)}{\prod_{y\in E,\,y\ne x}(x-y)}
+R=\{v\in\Z^k: v_1a_1+\dots+v_ka_k=0\},
 \]
-in the fraction field of $R$.
-Partial fractions give $1/\prod_{y\in E}(T-y)=\sum_{x\in E}\bigl(\prod_{y\ne x}(x-y)\bigr)^{-1}(T-x)^{-1}$.
-We expand both sides in powers of $T^{-1}$.
-On the right, the coefficient of $T^{-a-1}$ is $L_E(T^a)$.
-On the left, it is $0$ for $a<b-1$, and for $a\ge b-1$ it is the complete homogeneous symmetric polynomial of degree $a-b+1$ in the elements of $E$.
-So $L_E(T^a)=0$ for $a<b-1$, $L_E(T^{b-1})=1$, and $L_E(T^a)\in\mathfrak m^{a-b+1}$ for $a\ge b-1$.
+the kernel of the homomorphism $\Z^k\to G$ with $e_i\mapsto a_i$.
+In this section a \emph{lattice} is any subgroup of $\Z^k$, of any rank.
+For a lattice $L$ and $v\in\Z^k$, the lattice $L+\Z v$ is the subgroup generated by $L$ and $v$.
 
-Let $L$ be the product of the functionals $L_{E_i}$, so that $L(X^\beta)=\prod_iL_{E_i}(T^{\beta_i})$.
-Then $L(X^\beta)=0$ unless $\beta_i\ge\alpha_i$ for every $i$, and in that case $L(X^\beta)\in\mathfrak m^{|\beta|-|\alpha|}$, with $L(X^\alpha)=1$.
-The value $L(\Phi)$ is a fixed finite combination of the values $\Phi(e)$ on the grid.
-The series $\Phi$ converges on the grid, so $L(\Phi)$ is the limit of $L$ applied to the truncations of $\Phi$ at increasing degrees.
-By the formula for $L(X^\beta)$, these values are the coefficient of $X^\alpha$ plus elements of $\mathfrak m$.
-So $L(\Phi)$ is a unit plus an element of $\mathfrak m$, and $L(\Phi)\ne0$.
-Hence some value $\Phi(e)$ is nonzero.
-\end{proof}
+The labels are the numbers $1,\dots,k$.
+Let $\pi=(\pi_1,\dots,\pi_k)$ be an ordering of the labels.
+For $0\le i<j\le k$, the \emph{interval vector} is $v_{ij}=e_{\pi_{i+1}}+\dots+e_{\pi_j}$.
+It lies in $R$ exactly when the interval $(a_{\pi_{i+1}},\dots,a_{\pi_j})$ of the ordering $(a_{\pi_1},\dots,a_{\pi_k})$ has the sum $0$.
+So this ordering is a sequencing exactly when $v_{ij}\notin R$ for every proper interval, that is, for every $(i,j)\ne(0,k)$.
 
-Now let $Q$ be a finite abelian group, put $G=P\times Q$, and let $\pi\colon G\to Q$ and $\rho\colon G\to P$ be the two projections.
-Let $A\subseteq G\setminus\{0\}$ have $k$ elements, and fix a word $(h_1,\dots,h_k)$ for $A$ with respect to $\pi$.
-A \emph{coefficient certificate} for this word consists of the following data.
+\begin{definition}\label{def:th-config}
+Let $k\ge3$.
+A \emph{configuration} of size $k$ is a triple $(k,p,X)$ of one of two kinds:
+$X=\mathrm N$ with $1\le p\le(k-1)/2$, or $X\in\{\mathrm A,\mathrm C,\mathrm D\}$ with $p=0$.
+Put $n=k-2p$ if $X=\mathrm N$ and $n=k-1$ otherwise.
+The labels $1,\dots,n$ are the \emph{base labels}.
+If $X=\mathrm N$, the $p$ \emph{designated pairs} are the sets $\{n+2t-1,n+2t\}$ with $1\le t\le p$; the other configurations have no designated pairs.
+The \emph{targets} of the configuration are the following vectors:
+\begin{enumerate}[label=(\alph*)]
+\item $e_i$ for $1\le i\le k$;
+\item $e_i-e_j$ for $1\le i<j\le k$;
+\item $\mathbf 1$;
+\item $\mathbf 1_{\{u,u+1,\dots,w\}}$ for $1\le u<w\le n$, except $\mathbf 1_{\{1,\dots,n\}}$ when $X=\mathrm C$;
+\item $e_i+e_j$ for $1\le i<j\le k$, unless $\{i,j\}$ is a designated pair;
+\item $\mathbf 1-e_j$ for $1\le j\le k$, when $X=\mathrm A$ or $X=\mathrm D$;
+\item $\mathbf 1+e_j$ for $1\le j\le k$, when $X=\mathrm A$.
+\end{enumerate}
+The \emph{root lattice} $L_0$ is generated by the vectors $e_{n+2t-1}+e_{n+2t}$ with $1\le t\le p$ if $X=\mathrm N$, by $\mathbf 1-e_k$ if $X=\mathrm C$, and by $\mathbf 1+e_k$ if $X=\mathrm D$.
+If $X=\mathrm A$, then $L_0=0$.
+A list $(a_1,\dots,a_k)$ of elements of $G$ \emph{has the configuration} if its relation lattice contains $L_0$ and contains no target.
+\end{definition}
+
+Each target is a combination that must not vanish, and each generator of $L_0$ is a combination that must vanish.
+The value $X=\mathrm N$ comes from sets with a pair $\{x,-x\}$, and for sets without such pairs, $X=\mathrm C$ comes from $s\in A$, $X=\mathrm D$ from $s\notin A$ and $-s\in A$, and $X=\mathrm A$ from the remaining case (Lemma~\ref{lem:th-config}).
+For $k$ elements there are $3+\lfloor(k-1)/2\rfloor$ configurations.
+
+\begin{lemma}\label{lem:th-config}
+Let $A$ be a minimal counterexample with $k$ elements.
+Then $k\ge3$, and the elements of $A$ can be labelled $a_1,\dots,a_k$ so that $(a_1,\dots,a_k)$ has a configuration of size $k$.
+\end{lemma}
+
+\begin{proof}
+An ordering of at most two elements has no proper interval with more than one term, and every term is nonzero.
+So every set of at most two nonzero elements is sequenceable, and $k\ge3$.
+Let $s$ be the sum of $A$.
+If $s=0$, then $A\setminus\{a\}$ is sequenceable for each $a\in A$ by minimality, and Lemma~\ref{lem:zero-sum} shows that $A$ is sequenceable.
+So $s\ne0$.
+
+We call a subset $\{x,y\}\subseteq A$ of two elements a \emph{pair} if $x+y=0$.
+Two distinct pairs are disjoint, because $y=-x$ is determined by $x$.
+Let $p$ be the number of pairs, and let $B$ be the set of elements of $A$ that lie in no pair.
+Each pair has the sum $0$, so $B$ has the sum $s\ne0$.
+So $B$ is not empty, $|B|=k-2p\ge1$ and $p\le(k-1)/2$.
+By minimality, every proper subset of $A$ has a sequencing, and if its sum is nonzero, this sequencing is linear by Remark~\ref{rem:partial}.
+We label the elements as follows.
 \begin{itemize}
-\item A set $\mathcal J$ of sets $[i,j]\ne[1,k]$ with $i<j$ that contains every test interval.
-\item A set $F_0$ of \emph{fixed} positions.
-The other positions are \emph{free}, and $D$ denotes the set of free positions.
-For each label $h$, let $b_h$ be the number of free positions with label $h$.
-\item A monomial $X^\mu$ in variables $X_i$ for $i\in D$.
+\item If $p\ge1$, we take $X=\mathrm N$.
+The set $B$ is a proper subset of $A$ with a nonzero sum, so it has a linear sequencing $(a_1,\dots,a_n)$.
+The two elements of the $t$-th pair get the labels $n+2t-1$ and $n+2t$, in either order.
+\item If $p=0$ and $s\in A$, we take $X=\mathrm C$ and $a_k=s$.
+The set $A\setminus\{s\}$ has a sequencing $(a_1,\dots,a_{k-1})$.
+\item If $p=0$, $s\notin A$ and $-s\in A$, we take $X=\mathrm D$ and $a_k=-s$.
+The set $A\setminus\{-s\}$ has the sum $2s$.
+If $2s=0$, then $s=-s$ lies in $A$, which is false.
+So $A\setminus\{-s\}$ has a linear sequencing $(a_1,\dots,a_{k-1})$.
+\item If $p=0$, $s\notin A$ and $-s\notin A$, we take $X=\mathrm A$, and we let $a_k$ be any element of $A$.
+The set $A\setminus\{a_k\}$ has the sum $s-a_k\ne0$, because $s\notin A$.
+So it has a linear sequencing $(a_1,\dots,a_{k-1})$.
 \end{itemize}
-With these data, we put
-\[
-V=\prod_{\substack{i<j\text{ in }D\\ h_i=h_j}}(X_j-X_i),\qquad
-S=\prod_{J\in\mathcal J}\Bigl(\sum_{i\in J\cap D}X_i\Bigr),\qquad
-U=\prod_{i\in D}X_i^{b_{h_i}-1}.
-\]
-We require $\deg(X^\mu VS)=\deg U$, and we call the coefficient $c$ of $U$ in $X^\mu VS$ the \emph{coefficient} of the certificate.
-This is an integer.
-In all our uses, $\mathcal J$ is the set of test intervals, except for the words with one label, where $\mathcal J$ contains all sets $[i,j]\ne[1,k]$ with $i<j$ (Lemma~\ref{lem:qp-primary} and Section~\ref{sec:sm-profiles}).
+In each case, the elements $a_1,\dots,a_n$ form the \emph{base set}, and $(a_1,\dots,a_n)$ is a sequencing of it, which is linear except when $X=\mathrm C$.
 
-\begin{lemma}[Coefficient criterion]\label{lem:qp-coef}
-Let a coefficient certificate for a word of $A$ have the coefficient $c$, and suppose that $p\nmid c$.
-Choose distinct elements $f_i\in A_{h_i}$ for the fixed positions $i$.
-Then $A$ has a sequencing that realizes the word and has the element $f_i$ at each fixed position $i$.
+The generators of $L_0$ lie in the relation lattice $R$.
+Indeed, the labels of a designated pair belong to a pair of $A$; if $X=\mathrm C$, then $a_1+\dots+a_{k-1}=s-s=0$; and if $X=\mathrm D$, then $(a_1+\dots+a_k)+a_k=s-s=0$.
+No target lies in $R$.
+For (a) to (c), the elements are nonzero and pairwise distinct, and $s\ne0$.
+For (d), the vector $\mathbf 1_{\{u,\dots,w\}}$ belongs to the interval $(a_u,\dots,a_w)$ of the sequencing of the base set.
+Its sum is nonzero, because this sequencing is linear, or $X=\mathrm C$ and the interval is proper.
+For (e), let $i<j$ with $a_i+a_j=0$.
+Then $\{a_i,a_j\}$ is a pair, so $p\ge1$, and the labels of a pair form a designated pair.
+For (f), the sum $s-a_j$ is nonzero, because $s\notin A$.
+For (g), the sum $s+a_j$ is nonzero, because $-s\notin A$.
+\end{proof}
+
+If $L_0$ contains a target, then no list has the configuration.
+This happens for the configuration $(3,0,\mathrm C)$: here $L_0$ is generated by $\mathbf 1-e_3=e_1+e_2$, which is a target of kind (e).
+In terms of $A$, a set $\{a_1,a_2,s\}$ with the sum $s$ has $a_1+a_2=0$, so it contains a pair.
+
+\subsection{Refinement trees}\label{sec:th-tree}
+
+\begin{definition}\label{def:th-tree}
+Fix a configuration of size $k$, with its targets and its root lattice $L_0$.
+A \emph{node} is a pair $(L,E)$ of a lattice $L$ and a finite list $E$ of vectors of $\Z^k$.
+The \emph{targets of the node} are the targets of the configuration and the vectors in $E$.
+Let $\pi$ be an ordering of the labels.
+A \emph{candidate} of the node for $\pi$ is an interval vector $v_{ij}$ with $j\ge i+2$ and $(i,j)\ne(0,k)$ such that $L+\Z v_{ij}$ contains no target of the node.
+We list the candidates as $c_1,\dots,c_m$, by increasing $i$ and, for equal $i$, by increasing $j$.
+For $1\le r\le m$, the candidate $c_r$ has the \emph{child}
+\[
+\bigl(L+\Z c_r,\ (E,c_1,\dots,c_{r-1})\bigr),
+\]
+unless $L+\Z c_r$ contains $c_q$ for some $q<r$; then $c_r$ has no child.
+The list of the child is $E$ followed by all earlier candidates, also those without a child.
+Lemma~\ref{lem:th-descent} below explains this choice.
+Suppose that the labelled elements have the relation lattice $R$, that $L\subseteq R$, that no target of the node lies in $R$, and that the ordering of the node is not a sequencing.
+Then the lemma goes to the child of the first candidate in $R$, and the earlier candidates do not lie in $R$.
+
+Suppose that $L_0$ contains no target.
+A \emph{refinement tree} for the configuration is a finite rooted tree of nodes with an ordering of the labels at each node, in which the root is $(L_0,\varnothing)$ and the children of each node are the children of its candidates for its ordering.
+A node without candidates is a \emph{leaf}.
+\end{definition}
+
+Suppose that a list $(a_1,\dots,a_k)$ has the configuration, and that its relation lattice $R$ contains $L$ and no target of the node $(L,E)$.
+If the ordering of the node is not a sequencing, then some candidate lies in $R$, by the next lemma.
+The child of the first such candidate describes the same list.
+So the ordering of a leaf is a sequencing of every such list.
+
+\begin{lemma}[Descent]\label{lem:th-descent}
+Let $(a_1,\dots,a_k)$ have a configuration of size $k$, and let $R$ be its relation lattice.
+Let $(L,E)$ be a node with $L\subseteq R$ such that no target of $(L,E)$ lies in $R$.
+Let $\pi$ be an ordering of the labels such that $(a_{\pi_1},\dots,a_{\pi_k})$ is not a sequencing.
+Then $(L,E)$ has a candidate for $\pi$ in $R$.
+If $c_q$ is the first such candidate, then $c_q$ has a child $(L',E')$, and $L'\subseteq R$, and no target of $(L',E')$ lies in $R$.
 \end{lemma}
 
 \begin{proof}
-Take $R$, $\mathfrak m$, $F$ and $z$ from Lemma~\ref{lem:qp-formal} for the group $P$.
-For a fixed position $i$, put $\zeta_i=z(\rho(f_i))\in\mathfrak m$.
-For $J\in\mathcal J$, let $\Phi_J$ be the formal sum of the list of entries $Y_i$ for $i\in J$, in increasing order, where $Y_i=X_i$ for a free position and $Y_i=\zeta_i$ for a fixed position.
-This is a power series in the free variables.
-Put $\Phi=X^\mu V\prod_{J\in\mathcal J}\Phi_J$.
-
-We first show that the coefficient of $U$ in $\Phi$ is a unit of $R$.
-When we substitute the constants $\zeta_i$ into the formal sum, every term with a positive power of some $\zeta_i$ contributes elements of $\mathfrak m$ to the coefficients.
-So modulo $\mathfrak m$, the series $\Phi_J$ equals the formal sum with $\zeta_i$ replaced by $0$.
-By Lemma~\ref{lem:qp-formal}(a), this is the formal sum $\Psi_J$ of the free variables in $J$.
-The series $\Psi_J$ is $\sum_{i\in J\cap D}X_i$ plus terms of higher degree.
-So $X^\mu V\prod_J\Psi_J$ is $X^\mu VS$ plus terms of degree larger than $\deg U$, and its coefficient of $U$ is $c$.
-Hence the coefficient of $U$ in $\Phi$ is congruent to $c$ modulo $\mathfrak m$.
-The residue field has characteristic $p$ and $p\nmid c$, so this coefficient is a unit.
-
-For a free position $i$ with label $h$, let $E_i$ be the set of the values $z(\rho(a))$ for the elements $a\in A_h$ that are not fixed.
-The elements of $A_h$ have the same image under $\pi$, so they have distinct images under $\rho$, and $E_i$ has $b_h$ elements.
-Lemma~\ref{lem:qp-grid} with the exponents $b_{h_i}-1$ gives a point $e$ of the grid with $\Phi(e)\ne0$.
-Then $V(e)\ne0$, so the free positions with the same label receive distinct values.
-So $e$ comes from an ordering $(a_1,\dots,a_k)$ of $A$ that realizes the word and has $f_i$ at each fixed position, with $e_i=z(\rho(a_i))$ for $i\in D$.
-For $J\in\mathcal J$, the value $\Phi_J(e)=z\bigl(\rho(\sum_{i\in J}a_i)\bigr)$ is nonzero.
-So $\rho$ maps the sum over $J$ to a nonzero element, and this sum is nonzero.
-Every test interval lies in $\mathcal J$, so Remark~\ref{rem:qp-test} shows that the ordering is a sequencing.
+Because the ordering $(a_{\pi_1},\dots,a_{\pi_k})$ is not a sequencing, $v_{ij}\in R$ for some proper interval $(i,j)$.
+The unit vectors are targets of kind (a), so $j\ge i+2$.
+Because $L\subseteq R$ and $v_{ij}\in R$, the lattice $L+\Z v_{ij}$ lies in $R$, so it contains no target of the node.
+So $v_{ij}$ is a candidate, and it lies in $R$.
+Let $c_q$ be the first candidate in $R$.
+Then $L+\Z c_q\subseteq R$, and $c_r\notin R$ for $r<q$.
+So $L+\Z c_q$ contains no $c_r$ with $r<q$, and $c_q$ has the child $(L+\Z c_q,(E,c_1,\dots,c_{q-1}))$.
+Its lattice lies in $R$.
+Its targets are the targets of $(L,E)$, which do not lie in $R$, and $c_1,\dots,c_{q-1}$, which do not lie in $R$ by the choice of $q$.
 \end{proof}
 
-The proof works for every choice of the fixed elements, and the coefficient $c$ does not depend on this choice.
-The scripts compute $c$ over the integers by the following formula.
-
-\begin{lemma}[Integer evaluation]\label{lem:qp-integer}
-For each label $h$ with $b_h\ge1$, choose integers $t_{h,1}<\dots<t_{h,b_h}$ and put $W_h=\prod_{l<l'}(t_{h,l'}-t_{h,l})$.
-Let $\sigma$ run over the tuples $(\sigma_h)$ in which $\sigma_h$ is a bijection from the free positions with label $h$, in increasing order, to $t_{h,1},\dots,t_{h,b_h}$.
-Let $\operatorname{sgn}(\sigma_h)$ be the sign of $\sigma_h$ as a permutation, and let $e_\sigma$ be the point with the coordinates $\sigma_h(i)$.
-Then
-\[
-c=\sum_\sigma\Bigl(\prod_h\frac{(-1)^{\binom{b_h}{2}}\operatorname{sgn}(\sigma_h)}{W_h}\Bigr)(X^\mu S)(e_\sigma).
-\]
-\end{lemma}
+\begin{corollary}\label{cor:th-tree}
+Suppose that a configuration has a refinement tree, or that its root lattice contains a target.
+Let $(a_1,\dots,a_k)$ be a list of elements of an abelian group with this configuration.
+Then $\{a_1,\dots,a_k\}$ is sequenceable.
+\end{corollary}
 
 \begin{proof}
-For a free position $i$ with label $h$, let $L_i$ be the functional $L_E$ of the proof of Lemma~\ref{lem:qp-grid} for $E=\{t_{h,1},\dots,t_{h,b_h}\}$, over $\mathbb{Q}$.
-The same partial fractions give $L_i(T^a)=0$ for $a<b_h-1$ and $L_i(T^{b_h-1})=1$.
-Let $L$ be the product of the functionals $L_i$, and let $X^\beta$ be a monomial of degree $\deg U$.
-If $L(X^\beta)\ne0$, then every exponent of $X^\beta$ is at least the corresponding exponent of $U$, so $X^\beta=U$.
-So $L(X^\mu VS)=c$.
-The factor $V$ vanishes at every grid point that gives two free positions with the same label the same value.
-At the point $e_\sigma$, we have $V(e_\sigma)=\prod_h\operatorname{sgn}(\sigma_h)W_h$.
-The product of the denominators of $L$ at $e_\sigma$ is $\prod_h\prod_l\prod_{l'\ne l}(t_{h,l}-t_{h,l'})=\prod_h(-1)^{\binom{b_h}2}W_h^2$.
-These two facts give the formula.
+If $L_0$ contains a target, then no list has the configuration.
+Otherwise, suppose that $\{a_1,\dots,a_k\}$ has no sequencing, and let $R$ be the relation lattice.
+Consider two properties of a node $(L,E)$: $L\subseteq R$, and no target of $(L,E)$ lies in $R$, where the targets include the vectors of $E$.
+The root $(L_0,\varnothing)$ has both properties, because its targets are the targets of the configuration.
+Since the set has no sequencing, no ordering $(a_{\pi_1},\dots,a_{\pi_k})$ is a sequencing.
+So, by Lemma~\ref{lem:th-descent}, every node of the tree with both properties has a child with both properties.
+Starting at the root, we get a path of nodes, each a child of the previous one, that never ends.
+A finite tree has no such path.
 \end{proof}
 
-For $b$ consecutive integers, $W=\prod_{j=1}^{b-1}j!$.
-In many certificates every free fibre has at most two free positions, and then $c$ is a permanent.
+The proof of Lemma~\ref{lem:th-descent} uses only integer combinations of the elements.
+So the corollary holds in every abelian group, finite or infinite, and the membership tests $w\in L+\Z v$ in Definition~\ref{def:th-tree} are questions about explicit subgroups of $\Z^k$.
 
-\begin{remark}\label{rem:qp-permanent}
-Let a certificate have $X^\mu=1$ and $b_h\le2$ for every label $h$.
-Let $d$ be the number of labels with $b_h=2$, and suppose that $\mathcal J$ has $d$ members.
-For a label $h$ with $b_h=2$, let $i_h<i'_h$ be its free positions.
-Let $N$ be the $d\times d$ matrix with rows indexed by $\mathcal J$, columns indexed by these labels, and entries $N_{J,h}=[i_h\in J]-[i'_h\in J]$, where $[\ ]$ is $1$ for a true statement and $0$ otherwise.
-Then $c$ is the permanent of $N$, that is, the sum over all bijections from the rows to the columns of the products of the chosen entries.
+\begin{example}\label{ex:th-four}
+Take the configuration $(4,1,\mathrm N)$.
+Here $n=2$, the base labels are $1$ and $2$, and $\{3,4\}$ is the designated pair.
+For a minimal counterexample $A$, the labels give a linear sequencing $(a_1,a_2)$ of the base set and a pair $\{a_3,a_4\}$; we write $x=a_3$, so $a_4=-x$.
+The root lattice $L_0$ is generated by $e_3+e_4$.
+The targets are $e_1,\dots,e_4$, the differences $e_i-e_j$ with $i<j$, the vector $\mathbf 1$, the vector $e_1+e_2$ of kind (d), and the vectors $e_i+e_j$ other than $e_3+e_4$ of kind (e).
 
-To see this, note that $U=\prod_hX_{i_h}X_{i'_h}$ and $V=\prod_h(X_{i'_h}-X_{i_h})$.
-A free position of a fibre with $b_h=1$ has the exponent $0$ in $U$, so its variable does not contribute.
-A term of $VS$ equal to $U$ takes $X_{i'_h}$ or $-X_{i_h}$ from the factor of $V$ for each $h$.
-The $d$ factors of $S$ must then supply the other variable of each fibre exactly once, so they correspond to a bijection from $\mathcal J$ to the labels.
-If the factor of $V$ gives $X_{i'_h}$, the factor $J$ gives $X_{i_h}$ with the coefficient $[i_h\in J]$.
-If it gives $-X_{i_h}$, the factor $J$ gives $X_{i'_h}$ with the coefficient $[i'_h\in J]$.
-The sum of the two cases is $N_{J,h}$.
-\end{remark}
+The root has the ordering $(3,1,4,2)$, that is, $(x,a_1,-x,a_2)$.
+Its intervals $(i,j)$ with $j\ge i+2$ and $(i,j)\ne(0,4)$ are $(0,2)$, $(0,3)$, $(1,3)$, $(1,4)$ and $(2,4)$.
+Their interval vectors are $e_1+e_3$, $e_1+e_3+e_4$, $e_1+e_4$, $e_1+e_2+e_4$ and $e_2+e_4$.
+The first, the third and the fifth are targets.
+The second minus the generator $e_3+e_4$ of $L_0$ is the target $e_1$.
+Let $v=e_1+e_2+e_4$.
+Every vector $w$ of $L_0+\Z v$ has the form $(\beta,\beta,\alpha,\alpha+\beta)$ with integers $\alpha$ and $\beta$, so $w_1=w_2$ and $w_4=w_1+w_3$.
+The targets with $w_1=w_2$ are $e_3$, $e_4$, $e_3-e_4$, $\mathbf 1$ and $e_1+e_2$, and none of them has $w_4=w_1+w_3$.
+So $v$ is the only candidate, and the root has one child $(L_1,\varnothing)$, where $L_1$ is generated by $e_3+e_4$ and $e_1+e_2+e_4$.
+For $A$, the vector $v$ lies in $R$ exactly when $a_1+a_2=x$, that is, when $x=s$.
 
-\subsection{\texorpdfstring{$p$}{p}-groups}\label{sec:qp-primary}
+The child has the ordering $(1,3,2,4)$, that is, $(a_1,x,a_2,-x)$.
+For the same five intervals, the interval vectors are $e_1+e_3$, $e_1+e_2+e_3$, $e_2+e_3$, $e_2+e_3+e_4$ and $e_2+e_4$.
+The first, the third and the fifth are targets.
+The second minus $e_1+e_2+e_4$ is the target $e_3-e_4$, and the fourth minus $e_3+e_4$ is the target $e_2$.
+So the child has no candidate, and the tree has two nodes.
+It is the tree that the search program of Section~\ref{sec:th-computation} writes for this configuration.
+In terms of $A$: the ordering $(x,a_1,-x,a_2)$ is a sequencing unless $x=s$, and then $(a_1,x,a_2,-x)$ is a sequencing.
+\end{example}
 
-This subsection proves the case of a $p$-group with trivial quotient.
-Section~\ref{sec:sm} uses it for the groups of prime power order, and Lemma~\ref{lem:qp-index2} uses it for the sets that lie in $P$.
+\subsection{The computation}\label{sec:th-computation}
 
-For $k\ge2$, put $M=\binom k2$ and
-\[
-\Delta=\prod_{1\le i<j\le k}(X_j-X_i),\qquad
-I_k=\prod_{\substack{1\le a<b\le k\\(a,b)\ne(1,k)}}(X_a+\dots+X_b),\qquad
-P_k=\Delta I_k .
-\]
-The degree of $P_k$ is $2M-1=k(k-1)-1$.
-The monomials of this degree with all exponents at most $k-1$ have the exponent $k-2$ at one position $j$ and the exponent $k-1$ at the other positions.
-Let $c_{k,j}$ be the coefficient of this monomial in $P_k$, and let $g_k\ge0$ be the greatest common divisor of $c_{k,1},\dots,c_{k,k}$.
-
-\begin{lemma}[$p$-groups]\label{lem:qp-primary}
-Let $k\ge2$ and let $p$ be a prime with $p\nmid g_k$.
-Then every set of $k$ nonzero elements of a finite abelian $p$-group is sequenceable.
+\begin{lemma}\label{lem:th-trees}
+Every configuration of size $k$ with $3\le k\le13$ has a refinement tree, except $(3,0,\mathrm C)$, whose root lattice contains a target.
+Table~\ref{tab:th-trees} gives the sizes of these trees.
 \end{lemma}
-
-\begin{proof}
-Let $A$ be such a set in the $p$-group $P$, and identify $P$ with $P\times\{0\}$.
-We apply Lemma~\ref{lem:qp-coef} with the trivial group $Q$, the word $(0,\dots,0)$, no fixed positions, and the set $\mathcal J$ of all sets $[i,j]\ne[1,k]$ with $i<j$.
-Then $b_0=k$, $V=\Delta$, $S=I_k$ and $U=\prod_iX_i^{k-1}$.
-Choose $j$ with $p\nmid c_{k,j}$ and put $X^\mu=X_j$.
-The degree of $X_jP_k$ is $k(k-1)=\deg U$, and the coefficient of $U$ in $X_jP_k$ is $c_{k,j}$.
-So Lemma~\ref{lem:qp-coef} gives a sequencing of $A$.
-\end{proof}
-
-Hicks, Ollis and Schmitt \cite{HOS19} and Costa, Della Fiore, Ollis and Rovner-Frydman \cite{CDORF22} use coefficients of this kind for groups of prime order.
-To compute $c_{k,j}$, take integers $t_1<\dots<t_k$ and put $V_k=\prod_{a<b}(t_b-t_a)$.
-For a permutation $\sigma$ of $\{1,\dots,k\}$, write $t_\sigma=(t_{\sigma(1)},\dots,t_{\sigma(k)})$.
-Lemma~\ref{lem:qp-integer}, applied to the certificate in the proof above, gives
-\[
-c_{k,j}=\frac{(-1)^M}{V_k}\sum_{\sigma}\operatorname{sgn}(\sigma)\,(t_{\sigma(j)}-t_k)\,I_k(t_\sigma).
-\]
-Indeed, the lemma gives this sum with the factor $t_{\sigma(j)}$ in place of $t_{\sigma(j)}-t_k$.
-The difference is $t_k$ times the functional of the proof of Lemma~\ref{lem:qp-integer} applied to $P_k$, and this value is $0$ because $\deg P_k<\deg U$.
-
-For example, take $k=3$ and $(t_1,t_2,t_3)=(-1,0,1)$.
-Only the orderings $(-1,0,1)$ and $(1,0,-1)$ give a nonzero value of $I_3$, and both values are $-1$.
-With $M=3$ and $V_3=2$, the formula gives the coefficients $c_{3,1}=-1$, $c_{3,2}=0$ and $c_{3,3}=1$.
-
-Reversing the variables keeps $I_k$ and multiplies $\Delta$ by $(-1)^M$, so $c_{k,k+1-j}=(-1)^Mc_{k,j}$.
-The script \code{scripts/primary_coefficients.py} computes the coefficients by the formula above with $t_i=i-1-\lfloor k/2\rfloor$.
-Table~\ref{tab:qp-coef} gives one half of the coefficients for $k=10,11,12$, including the central coefficient $c_{11,6}=0$.
 
 \begin{table}[h]
 \centering\small
-\begin{tabular}{rrrr}
+\begin{tabular}{rrrrr}
 \toprule
-$j$ & $k=10$ & $k=11$ & $k=12$\\
+$k$ & configurations & nodes & leaves & depth\\
 \midrule
-1 & $595372941856$ & $-18128730243333160$ & $18030683474081274074352$\\
-2 & $1404671795722$ & $-46383022877233608$ & $9941447271978196514328$\\
-3 & $1785841044600$ & $-62877022087095400$ & $3429592461398589473288$\\
-4 & $1435120776421$ & $-57459841633650484$ & $-4517853022693520031664$\\
-5 & $546395688803$ & $-34044143637986360$ & $-11442335968771249975176$\\
-6 & & $0$ & $-15441534215993290055128$\\
+3 & 3 & 3 & 3 & 0\\
+4 & 4 & 5 & 4 & 1\\
+5 & 5 & 13 & 8 & 1\\
+6 & 5 & 38 & 18 & 4\\
+7 & 6 & 162 & 71 & 4\\
+8 & 6 & 476 & 244 & 5\\
+9 & 7 & 2{,}458 & 1{,}319 & 6\\
+10 & 7 & 14{,}527 & 7{,}738 & 7\\
+11 & 8 & 124{,}582 & 68{,}242 & 8\\
+12 & 8 & 1{,}285{,}714 & 739{,}773 & 10\\
+13 & 9 & 17{,}766{,}943 & 10{,}846{,}415 & 11\\
 \midrule
-$g_k$ & $1$ & $4$ & $8$\\
+all & 68 & 19{,}194{,}921 & 11{,}663{,}835 & 11\\
 \bottomrule
 \end{tabular}
-\caption{The coefficients $c_{k,j}$ for $j\le\lceil k/2\rceil$ and their greatest common divisor $g_k$.}\label{tab:qp-coef}
+\caption{The refinement trees of Lemma~\ref{lem:th-trees}. For each $k$, the table gives the number of configurations with a tree, the total numbers of nodes and of leaves of these trees, and the largest depth of a node, where the root has depth $0$.}\label{tab:th-trees}
 \end{table}
-
-By Lemma~\ref{lem:qp-primary} and Table~\ref{tab:qp-coef}, every set of $10$ nonzero elements of a finite abelian $p$-group is sequenceable for every prime $p$.
-Every set of $11$ or $12$ nonzero elements of a finite abelian $p$-group is sequenceable for every odd prime $p$.
-The rank and the exponent of the group are arbitrary.
-
-\subsection{Index two}\label{sec:qp-index2}
-
-This subsection treats the groups $P\times\Z_2$, where $P$ is a finite abelian $p$-group for an odd prime $p$.
-Section~\ref{sec:sm} uses it for $k=11$ and $k=12$.
-Costa, Della Fiore, Ollis and Rovner-Frydman use the polynomial of a prescribed word in the quotient for $P=\Z_p$ \cite{CDORF22}.
-Lemma~\ref{lem:qp-coef} extends their method to an arbitrary finite abelian $p$-group $P$.
-
-\begin{lemma}[Index two]\label{lem:qp-index2}
-Let $p$ be an odd prime and let $P$ be a finite abelian $p$-group.
-Then every set of $10$, $11$ or $12$ nonzero elements of $P\times\Z_2$ is sequenceable.
-\end{lemma}
-
-\begin{proof}
-Let $A$ have $k\in\{10,11,12\}$ elements.
-We identify $P$ with $P\times\{0\}$, put $B=A\cap P$, and let $w=|A\setminus P|$.
-If $w=0$, Lemma~\ref{lem:qp-primary} and Table~\ref{tab:qp-coef} apply, because $g_{10}$, $g_{11}$ and $g_{12}$ are powers of $2$.
-
-Let $w=1$, and let $u$ be the element outside $P$.
-Put $r=\lfloor|B|/2\rfloor$, so $r\le5$ and $|B|-r\le6$.
-Choose $r-1$ elements of $B$.
-At least three elements of $B$ remain, and adding one of them to the $r-1$ elements gives a set $L$.
-Different choices give different sums, and only two sums are excluded, so some choice gives $\sum L\notin\{0,\sum B\}$.
-Then $L$ and $B\setminus L$ have nonzero sums and at most $6$ elements each.
-Lemma~\ref{lem:small} and Remark~\ref{rem:partial} give linear sequencings of both sets.
-We put $u$ between them.
-Every interval that contains $u$ has a nonzero image in $\Z_2$.
-Every other interval lies in one of the two linear sequencings.
-
-Let $w=2$, and let $u,v$ be the elements outside $P$.
-Choose $a\in B$ with $a\ne\sum B$ and $a\ne\sum A$, which is possible because $|B|=k-2\ge8$.
-Then $B\setminus\{a\}$ has the nonzero sum $\sum B-a$ and $k-3$ elements.
-For $k=10$, Lemma~\ref{lem:small} gives a sequencing of $B\setminus\{a\}$.
-For $k=11$ and $k=12$, the theorem of Alspach and Liversidge for $8$ and $9$ elements gives it (Remark~\ref{rem:sm-base}).
-This sequencing is linear by Remark~\ref{rem:partial}.
-We use the ordering $u$, then this linear sequencing, then $v$ and $a$.
-An interval with exactly one of $u$ and $v$ has a nonzero image in $\Z_2$.
-The only proper interval with both $u$ and $v$ ends at $v$, and its sum is $\sum A-a\ne0$.
-Every other interval lies in the linear sequencing or consists of $a$.
-
-Let $w\ge3$.
-The profile of $A$ in $\Z_2$ is $(k-w,w)$.
-The script \code{scripts/index_two_coefficients.py} gives, for each of the $27$ pairs $(k,w)$ with $3\le w\le k$, a word with $w$ entries $1$, two coefficient certificates and their coefficients.
-In each certificate, $\mathcal J$ is the set of test intervals, that is, the sets $[i,j]\ne[1,k]$ with $i<j$ and an even number of entries $1$.
-The script computes the $54$ coefficients by Lemma~\ref{lem:qp-integer} with the grid $\{j-\lfloor b/2\rfloor:0\le j<b\}$ for a fibre with $b$ free positions.
-Table~\ref{tab:qp-index2} gives the greatest common divisor of the two coefficients for each pair $(k,w)$.
-Each of these numbers is a power of $2$.
-So for every odd prime $p$, one of the two coefficients is not divisible by $p$, and Lemma~\ref{lem:qp-coef} gives a sequencing of $A$.
-\end{proof}
-
-\begin{table}[h]
-\centering\small
-\begin{tabular}{rl}
-\toprule
-$k$ & greatest common divisors for $w=3,\dots,k$\\
-\midrule
-$10$ & $1,1,1,1,1,1,1,1$\\
-$11$ & $1,1,2,4,2,4,2,1,1$\\
-$12$ & $1,2,2,2,2,8,1,1,2,2$\\
-\bottomrule
-\end{tabular}
-\caption{The greatest common divisor of the two certificate coefficients for $P\times\Z_2$, for each number $w\ge3$ of elements outside $P$.}\label{tab:qp-index2}
-\end{table}
-
-For example, take $k=10$ and the word $(0,1,1,0,0,1,0,0,0,1)$, and number the positions from $1$.
-One certificate fixes position $2$ and has $X^\mu=1$.
-The free positions form a fibre of $6$ positions with label $0$ and a fibre of $3$ positions with label $1$.
-So $U$ has the exponent $5$ at the six positions with label $0$ and the exponent $2$ at the three free positions with label $1$.
-Lemma~\ref{lem:qp-integer} gives the coefficient $-263$.
-The script expands the same product by direct polynomial multiplication, without the monomials that exceed an exponent of $U$, and it gets $-263$ again.
-The second certificate for this pair $(k,w)$ has the coefficient $-144$, and $\gcd(-263,-144)=1$.
-The script checks all $54$ coefficients in about two seconds on one processor core.
-
-\section{Sets of ten, eleven and twelve elements}\label{sec:sm}
-
-This section proves Theorem~\ref{thm:twelve}.
-Lemmas~\ref{lem:sm-ten}, \ref{lem:sm-eleven} and~\ref{lem:sm-twelve} treat the sets of $10$, $11$ and $12$ elements, and Lemma~\ref{lem:zero-sum} gives the sets of $13$ elements with the sum $0$.
-Each proof bounds the group that a minimal counterexample generates (Section~\ref{sec:mo}) and then excludes each remaining group by the tools of Section~\ref{sec:qp} and by computation.
-The proofs do not use the results of Costa et al.\ \cite{CDFV26}.
-
-\begin{remark}[The base case]\label{rem:sm-base}
-Alspach and Liversidge prove that every set of at most $9$ nonzero elements of a finite abelian group is sequenceable \cite[Corollary~5.2]{AL20}.
-In their proof of \cite[Theorem~5.1]{AL20}, tables in an appendix cover the sets of $7$ and $8$ elements.
-For $9$ elements, they report a computer verification and do not print the table.
-Lemma~\ref{lem:small} covers the sets of at most $7$ elements independently.
-So this section depends on \cite{AL20} for the sets of $8$ and $9$ elements.
-The dependence enters at three places:
-\begin{enumerate}
-\item the minimality step of Lemma~\ref{lem:sm-ten}, which gives $|G|\le521$,
-\item the profiles in the proof of Lemma~\ref{lem:sm-ten} with $8$ or $9$ elements in the kernel, which pass the path test automatically,
-\item the case $w=2$ of Lemma~\ref{lem:qp-index2} for $k=11$ and $k=12$, with sets of $8$ and $9$ elements.
-\end{enumerate}
-The proofs of Lemmas~\ref{lem:sm-eleven} and~\ref{lem:sm-twelve} use Lemma~\ref{lem:sm-ten}, and they use \cite{AL20} again for proper subsets and kernel sets of $8$ and $9$ elements.
-
-The statement that every set of $k$ nonzero elements is sequenceable extends from finite abelian groups to every abelian group.
-Let $A\subseteq G\setminus\{0\}$ have $k$ elements.
-The group $\langle A\rangle$ is finitely generated, so it is residually finite.
-Hence some homomorphism from $\langle A\rangle$ to a finite abelian group is injective on $A\cup\{0\}$, and Remark~\ref{rem:hom} pulls a sequencing of the image back to $A$.
-In particular, the result of \cite{AL20} holds in every abelian group.
-\end{remark}
-
-\subsection{Profiles and certificates}\label{sec:sm-profiles}
-
-This subsection describes the computation that excludes most quotient groups.
-Sections~\ref{sec:sm-ten} to~\ref{sec:sm-twelve} use it for $k=10$, $11$ and $12$.
-
-Let $Q$ be a finite abelian group and let $k\ge1$.
-A \emph{profile} of size $k$ on $Q$ is a function $m\colon Q\to\Z_{\ge0}$ with $\sum_hm(h)=k$ whose support $\{h:m(h)>0\}$ generates $Q$.
-Let $\pi\colon G\to Q$ be surjective and let $A\subseteq G\setminus\{0\}$ have $k$ elements.
-If $A$ generates $G$, then $m(h)=|A_h|$ defines a profile, the \emph{profile of $A$}.
-An automorphism $\varphi$ of $Q$ maps a profile $m$ to the profile $\varphi m$ with $(\varphi m)(h)=m(\varphi^{-1}(h))$.
-The profile of $A$ under the map $\varphi\circ\pi$ is $\varphi m$.
-
-A profile $m$ on a nontrivial group $Q$ is \emph{certified} if one of the following holds.
-\begin{itemize}
-\item[(P)] \emph{Path test.} The nonzero labels, each label $h$ repeated $m(h)$ times, have an ordering that is a sequencing list in $Q$.
-\item[(A)] \emph{Assignment test.} Some word for $m$ and some schedule satisfy condition~(b) of Lemma~\ref{lem:qp-fiber}.
-\item[(F)] \emph{Fibre-sum test.} Some word for $m$ and some schedule satisfy condition~(a) of Lemma~\ref{lem:qp-fiber}.
-\end{itemize}
-These conditions depend only on $m$.
-If at most two labels, counted with multiplicity, are nonzero, then every ordering of them is a sequencing list.
-We call these profiles \emph{automatic}.
-
-\begin{lemma}\label{lem:sm-profile}
-Let $k\ge2$, and suppose that every set of at most $k-1$ nonzero elements of an abelian group is sequenceable.
-Let $\pi\colon G\to Q$ be surjective onto a nontrivial finite group, let $A\subseteq G\setminus\{0\}$ have $k$ elements, and let $A$ generate $G$.
-If the profile of $A$ lies in the orbit of a certified profile under the automorphism group $\operatorname{Aut}(Q)$, then $A$ is sequenceable.
-\end{lemma}
-
-\begin{proof}
-Let $m$ be the profile of $A$, and let $\varphi\in\operatorname{Aut}(Q)$ make $\varphi m$ certified.
-The profile of $A$ under $\pi'=\varphi\circ\pi$ is $\varphi m$, so we can replace $\pi$ by $\pi'$ and assume that $m$ is certified.
-In the cases (A) and (F), Lemma~\ref{lem:qp-fiber} gives a sequencing of $A$.
-In the case (P), let $H=\ker\pi$ and $K=A\cap H=A_0$.
-The support of $m$ generates the nontrivial group $Q$, so $m$ has a nonzero label, and $|K|\le k-1$.
-So $K$ is sequenceable by hypothesis.
-We replace each copy of a label $h\ne0$ in the sequencing list by a different element of $A_h$.
-This gives an ordering of $A\setminus K$ whose list of cosets is the sequencing list, with $G/H$ identified with $Q$ by $\pi$.
-Lemma~\ref{lem:kernel-insertion} gives a sequencing of $A$.
-\end{proof}
-
-The program \code{scripts/ten_quotient_profiles.cpp}, compiled for the size $k\in\{10,11,12\}$, treats each quotient group $Q$ of a fixed list as follows.
-\begin{enumerate}
-\item It lists the automorphisms of $Q=\Z_{d_1}\times\dots\times\Z_{d_r}$ by the images of the standard generators.
-It extends a partial map by an image $y$ of the next generator with $d_iy=0$ and with $y,2y,\dots,(d_i-1)y$ outside the subgroup that the earlier images generate.
-So it lists every automorphism, and the list is the full group $\operatorname{Aut}(Q)$.
-\item It writes a profile as the vector of its values, with the labels in a fixed order.
-It enumerates one representative in each orbit of $\operatorname{Aut}(Q)$: the lexicographically largest vector of the orbit.
-For each representative it counts the number $b$ of automorphisms that fix it, and it adds the orbit size $|\operatorname{Aut}(Q)|/b$ to a total weight.
-\item For each representative, it marks the automatic profiles and then searches for a certificate of type (P), (A) or (F), in a fixed order with fixed search budgets.
-A search that reaches its budget decides nothing, and the program then tries the next search.
-It prints the representatives without a certificate.
-\item Before it counts a representative as certified, a separate routine of the same program checks the certificate.
-For (P) this routine adds up every interval of the list.
-For (A) and (F) it recomputes the test intervals from the equal vertices of the word, recomputes from both sides of each fibre the step to which each test interval is charged, and checks the inequality of Lemma~\ref{lem:qp-fiber} at every step.
-The certificates are not written to a file.
-\item It compares the total weight, separately for each value of $m(0)$, with the number of profiles.
-For a subgroup $J\le Q$ of order $d>1$, the functions $m\colon Q\to\Z_{\ge0}$ with $\sum_hm(h)=k$, support in $J$ and $m(0)=z$ correspond to the multisets of $k-z$ nonzero labels in $J$.
-There are $\binom{d+k-z-2}{k-z}$ of them.
-The trivial subgroup supports one such function, with $m(0)=k$.
-Subtracting the numbers for the proper subgroups of $J$, from the smallest to the largest, gives the number of these functions whose support generates $J$, that is, the number of profiles on $J$.
-\end{enumerate}
-Every orbit has exactly one lexicographically largest member, so the representatives lie in pairwise distinct orbits.
-So the total weight equals the number of profiles exactly when every orbit has a representative.
-The script \code{scripts/check_ten_sets.py} runs the program.
-It recomputes the number of profiles that generate $Q$ a second time from the subgroup lattice, with $\binom{|J|+k-1}{k}$ multisets of $k$ labels supported in $J$, and it compares this number with the total weight.
-It also checks that the number of printed representatives matches the summary of the program.
-
-For $k=10$ the list has $18$ quotient groups, and for $k=11$ and $k=12$ it has $25$.
-For most of these groups the kernel is arbitrary, and then every representative must have a certificate.
-The other groups $H$ occur in the form $G=\Z_p\times H$, and their representatives without a certificate go to the following coefficient step.
-
-\begin{lemma}[Coefficient step]\label{lem:sm-coef}
-Let $H$ be a finite abelian group, let $p$ be a prime with $p\nmid|H|$, and put $G=\Z_p\times H$.
-Let $A\subseteq G\setminus\{0\}$ have $k$ elements and generate $G$.
-Suppose that the profile of $A$ under the projection to $H$ lies in the orbit of a profile $m$ under $\operatorname{Aut}(H)$.
-Suppose also that some word for $m$ has a coefficient certificate whose coefficient is not divisible by $p$.
-Then $A$ is sequenceable.
-\end{lemma}
-
-\begin{proof}
-Let $\varphi\in\operatorname{Aut}(H)$ map the profile of $A$ to $m$.
-The map $\mathrm{id}\times\varphi$ is an automorphism of $\Z_p\times H$.
-It keeps the $\Z_p$-coordinate of every element, and it maps the zero-sum intervals of a word to the zero-sum intervals of the image word.
-The profile of $(\mathrm{id}\times\varphi)(A)$ is $m$, so Lemma~\ref{lem:qp-coef} with $P=\Z_p$ and $Q=H$ gives a sequencing of this set.
-Remark~\ref{rem:hom} gives a sequencing of $A$.
-\end{proof}
-
-The files \code{certificates/ten-fiber-coefficients.txt}, \code{certificates/eleven-fiber-coefficients.txt} and \code{certificates/twelve-fiber-coefficients.txt} store the coefficient certificates.
-Each line gives the group $H$, the profile $m$, the word, the fixed positions, the monomial $X^\mu$ and the coefficient.
-A word with one label uses the polynomial $P_k$ of Section~\ref{sec:qp-primary} with all proper sets $[i,j]$, $i<j$, in $\mathcal J$, and the multiplier $X_j$ gives the coefficient $c_{k,j}$.
-The script \code{scripts/check_ten_sets.py} reads these files.
-It checks that each profile is one of the representatives that the program prints, that each word has the multiplicities of its profile, and that every printed representative has a line.
-It recomputes every coefficient and compares the result with the stored value.
-For a word with several labels it uses Lemma~\ref{lem:qp-integer} with grids of consecutive integers, and for a word with one label it uses the formula for $c_{k,j}$ in Section~\ref{sec:qp-primary}.
-For each profile and each prime $p$ in the range of the proof, it checks that $p$ does not divide the greatest common divisor of the coefficients of the profile.
-
-\subsection{Ten elements}\label{sec:sm-ten}
-
-This subsection proves the case $k=10$ of Theorem~\ref{thm:twelve}.
-Sections~\ref{sec:sm-eleven} and~\ref{sec:sm-twelve} use it for the subsets of $10$ elements.
-
-\begin{lemma}\label{lem:sm-ten-group}
-Let $A$ be a minimal counterexample with $10$ elements, and put $G=\langle A\rangle$.
-Then $G$ is finite with $|G|\le521$, and one of the following holds.
-\begin{enumerate}[label=(\alph*)]
-\item $G$ has a quotient group isomorphic to one of the $13$ groups
-\[
-\Z_5,\ \Z_7,\ \Z_{11},\ \Z_{13},\ \Z_{17},\ \Z_{19},\ \Z_8,\ \Z_2\times\Z_4,\ \Z_2^3,\ \Z_9,\ \Z_3^2,\ \Z_{12},\ \Z_2\times\Z_6.
-\]
-\item $G\cong\Z_p$ for a prime $p\ge23$.
-\item $G\cong\Z_p\times H$ with $H\in\{\Z_2,\Z_3,\Z_4,\Z_2^2,\Z_6\}$ and a prime $p$ with $23\le p\le521/|H|$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-Lemma~\ref{lem:mo-det}(c) and the bound $D_{10}<522$ give $|G|\le521$.
-Suppose that (a) fails.
-A finite abelian group whose order is divisible by a prime $q$ has a quotient of order $q$, so no prime from $5$ to $19$ divides $|G|$.
-An abelian $q$-group of order at least $q^a$ has a quotient of order $q^a$, because we can shorten its cyclic factors.
-The Sylow subgroups of $G$ are quotients of $G$.
-So the Sylow $2$-subgroup has order at most $4$, and the Sylow $3$-subgroup has order at most $3$.
-If these orders were $4$ and $3$, their product would be a quotient of order $12$, which is $\Z_{12}$ or $\Z_2\times\Z_6$.
-So the product $H$ of the Sylow $2$- and $3$-subgroups is one of $1$, $\Z_2$, $\Z_3$, $\Z_4$, $\Z_2^2$ and $\Z_6$.
-The other prime factors of $|G|$ are at least $23$, and $23^2>521$, so $G\cong H$ or $G\cong\Z_p\times H$ with a prime $p\ge23$.
-If $G\cong H$, then $|G|\le6$, and $G$ has fewer than $10$ nonzero elements.
-So $G\cong\Z_p\times H$ with $p\le521/|H|$, and this is case (b) for $H=1$ and case (c) otherwise.
-\end{proof}
-
-
-\begin{lemma}\label{lem:sm-ten-cover}
-Let $k=10$.
-\begin{enumerate}[label=(\alph*)]
-\item For each of the $13$ groups $Q$ of Lemma~\ref{lem:sm-ten-group}(a), every profile on $Q$ lies in the orbit of a certified profile.
-\item For each $H$ in Lemma~\ref{lem:sm-ten-group}(c), every profile on $H$ lies in the orbit of a certified profile or of one of $43$ representatives.
-For each of these representatives $m$ and each prime $p$ with $23\le p\le521/|H|$, some word for $m$ has a coefficient certificate whose coefficient is not divisible by $p$.
-\end{enumerate}
-\end{lemma}
 
 \begin{proof}[Proof by computation]
-The program and the script of Section~\ref{sec:sm-profiles} check both statements.
-Table~\ref{tab:sm-ten} gives the numbers.
-The script prints \code{PASS: 18 quotients, 43 residual profiles, 51 integer coefficients}.
-The check takes less than ten seconds on one processor core.
+A search program builds one tree for each of the $68$ configurations.
+At each node, it chooses an ordering with few candidates by a heuristic search, and it writes the orderings of all nodes, in depth-first order, to one file for each configuration.
+The proof does not depend on how the program finds the orderings.
+
+A second program checks these files, and it shares no code with the search program.
+It goes through all $69$ configurations of size $3$ to $13$.
+For $(3,0,\mathrm C)$, it confirms that $L_0$ contains a target.
+For each other configuration, it reads only the orderings.
+It computes the targets and the root lattice from Definition~\ref{def:th-config}.
+At a node $(L,E)$, it takes the next ordering $\pi$ of the file, forms the interval vectors $v_{ij}$ with $j\ge i+2$ and $(i,j)\ne(0,k)$, keeps those $v$ for which $L+\Z v$ contains no target of the node, and orders them as in Definition~\ref{def:th-tree}; these are the candidates $c_1,\dots,c_m$.
+Then, for $r=1,\dots,m$ in turn, unless $L+\Z c_r$ contains an earlier candidate, it checks the child $(L+\Z c_r,(E,c_1,\dots,c_{r-1}))$ in the same way, with the next ordering of the file.
+So the file determines the tree.
+The check confirms that every node uses one ordering and that the root and its descendants use the whole file, so the tree is finite.
+
+For the membership tests, the checker keeps at each node a homomorphism $\varphi_L$ from $\Z^k$ onto a group $\Gamma=\Z^f\times\Z_{d_1}\times\dots\times\Z_{d_h}$ with the kernel $L$, for some integers $f,h\ge0$ and $d_1,\dots,d_h\ge2$.
+It stores the images $\varphi_L(e_1),\dots,\varphi_L(e_k)$.
+A vector $w$ lies in $L+\Z v$ exactly when $\varphi_L(w)=t\varphi_L(v)$ for some integer $t$.
+Write $\varphi_L(v)=(x,a)$ and $\varphi_L(w)=(y,b)$ with $x,y\in\Z^f$.
+If $x\ne0$, then $y=tx$ has at most one solution $t$, and the checker tests $b=ta$ for it.
+If $x=0$, then $y$ must be $0$, and $t$ must solve the congruences $ta_i\equiv b_i\pmod{d_i}$.
+Each of them has no solution or determines $t$ modulo some $m_i$, and the system is solvable exactly when these residues agree modulo $\gcd(m_i,m_j)$ for all $i$ and $j$.
+For the child of a candidate $c$, the lattice $L+\Z c$ is the kernel of $\varphi_L$ followed by the quotient map $\Gamma\to\Gamma/\langle g\rangle$, where $g=\varphi_L(c)$.
+To compute this quotient, the checker brings the integer matrix $M$ with the rows $d_ie_{f+i}$ for $1\le i\le h$ and the row $g$ to a diagonal form $PMC=D$ by invertible integer row and column operations.
+The new coordinates of an element $y$ of $\Gamma$ are those of $yC$: dropped in the columns where $D$ has the diagonal entry $\pm1$, taken modulo $|\delta|$ in the columns where $D$ has a diagonal entry $\delta$ with $|\delta|\ge2$, and free in the other columns.
+The homomorphism of the root comes in the same way from the identity map of $\Z^k$, by adding the generators of $L_0$ one at a time.
+All arithmetic is exact.
+The quotient steps use $64$-bit integers with an overflow check on each operation, and a step is repeated with $128$-bit integers, with the same checks, if a value leaves the $64$-bit range.
+Elsewhere the program checks that every free coordinate stays below $2^{56}$ in absolute value, and it forms products with $128$-bit integers.
+If a quotient step overflows also in $128$ bits, or a value leaves one of these bounds, the program stops with an error.
 \end{proof}
 
-\begin{table}[h]
-\centering\small
-\begin{tabular}{lrrrrrr}
-\toprule
-$Q$ & representatives & profiles & (P) & (A) & (F) & coefficients\\
-\midrule
-$\Z_5$ & 256 & 1000 & 16 & 133 & 107 & 0\\
-$\Z_7$ & 1347 & 8007 & 125 & 1088 & 134 & 0\\
-$\Z_{11}$ & 18503 & 184755 & 16420 & 2061 & 22 & 0\\
-$\Z_{13}$ & 53933 & 646645 & 49581 & 4334 & 18 & 0\\
-$\Z_{17}$ & 332066 & 5311734 & 302217 & 29835 & 14 & 0\\
-$\Z_{19}$ & 729183 & 13123109 & 662064 & 67101 & 18 & 0\\
-$\Z_8$ & 5065 & 19162 & 748 & 4018 & 299 & 0\\
-$\Z_2\times\Z_4$ & 2799 & 18612 & 443 & 2124 & 232 & 0\\
-$\Z_2^3$ & 213 & 17592 & 43 & 153 & 17 & 0\\
-$\Z_9$ & 7346 & 43692 & 1921 & 5259 & 166 & 0\\
-$\Z_3^2$ & 1071 & 43497 & 289 & 748 & 34 & 0\\
-$\Z_{12}$ & 90181 & 349438 & 82897 & 7172 & 112 & 0\\
-$\Z_2\times\Z_6$ & 31059 & 343584 & 28353 & 2652 & 54 & 0\\
-$\Z_2$ & 10 & 10 & 2 & 0 & 0 & 8\\
-$\Z_3$ & 35 & 65 & 4 & 0 & 9 & 22\\
-$\Z_4$ & 150 & 275 & 10 & 20 & 119 & 1\\
-$\Z_2^2$ & 56 & 255 & 4 & 5 & 36 & 11\\
-$\Z_6$ & 1501 & 2927 & 99 & 1013 & 388 & 1\\
-\midrule
-total & 1274774 & 20114359 & 1145236 & 127716 & 1779 & 43\\
-\bottomrule
-\end{tabular}
-\caption{The profiles of size $10$. The column ``representatives'' counts the orbits of $\operatorname{Aut}(Q)$, and the column ``profiles'' counts all profiles. The columns (P), (A) and (F) give the number of representatives that each test certifies first, and the column (P) includes the $97$ automatic profiles. The last column counts the representatives that go to the coefficient step.}\label{tab:sm-ten}
-\end{table}
+\begin{proof}[Proof of Theorem~\ref{thm:thirteen}]
+Suppose that some set of at most $13$ nonzero elements of an abelian group has no sequencing.
+This set contains a minimal counterexample $A$ with $k\le13$ elements.
+By Lemma~\ref{lem:th-config}, $k\ge3$, and the elements of $A$ can be labelled so that $(a_1,\dots,a_k)$ has a configuration of size $k$.
+By Lemma~\ref{lem:th-trees}, this configuration has a refinement tree, or its root lattice contains a target.
+Corollary~\ref{cor:th-tree} shows that $A$ is sequenceable, which is a contradiction.
 
-For example, the profile $m$ on $\Z_6$ with $(m(0),\dots,m(5))=(1,2,2,2,1,2)$ is the only one of the $1501$ representatives on $\Z_6$ that reaches the coefficient step.
-Example~\ref{ex:sm-c6} gives its certificate.
-
-The profiles on $\Z_5$ with two elements in each fibre show how the fibre-sum test works, by Example~\ref{ex:qp-five}.
-
-\begin{example}\label{ex:sm-c6}
-For the profile $(1,2,2,2,1,2)$ on $\Z_6$, the certificate uses the word $(0,4,5,2,3,\allowbreak5,3,1,2,1)$, no fixed positions and $X^\mu=1$.
-The vertices of the word are $0,0,4,3,5,2,1,4,5,1,2$.
-The test intervals are $[3,7]$, $[5,8]$, $[6,10]$ and $[7,9]$.
-The fibres with two elements have the labels $1,2,3,5$ and the position pairs $(8,10)$, $(4,9)$, $(5,7)$ and $(3,6)$.
-Remark~\ref{rem:qp-permanent} applies, and the matrix $N$ has the rows
-\[
-(0,1,0,0),\quad(1,0,0,-1),\quad(0,-1,-1,-1),\quad(1,-1,-1,0)
-\]
-for the four test intervals in the order above.
-The first row allows only the second column.
-The other three rows and the columns $1$, $3$ and $4$ give two nonzero products, both equal to $1$.
-So the coefficient is $c=2$.
-Lemma~\ref{lem:qp-integer} with the grid $\{0,1\}$ for each fibre with two elements and the grid $\{0\}$ for each fibre with one element gives the same value as a sum of $16$ terms.
-Let four bits, from the least to the most significant, state for the labels $1,2,3,5$ whether the first position of the fibre receives $1$.
-In the order of these masks from $0$ to $15$, the terms are
-\[
-32,-72,-18,54,-12,36,0,-18,-12,36,6,-24,4,-16,0,6,
-\]
-and their sum is $2$.
-So this one certificate serves every odd prime $p$, in particular every prime with $23\le p\le83$.
-\end{example}
-
-\begin{lemma}\label{lem:sm-ten}
-Every set of $10$ nonzero elements of an abelian group is sequenceable.
-\end{lemma}
-
-\begin{proof}
-Suppose not, and let $A$ be a set of $10$ elements without a sequencing.
-By Remark~\ref{rem:sm-base}, every proper subset of $A$ is sequenceable, so $A$ is a minimal counterexample.
-A sequencing of $A$ depends only on $A$ and the addition, so we can work in $G=\langle A\rangle$.
-We go through the cases of Lemma~\ref{lem:sm-ten-group}.
-In case (a), the profile of $A$ on the quotient $Q$ lies in the orbit of a certified profile by Lemma~\ref{lem:sm-ten-cover}(a).
-Remark~\ref{rem:sm-base} gives the hypothesis of Lemma~\ref{lem:sm-profile}, and that lemma shows that $A$ is sequenceable.
-In case (b), Lemma~\ref{lem:qp-primary} with $g_{10}=1$ from Table~\ref{tab:qp-coef} shows that $A$ is sequenceable.
-In case (c), consider the profile of $A$ under the projection to $H$.
-If it lies in the orbit of a certified profile, Lemma~\ref{lem:sm-profile} applies.
-Otherwise it lies in the orbit of one of the $43$ representatives of Lemma~\ref{lem:sm-ten-cover}(b), and Lemma~\ref{lem:sm-coef} applies.
-Each case contradicts the choice of $A$.
-\end{proof}
-
-The file for $k=10$ contains $51$ coefficients for the $43$ representatives.
-The $49$ coefficients of words with several labels include the certificate of Example~\ref{ex:sm-c6}.
-The other two coefficients belong to the two profiles with all $10$ elements in one nonzero fibre, one on $\Z_2$ and one on $\Z_3$.
-Both use the coefficient $c_{10,1}=595372941856=2^5\cdot7\cdot11^2\cdot21966239$, where the last factor is prime.
-The ten elements lie in one fibre, so the full factor $\Delta$ is allowed.
-The prime ranges of Lemma~\ref{lem:sm-ten-cover}(b) end at $257$, $173$, $127$, $127$ and $83$ for $H=\Z_2$, $\Z_3$, $\Z_4$, $\Z_2^2$ and $\Z_6$.
-
-\subsection{Eleven elements}\label{sec:sm-eleven}
-
-This subsection proves the case $k=11$ of Theorem~\ref{thm:twelve}.
-Section~\ref{sec:sm-twelve} uses it for the subsets of $11$ elements.
-
-\begin{lemma}\label{lem:sm-eleven-group}
-Let $A$ be a minimal counterexample with $11$ elements, and put $G=\langle A\rangle$.
-Then $G$ is finite with $|G|\le1458$, and one of the following holds.
-\begin{enumerate}[label=(\alph*)]
-\item $G$ has a quotient group isomorphic to one of the $18$ groups $\Z_p$ for $p=5,7,11,13,17,\allowbreak19,23,29,31$, $\Z_9$, $\Z_3^2$, $\Z_{12}$, $\Z_2\times\Z_6$, $\Z_{16}$, $\Z_2\times\Z_8$, $\Z_4^2$, $\Z_2^2\times\Z_4$ and $\Z_2^4$.
-\item $G$ is a $p$-group for an odd prime $p$.
-\item $G\cong P\times\Z_2$ for a group $P$ of odd prime power order.
-\item $G\cong\Z_p\times H$ with $H\in\{\Z_3,\Z_4,\Z_2^2,\Z_6,\Z_8,\Z_2\times\Z_4,\Z_2^3\}$ and a prime $p$ with $37\le p\le1458/|H|$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-Lemma~\ref{lem:mo-det}(c) and the bound $D_{11}\le1458$ give $|G|\le1458$.
-Suppose that (a) fails, and write $G=P\times H$, where $H$ is the product of the Sylow $2$- and $3$-subgroups.
-As in the proof of Lemma~\ref{lem:sm-ten-group}, the Sylow $2$-subgroup has order at most $8$, and the Sylow $3$-subgroup has order at most $3$.
-A Sylow $2$-subgroup of order at least $4$ and a Sylow $3$-subgroup of order $3$ would give a quotient of order $12$.
-So $H$ is trivial, $\Z_2$, or one of the seven groups in~(d).
-The prime factors of $|P|$ are at least $37$.
-Two different such primes would give $|G|\ge37\cdot41>1458$, so $P$ is a $p$-group.
-If $H$ is nontrivial, then $|P|<p^2$ because $2\cdot37^2>1458$, so $P$ is trivial or $\Z_p$.
-If $P$ is trivial, then $|G|\le8$, and $G$ has at most $7$ nonzero elements.
-The remaining cases are (b) for $H=1$, (c) for $H=\Z_2$, and (d).
-\end{proof}
-
-\begin{lemma}\label{lem:sm-eleven-cover}
-Let $k=11$.
-\begin{enumerate}[label=(\alph*)]
-\item For each of the $18$ groups $Q$ of Lemma~\ref{lem:sm-eleven-group}(a), every profile on $Q$ lies in the orbit of a certified profile.
-\item For each $H$ in Lemma~\ref{lem:sm-eleven-group}(d), every profile on $H$ lies in the orbit of a certified profile or of one of $70$ representatives.
-For each of these representatives $m$ and each prime $p$ with $37\le p\le1458/|H|$, some word for $m$ has a coefficient certificate whose coefficient is not divisible by $p$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}[Proof by computation]
-The program and the script of Section~\ref{sec:sm-profiles} check both statements for the $25$ groups.
-Table~\ref{tab:sm-eleven} gives the numbers.
-The script prints \code{PASS: 25 quotients, 70 residual profiles, 72 integer coefficients}.
-The check takes about $12$ minutes on one processor core.
-\end{proof}
-
-\begin{table}[h]
-\centering\small
-\begin{tabular}{lrrr}
-\toprule
-quotient groups $Q$ & representatives & profiles & coefficient step\\
-\midrule
-$\Z_p$ for the nine primes $p$ of Lemma~\ref{lem:sm-eleven-group}(a) & 176,860,409 & 5,078,408,443 & 0\\
-$\Z_9$, $\Z_3^2$ & 14,465 & 150,777 & 0\\
-$\Z_{12}$, $\Z_2\times\Z_6$ & 241,736 & 1,392,866 & 0\\
-the five groups of order $16$ & 1,631,052 & 37,738,464 & 0\\
-$\Z_3$, $\Z_4$, $\Z_2^2$, $\Z_6$, $\Z_8$, $\Z_2\times\Z_4$, $\Z_2^3$ & 15,626 & 96,690 & 70\\
-\midrule
-total & 178,763,288 & 5,117,787,240 & 70\\
-\bottomrule
-\end{tabular}
-\caption{The profiles of size $11$, with the columns of Table~\ref{tab:sm-ten}.}\label{tab:sm-eleven}
-\end{table}
-
-For the seven groups $H$ in the order of Lemma~\ref{lem:sm-eleven-group}(d), the numbers of representatives that go to the coefficient step are $28$, $17$, $17$, $4$, $1$, $2$ and $1$.
-Together with the primes, they give $4{,}634$ pairs of a representative and a prime.
-The file for $k=11$ stores $72$ coefficients for the $70$ representatives.
-Two of them belong to the profiles with all $11$ elements in one nonzero fibre, on $\Z_3$ and on $\Z_4$, and they use the coefficient $c_{11,1}=-18128730243333160$.
-
-\begin{example}\label{ex:sm-c11}
-The following example shows why the tests include proper intervals of length $10$.
-Let $m$ be the profile on $\Z_{11}$ with $m(0)=0$, $m(1)=2$ and $m(h)=1$ for the other labels $h$.
-We use the word $(1,1,2,4,8,5,10,9,7,3,6)$.
-Its vertices are $0,1,2,4,8,5,10,9,7,3,6,1$.
-So the only test interval is $[2,11]$, which has length $10$.
-The first step of the schedule chooses position $1$.
-Then $[2,11]$ is determined after step $1$, and its sum is $\sum A-a_1$.
-We choose $a_1\ne\sum A$ among the two elements of $A_1$.
-So Lemma~\ref{lem:qp-fiber}(a) applies, and the profile is certified for every kernel.
-\end{example}
-
-\begin{lemma}\label{lem:sm-eleven}
-Every set of $11$ nonzero elements of an abelian group is sequenceable.
-\end{lemma}
-
-\begin{proof}
-Suppose not, and let $A$ be a set of $11$ elements without a sequencing.
-By Remark~\ref{rem:sm-base} and Lemma~\ref{lem:sm-ten}, every proper subset of $A$ is sequenceable, so $A$ is a minimal counterexample.
-We work in $G=\langle A\rangle$ and go through the cases of Lemma~\ref{lem:sm-eleven-group}.
-In case (a), Lemmas~\ref{lem:sm-eleven-cover}(a) and~\ref{lem:sm-profile} show that $A$ is sequenceable.
-In case (b), Lemma~\ref{lem:qp-primary} with $g_{11}=4$ from Table~\ref{tab:qp-coef} applies, because $p$ is odd.
-In case (c), Lemma~\ref{lem:qp-index2} applies.
-In case (d), Lemma~\ref{lem:sm-eleven-cover}(b) and Lemma~\ref{lem:sm-profile} or Lemma~\ref{lem:sm-coef} apply.
-Each case contradicts the choice of $A$.
-\end{proof}
-
-\subsection{Twelve elements}\label{sec:sm-twelve}
-
-This subsection proves the case $k=12$ of Theorem~\ref{thm:twelve}.
-Its reduction uses Lemma~\ref{lem:mo-spectrum} in place of the Hadamard bound, and three prime quotients need a second program.
-
-\begin{lemma}\label{lem:sm-twelve-group}
-Let $A$ be a minimal counterexample with $12$ elements, and put $G=\langle A\rangle$.
-Then $G$ is finite with $|G|\le3645$, and one of the following holds.
-\begin{enumerate}[label=(\alph*)]
-\item $G$ has a quotient group isomorphic to one of the $18$ groups of Lemma~\ref{lem:sm-eleven-group}(a).
-\item $G$ has a quotient group isomorphic to $\Z_{37}$, $\Z_{41}$ or $\Z_{43}$.
-\item $G$ is a $p$-group for an odd prime $p$.
-\item $G\cong P\times\Z_2$ for a group $P$ of odd prime power order.
-\item $G\cong\Z_\ell\times H$ with $H\in\{\Z_3,\Z_4,\Z_2^2,\Z_6,\Z_8,\Z_2\times\Z_4,\Z_2^3\}$ and a prime $\ell$ with $47\le\ell\le3645/|H|$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-By Lemma~\ref{lem:mo-obstruction}, $|G|$ divides $|\det B|$ for a nonsingular $12\times12$ matrix $B$ with entries $0$ and $1$.
-Lemma~\ref{lem:mo-spectrum} gives $|G|\le|\det B|\le3645$.
-Suppose that (a) and (b) fail, and write $G=H\times P$, where $H$ is the product of the Sylow $2$- and $3$-subgroups.
-As in the proof of Lemma~\ref{lem:sm-eleven-group}, $H$ is trivial, $\Z_2$, or one of the seven groups in~(e).
-Every prime factor of $|P|$ is at least $47$.
-If $H$ is nontrivial, then $2\cdot47^2>3645$, so $P$ is trivial or cyclic of prime order.
-If $P$ is trivial, then $|G|\le8$, and $G$ has at most $7$ nonzero elements.
-Let $H$ be trivial, and suppose that $|P|$ has two different prime factors.
-Then $|G|\ge47\cdot53=2491$.
-The only multiple of $|G|$ that is at most $3645$ is $|G|$ itself, so $|\det B|=|G|$.
-This number is prime to $6$, which contradicts Lemma~\ref{lem:mo-spectrum}.
-So for trivial $H$ the group $G$ is a $p$-group.
-The remaining cases are (c) for $H=1$, (d) for $H=\Z_2$, and (e).
-\end{proof}
-
-\begin{lemma}\label{lem:sm-twelve-cover}
-Let $k=12$.
-\begin{enumerate}[label=(\alph*)]
-\item For each of the $18$ groups $Q$ of Lemma~\ref{lem:sm-twelve-group}(a), every profile on $Q$ lies in the orbit of a certified profile.
-\item For each $H$ in Lemma~\ref{lem:sm-twelve-group}(e), every profile on $H$ lies in the orbit of a certified profile or of one of $110$ representatives.
-For each of these representatives $m$ and each prime $\ell$ with $47\le\ell\le3645/|H|$, some word for $m$ has a coefficient certificate whose coefficient is not divisible by $\ell$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}[Proof by computation]
-The program and the script of Section~\ref{sec:sm-profiles} check both statements for the $25$ groups.
-Table~\ref{tab:sm-twelve} gives the numbers.
-The script recomputes $117$ coefficients for the $110$ representatives, and it checks $16{,}328$ pairs of a representative and a prime.
-It prints \code{PASS: 25 quotients, 110 residual profiles, 117 integer coefficients}.
-The check takes about seven minutes on one processor core.
-\end{proof}
-
-\begin{table}[h]
-\centering\small
-\begin{tabular}{lrrr}
-\toprule
-quotient groups $Q$ & representatives & profiles & coefficient step\\
-\midrule
-$\Z_p$ for the primes $5\le p\le31$ & 600,064,161 & 17,313,610,565 & 0\\
-$\Z_9$, $\Z_3^2$ & 24,038 & 251,488 & 0\\
-$\Z_{12}$, $\Z_2\times\Z_6$ & 462,039 & 2,678,726 & 0\\
-the five groups of order $16$ & 3,650,449 & 85,496,488 & 0\\
-$\Z_3$, $\Z_4$, $\Z_2^2$, $\Z_6$, $\Z_8$, $\Z_2\times\Z_4$, $\Z_2^3$ & 24,165 & 153,394 & 110\\
-\midrule
-total & 604,224,852 & 17,402,190,661 & 110\\
-\bottomrule
-\end{tabular}
-\caption{The profiles of size $12$, with the columns of Table~\ref{tab:sm-ten}.}\label{tab:sm-twelve}
-\end{table}
-
-For the seven groups $H$ in the order of Lemma~\ref{lem:sm-twelve-group}(e), the numbers of representatives that go to the coefficient step are $36$, $31$, $31$, $1$, $2$, $6$ and $3$.
-Two of the $117$ coefficients belong to the profiles with all $12$ elements in one nonzero fibre, on $\Z_3$ and on $\Z_4$, and they use the coefficient $c_{12,1}=18030683474081274074352$.
-
-\begin{example}\label{ex:sm-c2c4}
-Write the element $(h\bmod2,\lfloor h/2\rfloor)$ of $\Z_2\times\Z_4$ as the label $h\in\{0,\dots,7\}$.
-One certificate on $H=\Z_2\times\Z_4$ uses the word $(2,3,4,6,7,2,5,7,3,6,4,1)$, no fixed positions and $X^\mu=1$.
-Its vertices are $0,2,5,1,7,4,6,3,0,3,1,5,4$.
-The equal vertices give the test intervals $[1,8]$, $[3,11]$, $[4,10]$, $[6,12]$ and $[8,9]$.
-The five fibres with two elements have the labels $2,3,4,6,7$.
-Remark~\ref{rem:qp-permanent} applies, with the matrix
-\[
-N=\begin{pmatrix}
-0&1&1&1&0\\-1&-1&0&0&0\\-1&-1&0&0&0\\-1&-1&-1&-1&-1\\0&-1&0&0&-1
-\end{pmatrix}.
-\]
-The rows $2$ and $3$ must use the columns $1$ and $2$.
-Then row $5$ must use column $5$, and the rows $1$ and $4$ use the columns $3$ and $4$.
-These choices give four nonzero products, and each product is $1$.
-So the coefficient is $4$, and this certificate works for every odd prime $\ell$.
-\end{example}
-
-The remaining step excludes the quotients $\Z_{37}$, $\Z_{41}$ and $\Z_{43}$ for every kernel.
-For these groups, the path test alone leaves too many profiles, and the program uses two further facts.
-Let $p\in\{37,41,43\}$, let $\pi\colon G\to\Z_p$ be surjective, and let $A$ generate $G$.
-Let $x_1,\dots,x_r$ be the distinct nonzero labels of $A$, with the multiplicities $d_1,\dots,d_r$.
-
-\begin{lemma}[Insertion of one label]\label{lem:sm-insert}
-Let $(y_1,\dots,y_n)$ be a sequencing list in an abelian group with the vertices $v_0,\dots,v_n$, and let $y\ne0$.
-Let $0\le t\le n$, with $0<t<n$ if $v_0=v_n$.
-Suppose that $y\ne v_i-v_j$ for all $i\le t\le j$ with $(i,j)\ne(0,n)$.
-Then $(y_1,\dots,y_t,y,y_{t+1},\dots,y_n)$ is a sequencing list.
-\end{lemma}
-
-\begin{proof}
-The vertices of the new list are $v_0,\dots,v_t$ and then $v_t+y,\dots,v_n+y$.
-The vertices $v_0,\dots,v_t$ are pairwise distinct, because $t<n$ if $v_0=v_n$.
-For the same reason, with $t>0$, the vertices $v_t+y,\dots,v_n+y$ are pairwise distinct.
-The equality $v_i=v_j+y$ with $i\le t\le j$ holds only for $(i,j)=(0,n)$, and these are the first and the last vertex of the new list.
-\end{proof}
-
-\begin{lemma}\label{lem:sm-primes}
-Let $A$ be a minimal counterexample with $12$ elements, and put $G=\langle A\rangle$.
-Then $G$ has no quotient group isomorphic to $\Z_{37}$, $\Z_{41}$ or $\Z_{43}$.
-\end{lemma}
-
-\begin{proof}
-Suppose that $\pi\colon G\to\Z_p$ is surjective with $p\in\{37,41,43\}$.
-By Remark~\ref{rem:sm-base} and Lemmas~\ref{lem:sm-ten} and~\ref{lem:sm-eleven}, every set of at most $11$ nonzero elements of an abelian group is sequenceable.
-The computation below shows that the profile of $A$ lies in the orbit of a profile of one of four kinds, under multiplication of the labels by the scalars in $\Z_p^\times$.
-A scalar $\lambda$ is an automorphism of $\Z_p$, so we can replace $\pi$ by $\lambda\circ\pi$ and assume that the profile of $A$ itself is of one of the four kinds.
-Each kind gives a contradiction.
-
-\emph{Distinct labels.}
-Suppose that $d_i=1$ for every $i$.
-Then $X=\{x_1,\dots,x_r\}$ is a set of $r\le12$ nonzero elements of $\Z_p$.
-If $r\le11$, the first paragraph of this proof shows that $X$ is sequenceable.
-If $r=12$, Lemma~\ref{lem:qp-primary} with $g_{12}=8$ from Table~\ref{tab:qp-coef} shows it, because $p$ is odd.
-A sequencing of $X$ is a sequencing list, and Lemma~\ref{lem:sm-profile} with the test (P) shows that $A$ is sequenceable.
-
-\emph{Path.}
-Suppose that the profile of $A$ passes the test (P).
-Then Lemma~\ref{lem:sm-profile} shows that $A$ is sequenceable.
-
-\emph{Insertion.}
-Suppose that some label $y=x_i$ has $d_i=1$, and that the other nonzero labels, with their multiplicities, have a sequencing list and a gap $t$ as in Lemma~\ref{lem:sm-insert}.
-Then that lemma gives a sequencing list of all nonzero labels, so the profile passes the test (P), and the second case applies.
-
-\emph{Integer height.}
-Let $\mathcal U$ be the set of vectors $u\in\Z^r$ with $0\le u_i\le d_i$, with $0<\sum_iu_i<12$ and with $\sum_iu_ix_i=0$ in $\Z_p$.
-Suppose that a nonzero vector $\eta\in\Z^r$ satisfies $\sum_iu_i\eta_i=0$ for every $u\in\mathcal U$.
-Give each element of $A_{x_i}$ the number $\eta_i$, and each element of $A_0$ the number $0$.
-These numbers form a nonzero vector $w\in\Z^{12}$.
-Let $I$ be a nonempty proper subset of $A$ with sum $0$, and let $u_i=|I\cap A_{x_i}|$.
-Then $\sum_iu_ix_i=\pi(\sum I)=0$ and $\sum_iu_i\le|I|<12$.
-So $u\in\mathcal U$ or $u=0$, and in both cases $w\cdot\mathbf 1_I=\sum_iu_i\eta_i=0$.
-This contradicts Lemma~\ref{lem:mo-obstruction}(a).
-\end{proof}
-
-The program \code{scripts/twelve_large_quotients.cpp} applies these four kinds of certificates to every profile on $\Z_{37}$, $\Z_{41}$ and $\Z_{43}$.
-\begin{itemize}
-\item It searches for a sequencing list of the nonzero labels with a node budget.
-A separate routine of the program replays each list with the residues modulo $p$.
-\item One sequencing list serves all profiles that differ only in the added label $y$ of Lemma~\ref{lem:sm-insert}.
-The program computes the forbidden differences $v_i-v_j$ of each gap from both ends before it counts the successful insertions.
-\item For the integer height, it finds a maximal set of independent vectors in $\mathcal U$ by elimination modulo a prime.
-Independence modulo a prime implies independence over $\mathbb{Q}$.
-If this set has fewer than $r$ vectors, the program forms a candidate $\eta$ from signed integer minors.
-At a column outside a nonsingular minor of the selected rows, the coordinate of $\eta$ is the determinant of this minor.
-The program checks that this coordinate is nonzero, so $\eta\ne0$.
-It then checks $\sum_iu_i\eta_i=0$ for every $u\in\mathcal U$ in the integers.
-\item One inequality gives the integer height for a whole multiplicity pattern $(d_1,\dots,d_r)$.
-Let $C$ be an $r\times r$ matrix with rows in $\mathcal U$.
-Then $C(x_1,\dots,x_r)^T=0$ modulo $p$, and the vector $(x_1,\dots,x_r)$ is nonzero modulo $p$, so $p\mid\det C$.
-Divide column $i$ of $C$ by $d_i$ for each $i$.
-The new matrix has entries in $[0,1]$, and its determinant is an affine function of each entry.
-So the absolute value of this determinant is largest at a matrix with entries $0$ and $1$, and there it is at most $D_r$.
-Hence $|\det C|\le D_r\prod_id_i$.
-By Lemma~\ref{lem:mo-det}(b), $D_r\le\lfloor(r+1)^{(r+1)/2}/2^r\rfloor$.
-If $\lfloor(r+1)^{(r+1)/2}/2^r\rfloor\prod_id_i<p$, then $\det C=0$ for every such matrix.
-So $\mathcal U$ has rank less than $r$, and a nonzero integer vector $\eta$ exists for every choice of the labels.
-\end{itemize}
-The certificates of this program are not written to a file either.
-
-To count the profiles, the program uses the action of the scalars $\lambda\in\Z_p^\times$ on the labels by multiplication.
-These maps are the automorphisms of $\Z_p$.
-The program scales the nonzero labels so that a label of largest multiplicity becomes $1$, sorts the labels of equal multiplicity, and keeps the least normalized form as the representative.
-It checks the number of representatives by Burnside's lemma.
-A scalar of order $a$ permutes the nonzero labels in $(p-1)/a$ cycles of length $a$.
-Let $f_j$ be the number of labels with multiplicity $j$.
-A profile that this scalar fixes is a union of whole cycles in each multiplicity class.
-So such profiles exist only if $a$ divides every $f_j$, and then their number is the number of ways to assign disjoint groups of $f_j/a$ cycles to the classes.
-The average of these numbers over all scalars is the number of orbits.
-The program checks this equality for each of the $271$ multiplicity patterns, the weight for each number of zero labels, and the total $\binom{p+11}{12}-1$.
-The subtracted profile is the one with $12$ zero labels.
-Table~\ref{tab:sm-primes} gives the numbers.
-For each prime, the four columns of certificates add up to the number of orbits, and no profile remains.
-The program takes about eight minutes on one processor core.
-
-\begin{table}[h]
-\centering\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{rrrrrrr}
-\toprule
-$p$ & orbits & profiles & distinct labels & path & insertion & height\\
-\midrule
-37 & 1,935,240,923 & 69,668,534,467 & 62,273,493 & 213,473,181 & 1,658,371,970 & 1,122,279\\
-41 & 5,159,490,947 & 206,379,406,869 & 227,999,051 & 462,019,024 & 4,467,685,361 & 1,787,511\\
-43 & 8,166,837,881 & 343,006,888,769 & 414,460,179 & 665,591,593 & 7,083,682,872 & 3,103,237\\
-\bottomrule
-\end{tabular}
-\caption{The profiles of size $12$ on $\Z_{37}$, $\Z_{41}$ and $\Z_{43}$ up to multiplication by scalars, and the number of orbits that each kind of certificate covers first.}\label{tab:sm-primes}
-\end{table}
-
-\begin{lemma}\label{lem:sm-twelve}
-Every set of $12$ nonzero elements of an abelian group is sequenceable.
-\end{lemma}
-
-\begin{proof}
-Suppose not, and let $A$ be a set of $12$ elements without a sequencing.
-By Remark~\ref{rem:sm-base} and Lemmas~\ref{lem:sm-ten} and~\ref{lem:sm-eleven}, every proper subset of $A$ is sequenceable, so $A$ is a minimal counterexample.
-We work in $G=\langle A\rangle$ and go through the cases of Lemma~\ref{lem:sm-twelve-group}.
-In case (a), Lemmas~\ref{lem:sm-twelve-cover}(a) and~\ref{lem:sm-profile} show that $A$ is sequenceable.
-Lemma~\ref{lem:sm-primes} excludes case (b).
-In case (c), Lemma~\ref{lem:qp-primary} with $g_{12}=8$ from Table~\ref{tab:qp-coef} applies, because $p$ is odd.
-In case (d), Lemma~\ref{lem:qp-index2} applies.
-In case (e), Lemma~\ref{lem:sm-twelve-cover}(b) and Lemma~\ref{lem:sm-profile} or Lemma~\ref{lem:sm-coef} apply.
-Each case contradicts the choice of $A$.
-\end{proof}
-
-\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:twelve}}{Theorem G}}\label{sec:sm-proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:twelve}]
-Let $A$ be a set of at most $12$ nonzero elements of an abelian group.
-If $|A|\le7$, Lemma~\ref{lem:small} shows that $A$ is sequenceable.
-If $|A|\in\{8,9\}$, the result of Alspach and Liversidge shows it (Remark~\ref{rem:sm-base}).
-If $|A|\in\{10,11,12\}$, Lemmas~\ref{lem:sm-ten}, \ref{lem:sm-eleven} and~\ref{lem:sm-twelve} show it.
-If $A$ has $13$ elements and the sum $0$, then $A$ minus any element is sequenceable by Lemma~\ref{lem:sm-twelve}, and Lemma~\ref{lem:zero-sum} shows that $A$ is sequenceable.
+Now let $A$ have $14$ nonzero elements and the sum $0$, and let $a\in A$.
+The set $A\setminus\{a\}$ has $13$ elements, so it is sequenceable, and Lemma~\ref{lem:zero-sum} shows that $A$ is sequenceable.
 \end{proof}
 
 \section{Binary vector spaces}\label{sec:binary}
@@ -2650,6 +1834,7 @@ A pair has the sum $d$, and $\pi(d)=0$, so $S$ has the sum $\pi(s)$.
 Fix an ordering of $S$ with partial sums $q_0,\dots,q_\ell$.
 We call $q_1,\dots,q_{\ell-1}$ the \emph{internal} partial sums.
 For $u\in Q$ and $v\in T$, the \emph{edge} of colour $v$ at the base $u$ is the set $\{u,u+v\}$, and $u+v$ is its \emph{target}.
+These meanings of base and target are unrelated to those of Section~\ref{sec:thirteen}.
 For a set $W\subseteq Q$, a \emph{matching} for $(W,T)$ is a family of bases $u_v\in W$, one for each $v\in T$, such that the $t$ edges $\{u_v,u_v+v\}$ are pairwise disjoint.
 
 \begin{lemma}[Pair insertion]\label{lem:bin-pairs}
@@ -2828,7 +2013,7 @@ Then $\delta=0$ and $n=23=6t_d-1$, so Lemma~\ref{lem:bin-count}(c) applies.
 In each case $A$ is sequenceable, a contradiction.
 \end{proof}
 
-\subsection{All subsets of \texorpdfstring{$\F_2^6$}{F2\textasciicircum 6}}\label{sec:bin-six}
+\subsection{All subsets of \texorpdfstring{$\F_2^6$}{F\_2\textasciicircum 6}}\label{sec:bin-six}
 
 This subsection proves the first assertion of Theorem~\ref{thm:binary}: every subset of $\F_2^6\setminus\{0\}$ is sequenceable.
 Section~\ref{sec:bin-53} uses it.
@@ -2860,14 +2045,14 @@ For $m\le15$, Lemma~\ref{lem:cover} maps every $m$-element subset of $\F_2^5\set
 For $m\ge16$, it maps the complement onto a member $B$ of $\mathcal R_{31-m}$, so the same map sends the set onto $U\setminus B$.
 So the sets $B\in\mathcal R_m$ for $m\le15$ and the sets $U\setminus B$ with $B\in\mathcal R_{31-m}$ for $m\ge16$ represent all $m$-element subsets.
 The certificate gives an ordering of each of them.
-A linear map sends the sum of a set to the sum of its image, so every set with nonzero sum has a representative $S_0$ with nonzero sum.
+An invertible linear map sends the sum of a set to the sum of its image, so every set with nonzero sum has a representative $S_0$ with nonzero sum.
 
-The script \code{scripts/check_binary_lifts.py} first checks the certificate with \code{scripts/binary_five_verify.py}.
+A Python script first checks the certificate of Section~\ref{sec:certificate} with the checker described there.
 Then it treats every size $n$ from $26$ to $43$, every $\delta\in\{0,1\}$ and every $t$ up to the bound above with $0\le n-2t-\delta\le31-t$.
 For each representative $S_0$ of size $n-2t-\delta$ with nonzero sum, it checks that the stored ordering has $|S_0|+1$ distinct partial sums, and it takes their set $W_0$.
 If $|W_0|>4(t-1)$ and, when $\delta=1$, also $|W_0|>2t$, then Lemma~\ref{lem:bin-greedy} with $Z=\varnothing$ gives a matching for every colour set $T$ if $t\ge1$, and the empty family is the matching if $t=0$.
 In both cases the $2t$ endpoints leave a spare element of $W_0$.
-In the other cases, the program \code{scripts/check_binary_lifts.cpp} takes every $t$-element set $T$ of nonzero vectors outside $S_0$.
+In the other cases, a C++ program takes every $t$-element set $T$ of nonzero vectors outside $S_0$.
 It constructs a matching for $(W_0,T)$, and it then checks every colour, every base and every endpoint of the matching, and the spare element if $\delta=1$.
 For each $(n,\delta,t)$, the script compares the number of checked matchings with the number of representatives times $\binom{31-|S_0|}{t}$.
 Summed over all $(n,\delta,t)$, there are $22{,}413{,}388$ pairs $(S_0,T)$.
@@ -2885,7 +2070,7 @@ Lemma~\ref{lem:bin-pairs}(b) shows that $A$ is sequenceable.
 Let $U=\F_2^6\setminus\{0\}$, and let $D=U\setminus A$ be the set of missing vectors.
 It has $63-n\le19$ elements.
 We apply Lemma~\ref{lem:cover} with $V=\F_2^6$, this $U$ and $N=19$.
-The program \code{scripts/binary_six_orbits.cpp} builds the families $\mathcal R_m$ of missing sets, one size $m$ at a time, with $\mathcal R_0=\{\varnothing\}$.
+A C++ program builds the families $\mathcal R_m$ of missing sets, one size $m$ at a time, with $\mathcal R_0=\{\varnothing\}$.
 For each $B\in\mathcal R_m$ with $m<19$ and each $b\in U\setminus B$, it treats the set $B\cup\{b\}$.
 It searches for an invertible linear map from $B\cup\{b\}$ onto a stored member of $\mathcal R_{m+1}$.
 When the search finds a map, the program checks that the map is invertible and that it maps $B\cup\{b\}$ exactly onto that member, and it does not store $B\cup\{b\}$.
@@ -2905,8 +2090,21 @@ The run stores $650{,}793$ missing sets, including $\varnothing$, and treats $13
 It checks $12{,}359{,}582$ maps.
 It finds $50{,}652$ orderings by rotation and $600{,}140$ by search.
 The proof needs only the extension property, and it does not need that the stored sets lie in distinct orbits.
-The script \code{scripts/binary_six_burnside.py} counts the orbits of $\GL(6,2)$ on the $m$-element subsets of $U$ by Burnside's lemma, by summing over the conjugacy classes of $\GL(6,2)$.
-Its counts equal $|\mathcal R_m|$ for every $m\le19$.
+A Python script counts the orbits of $\GL(6,2)$ on the $m$-element subsets of $U$ by Burnside's lemma, by summing over the conjugacy classes of $\GL(6,2)$.
+Its counts equal $|\mathcal R_m|$ for every $m\le19$, and these numbers are as follows.
+\[
+\begin{array}{r|rrrrrrrrrr}
+m&0&1&2&3&4&5&6&7&8&9\\\hline
+|\mathcal R_m|&1&1&1&2&3&5&10&19&35&72
+\end{array}
+\]
+\[
+\begin{array}{r|rrrrrrrrrr}
+m&10&11&12&13&14&15&16&17&18&19\\\hline
+|\mathcal R_m|&155&340&791&1907&4708&11780&29236&70729&164818&366180
+\end{array}
+\]
+Their sum is the number $650{,}793$ of stored sets.
 So the program keeps exactly one missing set in each orbit.
 This completes the proof of the first assertion of Theorem~\ref{thm:binary}.
 
@@ -2917,7 +2115,7 @@ Section~\ref{sec:bin-six} handles spans of dimension at most $6$.
 Above dimension six there are more directions $d$, and the next lemma uses this to build matchings for nine and ten colours.
 
 \begin{lemma}\label{lem:bin-nine-ten}
-Let $Q$ be a binary vector space, let $W\subseteq Q$, and let $T\subseteq Q\setminus\{0\}$.
+Let $Q$ be a binary vector space, let $W\subseteq Q$ be finite, and let $T\subseteq Q\setminus\{0\}$.
 \begin{enumerate}[label=(\alph*)]
 \item If $|W|\ge31$ and $|T|=9$, then there is a matching for $(W,T)$.
 \item If $0\in W$, $|W|\ge32$, $|T|=10$ and the span of $W\cup T$ has dimension at least $6$, then there is a matching for $(W,T)$.
@@ -3026,7 +2224,7 @@ It remains to treat $n=51$ with $t=10$.
 We show that we can choose $d$ with $t_d\le9$, or with $t_d=10$ and $d\notin A$.
 Otherwise every $d\in A$ other than $s$ has $t_d\ge10$, and every $d\notin A\cup\{0,s\}$ has $t_d\ge11$.
 The space $V$ has at least $128$ elements.
-So the number of pairs is at least $51\cdot10+76\cdot11-11=1335$, whether $s$ lies in $A$ or not.
+So the number of pairs is at least $50\cdot10+76\cdot11=1336$ if $s\in A$, and at least $51\cdot10+75\cdot11=1335$ if $s\notin A$.
 This exceeds $\binom{51}2=1275$, a contradiction.
 If $t_d\le9$, the cases above apply.
 If $t_d=10$ and $d\notin A$, then $\delta=0$ and $|W|=51-20+1=32$, and Lemma~\ref{lem:bin-nine-ten}(b) gives a matching.
@@ -3099,7 +2297,6 @@ These two partial sums lie over distinct points of $Q$, so each insertion has it
 In all cases the partial sums of the resulting ordering of $A$ are pairwise distinct.
 \end{proof}
 
-If $t_H=0$, then $M_H$ is a set, and Lemma~\ref{lem:ter-multiset} is a case of the kernel insertion of Lemma~\ref{lem:kernel-insertion}.
 If $t_H>\binom\kappa2$, then a fibre over some $q\ne0$ holds two or three elements of $A$, and the multiset $M_H$ has repeated elements.
 
 \subsection{Lifting one repeated pair}\label{sec:ter-pair}
@@ -3185,7 +2382,7 @@ We call $\kappa$ and a family $(m_q)_{q\ne0}$ that satisfy~\eqref{eq:ter-profile
 A profile is determined by $\kappa$ and the three sets $P=\{q:m_q\ge1\}$, $P_2=\{q:m_q=2\}$ and $P_3=\{q:m_q=3\}$.
 Because $A$ spans $V$, the set $\pi(A)$ spans $Q$, so the support $P$ spans $Q$.
 
-The program \code{scripts/ternary_orders.cpp} identifies $Q$ with $\F_3^3$ and lists the profiles up to $\GL(3,3)$.
+A C++ program identifies $Q$ with $\F_3^3$ and lists the profiles up to $\GL(3,3)$.
 It takes one support $P$ in each orbit of $\GL(3,3)$, then one set $P_3$ in each orbit of the stabilizer of $P$, and then one set $P_2$ in each orbit of the stabilizer of $P$ and $P_3$.
 For $k\le22$, the bound in~\eqref{eq:ter-profile} is at most $\lfloor231/39\rfloor=5$.
 A fibre with three elements gives three pairs, so $|P_3|\le1$.
@@ -3249,11 +2446,12 @@ In every case $A$ is sequenceable, a contradiction.
 \section{The public search code of Costa et al.}\label{sec:audit}
 
 Costa, Della Fiore, Fontana and Vena give a computer-search argument for their Theorems~1.4 to~1.6 \cite[Section~3]{CDFV26}.
-They publish the code as the single file \code{treeSearch.py} in Zenodo record 18997905.
-The record has one version, and the file has $12{,}868$ bytes and the MD5 checksum \code{d80510b8397b9d7d31276ee1f54a7fa2}.
+They publish the code as a single Python file in Zenodo record 18997905, which has one version.
 The paper claims that a finished search excludes every counterexample \cite[Section~3, ``Correctness and completeness'']{CDFV26}.
 We found four gaps between this claim and the code.
-The script \code{scripts/audit_source.py} checks a witness for each gap.
+Version~1 of this paper (aiXiv:2611.03107v1, posted on 27 November 2026) gives these gaps.
+A page of the Erd\H{o}s problems wiki, first released on 3 December 2026, also describes them, and it adds two points: a state without children would count as closed, and the search loop stops at a node limit without a check that its queue is empty \cite{EPW26}.
+A Python script checks a witness for each gap.
 Each witness set of Gaps 1 to 3 has a sequencing, so none of these witnesses is a counterexample to the conjecture.
 The witnesses of Gap 4 are assignments of values in $\Z_2$ to the labels, with repeated and zero values, and not sets.
 The witnesses also do not show that the bounds $20$, $22$ and $23$ are false.
@@ -3336,13 +2534,17 @@ Its row is already present, so the code skips it.
 No target lies in the span of the two rows, so this state is not closed.
 The row of every child of this state fails for these values.
 The set has the sequencing $(1,2,100,4,8,98,90)$.
-The script also checks a second witness of this kind, with $9$ elements and no pair $\{x,-x\}$.
+A second witness of this kind has $9$ elements and no pair $\{x,-x\}$.
+Modulo $101$, it gives the labels $1,\dots,9$ the values $(1,2,32,98,4,8,16,76,66)$, and the merged list $(1,2,32,98,4,8,16,41)$ is a sequencing.
+The code takes the interval $[4,8]$ and then $[1,3]$, returns to the root ordering, and skips $[4,8]$.
+The other zero-sum interval $[4,9]$ of the second ordering has $6$ terms, and the code allows at most $5$.
+The set has the sequencing $(1,2,32,98,4,8,16,66,76)$.
 
 \paragraph{Gap 4: rational instead of integer certificates}
 The code tests membership in the row span over $\mathbb{Q}$ with \code{numpy.linalg.matrix_rank}.
 This function computes the rank in floating point.
 The paper states that clearing denominators gives a relation $a_i=0$.
-In fact it gives $d\,a_i=0$ for some integer $d\ge1$, which is no contradiction if $G$ has an element of order dividing $d$.
+In fact it gives $d\,a_i=0$ for some integer $d\ge1$, which is no contradiction if $G$ has a nonzero element of order dividing $d$.
 Witness, with the general family: let $k=10$.
 The code takes the intervals $[8,10]$, $[6,7]$, $[6,8]$ and $[5,10]$ in turn, in the orderings
 \[
@@ -3364,16 +2566,17 @@ The values $(0,1,1,1)$ in $\Z_2$ satisfy the three rows but not $e_2$, so $e_2$ 
 But $e_2$ is the all-ones vector minus the third row.
 So at this state the first target is an integer combination of all known relations.
 
-\paragraph{Scope of the audit}
+\paragraph{A replay of the search}
 The script also replays the public algorithm for $k=3,\dots,15$ with both families of initial constraints.
 It computes ranks exactly over $\mathbb Q$, so it replays the algorithm and not its floating-point arithmetic.
 It merges two states with the same ordering and the same set of rows.
 This changes no result, because the subtree of a state depends only on these two things.
+The replica of the zero-sum family on the wiki page \cite{EPW26} does not merge states, and for $5\le k\le13$ its numbers of states that are not closed equal those of the zero-sum family in Table~\ref{tab:audit}.
 Every search queue ran empty, so no depth or node limit cut the search.
 Table~\ref{tab:audit} gives the totals for each $k$.
 Over all $k$, the replay visits $686{,}123$ distinct states and closes $675{,}499$ of them.
-At $324$ of the closed states, the first target is not an integer combination of the stored rows.
-Each of these $324$ states has a later target that is an integer combination, so each of them closes correctly.
+At $324$ of the closed states, the target with which the code closes the state is a rational but not an integer combination of the stored rows, as in Gap~4.
+Each of these $324$ states has another target that is an integer combination of the rows, so each of them is closed correctly.
 This replay covers only the states that the public algorithm visits, so it says nothing about the branches that Gaps 1 to 3 omit.
 
 \begin{table}[h]
@@ -3400,121 +2603,112 @@ So each of the two reductions needs its own proof.
 \paragraph{Conclusion}
 Because of Gaps 1 to 3, a finished run of the public code does not by itself prove Theorems~1.4 to~1.6 of \cite{CDFV26}.
 The gaps concern the completeness argument, not the truth of the bounds.
-We did not check the bounds $20$, $22$ and $23$ a second time.
+For the lifting step of \cite[Proposition~4.1]{CDFV26}, which concerns sets with the sum $0$, the wiki page \cite{EPW26} gives a search that avoids these gaps and covers every abelian group for $k\le10$.
 
 \section{Proof status and reproduction}\label{sec:status}
 
 The list below gives the proof type and the check of each result.
-``Lean'' means that the named theorem compiles with Lean 4.35.0-rc4 and Mathlib commit \code{1f414401f69059aa7eead47b53ee40bd38455eeb}.
-It also means that the independent checker Nanoda replays the exported proof and accepts only the axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+``Lean'' means that the named theorem compiles with Lean 4.35.0-rc4 and Mathlib v4.35.0-rc4.
+It also means that the independent checker Nanoda \cite{Nanoda} replays the exported proof and accepts only the axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
 \begin{itemize}
-\item Theorem~\ref{thm:small}, orders at most $32$. Proof: a direct computer search (Section~\ref{sec:brute}). Checks: the program \code{brute_force_abelian.cpp}, and the script \code{brute_force_reference.py} for the program.
-\item Theorem~\ref{thm:small}, orders $33$ to $43$. Proof: an orbit search and Corollary~\ref{cor:reduce} (Section~\ref{sec:orbits}). Checks: the program \code{check_group_orbits.cpp}, and the script \code{check_group_orbits_reference.py} for its counts.
-\item Theorem~\ref{thm:small} for $\F_2^5$, second proof. Proof: Lemmas~\ref{lem:cover} and~\ref{lem:complement} with a certificate. Checks: the Lean theorem \code{BinaryFive.sequenceableByExtensions}, which proves Lemmas~\ref{lem:cover} and~\ref{lem:complement} together, the Lean theorem \code{BinaryFive.binaryFiveGroup}, and the program \code{binary_five_verify.py}.
-\item Lemma~\ref{lem:small}. Proof: a certificate, and also \cite[Corollary~5.2]{AL20}. Checks: the Lean theorem \code{GroupSequencing.smallSequenceable}, and the program \code{check_tree.py}.
-\item Theorem~\ref{thm:coset}. Proof: Section~\ref{sec:coset}. Check: the Lean theorem \code{GroupSequencing.cosetSequencing}, with examples in \code{coset_paths.py}.
-\item Theorem~\ref{thm:coset} with $t<19\cdot2^{m-1}$ (Remark~\ref{rem:variants}(b)). Proof: Section~\ref{sec:coset} with \cite[Corollary~5.2]{AL20}. Check: the Lean theorem \code{GroupSequencing.cosetSequencingNine}, which assumes the result of \cite{AL20}.
-\item Theorem~\ref{thm:coset} with $t<25\cdot2^{m-1}$ (Remark~\ref{rem:variants}(b)). Proof: Section~\ref{sec:coset} with Theorem~\ref{thm:twelve}. Check: hand proof.
+\item Theorem~\ref{thm:small}, orders at most $32$. Proof: a direct computer search (Section~\ref{sec:brute}). Checks: the C++ search, and the Python script that checks it.
+\item Theorem~\ref{thm:small}, orders $33$ to $43$. Proof: an orbit search and Corollary~\ref{cor:reduce} (Section~\ref{sec:orbits}). Checks: the C++ orbit search, and a Python script for its orbit counts.
+\item Theorem~\ref{thm:small} for $\F_2^5$, second proof. Proof: Lemmas~\ref{lem:cover} and~\ref{lem:complement} with a certificate. Checks: the Lean theorem \code{BinaryFive.sequenceableByExtensions}, which proves Lemmas~\ref{lem:cover} and~\ref{lem:complement} together, the Lean theorem \code{BinaryFive.binaryFiveGroup}, and the Python checker of the certificate.
+\item Lemma~\ref{lem:small}. Proof: a certificate, and also Theorem~\ref{thm:thirteen} and \cite[Corollary~5.2]{AL20}. Checks: the Lean theorem \code{GroupSequencing.smallSequenceable}, and the Python checker of the certificates.
+\item Theorem~\ref{thm:coset}. Proof: Section~\ref{sec:coset}. Checks: the Lean theorem \code{GroupSequencing.cosetSequencing}, and a Python script that runs the construction on examples.
+\item Theorem~\ref{thm:coset} with $t<27\cdot2^{m-1}$ (Remark~\ref{rem:variants}(b)). Proof: Section~\ref{sec:coset} with Theorem~\ref{thm:thirteen}. Check: the Lean theorem \code{GroupSequencing.cosetSequencingOfSmall}, which assumes the case $|A|\le13$ of Theorem~\ref{thm:thirteen}.
 \item Theorem~\ref{thm:delete}. Proof: Section~\ref{sec:delete}. Check: the Lean theorem \code{GroupSequencing.deleteAtCut}.
-\item Theorem~\ref{thm:large}. Proof: Section~\ref{sec:large}, with \cite{NTV26} and \cite{BBKMM25}, modulo Lemma~A.1 of \cite{BBKMM25}. Checks: hand proof, the Lean theorems \code{GroupSequencing.card_reachablePrefixes} for the count in Lemma~\ref{lem:exchange} and \code{GroupSequencing.appendDistinctPrefixSums} for Lemma~\ref{lem:append}, and \code{check_proof_examples.py} for Examples~\ref{ex:exchange} and~\ref{ex:reserved}.
-\item Theorem~\ref{thm:onecoset}. Proof: Section~\ref{sec:order}. Checks: hand proof, the Lean theorem \code{GroupSequencing.cosetShortCheck} for the reduction to windows of length $q$ when $|A|\le2q$, and \code{check_proof_examples.py} for the bound of the case $|A|=2q+1$ with $q\le5$.
+\item Theorem~\ref{thm:large}. Proof: Section~\ref{sec:large}, with \cite{NTV26} and \cite{BBKMM25}, modulo Lemma~A.1 of \cite{BBKMM25}. Checks: hand proof, the Lean theorems \code{GroupSequencing.card_reachablePrefixes} for the count in Lemma~\ref{lem:exchange} and \code{GroupSequencing.appendDistinctPrefixSums} for Lemma~\ref{lem:append}, and a Python script for Examples~\ref{ex:exchange} and~\ref{ex:reserved}.
+\item Theorem~\ref{thm:onecoset}. Proof: Section~\ref{sec:order}. Checks: hand proof, the Lean theorem \code{GroupSequencing.cosetShortCheck} for the reduction to windows of length $q$ when $|A|\le2q$, and a Python script for the bound of the case $|A|=2q+1$ with $q\le5$.
 \item Proposition~\ref{prop:order}. Proof: Section~\ref{sec:mo}. Check: hand proof.
-\item Theorem~\ref{thm:twelve}. Proof: Sections~\ref{sec:mo} to~\ref{sec:sm}, with \cite[Corollary~5.2]{AL20} and \cite[Theorem~5]{BOOZ11}. Checks: the programs \code{ten_quotient_profiles.cpp} and \code{twelve_large_quotients.cpp}, the scripts \code{check_ten_sets.py}, \code{primary_coefficients.py} and \code{index_two_coefficients.py}, the Lean theorem \code{GroupSequencing.fiberAssignment} for the choice step of Lemma~\ref{lem:qp-fiber}, and \code{check_proof_examples.py} for Example~\ref{ex:qp-five}.
-\item Theorem~\ref{thm:binary}. Proof: Section~\ref{sec:binary}. Checks: the programs \code{check_binary_lifts.cpp} and \code{binary_six_orbits.cpp}, the scripts \code{check_binary_lifts.py} and \code{binary_six_burnside.py}, and the Lean theorems \code{GroupSequencing.BinaryLift.disjointEdges} for Lemma~\ref{lem:bin-greedy} and \code{GroupSequencing.BinaryLift.fiberPair} for the choice of the order of a pair in Lemma~\ref{lem:bin-pairs}.
-\item Theorem~\ref{thm:ternary}. Proof: Section~\ref{sec:ternary}. Check: the program \code{ternary_orders.cpp}.
-\item Corollaries~\ref{cor:pullback}, \ref{cor:plusone} and~\ref{cor:reduce}, and Lemma~\ref{lem:zero-sum}. Proof: Sections~\ref{sec:consequences} and~\ref{sec:delete}. Checks: hand proof, and \code{binary_five_verify.py} for the $2{,}016$ sets.
-\item Section~\ref{sec:audit}. Proof: explicit witnesses and a replay. Check: the program \code{audit_source.py}, with the log \code{certificates/source-audit.txt}.
+\item Theorem~\ref{thm:thirteen}. Proof: Section~\ref{sec:thirteen}, with Lemma~\ref{lem:zero-sum}. Checks: a search program writes the trees of Lemma~\ref{lem:th-trees}, and a second program checks them.
+\item Theorem~\ref{thm:binary}. Proof: Section~\ref{sec:binary}. Checks: the two C++ programs and the two Python scripts of Section~\ref{sec:binary}, and the Lean theorems \code{GroupSequencing.BinaryLift.disjointEdges} for Lemma~\ref{lem:bin-greedy} and \code{GroupSequencing.BinaryLift.fiberPair} for the choice of the order of a pair in Lemma~\ref{lem:bin-pairs}.
+\item Theorem~\ref{thm:ternary}. Proof: Section~\ref{sec:ternary}. Check: a C++ program.
+\item Corollaries~\ref{cor:pullback}, \ref{cor:plusone} and~\ref{cor:reduce}, and Lemma~\ref{lem:zero-sum}. Proof: Sections~\ref{sec:consequences} and~\ref{sec:delete}. Checks: hand proof, and the Python checker of Section~\ref{sec:certificate} for the $2{,}016$ sets.
+\item Section~\ref{sec:audit}. Proof: explicit witnesses and a replay. Check: a Python script.
 \end{itemize}
-The hand proofs of Theorem~\ref{thm:onecoset}, Proposition~\ref{prop:order}, the three corollaries and Lemma~\ref{lem:zero-sum} use only finite counting and linear algebra, and a Lean proof of them is possible.
 The proof of Theorem~\ref{thm:large} depends on the long probabilistic proofs of \cite{NTV26} and \cite{BBKMM25}, so it stays outside Lean.
-The computer searches for Theorems~\ref{thm:small}, \ref{thm:twelve}, \ref{thm:binary} and~\ref{thm:ternary} also stay outside Lean.
+Apart from the second proof for $\F_2^5$, the computer searches for Theorems~\ref{thm:small}, \ref{thm:thirteen}, \ref{thm:binary} and~\ref{thm:ternary} also stay outside Lean.
 The largest of them treats about $2\cdot10^{11}$ orbit representatives.
 
 The files are in the folder \code{alspach-strong-sequenceability} of the repository \url{https://github.com/oscar030406/math-conjecture-blitz}.
 Zenodo archives each GitHub release of this repository with its own DOI, under the concept DOI \url{https://doi.org/10.5281/zenodo.24593180}.
-The file \code{README.md} in that folder gives the commands for each check, with the expected output and the run time.
-The command \code{python scripts/replay.py} takes about ten seconds.
+The README file of that folder names the program of each check and gives its command, the expected output and the run time.
+One of these commands takes about ten seconds.
 It replays the seven certificate trees of Lemma~\ref{lem:small} and the $1{,}372$ orderings of the certificate for $\F_2^5$, and it checks that the Lean certificate files agree with these certificates.
-It also checks the $2{,}016$ orderings of Corollary~\ref{cor:plusone} in $\F_2^6$, replays the coset examples and the audit witnesses, and it compares Table~\ref{tab:audit} and the counts of Section~\ref{sec:brute} with the logs in the folder \code{certificates}.
-Apart from these certificates and the coefficient files of Section~\ref{sec:sm-profiles}, the searches do not write the orderings or schedules that they find to files, so only a new run of their programs checks them.
+It also checks the $2{,}016$ orderings of Corollary~\ref{cor:plusone} in $\F_2^6$, replays the coset examples and the witnesses of Section~\ref{sec:audit}, and it compares Table~\ref{tab:audit} and the counts of Section~\ref{sec:brute} with the logs that the repository stores.
+The search for Theorem~\ref{thm:thirteen} writes its trees to files of about $340$~MB in all, which the repository does not store, and the checker of Section~\ref{sec:th-computation} reads these files.
+The other searches do not write the orderings that they find to files, so only a new run of their programs checks them.
 Python 3.10 or later suffices, and the Python checks use only the standard library.
 The C++ programs need a compiler with C++20 support, such as GCC or Clang.
 The direct search for the orders at most $32$ takes about five minutes with $24$ threads.
 With $8$ threads, the orbit search for the orders $33$ to $39$ takes about six minutes, and the orbit search for the orders $40$ to $43$ takes about $95$ minutes.
-On one processor core, the check for $11$ elements in Theorem~\ref{thm:twelve} takes about $12$ minutes.
-Each other check for Theorems~\ref{thm:twelve}, \ref{thm:binary} and~\ref{thm:ternary} takes at most eight minutes on one core.
-The command \code{python scripts/verify_lean.py} builds the Lean library and replays its twelve main theorems in Nanoda.
+With $14$ threads, the search for Theorem~\ref{thm:thirteen} takes about $65$ minutes, almost all of them for $13$ elements, and with $6$ threads the check of its files takes about one minute.
+Each check for Theorems~\ref{thm:binary} and~\ref{thm:ternary} takes at most eight minutes on one core.
+Another command builds the Lean library and replays its eleven main theorems in Nanoda.
 
 \section{Open questions}\label{sec:open}
 
 \begin{enumerate}
 \item Alspach's conjecture is open for general finite abelian groups.
 Theorem~\ref{thm:small} covers the orders at most $43$, and Theorem~\ref{thm:binary} also covers $\F_2^6$, of order $64$.
-Theorem~\ref{thm:twelve} covers the sets of at most $12$ elements and the zero-sum sets of $13$ elements.
+Theorem~\ref{thm:thirteen} covers the sets of at most $13$ elements and the zero-sum sets of $14$ elements.
 Theorems~\ref{thm:binary} and~\ref{thm:ternary} cover larger sets in vector spaces over $\F_2$ and $\F_3$.
 An explicit value of $N_0$ in Theorem~\ref{thm:large} would reduce the conjecture to a finite computation by Proposition~\ref{prop:order}.
 Such a value needs explicit bounds in \cite{NTV26} and \cite{BBKMM25}, and the bound of Proposition~\ref{prop:order} grows too fast for a search.
-\item Theorem~\ref{thm:twelve} uses the result of Alspach and Liversidge for $8$ and $9$ elements.
-For $9$ elements, their proof reports a computer check without a table \cite{AL20}.
-A certificate as in the proof of Lemma~\ref{lem:small} for $8$ and $9$ elements would make this dependence unnecessary.
-\item The arguments of Remark~\ref{rem:variants} leave the family of Theorem~\ref{thm:coset} open only for $25\cdot2^{m-1}\le t$ with $t+m+1<C$ and $t+m<N_0$, with or without a prescribed order of $Y$.
+\item The arguments of Remark~\ref{rem:variants} leave the family of Theorem~\ref{thm:coset} open only for $27\cdot2^{m-1}\le t$ with $t+m+1<C$ and $t+m<N_0$, with or without a prescribed order of $Y$.
 If $|H|\le43$ or $H\cong\F_2^6$, Remark~\ref{rem:variants}(d) settles every $t$.
 \item Theorem~\ref{thm:onecoset} stops at $|A|=2q+1$.
 For $|A|=2q+2$, a window of length $2q$ omits two terms: the first two, the last two, or the two end terms.
 So an ordering must also control the sums of these three pairs, together with the windows of length $q$.
-\item The bounds $20$, $22$ and $23$ of \cite{CDFV26} need a complete proof for the sizes above those of Theorem~\ref{thm:twelve}.
+\item The bounds $20$, $22$ and $23$ of \cite{CDFV26} need a complete proof for the sizes above those of Theorem~\ref{thm:thirteen}.
 Section~\ref{sec:audit} shows that a finished run of the public code does not by itself prove them, because its pruning needs a justification that the paper does not give.
-A proof can justify another pruning rule, or it can use a new complete search.
-One such search branches on every proper interval and closes branches only by integer certificates, as in the proof of Lemma~\ref{lem:small}.
+A proof can justify another pruning rule, or it can use a new complete search, such as the refinement trees of Section~\ref{sec:thirteen}.
+These trees grow by a factor of about $14$ from $12$ to $13$ elements (Table~\ref{tab:th-trees}), so this search alone does not reach $20$ elements.
 \end{enumerate}
 
-\paragraph{Versions.}
-Version~1 of this paper (aiXiv:2611.03107v1, 27 November 2026) proved Theorem~\ref{thm:small} for the orders at most $32$, Theorems~\ref{thm:coset} and~\ref{thm:delete}, and the results of Section~\ref{sec:audit}.
-Version~2 adds Theorems~\ref{thm:large}, \ref{thm:onecoset}, \ref{thm:twelve}, \ref{thm:binary} and~\ref{thm:ternary}, Proposition~\ref{prop:order}, and the orders $33$ to $43$ in Theorem~\ref{thm:small}.
-It also adds Lean proofs of Lemma~\ref{lem:small}, Theorem~\ref{thm:coset} and Theorem~\ref{thm:small} for $\F_2^5$.
-Version~2 credits the earlier computer checks of cyclic groups by Rao \cite{Rao26} and by Simnitt \cite{Sim26}, which version~1 did not cite.
-The revision of 25 December 2026 removes a list of links to further notes and shortens the statement on AI use.
-The theorems and proofs are unchanged.
-
-\paragraph{AI use.}
+\section*{AI use}
 The language models GPT-6.2 Astra and GPT-6.2 Sol (OpenAI) and Claude Opus 5.5 (Anthropic) did the mathematical work, wrote the programs and wrote the text.
 \begin{itemize}
-\item \emph{Proofs.} GPT-6.2 Astra found the construction of Theorem~\ref{thm:coset} with the bound $t<2^{m+2}$, Theorem~\ref{thm:delete}, the proof of Theorem~\ref{thm:large} from \cite{NTV26} and \cite{BBKMM25}, Proposition~\ref{prop:order}, and the reductions and integer coefficients for Theorems~\ref{thm:twelve}, \ref{thm:binary} and~\ref{thm:ternary}.
-Claude Opus 5.5 proved the larger bounds of Theorem~\ref{thm:coset} stated here.
+\item \emph{Proofs.} GPT-6.2 Astra found the construction of Theorem~\ref{thm:coset} with the bound $t<2^{m+2}$, Theorem~\ref{thm:delete}, the proof of Theorem~\ref{thm:large} from \cite{NTV26} and \cite{BBKMM25}, Proposition~\ref{prop:order}, and the reductions and integer coefficients for Theorems~\ref{thm:binary} and~\ref{thm:ternary}.
+Claude Opus 5.5 proved Theorem~\ref{thm:thirteen} and the larger bounds of Theorem~\ref{thm:coset} stated here.
 GPT-6.2 Sol built the certificate proof for $\F_2^5$, proved the case $|A|=2q+1$ of Theorem~\ref{thm:onecoset}, and found the four gaps of Section~\ref{sec:audit}.
-\item \emph{Programs.} Claude Opus 5.5 wrote the direct search for the orders at most $32$ and its Python reference.
+\item \emph{Programs.} Claude Opus 5.5 wrote the direct search for the orders at most $32$ and its Python reference, and the search for Theorem~\ref{thm:thirteen}.
+A second Claude Opus 5.5 agent wrote the checker for Theorem~\ref{thm:thirteen} from a description of the trees, without access to the search program.
 GPT-6.2 Sol wrote the orbit search of Section~\ref{sec:orbits} and its Python reference, and GPT-6.2 Astra extended this search to the orders $40$ to $43$.
-GPT-6.2 Astra wrote the searches for Theorems~\ref{thm:twelve}, \ref{thm:binary} and~\ref{thm:ternary}.
-\item \emph{Lean.} Claude Opus 5.5 wrote the proofs of Lemma~\ref{lem:small}, Theorem~\ref{thm:coset} and Theorem~\ref{thm:small} for $\F_2^5$, and strengthened two Lean statements.
-GPT-6.2 Astra wrote the proofs of Theorem~\ref{thm:delete}, of Lemma~\ref{lem:bin-greedy} and of the choice steps of Lemmas~\ref{lem:qp-fiber} and~\ref{lem:bin-pairs}.
+GPT-6.2 Astra wrote the searches for Theorems~\ref{thm:binary} and~\ref{thm:ternary}.
+\item \emph{Lean.} Claude Opus 5.5 wrote the proofs of Lemma~\ref{lem:small}, Theorem~\ref{thm:coset} and Theorem~\ref{thm:small} for $\F_2^5$, strengthened two Lean statements, and stated the variant of Theorem~\ref{thm:coset} for every bound $r$.
+GPT-6.2 Astra wrote the proofs of Theorem~\ref{thm:delete}, of Lemma~\ref{lem:bin-greedy} and of the choice step of Lemma~\ref{lem:bin-pairs}.
 GPT-6.2 Sol wrote the proofs of Lemmas~\ref{lem:cover} and~\ref{lem:complement}, of \code{cosetShortCheck}, \code{appendDistinctPrefixSums} and \code{card_reachablePrefixes}.
 \item \emph{Text and checks.} Claude Opus 5.5 wrote the paper, and GPT-6.2 Astra translated part of it into the Chinese copy.
 Claude Opus 5.5 ran every check again, checked Theorem~\ref{thm:onecoset} and Proposition~\ref{prop:order} by hand, and compared Sections~\ref{sec:exchange} and~\ref{sec:reserved} with \cite{NTV26} and \cite{BBKMM25} and Sections~\ref{sec:mo} to~\ref{sec:ternary} with the outputs of the programs.
 GPT-6.2 Astra read the proofs a second time and reviewed the paper.
-Claude Opus 5.6 made the revision of 25 December 2026.
+GPT-6.3 Astra checked the proof of Theorem~\ref{thm:thirteen} and its trees with a checker of its own, and it read the whole paper and then the revised passages as a referee.
+Claude Opus 5.6 edited the text and arranged this statement as a list.
 \end{itemize}
 I set the task, coordinated the models and checked the results, and I am responsible for the paper.
 
 \begin{thebibliography}{99}
 \bibitem{AL20} B.~Alspach and G.~Liversidge, On strongly sequenceable abelian groups, \emph{Art Discrete Appl.\ Math.} \textbf{3} (2020), \#P1.02. \url{https://doi.org/10.26493/2590-9770.1291.c54}
 \bibitem{BBKMM25} B.~Bedert, M.~Buci\'c, N.~Kravitz, R.~Montgomery and A.~M\"uyesser, On Graham's rearrangement conjecture over $\mathbb{F}_2^n$, arXiv:2508.18254v1 (2025). \url{https://arxiv.org/abs/2508.18254}
-\bibitem{BE20} S.~R.~Blackburn and T.~Etzion, Block-avoiding point sequencings, arXiv:2001.09103v3 (2020). \url{https://arxiv.org/abs/2001.09103}
-\bibitem{BOOZ11} R.~P.~Brent, W.~Orrick, J.~Osborn and P.~Zimmermann, Maximal determinants and saturated D-optimal designs of orders 19 and 37, arXiv:1112.4160v1 (2011). \url{https://arxiv.org/abs/1112.4160}
+\bibitem{BE20} S.~R.~Blackburn and T.~Etzion, Block-avoiding point sequencings, arXiv:2001.09103v3 (2021). \url{https://arxiv.org/abs/2001.09103}
 \bibitem{CDFL26} S.~Costa, S.~Della Fiore, T.~Feng and H.~Liu, Kneserized anticoncentration and reverse absorption for Graham's rearrangement conjecture, arXiv:2608.10015v2 (2026). \url{https://arxiv.org/abs/2608.10015}
 \bibitem{CDFV26} S.~Costa, S.~Della Fiore, M.~Fontana and L.~Vena, Graham conjecture on small sets in abelian groups, arXiv:2603.20961v1 (2026). Code: Zenodo record 18997905. \url{https://arxiv.org/abs/2603.20961}
 \bibitem{CDORF22} S.~Costa, S.~Della Fiore, M.~A.~Ollis and S.~Z.~Rovner-Frydman, On sequences in cyclic groups with distinct partial sums, \emph{Electron.\ J.\ Combin.} \textbf{29}(3) (2022), \#P3.33. \url{https://doi.org/10.37236/11160}
+\bibitem{CMPP18} S.~Costa, F.~Morini, A.~Pasotti and M.~A.~Pellegrini, A problem on partial sums in abelian groups, \emph{Discrete Math.} \textbf{341} (2018), 705--712. \url{https://doi.org/10.1016/j.disc.2017.11.013}
+\bibitem{EPW26} Erd\H{o}s problems wiki (Plasma AI), Gaps in a small-set sequencing search, first released on 3 December 2026 and updated on 4 December 2026. \url{https://erdosproblems.ai/wiki/research/graham_small_set_search}
 \bibitem{HOS19} J.~Hicks, M.~A.~Ollis and J.~R.~Schmitt, Distinct partial sums in cyclic groups: polynomial method and constructive approaches, \emph{J.\ Combin.\ Des.} \textbf{27}(6) (2019), 369--385. \url{https://doi.org/10.1002/jcd.21652}. We cite the theorem number of the preprint \url{https://community.middlebury.edu/~jschmitt/papers/HicksOllisSchmitt2018.pdf}.
 \bibitem{Kra24} N.~Kravitz, Rearranging small sets for distinct partial sums, \emph{Integers} \textbf{24} (2024), \#A113. \url{https://math.colgate.edu/~integers/y113/y113.pdf}
 \bibitem{KW26} P.~Kuang and Y.~Wang, Graham's rearrangement conjecture in finite abelian groups, arXiv:2610.34424v1 (2026). \url{https://arxiv.org/abs/2610.34424}
-\bibitem{LT65} J.~Lubin and J.~Tate, Formal complex multiplication in local fields, \emph{Ann.\ of Math.} \textbf{81} (1965), 380--387. \url{https://doi.org/10.2307/1970622}
-\bibitem{Mil20} J.~S.~Milne, Class field theory, course notes, version 4.03 (6 August 2020). \url{https://www.jmilne.org/math/CourseNotes/CFT.pdf}
 \bibitem{MP25} A.~M\"uyesser and A.~Pokrovskiy, A random Hall--Paige conjecture, Invent.\ Math.\ 240 (2025), 779--867.
+\bibitem{Nanoda} nanoda\_lib, a type checker for Lean~4, GitHub repository. \url{https://github.com/ammkrn/nanoda_lib}
 \bibitem{NTV26} H.~H.~Nguyen, T.~Tran and V.~H.~Vu, Anti-concentration and Graham's rearrangement problem in finite abelian groups, arXiv:2610.40712v1 (2026). \url{https://arxiv.org/abs/2610.40712}
 \bibitem{OEIS} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, sequence A000688. \url{https://oeis.org/A000688}
 \bibitem{Ollis25} M.~A.~Ollis, Sequenceable groups and related topics, \emph{Electron.\ J.\ Combin.} \textbf{32}(1) (2025), \#DS10v3. \url{https://doi.org/10.37236/30}
-\bibitem{Rao26} K.~Rao, erdos-lab, GitHub repository, folder \code{p475}, commit 87c2dc3 (8 September 2026). \url{https://github.com/keshav55/erdos-lab/tree/87c2dc3d8c72dcb52f325a714cc0d419afda55a3/p475}
-\bibitem{Sim26} J.~Simnitt, erdos475, GitHub repository, commits fb15413 and 6dea4d7 (22 November 2026). \url{https://github.com/star7js/erdos475/blob/6dea4d75b9b8cd6f6841a0f3843664b2c6d7c878/README.md}
-\bibitem{Wilder26} J.~Wilder, graham-alspach-z53-z71, GitHub repository, commit 5b1d424 (11 September 2026). \url{https://github.com/jaredwilder/graham-alspach-z53-z71/blob/5b1d4244f810c40d6658e2fed0875d0d34fb523a/README.md}
+\bibitem{PS26} H.~T.~Pham and L.~Sauermann, On Graham's rearrangement conjecture, arXiv:2602.15797v1 (2026). \url{https://arxiv.org/abs/2602.15797}
+\bibitem{Rao26} K.~Rao, erdos-lab, GitHub repository, folder \code{p475}, state of 8 September 2026. \url{https://github.com/keshav55/erdos-lab/tree/87c2dc3d8c72dcb52f325a714cc0d419afda55a3/p475}
+\bibitem{Sim26} J.~Simnitt, erdos475, GitHub repository, state of 22 November 2026. \url{https://github.com/star7js/erdos475/blob/6dea4d75b9b8cd6f6841a0f3843664b2c6d7c878/README.md}
+\bibitem{Wilder26} J.~Wilder, graham-alspach-z53-z71, GitHub repository, state of 11 September 2026. \url{https://github.com/jaredwilder/graham-alspach-z53-z71/blob/5b1d4244f810c40d6658e2fed0875d0d34fb523a/README.md}
 \end{thebibliography}
 
 \end{document}

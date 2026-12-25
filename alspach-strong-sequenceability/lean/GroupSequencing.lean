@@ -5,5 +5,4 @@ import GroupSequencing.AppendPrefix
 import GroupSequencing.LocalPrefixes
 import GroupSequencing.BinaryFive
 import GroupSequencing.BinaryLift
-import GroupSequencing.FiberAssignment
 import GroupSequencing.BinaryFiveGroup

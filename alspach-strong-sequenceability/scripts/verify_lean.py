@@ -20,8 +20,6 @@ LIBRARY = "GroupSequencing"
 # SHA-256 of each statement file with LF line endings. Change a value only when
 # the statement itself is meant to change.
 STATEMENTS = {
-    "GroupSequencing/FiberAssignmentStatement.lean":
-        "f7295a5f85b082f7952dbf608902cb79ab2d4baa189959a8bb72195616793c07",
     "GroupSequencing/BinaryLiftStatement.lean":
         "00ff1dc2b8fbd0ab74b0dac7ae3f3692baf02148fcb678fa311f5896d49f22c0",
     "GroupSequencing/RotationStatement.lean":
@@ -33,7 +31,7 @@ STATEMENTS = {
     "GroupSequencing/SmallStatement.lean":
         "91cabf3a5cc99701da72395b2a600790931de72e1b3e68cd529eeab8b63caea0",
     "GroupSequencing/CosetStatement.lean":
-        "232ccbf7de8e2d3c034b6b1dd618b40bfae2799647490b641c42df3e769b259d",
+        "0725487a9d97e0862f9d670e0058c744871da62f69292b47e6506e25364fb0f4",
     "GroupSequencing/CosetShortCheckStatement.lean":
         "40a2fe14ccd7398a8e2f247684703744f7f54b6a9ee011c95408b7eafa4d76ce",
     "GroupSequencing/AppendPrefixStatement.lean":
@@ -50,13 +48,12 @@ THEOREMS = {
     "GroupSequencing.deleteAtCut": "GroupSequencing.DeleteAtCutStatement",
     "GroupSequencing.smallSequenceable": "GroupSequencing.SmallStatement",
     "GroupSequencing.cosetSequencing": "GroupSequencing.CosetStatement",
-    "GroupSequencing.cosetSequencingNine": "GroupSequencing.CosetNineStatement",
+    "GroupSequencing.cosetSequencingOfSmall": "GroupSequencing.CosetOfSmallStatement",
     "GroupSequencing.cosetShortCheck": "GroupSequencing.CosetShortCheckStatement",
     "GroupSequencing.appendDistinctPrefixSums": "GroupSequencing.AppendPrefixStatement",
     "GroupSequencing.card_reachablePrefixes": "GroupSequencing.LocalPrefixesStatement",
     "BinaryFive.sequenceableByExtensions": "BinaryFive.SequenceableByExtensionsStatement",
     "BinaryFive.binaryFiveGroup": "BinaryFive.BinaryFiveGroupStatement",
-    "GroupSequencing.fiberAssignment": "GroupSequencing.FiberAssignmentStatement",
     "GroupSequencing.BinaryLift.disjointEdges": "GroupSequencing.BinaryLift.DisjointEdgesStatement",
     "GroupSequencing.BinaryLift.fiberPair": "GroupSequencing.BinaryLift.FiberPairStatement",
 }

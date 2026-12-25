@@ -1,4 +1,4 @@
-"""Check the prefix exchanges, the critical cosets and the fiber-assignment example of the paper."""
+"""Check the prefix exchanges and the critical cosets of the paper."""
 
 from fractions import Fraction
 from itertools import combinations, permutations
@@ -55,27 +55,6 @@ def critical_cosets():
         print(f"q={q}: {cases} middle-element cases, maximum union bound {largest}")
 
 
-def five_fibers():
-    word = (0, 1, 1, 2, 0, 4, 3, 2, 4, 3)
-    sums = prefixes(word, 5)
-    order = (0, 6, 7, 5, 2, 4, 9, 3, 8, 1)
-    times = {slot: t for t, slot in enumerate(order, 1)}
-    intervals = []
-    for start, stop in combinations(range(11), 2):
-        if sums[start] != sums[stop] or stop - start not in range(2, 10):
-            continue
-        known = 0
-        for h in range(5):
-            slots = [i for i, label in enumerate(word) if label == h]
-            inside = max((times[i] for i in slots if start <= i < stop), default=0)
-            outside = max((times[i] for i in slots if not start <= i < stop), default=0)
-            known = max(known, min(inside, outside))
-        intervals.append((start, stop, known))
-    assert intervals == [(1, 10, 1), (2, 7, 5), (3, 9, 2), (6, 8, 3)]
-    print("Five quotient fibers: four intervals become determined at times 1, 5, 2, 3.")
-
-
 if __name__ == "__main__":
     local_exchanges()
     critical_cosets()
-    five_fibers()
