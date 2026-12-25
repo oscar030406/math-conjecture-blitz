@@ -22,14 +22,12 @@
 \newcommand{\ehr}{\operatorname{ehr}}
 \title{广义停车函数多面体的第二个 magic 系数}
 \author{Zexin Lin}
-\date{2026 年 11 月 27 日}
+\date{2026 年 11 月 27 日，2026 年 12 月 25 日修订}
 \begin{document}
 \maketitle
 
-\noindent 本文是英文正式版 \texttt{counterexample.pdf} 的中文副本，两版内容一致。
-
 \begin{abstract}
-Hill、Luo、Trinh 与 Vindas-Mel\'endez 猜想，每个 $n\ge3$ 的 $\bb$-停车函数多面体 $\X_n(\bb)$ 都是 magic positive。Chan 用 $n=14$ 的例子推翻了这个猜想。之后 Schubr 证明猜想在 $3\le n\le13$ 时成立，并证明 $n=14$ 的每个反例都有一个分量不小于 $228$。本文对这些结果中关于第二个 magic 系数 $\mu_2$ 的部分，给出第二种独立的精确计算。$\mu_2$ 只依赖两个最低的 Ehrhart 系数。本文证明，$3\le n\le13$ 时 $\mu_2$ 对每个 $\bb$ 都为正，而 $n=14$ 时 $\mu_2$ 可以为负。取 $n=20$、$b_8=b_{14}=1+k$、其余分量为 $1$，本文证明对每个整数 $k\ge1$，$\mu_2$ 和 Ehrhart 多项式的 $t^2$ 系数都为负。Chan 的论文也含有 $k=1$ 的情形。对 $\bb\in\{1,2\}^n$，$3\le n\le18$ 时 $\mu_2$ 为正，$n=19$ 时 $\mu_2$ 可以为负。第二个 magic 系数是 $\bb$ 的至多二次的多项式。它的二次部分等于若干均匀拟阵独立集多面体的 Minkowski 组合的 $t^2$ 系数，而 $I_{13,20}+I_{7,20}$ 的这个系数为负。全部算术都是精确的。两种独立的方法分别算出了下面四组数：$n=20$、$b_8=b_{14}=2$ 处的值，这条直线上的二次系数，$n=13$ 的那一块例外系数，以及 $n=14$ 的例子。$n\le13$ 的其余系数只用一种方法算出。
+Hill、Luo、Trinh 与 Vindas-Mel\'endez 猜想，每个 $n\ge3$ 的 $\bb$-停车函数多面体 $\X_n(\bb)$ 都是 magic positive。Chan 用 $n=14$ 的例子推翻了这个猜想。之后 Schubr 证明猜想在 $3\le n\le13$ 时成立，并证明 $n=14$ 的每个反例都有一个分量不小于 $228$。本文对这些结果中关于第二个 magic 系数 $\mu_2$ 的部分，给出第二种独立的精确计算。$\mu_2$ 只依赖两个最低的 Ehrhart 系数。本文证明，$3\le n\le13$ 时 $\mu_2$ 对每个 $\bb$ 都为正，而 $n=14$ 时 $\mu_2$ 可以为负。取 $n=20$、$b_8=b_{14}=1+k$、其余分量为 $1$，本文证明对每个整数 $k\ge1$，$\mu_2$ 和 Ehrhart 多项式的 $t^2$ 系数都为负。Chan 的论文也含有 $k=1$ 的情形。对 $\bb\in\{1,2\}^n$，$3\le n\le18$ 时 $\mu_2$ 为正，$n=19$ 时 $\mu_2$ 可以为负。第二个 magic 系数是 $\bb$ 的至多二次的多项式。它的二次部分等于若干均匀拟阵独立集多面体的 Minkowski 组合的 $t^2$ 系数，而 $I_{13,20}+I_{7,20}$ 的这个系数为负。全部算术都是精确的。
 \end{abstract}
 
 \section{猜想与结果}
@@ -37,13 +35,13 @@ Hill、Luo、Trinh 与 Vindas-Mel\'endez 猜想，每个 $n\ge3$ 的 $\bb$-停�
 \[
   \ehr_P(t)=\sum_{j=0}^{d}\mu_j\,t^j(1+t)^{d-j},
 \]
-若所有 $\mu_j$ 都非负，$P$ 就叫 magic positive \cite[定义 7.1，第 21 页]{HLTV}。本文把 $\mu_0,\dots,\mu_d$ 叫作 $P$ 的 magic 系数，并记 $\mu_j(\bb)=\mu_j(\X_n(\bb))$。按 \cite[\S2.2，第 5 页]{HLTV} 的约定，若所有 $e_j(P)$ 都非负，$P$ 就叫 Ehrhart 正的。有些作者要求严格为正 \cite{LS}。定理 \ref{thm:main} 给出一个严格为负的系数，所以它在两种约定下都成立。Hill、Luo、Trinh 与 Vindas-Mel\'endez 提出了下面的猜想。
+若所有 $\mu_j$ 都非负，$P$ 就叫 magic positive \cite[定义 7.1，第 21 页]{HLTV}。本文把 $\mu_0,\dots,\mu_d$ 叫作 $P$ 的 magic 系数，并记 $\mu_j(\bb)=\mu_j(\X_n(\bb))$。按 \cite[\S2.2，第 5 页]{HLTV} 的约定，若所有 $e_j(P)$ 都非负，$P$ 就叫 Ehrhart 正的。Hill、Luo、Trinh 与 Vindas-Mel\'endez 提出了下面的猜想。
 
 \begin{quote}
 \textbf{猜想 8.1} \cite[第 27 页]{HLTV}。对每个 $n\ge3$ 和每个 $\bb\in\ZZ_{>0}^n$，多面体 $\X_n(\bb)$ 都是 magic positive。
 \end{quote}
 
-记 $\one=(1,\dots,1)$，记 $\mathbf e_i$ 为第 $i$ 个单位向量。当 $n\ge2$ 时，$\one$ 和 $\one+\mathbf e_1,\dots,\one+\mathbf e_n$ 是仿射无关的 $\bb$-停车函数，所以 $\X_n(\bb)$ 的维数是 $n$。下文总有 $d=n$。原作者对 $\bb=(a,c,\dots,c)$ 证明了猜想 \cite[定理 7.2，第 21 页]{HLTV}，并对全部 $\bb\in\{1,2,3,4\}^3$ 做了数值验证 \cite[第 27 页]{HLTV}。在二维，只有 $\bb=(1,1)$ 不是 magic positive。
+记 $\one=(1,\dots,1)$，记 $\mathbf e_i$ 为第 $i$ 个单位向量。当 $n\ge2$ 时，$\one$ 和 $\one+\mathbf e_1,\dots,\one+\mathbf e_n$ 是仿射无关的 $\bb$-停车函数，所以 $\X_n(\bb)$ 的维数是 $n$。下文总有 $d=n$。原作者对 $\bb=(a,c,\dots,c)$ 证明了猜想 \cite[定理 7.2，第 21 页]{HLTV}，并对全部 $\bb\in\{1,2,3,4\}^3$ 做了数值验证 \cite[第 27 页]{HLTV}。
 
 \begin{theorem}\label{thm:main}
 取 $n=20$，设 $k\ge0$ 为整数，令 $b_8=b_{14}=1+k$，其余分量为 $1$。当 $k=1$ 时，
@@ -58,9 +56,9 @@ Hill、Luo、Trinh 与 Vindas-Mel\'endez 猜想，每个 $n\ge3$ 的 $\bb$-停�
 若 $3\le n\le13$，则每个 $\bb\in\ZZ_{>0}^n$ 都有 $\mu_2(\bb)>0$。取 $n=14$，令 $b_6=182$，$b_{10}=230$，其余分量为 $1$，则 $\mu_2(\bb)=-15146619883/50450400$。
 \end{theorem}
 
-主要思路是：$\mu_2$ 只依赖两个最低的非常数 Ehrhart 系数 $e_1$ 和 $e_2$，而它们都有 $\bb$ 的闭式。增大 $b_i$ 相当于给 $\X_n(\bb)$ 添一个 Minkowski 加项。$\mu_2$ 的二次部分等于所添加项的 $e_2$，本文例子里这个数为负。
+主要思路是：$\mu_2$ 只依赖两个最低的非常数 Ehrhart 系数 $e_1$ 和 $e_2$，而它们都有 $\bb$ 的闭式。增大 $b_i$ 相当于给 $\X_n(\bb)$ 添一个 Minkowski 加项。$\mu_2$ 的二次部分等于所添加项的 $e_2$，定理 \ref{thm:main} 的例子里这个数为负。
 
-\paragraph{与 Chan 和 Schubr 论文的关系。}Chan \cite{Chan} 最先推翻了猜想 8.1。该文第 1 版的时间是 2026 年 11 月 26 日 11:19 UTC，早于本文公开。它给出了 $n=14$ 时 $\mu_2<0$ 和 $e_2<0$ 的例子，它的表 1 含有定理 \ref{thm:main} 中 $k=1$ 的情形，两个值与本文相同。本文的例子是独立找到的。本文的路线 1 复算了 Chan 表 1 的全部六行，结果一致。在 $b_6=1+a$、$b_{10}=1+c$、其余分量为 $1$ 的族里，Chan 证明 $\mu_2<0$ 要求最大分量至少为 $228$。定理 \ref{thm:small} 中例子的最大分量是 $230$。对 $n=13$，Chan 给出 $\mu_2$ 中 $x_6x_{10}$ 的系数 $-842231/69300$，它等于第 \ref{sec:small} 节记号下的 $2Q_{6,10}$。Schubr \cite{Schubr} 在 2026 年 11 月 27 日 02:50 UTC 发布了其论文第 1 版，比本文公开早约两小时。他的定理 1.1 说，$3\le n\le13$ 时全部 magic 系数都为正，唯一的例外是 $n=3$、$\bb=(1,1,1)$ 时 $\mu_3=0$。所以定理 \ref{thm:small} 的前半部分是他定理 1.1 中 $j=2$ 的情形，本文不把它当作新结果。本文是独立得到它的。本文的证明和他的结构相同：$\mu_2$ 作为 $\bb-\one$ 的多项式，除 $n=13$ 时的一个正定二元二次型外，系数都非负，而他给出的二次型与本文相同。他的定理 1.2 证明，在整个 $\ZZ_{>0}^{14}$ 上，使 $\mu_2<0$ 的向量的最大分量至少为 $228$，使 $e_2<0$ 的至少为 $253$。路线 1 在他的两个例子上给出相同的 $e_2$ 和 $\mu_2$。本文增加了三点。第一，对 $\mu_2$ 部分做了第二种精确计算，其中路线 2 不用 \cite{HLTV} 的定理 5.9 就能核对关键的数值。第二，给出定理 \ref{thm:main} 中 $k\ge2$ 的情形。第三，给出第 \ref{sec:small} 节中关于 $\bb\in\{1,2\}^n$ 的结果。两篇论文都没有后两点。
+\paragraph{与 Chan 和 Schubr 论文的关系。}Chan \cite{Chan} 最先推翻了猜想 8.1。该文给出了 $n=14$ 时 $\mu_2<0$ 和 $e_2<0$ 的例子，其表 1 含有定理 \ref{thm:main} 中 $k=1$ 的情形，两个值相同。第 \ref{sec:route1} 节的路线 1 复算了这张表的全部六行，结果一致。在 $b_6=1+a$、$b_{10}=1+c$、其余分量为 $1$ 的族里，Chan 证明 $\mu_2<0$ 要求最大分量至少为 $228$。定理 \ref{thm:small} 中例子的最大分量是 $230$。对 $n=13$，Chan 给出 $\mu_2$ 中 $x_6x_{10}$ 的系数 $-842231/69300$，它等于第 \ref{sec:small} 节记号下的 $2Q_{6,10}$。Schubr \cite{Schubr} 的定理 1.1 说，$3\le n\le13$ 时全部 magic 系数都为正，唯一的例外是 $n=3$、$\bb=(1,1,1)$ 时 $\mu_3=0$。所以定理 \ref{thm:small} 的前半部分是该定理中 $j=2$ 的情形，本文不把它当作新结果。这里的证明和 Schubr 的结构相同：$\mu_2$ 作为 $\bb-\one$ 的多项式，除 $n=13$ 时的一个正定二元二次型外，系数都非负，两个证明中的这个二次型也相同。\cite{Schubr} 的定理 1.2 证明，在整个 $\ZZ_{>0}^{14}$ 上，使 $\mu_2<0$ 的向量的最大分量至少为 $228$，使 $e_2<0$ 的至少为 $253$。路线 1 在该定理的两个例子上给出相同的 $e_2$ 和 $\mu_2$。新增的内容有三点。第一，对 $\mu_2$ 部分做了第二种精确计算，其中路线 2 不用 \cite{HLTV} 的定理 5.9 就能核对关键的数值。第二，给出定理 \ref{thm:main} 中 $k\ge2$ 的情形。第三，给出第 \ref{sec:small} 节中关于 $\bb\in\{1,2\}^n$ 的结果。两篇论文都没有后两点。
 
 \paragraph{证明路线。}
 \begin{enumerate}
@@ -69,9 +67,9 @@ Hill、Luo、Trinh 与 Vindas-Mel\'endez 猜想，每个 $n\ge3$ 的 $\bb$-停�
 \item 第 \ref{sec:route2} 节（路线 2）：独立地数格点（引理 \ref{lem:sorted} 和引理 \ref{lem:recurrence}），得到同样的 $e_1$ 和 $e_2$。
 \item 第 \ref{sec:mechanism} 节：Minkowski 分解和 McMullen 定理说明，$\mu_2$ 和 $e_2$ 都是 $k$ 的至多二次的多项式，且 $k^2$ 系数为负（引理 \ref{lem:quadratic}）。二者在 $k=0$ 处为正，在 $k=1$ 处为负，所以凹性证明了定理 \ref{thm:main} 对所有 $k\ge1$ 成立。
 \item 第 \ref{sec:small} 节：一张 $\mu_2$ 精确系数表证明定理 \ref{thm:small}。
-\item 第 \ref{sec:computation} 节：计算机算了什么，为什么覆盖全部情形，怎样复算。
+\item 第 \ref{sec:computation} 节：怎样复算文中的数。
 \end{enumerate}
-第 \ref{sec:setup} 至 \ref{sec:mechanism} 节用同一个小例子贯穿：$n=2$，$\bb=(1,1)$，即二维的那个例外。
+第 \ref{sec:setup} 至 \ref{sec:mechanism} 节用同一个小例子贯穿：$n=2$，$\bb=(1,1)$。
 
 \section{记号与换基}\label{sec:setup}
 下文记 $S_i=b_1+\cdots+b_i$，$[n]=\{1,\dots,n\}$，$\ehr=\ehr_{\X_n(\bb)}$，$e_i=e_i(\X_n(\bb))$。由 \cite[定理 2.2，第 4 页]{HLTV}，
@@ -267,28 +265,19 @@ $Q_{10,10}$ 是沿另一条轴的同样的二阶差分。每个值都由引理 \
 \]
 在 $(x_6,x_{10})=(181,229)$ 处，它等于 $-15146619883/50450400$，与路线 1 一致。这证明了定理 \ref{thm:small}。
 
-关于 $\mu_2<0$，用路线 1 穷举计算还得到两个事实。它们只涉及 $\mu_2$。
+关于 $\mu_2$ 的符号，用路线 1 穷举计算还得到两个事实。
 \begin{itemize}
 \item 对 $\bb\in\{1,2\}^n$ 和 $3\le n\le18$，$\mu_2>0$。定理 \ref{thm:small} 覆盖 $n\le13$。对 $n=14,\dots,18$，本文计算了全部 $2^n$ 个向量，最小值依次为 $29211/4$、$39585/4$、$13125$、$17085$ 和 $7361917/3880800$。$n=18$ 的最小值在 $b_i=2$ 恰对 $i\in\{5,7,9,11,13,15\}$ 成立时取到。
 \item 当 $n=19$ 时，$\{1,2\}^{19}$ 中使 $\mu_2<0$ 的向量至少有四个分量等于 $2$。在至多三个分量等于 $2$ 的 $1+19+\binom{19}2+\binom{19}3=1160$ 个向量上，$\mu_2$ 的最小值为 $319085526954463/146659312800>0$，在 $b_i=2$ 恰对 $i\in\{8,12,14\}$ 成立时取到。取 $b_7=b_9=b_{13}=b_{15}=2$、其余分量为 $1$，得 $\mu_2=-390308796837593/16295479200$。由定理 \ref{thm:main}，$n=20$ 时两个分量等于 $2$ 就够。
 \end{itemize}
-当 $n\le13$ 时，本文没有检查 $j\ge3$ 的 $\mu_j$。Schubr 的定理 1.1 覆盖了它们 \cite{Schubr}。
 
-\section{计算机算了什么，怎样复算}\label{sec:computation}
-全部算术都用整数和有理数精确进行，不抽样，也不舍入。
-\begin{enumerate}
-\item \emph{路线 1 的值。}对给定的 $\bb$，式 (3) 和式 (4) 是对 $1\le a,c\le n$ 和可取的 $h$ 的有限和。它们给出 $e_1$、$e_2$，再由引理 \ref{lem:basis} 给出 $\mu_2$。
-\item \emph{路线 2 的值。}对给定的 $\bb$ 和 $t$，引理 \ref{lem:recurrence} 的递推至多有 $(C_1+2)(n+1)(C_n+1)$ 个状态。对 $t=0,\dots,n$ 运行并插值，得到整个 $\ehr$。$n=20$ 时约需 20 秒。
-\item \emph{定理 \ref{thm:main}。}两条路线都给出 $k=1$ 时的 $e_1$、$e_2$ 和 $\mu_2$。路线 2 给出 $e_2(I_{13,20}+I_{7,20})$，路线 1 在 $k=0,1,2$ 处两次给出同一个数。凹性随后覆盖每个 $k\ge1$。
-\item \emph{定理 \ref{thm:small}。}对每个 $3\le n\le13$，路线 1 按第 \ref{sec:small} 节的公式给出有限多个系数 $c$、$g_i$、$Q_{ij}$。符号论证随后一次覆盖每个 $\bb\in\ZZ_{>0}^n$。路线 2 验证 $n=13$ 的那一块系数和 $n=14$ 用到的平面。
-\item \emph{Chan 的表 1。}路线 1 对 \cite[Table 1]{Chan} 的六个向量重算 $e_2$ 和 $\mu_2$，每一项都相符。
-\item \emph{在 $\{1,2\}^n$ 中的搜索。}只用路线 1：$14\le n\le18$ 时计算全部 $2^n$ 个向量，$n=19$ 时计算上面所说的 1160 个向量。
-\end{enumerate}
-读者不用本文的代码也能复算。可以在任何计算机代数系统中实现式 (3)、式 (4) 和引理 \ref{lem:basis}，与表 \ref{tab:coeff} 比较。也可以运行引理 \ref{lem:recurrence} 的递推，与表 \ref{tab:diff} 比较。\href{https://github.com/oscar030406/math-conjecture-blitz/tree/main/parking-polytope-magic-positivity}{仓库}中的 \texttt{scripts/verify.py} 只用 Python 标准库实现两条路线，约 40 秒复算本文的全部数字。加选项 \texttt{-{}-differences} 时，它输出表 \ref{tab:diff}。
+\section{怎样复算文中的数}\label{sec:computation}
+全部算术都用整数和有理数精确进行。对给定的 $\bb$，路线 1 计算式 (3) 和式 (4) 中对 $1\le a,c\le n$ 和可取的 $h$ 的有限和，再由引理 \ref{lem:basis} 得到 $\mu_2$。对给定的 $\bb$ 和 $t$，引理 \ref{lem:recurrence} 的递推至多有 $(C_1+2)(n+1)(C_n+1)$ 个状态，路线 2 对 $t=0,\dots,n$ 运行它并插值。两条路线都给出了 $n=20$、$b_8=b_{14}=2$ 处的值，这条直线上的二次系数，$n=13$ 的那一块系数，以及 $n=14$ 用到的平面。表 \ref{tab:coeff} 的其余各项和在 $\{1,2\}^n$ 中的搜索只用了路线 1。要独立复算，可以在任何计算机代数系统中实现式 (3)、式 (4) 和引理 \ref{lem:basis}，与表 \ref{tab:coeff} 比较，也可以运行引理 \ref{lem:recurrence} 的递推，与表 \ref{tab:diff} 比较。一个只用 Python 标准库实现两条路线、复算文中全部数字的程序，放在仓库 \url{https://github.com/oscar030406/math-conjecture-blitz} 的 \texttt{parking-polytope-magic-positivity} 文件夹中，运行命令见该文件夹的 README。
 
 \section*{AI 使用说明}
-GPT-6.2 Astra（OpenAI）找到了定理 \ref{thm:main} 的反例、$b_8=b_{14}=1+k$ 这一族和背后的 Minkowski 分解，并写了 \texttt{scripts/verify.py} 的第一版。Claude Opus 5.5（Anthropic）用自己写的程序复现了这些数，证明了定理 \ref{thm:small}，找到了 $n=14$ 的例子，扩充了验证脚本，并写了英文论文和这份中文副本。之后 GPT-6.2 Astra 在全新的上下文里以审稿人身份审了两稿，Claude Opus 5.5 在每次审稿后修改论文。第一次公开提交之后，GPT-6.2 Astra 找到了 Chan 的论文，Claude Opus 5.5 把它和我们的结果做了比对。我设定任务，协调两个系统，核对结果，并对论文负责。
+GPT-6.2 Astra（OpenAI）找到了定理 \ref{thm:main} 的反例、$b_8=b_{14}=1+k$ 这一族和背后的 Minkowski 分解，并写了第 \ref{sec:computation} 节程序的第一版。Claude Opus 5.5（Anthropic）用自己写的程序复现了这些数，证明了定理 \ref{thm:small}，找到了 $n=14$ 的例子，扩充了这个程序，并写了英文论文和这份中文副本。GPT-6.2 Astra 以审稿人身份审阅了论文的早先几稿，还找到了 Chan 的论文，Claude Opus 5.5 把它和本文的结果做了比对。我设定任务，协调这些模型，核对结果，并对论文负责。
 
+\clearpage
 \appendix
 \renewcommand{\appendixname}{附录}
 \section{定理 \ref{thm:main} 例子的前向差分}
