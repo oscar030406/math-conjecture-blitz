@@ -24,7 +24,7 @@ With Theorem G, Theorem B also holds with fewer than $27\cdot2^{m-1}$ elements i
 
 [Costa, Della Fiore, Fontana and Vena](https://arxiv.org/abs/2603.20961) state larger bounds than Theorem G: 20 elements for all sets and 22 for sets with sum 0. Section 13 of the paper describes four gaps in their public search code. The gaps concern the completeness of the search and do not show that the bounds are false.
 
-**Paper.** [English](docs/strong-sequencings.pdf), [Chinese](docs/strong-sequencings-zh.pdf), dated 25 December 2026. Earlier versions are on aiXiv as [2611.03107](https://aixiv.online/abs/2611.03107). Version 1 has only Theorem A up to order 32, Theorems B and C, and the four gaps. Versions 2 and 3 prove Theorem G for 12 elements with results of Alspach and Liversidge and of Brent, Orrick, Osborn and Zimmermann.
+**Paper.** [English](docs/strong-sequencings.pdf), [Chinese](docs/strong-sequencings-zh.pdf). The English PDF is version 4 of [aiXiv:2611.03107](https://aixiv.online/abs/2611.03107), of 25 December 2026. Version 1 has only Theorem A up to order 32, Theorems B and C, and the four gaps. Versions 2 and 3 prove Theorem G for 12 elements with results of Alspach and Liversidge and of Brent, Orrick, Osborn and Zimmermann.
 
 **Earlier work.** Before this paper, Rao and Simnitt checked the cyclic groups of order at most 31 and at most 41 by computer. Alspach and Liversidge proved the case of at most 9 elements. Sections 1.1 and 3.2 of the paper compare the results in detail. On 28 November 2026, and again on 25 December 2026 for Theorem G, I searched aiXiv, arXiv, Zenodo, GitHub and the web and, apart from the work cited in the paper, found no source for these results.
 
