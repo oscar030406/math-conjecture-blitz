@@ -1,10 +1,8 @@
 ---
 title: "The longest sorted prefix of the consecutive cyclic stack: a proof of Zhan–Bie Conjecture 2"
 author: "Zexin Lin"
-date: "27 November 2026"
+date: "27 November 2026, revised 25 December 2026"
 ---
-
-[Chinese version](proof.zh-CN.md)
 
 **Abstract.** Zhan and Bie studied a stack that pops its top entry whenever the incoming letter and the two top entries would form one of the consecutive patterns $123$, $231$, $312$. They conjectured that, among all outputs of length $n$, the permutation $1,2,\ldots,m,n,n-1,\ldots,m+1$ with $m=\lfloor n/2\rfloor$ is the unique one that shares the longest prefix with the identity. We prove this conjecture. For $n\ge3$ every output begins with at most $m$ letters of the identity, and only the output above reaches $m$. The proof also describes all inputs that produce this output: there is one for even $n$ and there are $m+1$ for odd $n$. These two counts were Conjectures 3 and 4 of Zhan and Bie, which the Omega Institute had already formalized in Lean.
 
@@ -91,9 +89,11 @@ where each $w_r$ is either empty or a single low letter. For even $n$ all $w_r$ 
 
 ## 5 Computer check
 
-The script `scripts/check_prefix.py` runs the stack on all $n!$ permutations for $3\le n\le10$. For each $n$ it checks that the largest value of $\operatorname{pre}$ is $m$, that $y_n$ is the only output with this value, and that the inputs of $y_n$ are exactly the words of Theorem 2. The run takes about 10 seconds. The code and this paper are available at <https://github.com/oscar030406/math-conjecture-blitz>.
+A program runs the stack on all $n!$ permutations for $3\le n\le10$. For each $n$ it checks that the largest value of $\operatorname{pre}$ is $m$, that $y_n$ is the only output with this value, and that the inputs of $y_n$ are exactly the words of Theorem 2. The program is in the folder `zhan-bie-conjecture-2` of <https://github.com/oscar030406/math-conjecture-blitz>, whose README gives the command.
 
-**AI use.** GPT-6.2 Astra (OpenAI) found the argument of Lemma 3.1 and the order argument of Section 4, and checked them by computer for $n\le9$. Claude Opus 5.5 (Anthropic) checked the proof, completed the case analysis of Lemmas 3.1 and 4.1, wrote the check script, and wrote this paper and its Chinese copy. I set the task, coordinated the models and checked the results, and I am responsible for the paper.
+## AI use
+
+GPT-6.2 Astra (OpenAI) found the argument of Lemma 3.1 and the order argument of Section 4, and checked them by computer for $n\le9$. Claude Opus 5.5 (Anthropic) checked the proof, completed the case analysis of Lemmas 3.1 and 4.1, wrote the program of Section 5, and wrote this paper and its Chinese copy. I set the task, coordinated the models and checked the results, and I am responsible for the paper.
 
 ## References
 
