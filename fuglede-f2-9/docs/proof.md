@@ -1,9 +1,12 @@
 ---
 title: Spectral sets tile the nine-dimensional binary vector space
 author: Zexin Lin
-date: 28 November 2026
+date: "28 November 2026, revised 25 December 2026"
+header-includes:
+  - \usepackage{needspace}
+  - \AddToHook{env/longtable/before}{\needspace{18\baselineskip}}
 abstract: |
-  Fuglede's conjecture in the group $\mathbb F_2^9$ says that a nonempty subset is spectral if and only if it tiles the group by translation. Ferguson and Iosevich proved that every tile is spectral and that every spectral set tiles unless it has 64 points. We prove that every 64-point spectral set tiles. This completes the proof of the conjecture in $\mathbb F_2^9$. If all linear character weights on the set are divisible by eight, a three-dimensional subspace is a complement. In general a nonlinear complement can be necessary, by an example of Ferguson and Iosevich. The proof splits by the contraction rank of the cubic moment tensor of the set, which is 0, 3, 5, 6, 7, 8 or 9. Ranks zero and three reduce to a theorem on 64-point sets in eight dimensions. This theorem also settles the case of four equal fibers that Ferguson and Iosevich left open at rank three. The other ranks use the classification of Boolean cubic forms by Khoruzhii, Gelß and Pokutta. Several steps are exact finite enumerations, which CPU programs in the accompanying repository replay, and Lean 4 checks three auxiliary lemmas. The proof uses reductions from the preprint arXiv:2610.30712v1 of Ferguson and Iosevich.
+  Fuglede's conjecture in the group $\mathbb F_2^9$ says that a nonempty subset is spectral if and only if it tiles the group by translation. Ferguson and Iosevich proved that every tile is spectral and that every spectral set tiles unless it has 64 points. We prove that every 64-point spectral set tiles. This completes the proof of the conjecture in $\mathbb F_2^9$. If all linear character weights on the set are divisible by eight, a three-dimensional subspace is a complement. In general a nonlinear complement can be necessary, by an example of Ferguson and Iosevich. The proof splits by the contraction rank of the cubic moment tensor of the set, which is 0, 3, 5, 6, 7, 8 or 9. Ranks zero and three reduce to a theorem on 64-point sets in eight dimensions. This theorem also settles the case of four equal fibers that Ferguson and Iosevich left open at rank three. The other ranks use the classification of Boolean cubic forms by Khoruzhii, Gelß and Pokutta. Several steps are exact finite enumerations, which programs in the accompanying repository repeat, and Lean 4 checks three auxiliary lemmas. The proof uses reductions from the preprint arXiv:2610.30712v1 of Ferguson and Iosevich.
 ---
 
 ## 1. Introduction
@@ -18,9 +21,9 @@ Ferguson and Iosevich proved the conjecture in $\mathbb F_2^8$ [1, 3]. In $\math
 
 *Proof.* Combine Theorem 1.1 with [1, Thm. 1.2]. $\square$
 
-A nonlinear complement can be necessary. The example of [2] has 512 complements and none of them is a subspace. Its cubic moment tensor has contraction rank six (Example 2.8 and §9.3).
+A nonlinear complement can be necessary. The example of [2] has 512 complements and none of them is a subspace. Its cubic moment tensor has contraction rank six (Example 2.8).
 
-**The case split.** After translations and the reductions of [1] in Lemma 2.2, the cubic moment tensor $T_E$ of §2.2 is an alternating trilinear form on the frequency space. Its contraction rank $\rho$ is the codimension of its radical. By Lemma 2.7, $\rho$ is one of $0,3,5,6,7,8,9$. Table 1 lists where we treat each value.
+**The case split.** After translations and the reductions of [1] in Lemma 2.2, the cubic moment tensor $T_E$ of §2.2 is an alternating trilinear form on the frequency space. Its contraction rank $\rho$ is the codimension of its radical. By Lemma 2.7, $\rho$ is one of $0,3,5,6,7,8,9$. Table 1 lists where each value is treated.
 
 | $\rho$ | Proof | Complement |
 |---:|---|---|
@@ -35,7 +38,7 @@ Table: The cases of the proof.
 
 Rank zero means that $E$ is triply even (Lemma 2.5). The central step is Theorem 3.1 in eight dimensions: a triply even 64-point set with a missing difference direction and at least 37 mutually orthogonal characters has a plane complement. Its proof in §§4–6 projects the set to seven dimensions, classifies the projection with the classification of cubic forms [6, 7], enumerates all ways to lift the projection back and bounds the orthogonal families on the lifts that remain. Ranks five to nine use the critical map of Lemma 2.6, a quadratic map with known polar form whose zero set contains the spectrum.
 
-**Results used from [1].** The proof uses the following results of the preprint [1], version 1. Lemmas 2.2 and 2.3 and §3.2 state them in the form we use. We check their hypotheses where we apply them, and we use them as stated.
+**Results used from [1].** The proof uses the following results of the preprint [1], version 1. Lemmas 2.2 and 2.3 and §3.2 state them in the form used here.
 
 - Thm. 1.2: the cardinalities other than 64 and the converse direction.
 - Thm. 2.4 with the first paragraph of §6: a 64-point spectral pair in which one member has proper affine span.
@@ -44,7 +47,7 @@ Rank zero means that $E$ is triply even (Lemma 2.5). The central step is Theorem
 - Cor. 6.11: the half-density lemma in seven dimensions.
 - §§6.5–6.11, with Thm. 6.8: the rank-three label model, and the proof of all its cases except four equal fibers.
 
-**Computations and formal proofs.** Several steps are exact finite computations: the classification in §4, the lift enumeration in §5, the subspace bounds in §6, the finite configurations in §7.1, the arrays in §§8–9, the slice enumeration in §10 and the parity certificates and fiber tests in §11. The text describes each computation so that it can be implemented again. The programs and their data are in the folder `fuglede-f2-9` of the repository [9], and together they run on a CPU in a few minutes. The program `general.py` checks §§4–6, `affine_flat.py` checks §7.1, `rank_five.py` checks §8, `cubic_orbits.py --rank-six` checks §9.2, `high_radical.py` checks §10 and `cubic_orbits.py` checks §11. The folder README gives the expected output of each. The programs use the first 348 rows of the catalogue [7], stored in the repository, and an option compares these rows with the original data. Lean 4 checks three auxiliary statements: the four-bit code bound in §6 (`fourBitPacking`), the nonzero corners of Lemma 9.2 (`walshRectangle`) and the centered third moment in Lemma 10.2 (`centeredMoment`).
+**Computations and formal proofs.** Several steps are exact finite computations: the classification in §4, the lift enumeration in §5, the subspace bounds in §6, the finite configurations in §7.1, the arrays in §§8–9, the slice enumeration in §10 and the parity certificates and fiber tests in §11. The text describes each computation so that it can be implemented again. Programs that repeat them, with their data, are in the folder `fuglede-f2-9` of the repository [9], whose README gives the command and the expected output for each section. Together they run in a few minutes. They use the first 348 rows of the catalogue [7], stored in the repository, and an option compares these rows with the original data. Lean 4 checks three auxiliary statements: the four-bit code bound in §6, the nonzero corners of Lemma 9.2 and the centered third moment in Lemma 10.2.
 
 **Organization.** Section 2 collects notation and facts about spectral pairs, the cubic moment and the critical map. Section 3 proves the ranks zero and three from Theorem 3.1, which §§4–6 prove. Section 7 proves two tiling criteria and a property of tiles without subspace complements. Sections 8–11 treat the ranks five, six, seven and eight, and nine. Section 12 assembles the proof of Theorem 1.1.
 
@@ -58,7 +61,7 @@ We write $V$ for the frequency space and $V^*$ for the point space. Both are $\m
 $$
  W_A(v)=\sum_{a\in A}(-1)^{a\cdot v},\qquad \operatorname{wt}_A(v)=|\{a\in A:a\cdot v=1\}|,
 $$
-so $W_A(v)=|A|-2\operatorname{wt}_A(v)$. The *word* of $v$ on $A$ is the binary vector of its values on $A$, and $\operatorname{wt}_A(v)$ is the weight of this word. The same notation applies in other dimensions. A set is *triply even* if all its linear evaluation words have weights divisible by eight. A *plane* is a two-dimensional linear subspace. A *missing direction* of $A$ is a nonzero vector outside $A+A$. A vector $p\ne0$ is a *period* of $A$ if $A+p=A$.
+so $W_A(v)=|A|-2\operatorname{wt}_A(v)$. The *word* of $v$ on $A$ is the binary vector of its values on $A$, and $\operatorname{wt}_A(v)$ is the weight of this word. The same notation applies in other dimensions. A set is *triply even* if all its linear evaluation words have weights divisible by eight. A *plane* is a two-dimensional linear subspace. A *missing direction* of $A$ is a nonzero vector outside $A+A$. A vector $p\ne0$ is a *period* of $A$ if $A+p=A$. Characters with frequencies $a,b$ are *orthogonal* on $A$ if $W_A(a+b)=0$.
 
 For a 64-point spectral pair the character matrix $((-1)^{x\cdot e})_{e\in E,\,x\in X}$ is a Hadamard matrix of order 64. Its rows are orthogonal as well as its columns. Column orthogonality says that $W_E$ vanishes on $(X+X)\setminus\{0\}$, and row orthogonality says that $W_X$ vanishes on $(E+E)\setminus\{0\}$. In particular $(X,E)$ is again a spectral pair, so every result below also holds with the two members exchanged. Translating either member multiplies rows or columns by signs. Hence translates of spectral pairs are spectral pairs, and translation does not change whether a set tiles.
 
@@ -134,15 +137,13 @@ $$
 $$
  G(x)=\bigl(x_2x_3+x_2+x_3+x_5+x_6,\ x_1x_3+x_6,\ x_1x_2+x_2+x_4+x_5,\ x_5x_6,\ x_4x_6,\ x_4x_5+x_4,\ 0,\ 0,\ 0\bigr)
 $$
-in the dual basis. Its last three entries vanish, as Lemma 2.6(i) requires, and its zero set is exactly $X$. Section 9.3 returns to this example.
+in the dual basis. Its last three entries vanish, as Lemma 2.6(i) requires, and its zero set is exactly $X$.
 
 ## 3. Ranks zero and three
 
 This section proves Theorem 1.1 at the ranks zero and three. It uses the following theorem, which §§4–6 prove.
 
 **Theorem 3.1.** Let $Q\subset\mathbb F_2^8$ be a triply even set of 64 points with a missing direction. If at least 37 characters are mutually orthogonal on $Q$, then a plane complements $Q$.
-
-Characters with frequencies $a,b$ are orthogonal on $Q$ when $W_Q(a+b)=0$.
 
 ### 3.1 Rank zero
 
@@ -178,7 +179,7 @@ $$
 $$
 As in the proof of Proposition 3.2, $l$ is a missing direction of $E$, and the projection along $l$ maps $E$ to a 64-point set $Q\subset\mathbb F_2^8$. The three fibers $\{a_i\}\times A_i$ on which $a_i\cdot l$ takes the majority value hold 48 members of $X$. Translated by one of them, as in the proof of Proposition 3.2, they vanish at $l$ and give 48 characters orthogonal on $Q$. A frequency $(u,z)$ with $(u,z)\cdot l=0$ has $u\ne111$, because $111$ pairs to one with each of the four choices of $l$. Hence $q_E(u,z)=0$ there, and $Q$ is triply even. The identity in the proof of Proposition 3.2 gives a missing direction of $Q$. Theorem 3.1 gives a plane that complements $Q$, and its inverse image is a three-dimensional subspace that complements $E$. $\square$
 
-Ferguson and Iosevich use the line through $(111,0)$ [1, §6.12]. The argument above works for each of the four lines that separate one fiber from the other three.
+Ferguson and Iosevich use the line through $(111,0)$ [1, §6.12].
 
 ## 4. The seven-dimensional image
 
@@ -267,7 +268,7 @@ This section bounds the orthogonal families on the 157 graphs of Proposition 5.2
 
 **Lemma 6.1.** If five frequencies of $\mathbb F_2^8$ have all ten pair differences in $D_Q$, then at most 32 characters are mutually orthogonal on $Q$.
 
-*Proof.* Translate one of the five frequencies to zero. If their span has dimension three, their differences cover this three-dimensional space $S$: for $s\in S\setminus\{0\}$ the five-point set and its translate by $s$ meet, since $5+5>8$. An orthogonal family then has at most one member in each coset of $S$, hence at most 32 members. If the span has dimension four, use the four nonzero frequencies as a basis of it. Their differences forbid Hamming distances one and two inside each coset of this four-dimensional space. A binary code of length four and minimum distance three has at most two words. Indeed, appending a parity bit makes all distances even and at least four. After translation every nonzero word then has weight four in five positions, and two such distinct words have distance two. Lean 4 checks this bound (`fourBitPacking`). Hence each of the sixteen cosets holds at most two members of the family. $\square$
+*Proof.* Translate one of the five frequencies to zero. If their span has dimension three, their differences cover this three-dimensional space $S$: for $s\in S\setminus\{0\}$ the five-point set and its translate by $s$ meet, since $5+5>8$. An orthogonal family then has at most one member in each coset of $S$, hence at most 32 members. If the span has dimension four, use the four nonzero frequencies as a basis of it. Their differences forbid Hamming distances one and two inside each coset of this four-dimensional space. A binary code of length four and minimum distance three has at most two words. Indeed, appending a parity bit makes all distances even and at least four. After translation every nonzero word then has weight four in five positions, and two such distinct words have distance two. Lean 4 checks this bound. Hence each of the sixteen cosets holds at most two members of the family. $\square$
 
 Lemma 6.1 applies to 144 of the 157 representatives. For each of the remaining 13 the subspace $H$ of Table 5, with its basis in eight-bit masks, gives a bound of at most 36. Table 5 identifies these representatives by their graph words $u$ in hexadecimal. Bit $j$ of a word is the value of $u$ at the $j$th point of $B=B_0\times\mathbb F_2^{7-d}$, where the points are in increasing order of their masks, and $Q$ has $u$ as its eighth coordinate. Each representative is the smallest word of its orbit after reduction modulo $\mathcal C$, and the orbit indices count from zero in the order of the enumeration. The last column bounds an orthogonal family inside one coset of $H$. To check it, form all sums of the listed basis vectors. Keep $N=\{h\in H\setminus\{0\}:h\notin D_Q\}$ and join two vertices of $N$ when their difference lies outside $D_Q$. A family in one coset can be translated to contain zero, and its other members then form a clique in $N$. So the bound $b$ holds when $N$ contains no clique of size $b$. A direct recursion checks this: take one vertex, include it with its neighbors or omit it, and stop a branch when fewer than the required number of vertices remain.
 
@@ -309,7 +310,7 @@ The members of $D$ restrict to zero on $Z$, and the other 48 members of $X$ rest
 
 *Which restriction classes can occur together?* We now assume that the intersection contains no triangle and reduce to a configuration on six symbols. Choose five independent elements of $S$ as coordinate units of $Z^*$. The 155 planes of $Z$ are represented by $\{a,b,a+b\}$ with $0<a<b<a+b$ in integer masks, and all five units restrict nontrivially to 40 of them. As $S$ contains no triangle, it omits the ten sums of two units, which leaves sixteen further possible elements. Enumerate their subsets. Keep $S$ only if the intersection of $G(U)$ over the planes $U$ among the 40 on which every element of $S$ restricts nontrivially also contains no triangle. A triangle there would lie in every actual $G(U_L)$ and give a complement. There are 2,259 such supports $S$, or 79 up to permutations of the five coordinates.
 
-For each remaining $S$, a plane with basis $a,b$ partitions $S$ into three classes by the nonzero values of $(a\cdot s,b\cdot s)$. Each class of a layer plane is nonempty and has mass 16. A class of one plane strictly inside a class of another plane therefore excludes these two planes from being layer planes together. Join two planes when this obstruction is absent. The actual layer planes form a clique of this finite graph, which lies in a maximal clique, and the intersection of $G(U)$ over the maximal clique is contained in the actual intersection. Table 6 lists all maximal cliques for which this intersection contains no triangle. The program forms their classes directly from the dot products above.
+For each remaining $S$, a plane with basis $a,b$ partitions $S$ into three classes by the nonzero values of $(a\cdot s,b\cdot s)$. Each class of a layer plane is nonempty and has mass 16. A class of one plane strictly inside a class of another plane therefore excludes these two planes from being layer planes together. Join two planes when this obstruction is absent. The actual layer planes form a clique of this finite graph, which lies in a maximal clique, and the intersection of $G(U)$ over the maximal clique is contained in the actual intersection. Table 6 lists all maximal cliques for which this intersection contains no triangle.
 
 | Elements of $S$ | Planes in the maximal clique | Consequence |
 |---|---:|---|
@@ -419,7 +420,7 @@ For $(2,2)$ each sheet has four cells of total size 32, at least three of them n
 
 For $(1,3)$ let $i\le j$ be the sizes of the two cells of the first sheet. They belong to $\{8,12,16\}$, and $m_0=i+j<m_1=64-m_0$. Suppose $|J_0(v)|\notin\{m_0,j-i\}$ for some $v\ne0$. Then the four shifts with all values of $(s,u)$ and $v=0$, together with their four translates by $v$, pass the support test by (8.1). Otherwise enumerate the seven values $J_0(v)\in\{\pm m_0,\pm(j-i)\}$ for $v\ne0$, and invert the transform with $J_0(0)=m_1$. Keep the integer cell sizes between 0 and 16 whose cells span the three label coordinates. Each cut $(m_1\pm J_0(v))/2$ must be a multiple of four different from four. This gives 7,462 labeled arrays.
 
-For each array the program tests the 155 three-dimensional subspaces of the five coordinates $(s,u,v)$. A subspace passes if (8.1) at $h=0$ is nonzero at its seven nonzero points. Only two profiles fail this test. In $(2,2)$ all eight cells have eight points. In $(1,3)$ the two cells of the first sheet have eight points, and the second sheet has six cells of eight points and two empty cells. Any two choices of the empty labels are affinely equivalent. The program `rank_five.py` builds the 155 subspaces as spans of three independent vectors and runs the integer loops above.
+For each array the program tests the 155 three-dimensional subspaces of the five coordinates $(s,u,v)$. A subspace passes if (8.1) at $h=0$ is nonzero at its seven nonzero points. Only two profiles fail this test. In $(2,2)$ all eight cells have eight points. In $(1,3)$ the two cells of the first sheet have eight points, and the second sheet has six cells of eight points and two empty cells. Any two choices of the empty labels are affinely equivalent.
 
 ### 8.3 Eight shifts for the uniform profiles
 
@@ -456,7 +457,7 @@ If $\delta\ge3$, the total capacity is $2^{8-\delta}+2^{8-\Delta}$, which reache
 
 ## 9. Contraction rank six
 
-This section proves tiling at contraction rank six. A three-dimensional subspace complement need not exist at this rank, by the example of [2] in §9.3.
+This section proves tiling at contraction rank six. Section 9.1 chooses coordinates in which the critical map is explicit, §9.2 enumerates the possible arrays of labels and cell sizes, and §9.3 settles the one array that remains. A three-dimensional subspace complement need not exist at this rank, by the example of [2] (Example 2.8).
 
 **Theorem 9.1.** Let $(E,X)$ be a 64-point spectral pair in $\mathbb F_2^9$ with $\rho(T_E)=6$. Then $E$ tiles.
 
@@ -516,11 +517,9 @@ where $C$ uses the two even bases and $U,V$ are orthogonal rational matrices. In
 $$
  \sum_{i,k}\Bigl(\sum_jC_{ij}(UC)_{kj}\Bigr)\Bigl(\sum_l(CV)_{il}(UCV)_{kl}\Bigr)=\sum_{i,k}\bigl((CC^{\mathsf T}U^{\mathsf T})_{ik}\bigr)^2 ,
 $$
-because $VV^{\mathsf T}=I$ makes the two inner sums equal. This is $\|CC^{\mathsf T}U^{\mathsf T}\|_{\rm F}^2>0$, since $CC^{\mathsf T}\ne0$ and $U$ is invertible. Lean 4 checks this lemma (`walshRectangle`). $\square$
+because $VV^{\mathsf T}=I$ makes the two inner sums equal. This is $\|CC^{\mathsf T}U^{\mathsf T}\|_{\rm F}^2>0$, since $CC^{\mathsf T}\ne0$ and $U$ is invertible. Lean 4 checks this lemma. $\square$
 
 *Proof of Theorem 9.1.* Lemma 9.2 gives four nonzero coefficients at level $h$. Their positions form a coset of a plane $P$ in the six base frequency bits, whose two generators change a row index and a column index from even to odd weight. At free frequency zero the transform factors as $4W_A(u)W_A(v)$. On three bits $W_A(u)=4-2\operatorname{wt}(u)$, which is nonzero at zero and at every $u$ of odd weight. Hence the nonzero vectors of $P$ pass the support test at level zero, and the coset passes at level $h$. Together they form a three-dimensional space of shifts that complements $E$ by Lemma 2.1. $\square$
-
-The tile of Example 2.8 has contraction rank six, and its tensor is the sum of two three-dimensional volume forms. Its 64 points have 512 complements, and none of them is a subspace. Hence Theorem 9.1 cannot assert a subspace complement, although the 39 product arrays give one.
 
 ## 10. Contraction ranks seven and eight
 
@@ -546,7 +545,7 @@ Put $D=\operatorname{im}B$, $s=\dim D$ and $c=2^{9-d-s}$. We call $z$ *eligible*
 
 The sum of $g$ over an intersection of at most two affine hyperplanes is even, since the character expansion of its indicator has denominator at most four. Hence the products of any two affine evaluations on $S$ have even sums. For $m>0$ the affine evaluation code on $S$ is therefore self-orthogonal, and its dimension $1+\dim\operatorname{aff}S$ is at most $m/2$. This excludes $m=2,4,6$. At $m=10$ the affine span of $S$ has dimension four. On the sixteen points of this four-flat, the eleven monomials of degree at most two in four affine coordinates are linearly independent functions. Their orthogonal complement in the functions on the flat is the five-dimensional space of affine functions, since the product of an affine function with such a monomial has degree below four and so an even sum. Then the indicator of $S$ would be an affine function of weight ten, which does not exist. If $m=0$, the vector $r$ is a period of $X$.
 
-For $m=8$, each nonzero coefficient of $g$ is $\pm8$, and Parseval's identity gives 32 of them. One coefficient of magnitude eight determines the signs on $S$ up to an overall sign. All coefficients of magnitude eight then form a coset of the annihilator of the direction space $J$ of $S$. Thus $S$ is an affine three-flat with direction $J$, and the points $u$ with $u\cdot r=1$ and $W_X(u)\ne0$ form a coset of $J^\perp$. On each of the 32 cosets of $J$, sum the masses of the fibers of $X$ and divide by two. The resulting integer function $f$ has mean one and value four on the coset $S$. For $F=f-1$ we have $F\ge-1$, so $F^3-F\ge0$, with strict inequality at $S$. Summation gives $\sum F^3>0$. Lean 4 checks this inequality (`centeredMoment`). As $\widehat F(0)=0$, Fourier inversion of $\sum F^3$ gives three distinct nonzero frequencies $a,b,a+b\in J^\perp$ with nonzero coefficients of $F$. At these points $W_X=2W_f\ne0$. Their plane and its translate into the coset found above form a three-dimensional space that complements $E$ by Lemma 2.1. $\square$
+For $m=8$, each nonzero coefficient of $g$ is $\pm8$, and Parseval's identity gives 32 of them. One coefficient of magnitude eight determines the signs on $S$ up to an overall sign. All coefficients of magnitude eight then form a coset of the annihilator of the direction space $J$ of $S$. Thus $S$ is an affine three-flat with direction $J$, and the points $u$ with $u\cdot r=1$ and $W_X(u)\ne0$ form a coset of $J^\perp$. On each of the 32 cosets of $J$, sum the masses of the fibers of $X$ and divide by two. The resulting integer function $f$ has mean one and value four on the coset $S$. For $F=f-1$ we have $F\ge-1$, so $F^3-F\ge0$, with strict inequality at $S$. Summation gives $\sum F^3>0$. Lean 4 checks this inequality. As $\widehat F(0)=0$, Fourier inversion of $\sum F^3$ gives three distinct nonzero frequencies $a,b,a+b\in J^\perp$ with nonzero coefficients of $F$. At these points $W_X=2W_f\ne0$. Their plane and its translate into the coset found above form a three-dimensional space that complements $E$ by Lemma 2.1. $\square$
 
 **Lemma 10.3.** Let $(E,X)$ be reduced and let $H\subset V$ be a subspace of codimension two with $T(H,H,H)=0$. If a coset of $H$ contains more than 32 members of $X$, then $E$ has a three-dimensional subspace complement.
 
@@ -577,7 +576,7 @@ Choose a slice that meets $X$ with the largest solution capacity among such slic
 
 To extend $A_I$, group the points of each slice $y$ by $v=\pi Q(y+i)+A_Ii$. A group contributes its size exactly when the outer linear map sends $y$ to $v$. If the outer map is fixed on $J_0\subseteq Y$, each trial value at $t\notin J_0$ fixes all values on $t+J_0$. Sum the sizes of the selected groups. Adding the maximum of this sum on each unassigned coset to the number already obtained bounds the size under any extension, so a branch below the threshold can be discarded. Here the size counts the labels that can still carry points of $X$, so it bounds the number of occupied labels. The thresholds of §10.3 apply to this number, because their arguments use only the occupied labels. Trying all remaining values on one coset doubles the assigned space. At a full assignment the retained labels contain the projection of $X$ for every realization in this normalization. If one side of a nonconstant cut on the $z$ coordinates has capacity below eight, Lemma 2.4(iii) excludes the realization.
 
-For $D=0$ the program tests all subspaces of codimension two in $U$ and keeps those on which the tensor vanishes, by evaluating it on all triples of basis vectors. Their inverse images in $V$ satisfy the hypothesis of Lemma 10.3. If the capacity outside one coset is less than 32, that coset contains more than 32 members of $X$, and Lemma 10.3 applies. This test uses the tensor and the positions in the same coordinates for every assignment. For both surviving image lines all assignments already fail the cut test. The programs `critical_slices.cpp` and `high_radical.py` carry out these steps.
+For $D=0$ the program tests all subspaces of codimension two in $U$ and keeps those on which the tensor vanishes, by evaluating it on all triples of basis vectors. Their inverse images in $V$ satisfy the hypothesis of Lemma 10.3. If the capacity outside one coset is less than 32, that coset contains more than 32 members of $X$, and Lemma 10.3 applies. This test uses the tensor and the positions in the same coordinates for every assignment. For both surviving image lines all assignments already fail the cut test.
 
 | Row of [7] | Generator | Full assignments | Pass cuts | Majority | 18 labels | 26 labels |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -660,7 +659,7 @@ $$
  \sum_{q(h)=0}w_h
  =\Omega-k\operatorname{wt}(q)+\sum_{w_h<k}(k-w_h)-\sum_{q(h)\ne b_h}|w_h-k| .
 $$
-For each row the certificate in the file `cubic_parity.json` of [9] gives lists of nonzero vectors whose evaluation rows sum to zero on every monomial of degree one and two. The sum of $p_0(h)+b_h$ over each list is odd, so by (11.1) $q$ and $b$ disagree somewhere on the list. Give each list its stated positive multiplicity. The total multiplicity at each $h$ is at most its cost, so the last sum in the identity is at least the total multiplicity, which is 30, 28 and 30 for the three rows. Here $m=160$, and $\Omega$ is 1216, 1232 and 1232. Substituting $\operatorname{wt}(q)\ge m$ bounds the first three terms on the right by 1024, 1040 and 1040. Subtracting the losses leaves at most 994, 1012 and 1010, which contradicts (11.2). The program checks every list against its tensor and the 45 monomials.
+For each row a certificate in the repository [9] gives lists of nonzero vectors whose evaluation rows sum to zero on every monomial of degree one and two. The sum of $p_0(h)+b_h$ over each list is odd, so by (11.1) $q$ and $b$ disagree somewhere on the list. Give each list its stated positive multiplicity. The total multiplicity at each $h$ is at most its cost, so the last sum in the identity is at least the total multiplicity, which is 30, 28 and 30 for the three rows. Here $m=160$, and $\Omega$ is 1216, 1232 and 1232. Substituting $\operatorname{wt}(q)\ge m$ bounds the first three terms on the right by 1024, 1040 and 1040. Subtracting the losses leaves at most 994, 1012 and 1010, which contradicts (11.2). The program checks every list against its tensor and the 45 monomials.
 
 ### 11.3 Two layers and a product
 
@@ -704,7 +703,7 @@ For each of these tensors the ranks $0,2,4,6$ occur $1,19,108,384$ times. Thus $
 $$
  e=|\{h\in L:q(h)=1\}|+2|\{h:r_h=2,\ q(h)=1\}| .
 $$
-Inequality (11.2) gives $\operatorname{wt}(q)+e\le172$, hence $e\le20$. The correction $q+p_0$ in (11.1) has 45 coefficients, one for each monomial of degree one or two. Evaluate these monomials on $L$. The resulting matrix has rank 28, and the program finds four disjoint bases of its row space among the rows, by greedy choices in random orders with a fixed seed. Some basis has at most five rows with $q=1$. For each basis and each pattern of values of $q$ on its rows with at most five ones, the values of the correction $q+p_0$ on these rows determine its values on $L$ by linearity, and the program computes $e$. Only the zero pattern on $L$ has $e\le20$. Solving $q|_L=0$ leaves 17 free bits. Of the $2^{17}$ resulting truth tables exactly 1,536 have weight at most 172, and each of them has weight 160.
+Inequality (11.2) gives $\operatorname{wt}(q)+e\le172$, hence $e\le20$. The correction $q+p_0$ in (11.1) has 45 coefficients, one for each monomial of degree one or two. Evaluate these monomials on $L$. The resulting matrix has rank 28, and the program finds four disjoint bases of its row space among the rows. Some basis has at most five rows with $q=1$. For each basis and each pattern of values of $q$ on its rows with at most five ones, the values of the correction $q+p_0$ on these rows determine its values on $L$ by linearity, and the program computes $e$. Only the zero pattern on $L$ has $e\le20$. Solving $q|_L=0$ leaves 17 free bits. Of the $2^{17}$ resulting truth tables exactly 1,536 have weight at most 172, and each of them has weight 160.
 
 For each table the margin in (11.2) is 24. Call $h$ *live* if the character sum of $x\mapsto h\cdot G(x)$ is nonzero. Suppose $q(h)=q(d)=0$, $T(h,d,\cdot)=0$ and $q(h+d)=1$. Then (11.1) gives $h\cdot G(d)+d\cdot G(h)=1$. If both $h$ and $d$ were live, both terms would vanish by the radical condition of §11.2. For each $h$, sum the weights $w_d$ of all such conflicting $d$. A sum greater than 24 forces $h$ to be inactive. For each of the 1,536 tables exactly three directions fail in this way, all of rank two. Their weights use up the margin of 24, so every other zero direction is live.
 
@@ -728,7 +727,7 @@ First let $H$ be a four-dimensional subspace with $T(H,H,\cdot)=0$. Then $\psi(d
 
 Apply this to the nine four-dimensional spaces $H=W+N_1+N_2$ with lines $N_i\subset U_i$. On these spaces $\psi$ is the restriction of the bilinear form of $M$. Enumerate the 651 planes in the six-dimensional dual. A matrix of rank two has an image plane and a row plane. Fix a basis of the first, and take the six ordered bases of the second to obtain the six matrices for this pair of planes. On $H$ the restriction has rank two exactly when both planes restrict with rank two to $H$. Discarding such pairs leaves 15,600 matrices of rank two. The ranks zero and one give one and 3,969 matrices.
 
-We state the remaining tests so that the enumeration can be checked independently. Write $S_t\subseteq\mathbb F_2^2$ for the occupied labels with a given $t$, and $L_t$ for the direction of their affine span. Both sets are nonempty, and $L_0+L_1=\mathbb F_2^2$ because $X$ spans. Identify $W$ with the two label coordinates by their dot product. The equations in the $W$ coordinates give $ta$ and $tb$ as affine evaluations on $X$, and they imply
+Write $S_t\subseteq\mathbb F_2^2$ for the occupied labels with a given $t$, and $L_t$ for the direction of their affine span. Both sets are nonempty, and $L_0+L_1=\mathbb F_2^2$ because $X$ spans. Identify $W$ with the two label coordinates by their dot product. The equations in the $W$ coordinates give $ta$ and $tb$ as affine evaluations on $X$, and they imply
 $$
  \ker(M^{\mathsf T}|_W)=(L_0\cap L_1)^\perp .
 $$
@@ -756,7 +755,9 @@ Let $E$ be a 64-point spectral set with spectrum $X$. If $E$ or $X$ lies in an a
 
 If $E$ is triply even, it has a three-dimensional subspace complement: by Lemma 2.2(a) when it lies in an affine hyperplane, and by Proposition 3.2 otherwise. With [1, Thm. 1.2] this also proves Corollary 1.2. $\square$
 
-**AI use.** GPT-6.2 Astra (OpenAI) found the proofs in this paper. It wrote the CPU programs that check the finite steps and the Lean 4 proofs of the auxiliary lemmas. It also wrote the first versions of the text as separate notes. GPT-6.2 Sol (OpenAI) sub-agents under Astra repeated the computations with separate programs. They recomputed the eight images, the graph orbits and the thirteen subspace bounds of §§4–6 and the configurations of §7.1. They also recomputed the profiles and arrays of §8 and the example of [2] in §9.3. In §10 they recomputed the case $m=8$ of Lemma 10.2 and the ten rows of Table 8. In §11 they repeated the screen of the 317 types and the certificates for rows 46, 52 and 64. They also checked the arguments of §7. Claude Opus 5.5 (Anthropic) refereed the proof. With its own programs it recomputed the classification of §4 and the enumeration of §5. It also computed the largest orthogonal families on the 13 remaining graphs of §6 and compared the catalogue with [7]. Claude Opus 5.5 sub-agents rechecked §§7–11. Claude Opus 5.5 merged the notes into this paper, wrote the Chinese copy and ran every check again. GPT-6.2 Astra then refereed the two PDFs in a separate session that held only these files. Claude Opus 5.5 revised the paper to answer every point of the report. I set the task, coordinated the models and checked the results, and I am responsible for the paper.
+## AI use
+
+GPT-6.2 Astra (OpenAI) found the proofs in this paper, wrote the programs that check the finite steps and the Lean 4 proofs of the auxiliary lemmas, and wrote first versions of the text. Instances of GPT-6.2 Sol (OpenAI) started by Astra repeated the computations with separate programs: the eight images, the graph orbits and the thirteen subspace bounds of §§4–6, the configurations of §7.1, the profiles and arrays of §8, the example of [2], the case $m=8$ of Lemma 10.2, the ten rows of Table 8, the screen of the 317 types and the certificates for rows 46, 52 and 64. They also checked the arguments of §7. Claude Opus 5.5 (Anthropic) refereed the proof. With its own programs it recomputed the classification of §4 and the enumeration of §5, computed the largest orthogonal families on the 13 remaining graphs of §6 and compared the catalogue with [7]. Other instances of Claude Opus 5.5 rechecked §§7–11. Claude Opus 5.5 assembled and revised this paper and wrote the Chinese copy. GPT-6.2 Astra refereed an earlier version of the paper. I set the task, coordinated the models and checked the results, and I am responsible for the paper.
 
 ## References
 
