@@ -41,7 +41,7 @@ with $T(0,k)=\delta_{k0}$ and $T(n,k)=0$ for $k<0$ or $k>n$. Its special cases i
   \qquad\text{or}\qquad
   \cfrac{1}{1-d_1t-\cfrac{c_1t}{1-d_2t-\cfrac{c_2t}{1-\cdots}}}\,,
 \end{equation}
-whose coefficients are polynomials in $x$ \cite[Problems 6.1 and 6.2]{SS}. A T-fraction whose coefficients are polynomials with nonnegative coefficients makes the sequence $(P_n)_{n\ge0}$ coefficientwise Hankel-totally positive: every minor of the infinite Hankel matrix $(P_{i+j})_{i,j\ge0}$ is a polynomial with nonnegative coefficients \cite[Theorem 6.7]{SS}. This is the case $m=1$ of a theorem of P\'etr\'eolle, Sokal and Zhu \cite[Theorem 9.9]{PSZ}.
+whose coefficients are polynomials in $x$ \cite[Problems 6.1 and 6.2]{SS}. A T-fraction whose coefficients are polynomials with nonnegative coefficients makes the sequence $(P_n)_{n\ge0}$ coefficientwise Hankel-totally positive: every minor of the infinite Hankel matrix $(P_{i+j})_{i,j\ge0}$ is a polynomial with nonnegative coefficients \cite[Theorem 6.7]{SS}. This is the case $m=1$ of a theorem of P\'etr\'eolle, Sokal and Zhu on the $m$-Thron--Rogers polynomials \cite[Theorem 9.9]{PSZ}.
 
 Salas and Sokal found such expansions for several families and stated two conjectures for the families they call 9a and 9b \cite[\S5.2.2]{SS}. Family 9a has $\mu=(0,\beta,(\kappa+1)\beta,-\ah,2\ah,\kappa\ah)$, so $\alpha'=-\ah$, and \eqref{eq:gkp} reads
 \begin{equation}\label{eq:9a}
@@ -438,9 +438,9 @@ Conversely, on $\Lambda_3$ put $\kappa=\gamma-1$. Then $\gamma'=-\kappa/2$, so $
 \begin{remark}\label{rem:lines}
 \begin{enumerate}
 \item The J-fraction on $\Lambda_1$ is Zhu's \cite[(4.10)]{Zhu}. For $\gamma=\tfrac12$ and $\gamma=1$ the rows on $\Lambda_1$, multiplied by $2^n$, are the left-peak and interior-peak polynomials of the introduction \cite[Example 7.6]{Zhu}, \cite[\S6]{Maier}.
-\item The line $\Lambda_2$ is the family $(0,a_1,a_2,-b_0,2b_0,b_0(2a_2-a_1)/a_1)$ of \cite[Theorem 1.3(vii)]{Zhu} with $a_1=1$, $a_2=\gamma$ and $b_0=-\tfrac12$. Zhu derives its J-fraction in the proof of that theorem.
+\item The line $\Lambda_2$ is the family $(0,a_1,a_2,-b_0,2b_0,b_0(2a_2-a_1)/a_1)$ of \cite[Theorem 1.3(vii)]{Zhu} with $a_1=1$, $a_2=\gamma$ and $b_0=-\tfrac12$. Zhu derives its J-fraction in the proof of that theorem. For $\beta\ah\ne0$, family 9a lies in this family only when $\kappa=-1$: for $a_1=\beta$, $a_2=(\kappa+1)\beta$ and $b_0=\ah$ the last entry is $(2\kappa+1)\ah$, not $\kappa\ah$. So \cite[Theorem 1.3(vii)]{Zhu} gives the J-fraction of \cite[Conjecture 5.6]{SS} only in the trivial case of item 6.
 \item Write $P_n(x;\Lambda_i,\gamma)$ for the row polynomials at the point of $\Lambda_i$ with first coordinate $\gamma$. The lines $\Lambda_1$ and $\Lambda_3$ are related by Proposition~\ref{prop:subst}. Indeed, $P_n(x;\Lambda_1,\gamma)=2^{-n}Z_n(x)$ for the triangle \eqref{eq:Z} with $\kappa=2\gamma-1$, by the homogeneity of Remark~\ref{rem:zhu}. Since $\Lambda_3$ is family 9a with $\beta=1$ and $\ah=-\frac12$, Proposition~\ref{prop:subst} gives $P_n(x;\Lambda_3,\gamma)=(2-x)^nP_n\bigl(x^2/(2-x)^2;\Lambda_1,\gamma/2\bigr)$. Lemma~\ref{lem:L1L2} relates $\Lambda_1$ and $\Lambda_2$. So the J-fractions on the three lines are one J-fraction in three forms.
-\item Maier shifts the recurrence by one in $n$ and $k$, so his two constant terms are $\alpha+\gamma$ and $\alpha'+\beta'+\gamma'$ in the notation of \eqref{eq:gkp}. Hence the plane is the family (C\,II) of \cite[Definition 6.1]{Maier} with Maier's parameters $b=1$, $c_0=u$ and $c_\infty=v$. Let $C(t)$ and $S(t)$ be the series \eqref{eq:CS} with $1+2x$ replaced by $s=1-x$. By \cite[Theorem 6.2]{Maier} and the homogeneity \cite[(6.1)]{Maier},
+\item Maier shifts the recurrence by one in $n$ and $k$, so his two constant terms are $\alpha+\gamma$ and $\alpha'+\beta'+\gamma'$ in the notation of \eqref{eq:gkp}. Hence the plane is the family (C\,II) of \cite[Definition 6.1]{Maier} with Maier's parameters $b=1$, $c_0=u$ and $c_\infty=v$. Maier obtains (C\,II) from the case (C\,I) of \cite[Theorem 3.7]{Maier} by the symmetry of \cite[Theorem 3.8]{Maier}. Let $C(t)$ and $S(t)$ be the series \eqref{eq:CS} with $1+2x$ replaced by $s=1-x$. By \cite[Theorem 6.2]{Maier} and the homogeneity \cite[(6.1)]{Maier},
 \[
   F=\mathcal A^v\mathcal B^{-(u+v)},\qquad \mathcal A=\bigl(C(t/2)-sS(t/2)\bigr)^2,\quad \mathcal B=\bigl(C(t/2)-S(t/2)\bigr)^2.
 \]
@@ -473,9 +473,9 @@ Claude Sonnet 5.6 (Anthropic) found these conjectures while screening papers for
 \bibitem{DFR} E. Deutsch, L. Ferrari and S. Rinaldi, Production matrices and Riordan arrays, \emph{Ann. Comb.} 13 (2009), 65--85.
 \bibitem{Flajolet} P. Flajolet, Combinatorial aspects of continued fractions, \emph{Discrete Math.} 32 (1980), 125--161.
 \bibitem{GKP} R. L. Graham, D. E. Knuth and O. Patashnik, \emph{Concrete Mathematics}, 2nd ed., Addison-Wesley, Reading, MA, 1994.
-\bibitem{Maier} R. S. Maier, Triangular recurrences, generalized Eulerian numbers, and related number triangles, \emph{Adv. in Appl. Math.} 146 (2023), 102485. arXiv:2207.10224.
+\bibitem{Maier} R. S. Maier, Triangular recurrences, generalized Eulerian numbers, and related number triangles, \emph{Adv. in Appl. Math.} 146 (2023), 102485. arXiv:2207.10224v2, whose numbering we use.
 \bibitem{Meixner} J. Meixner, Orthogonale Polynomsysteme mit einer besonderen Gestalt der erzeugenden Funktion, \emph{J. London Math. Soc.} 9 (1934), 6--13.
-\bibitem{PSZ} M. P\'etr\'eolle, A. D. Sokal and B.-X. Zhu, Lattice paths and branched continued fractions: an infinite sequence of generalizations of the Stieltjes--Rogers and Thron--Rogers polynomials, with coefficientwise Hankel-total positivity, \emph{Mem. Amer. Math. Soc.} 291 (2023), no.~1450. arXiv:1807.03271.
+\bibitem{PSZ} M. P\'etr\'eolle, A. D. Sokal and B.-X. Zhu, Lattice paths and branched continued fractions: an infinite sequence of generalizations of the Stieltjes--Rogers and Thron--Rogers polynomials, with coefficientwise Hankel-total positivity, \emph{Mem. Amer. Math. Soc.} 291 (2023), no.~1450. arXiv:1807.03271v2.
 \bibitem{SS} J. Salas and A. D. Sokal, The Graham--Knuth--Patashnik recurrence: symmetries and continued fractions, \emph{Electron. J. Combin.} 28(2) (2021), \#P2.18. arXiv:2008.03070.
 \bibitem{Zhu} B.-X. Zhu, Stieltjes moment properties and continued fractions from combinatorial triangles, \emph{Adv. in Appl. Math.} 130 (2021), 102232. arXiv:2007.14924.
 \end{thebibliography}

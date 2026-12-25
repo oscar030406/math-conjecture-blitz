@@ -47,7 +47,7 @@ Graham、Knuth 与 Patashnik \cite[Problem 6.94]{GKP} 希望得到下面这个�
   \qquad\text{或}\qquad
   \cfrac{1}{1-d_1t-\cfrac{c_1t}{1-d_2t-\cfrac{c_2t}{1-\cdots}}}\,,
 \end{equation}
-且系数都是 $x$ 的多项式 \cite[Problems 6.1 和 6.2]{SS}。若一个 T-分式的系数都是系数非负的多项式，则序列 $(P_n)_{n\ge0}$ 逐系数 Hankel 全正，即无穷 Hankel 矩阵 $(P_{i+j})_{i,j\ge0}$ 的每个子式都是非负系数多项式 \cite[Theorem 6.7]{SS}。这是 P\'etr\'eolle、Sokal 与 Zhu 的一个定理 \cite[Theorem 9.9]{PSZ} 在 $m=1$ 时的情形。
+且系数都是 $x$ 的多项式 \cite[Problems 6.1 和 6.2]{SS}。若一个 T-分式的系数都是系数非负的多项式，则序列 $(P_n)_{n\ge0}$ 逐系数 Hankel 全正，即无穷 Hankel 矩阵 $(P_{i+j})_{i,j\ge0}$ 的每个子式都是非负系数多项式 \cite[Theorem 6.7]{SS}。这是 P\'etr\'eolle、Sokal 与 Zhu 关于 $m$-Thron--Rogers 多项式的一个定理 \cite[Theorem 9.9]{PSZ} 在 $m=1$ 时的情形。
 
 Salas 与 Sokal 对若干个族找到了这样的展开，并对他们称为 9a 和 9b 的两个族提出了两个猜想 \cite[\S5.2.2]{SS}。族 9a 取 $\mu=(0,\beta,(\kappa+1)\beta,-\ah,2\ah,\kappa\ah)$，即 $\alpha'=-\ah$，此时 \eqref{eq:gkp} 成为
 \begin{equation}\label{eq:9a}
@@ -445,9 +445,9 @@ $W$ 的常数项为 $1$，所以 $W$ 可逆。由引理 \ref{lem:CS} 和 $W_t=sS
 \begin{remark}\label{rem:lines}
 \begin{enumerate}
 \item $\Lambda_1$ 上的 J-分式是 Zhu 的 \cite[(4.10)]{Zhu}。$\gamma=\tfrac12$ 和 $\gamma=1$ 时，$\Lambda_1$ 上的行多项式乘以 $2^n$ 后，就是引言中的左峰多项式和内峰多项式 \cite[Example 7.6]{Zhu}，\cite[\S6]{Maier}。
-\item 直线 $\Lambda_2$ 是 \cite[Theorem 1.3(vii)]{Zhu} 中的族 $(0,a_1,a_2,-b_0,2b_0,b_0(2a_2-a_1)/a_1)$ 在 $a_1=1$、$a_2=\gamma$、$b_0=-\tfrac12$ 时的情形。Zhu 在这个定理的证明中推出了它的 J-分式。
+\item 直线 $\Lambda_2$ 是 \cite[Theorem 1.3(vii)]{Zhu} 中的族 $(0,a_1,a_2,-b_0,2b_0,b_0(2a_2-a_1)/a_1)$ 在 $a_1=1$、$a_2=\gamma$、$b_0=-\tfrac12$ 时的情形。Zhu 在这个定理的证明中推出了它的 J-分式。当 $\beta\ah\ne0$ 时，族 9a 只在 $\kappa=-1$ 时落在这一族中：取 $a_1=\beta$、$a_2=(\kappa+1)\beta$、$b_0=\ah$ 时，最后一个分量是 $(2\kappa+1)\ah$，不是 $\kappa\ah$。所以 \cite[Theorem 1.3(vii)]{Zhu} 只在第 6 条的平凡情形给出 \cite[Conjecture 5.6]{SS} 的 J-分式。
 \item 记 $P_n(x;\Lambda_i,\gamma)$ 为 $\Lambda_i$ 上第一个坐标为 $\gamma$ 的点的行多项式。直线 $\Lambda_1$ 和 $\Lambda_3$ 由命题 \ref{prop:subst} 联系起来。事实上，由注 \ref{rem:zhu} 中的齐次性，$P_n(x;\Lambda_1,\gamma)=2^{-n}Z_n(x)$，其中 $Z_n$ 属于 $\kappa=2\gamma-1$ 的三角形 \eqref{eq:Z}。由于 $\Lambda_3$ 是 $\beta=1$、$\ah=-\frac12$ 的族 9a，命题 \ref{prop:subst} 给出 $P_n(x;\Lambda_3,\gamma)=(2-x)^nP_n\bigl(x^2/(2-x)^2;\Lambda_1,\gamma/2\bigr)$。引理 \ref{lem:L1L2} 把 $\Lambda_1$ 和 $\Lambda_2$ 联系起来。所以三条直线上的 J-分式是同一个 J-分式的三种形式。
-\item Maier 的递推在 $n$ 和 $k$ 上都平移了一位，所以在 \eqref{eq:gkp} 的记号下，他的两个常数项是 $\alpha+\gamma$ 和 $\alpha'+\beta'+\gamma'$。因此这个平面是 \cite[Definition 6.1]{Maier} 中 Maier 的参数取 $b=1$、$c_0=u$、$c_\infty=v$ 的族 (C\,II)。设 $C(t)$、$S(t)$ 是把 \eqref{eq:CS} 中的 $1+2x$ 换成 $s=1-x$ 得到的级数。由 \cite[Theorem 6.2]{Maier} 和齐次性 \cite[(6.1)]{Maier}，
+\item Maier 的递推在 $n$ 和 $k$ 上都平移了一位，所以在 \eqref{eq:gkp} 的记号下，他的两个常数项是 $\alpha+\gamma$ 和 $\alpha'+\beta'+\gamma'$。因此这个平面是 \cite[Definition 6.1]{Maier} 中 Maier 的参数取 $b=1$、$c_0=u$、$c_\infty=v$ 的族 (C\,II)。Maier 由 \cite[Theorem 3.7]{Maier} 的情形 (C\,I) 经 \cite[Theorem 3.8]{Maier} 的对称得到 (C\,II)。设 $C(t)$、$S(t)$ 是把 \eqref{eq:CS} 中的 $1+2x$ 换成 $s=1-x$ 得到的级数。由 \cite[Theorem 6.2]{Maier} 和齐次性 \cite[(6.1)]{Maier}，
 \[
   F=\mathcal A^v\mathcal B^{-(u+v)},\qquad \mathcal A=\bigl(C(t/2)-sS(t/2)\bigr)^2,\quad \mathcal B=\bigl(C(t/2)-S(t/2)\bigr)^2.
 \]
@@ -480,9 +480,9 @@ Claude Sonnet 5.6（Anthropic）在筛查论文中的公开问题时发现了这
 \bibitem{DFR} E. Deutsch, L. Ferrari and S. Rinaldi, Production matrices and Riordan arrays, \emph{Ann. Comb.} 13 (2009), 65--85.
 \bibitem{Flajolet} P. Flajolet, Combinatorial aspects of continued fractions, \emph{Discrete Math.} 32 (1980), 125--161.
 \bibitem{GKP} R. L. Graham, D. E. Knuth and O. Patashnik, \emph{Concrete Mathematics}, 2nd ed., Addison-Wesley, Reading, MA, 1994.
-\bibitem{Maier} R. S. Maier, Triangular recurrences, generalized Eulerian numbers, and related number triangles, \emph{Adv. in Appl. Math.} 146 (2023), 102485. arXiv:2207.10224.
+\bibitem{Maier} R. S. Maier, Triangular recurrences, generalized Eulerian numbers, and related number triangles, \emph{Adv. in Appl. Math.} 146 (2023), 102485. arXiv:2207.10224v2，本文引用它的编号。
 \bibitem{Meixner} J. Meixner, Orthogonale Polynomsysteme mit einer besonderen Gestalt der erzeugenden Funktion, \emph{J. London Math. Soc.} 9 (1934), 6--13.
-\bibitem{PSZ} M. P\'etr\'eolle, A. D. Sokal and B.-X. Zhu, Lattice paths and branched continued fractions: an infinite sequence of generalizations of the Stieltjes--Rogers and Thron--Rogers polynomials, with coefficientwise Hankel-total positivity, \emph{Mem. Amer. Math. Soc.} 291 (2023), no.~1450. arXiv:1807.03271.
+\bibitem{PSZ} M. P\'etr\'eolle, A. D. Sokal and B.-X. Zhu, Lattice paths and branched continued fractions: an infinite sequence of generalizations of the Stieltjes--Rogers and Thron--Rogers polynomials, with coefficientwise Hankel-total positivity, \emph{Mem. Amer. Math. Soc.} 291 (2023), no.~1450. arXiv:1807.03271v2.
 \bibitem{SS} J. Salas and A. D. Sokal, The Graham--Knuth--Patashnik recurrence: symmetries and continued fractions, \emph{Electron. J. Combin.} 28(2) (2021), \#P2.18. arXiv:2008.03070.
 \bibitem{Zhu} B.-X. Zhu, Stieltjes moment properties and continued fractions from combinatorial triangles, \emph{Adv. in Appl. Math.} 130 (2021), 102232. arXiv:2007.14924.
 \end{thebibliography}

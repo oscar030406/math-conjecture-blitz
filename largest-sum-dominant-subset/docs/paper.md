@@ -16,7 +16,7 @@ Chu [2] asked how large a sum-dominant subset of an interval can be. Write $[a,b
 
 **Conjecture (Chu [2, Conjecture 1.3]).** For every $n\ge16$, $N=n-7$.
 
-In both versions of the arXiv preprint of [2] (arXiv:1906.03793), the theorem and the conjecture concern the largest sum-dominant subsets of $I_n$ that contain $0$ and $n-1$. The journal version omits this condition. The lower bound comes from an explicit set that contains $0$ and $n-1$, the set $K_n$ of Theorem 1.1 below (see [2, Lemma 4.1] for $n\ge17$ and Section 4 for $n=16$). Since $N\le n-4$, it remains to show in both versions that no sum-dominant subset of $I_n$ misses only four, five or six elements. Chu checked the conjecture by computer for $16\le n\le34$ [2, p. 3], and Table 1 of Mathur and Wong [8] lists the value $n-7$ for $16\le n\le47$.
+In the journal version of [2], Theorem 1.2 and Conjecture 1.3 let $N$ be the cardinality of "the largest sum-dominant subset(s) of $\{0, 1, \dots, n-1\}$", as above. In both versions of the arXiv preprint (arXiv:1906.03793), the same sentence continues with "that contain(s) $0$ and $n-1$", so there the theorem and the conjecture concern only the subsets of $I_n$ that contain $0$ and $n-1$. The lower bound comes from an explicit set that contains $0$ and $n-1$, the set $K_n$ of Theorem 1.1 below (see [2, Lemma 4.1] for $n\ge17$ and Section 4 for $n=16$). Since $N\le n-4$, it remains to show in both versions that no sum-dominant subset of $I_n$ misses only four, five or six elements. Chu checked the conjecture by computer for $16\le n\le34$ [2, p. 3], and Table 1 of Mathur and Wong [8] lists the value $n-7$ for $16\le n\le47$.
 
 We prove the conjecture in both versions.
 
@@ -122,7 +122,7 @@ The condition $n\ge4r$ of Theorem 3.1 cannot be dropped. For $n=15$ the set $\{0
 
 ## 4. Proof of Theorem 1.1
 
-*Upper bound.* For $n\ge24$, Corollary 3.2(a) shows that no subset of $I_n$ that misses at most six elements is sum-dominant. For $16\le n\le23$ the programs of Section 6 compute $\Delta(I_n\setminus R)$ for each $n$ and each $R\subseteq I_n$ with $|R|\le6$, which are 509,822 cases, and find $\Delta\le0$ in each of them.
+*Upper bound.* For $n\ge24$, Corollary 3.2(a) shows that no subset of $I_n$ that misses at most six elements is sum-dominant. For $16\le n\le23$ the programs of Section 6 compute $\Delta(I_n\setminus R)$ for each $n$ and each $R\subseteq I_n$ with $|R|\le6$, which are 509,822 cases, and find $\Delta\le0$ in each of them. The computations of Chu [2, p. 3] and of Table 1 of [8], mentioned in Section 1, confirm these cases independently of our programs. Both concern all subsets of $I_n$, so they also cover the subsets that contain $0$ and $n-1$.
 
 *Lower bound.* For $n\ge21$, Example 2.4 shows $\Delta(K_n)=1$. For $17\le n\le20$ this is [2, Lemma 4.1], which states it for the interval $[0,m+7]$ with $m=n-8\ge9$. For $n=16$, $K_{16}=\{0,1,2,4,7,8,12,14,15\}$, and one checks that $K_{16}+K_{16}=[0,30]\setminus\{25\}$ and $K_{16}-K_{16}=[-15,15]\setminus\{-9,9\}$, so $\Delta(K_{16})=30-29=1$. Since $K_n$ has $n-7$ elements and contains $0$ and $n-1$, both versions of the conjecture follow.
 
@@ -205,7 +205,7 @@ The folder `largest-sum-dominant-subset` of the repository [6] contains two prog
 
 ## AI use
 
-Language models of Anthropic did the mathematical work, wrote the programs and wrote the text. Claude Sonnet 5.6 found Chu's conjecture while screening papers for open problems and suggested that only the missing elements near the two ends of the interval matter. Claude Opus 5.5 sketched this reduction, and two further Claude Opus 5.5 agents checked the sketch and recomputed the small cases. Claude Opus 5.5 then completed the proofs, introduced the fringe value, proved Theorem 3.1 and the results of Section 5, wrote the two programs and wrote this paper and its Chinese copy. Another Claude Opus 5.5 agent recomputed the numbers with its own programs, checked the proofs and proposed the bound that lets the search of Section 6 reach $r=34$. GPT-6.3 Astra (OpenAI) refereed the paper. I set the task, coordinated the models and checked the results, and I am responsible for the paper.
+Language models of Anthropic did the mathematical work, wrote the programs and wrote the text. Claude Sonnet 5.6 found Chu's conjecture while screening papers for open problems and suggested that only the missing elements near the two ends of the interval matter. Claude Opus 5.5 sketched this reduction, and two further Claude Opus 5.5 agents checked the sketch and recomputed the small cases. Claude Opus 5.5 then completed the proofs, introduced the fringe value, proved Theorem 3.1 and the results of Section 5, wrote the two programs and wrote this paper and its Chinese copy. Another Claude Opus 5.5 agent recomputed the numbers with its own programs, among them the cases of Section 4, the numbers of sum-dominant subsets with $n-7$ elements for $16\le n\le30$ and every entry of Table 1, by enumerating all pairs for $r\le18$ and by a separately written search for $r\le34$. It also checked the proofs and proposed the bound that lets the search of Section 6 reach $r=34$. GPT-6.3 Astra (OpenAI) refereed the paper. I set the task, coordinated the models and checked the results, and I am responsible for the paper.
 
 ## References
 
