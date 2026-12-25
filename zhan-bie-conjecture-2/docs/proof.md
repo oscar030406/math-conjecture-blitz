@@ -37,7 +37,7 @@ This section proves two facts that Sections 3 and 4 use. Both follow from two fe
 
 **Lemma 2.1.** *The first letter $p_1$ stays at the bottom of the stack until the input ends, and it is the last letter of $\underline{s}(p)$.*
 
-*Proof.* A pop removes the top entry $a$ and needs an entry $b$ below $a$. The bottom entry has nothing below it, so it is never popped while the input is read. It enters first and is flushed last. $\square$
+*Proof.* While the input is read, a pop removes the top entry $a$ and needs an entry $b$ below $a$. The bottom entry has nothing below it, so it is never popped while the input is read. It enters first and is flushed last. $\square$
 
 **Lemma 2.2.** *If $y$ lies below $z$ in the stack at some moment, then $z$ comes before $y$ in $\underline{s}(p)$.*
 
