@@ -213,7 +213,7 @@ The set $[5]$ is high for $t$ when $t$ has at least two entries $1$. A set $L$ c
 
 To see a step of Lemma 3.4(b), start from $(t,t')=(10000,00000)$ with $L=\emptyset$ and change $t_2$ to $1$. Here $2\notin L$. The change makes $[5]$ high for $t''=11000$. Since its indices $3,4,5$ have colour $0$ and none of them is a witness for $t'$, we may add index $3$. Then $L=\{3\}$ certifies $(11000,00000)$.
 
-Theorem 3.5 with $e=0$ gives $\mathrm{DS}(\mathcal F\otimes\mathcal F)\ge15$ on the points $(\tau_i,\tau_i),(\xi_i,\ast),(\ast,\xi_i)$. This bound is below $9+9$, so the example only illustrates the mechanism.
+Theorem 3.5 with $e=0$ gives $\mathrm{DS}(\mathcal F\otimes\mathcal F)\ge15$ on the points $(\tau_i,\tau_i),(\xi_i,\ast),(\ast,\xi_i)$. This bound is below $9+9$, the sum of the bounds of Lemma 3.3 on the two factors, so the example only illustrates the mechanism.
 
 ### 3.3 Proof of Theorem 1.1
 
