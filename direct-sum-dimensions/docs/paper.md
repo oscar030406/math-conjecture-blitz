@@ -1,7 +1,7 @@
 ---
 title: The largest DS and graph dimensions of direct sums
 author: Zexin Lin
-date: 22 December 2026
+date: "22 December 2026, revised 25 December 2026"
 abstract: |
   A direct sum of two concept classes predicts a pair of labels, one for each task, from a pair of inputs. Hanneke, Moran and Waknine asked how its graph, Natarajan, Littlestone and Daniely–Shalev-Shwartz (DS) dimensions depend on those of the two classes. Exact answers are known for the Natarajan and Littlestone dimensions, while the DS and graph dimensions were known only up to constant factors. We construct classes whose direct sum has DS dimension within a square-root term of twice the smaller plus the larger factor dimension, which matches an upper bound of Wang to leading order. For two classes of equal large dimension the direct sum can thus almost triple the DS dimension, while earlier constructions reached two and a half times. We also show that the largest graph dimension of a direct sum equals Dudley's maximal VC dimension of pairwise intersections of two set families. For equal dimensions this maximum grows linearly with a constant between 4.770 and 8.3826, where earlier results gave 3.5 and 9.089.
 ---
@@ -20,7 +20,7 @@ We show that the DS dimension of a direct sum can nearly reach Wang's upper boun
 $$2a+b-6\sqrt a\le M(a,b)\le 2a+b-1.$$
 In particular, $M(d,d)/d\to3$ as $d\to\infty$.
 
-For large equal dimensions the direct sum can almost triple the DS dimension, with $3$ the exact leading constant. The upper bound is Wang's [21, Thm. 6.2], with its short proof included in Section 3.1. The lower bound is new and comes from an explicit finite construction, Theorem 3.5. This construction improves on the earlier lower bound $a+b+\lfloor a/2\rfloor$ of Wang [21] for all $a\ge133$ and for $121\le a\le129$ (Section 3.3).
+The upper bound is Wang's [21, Thm. 6.2], with its short proof included in Section 3.1. The lower bound is new and comes from an explicit finite construction, Theorem 3.5. This construction improves on the earlier lower bound $a+b+\lfloor a/2\rfloor$ of Wang [21] for all $a\ge133$ and for $121\le a\le129$ (Section 3.3).
 
 The construction makes the two factors share part of a shattered set. Each factor gives colours to $k$ *colour points* $\tau_i$, and the direct sum uses the diagonal points $(\tau_i,\tau_i)$. Each factor also has $k$ *follower points*, one for each colour point, whose labels make its colour move around a cycle. This gives $3k$ points in total. Each group of about $2\sqrt k$ colour points has a colour of its own, which no function may give to the whole group. A set shattered by one factor that contains a whole group with its followers would have to realize this forbidden pattern, so each factor alone has DS dimension about $k+2\sqrt k$. In the direct sum, at each diagonal point one of the two factors can change its colour without completing a forbidden pattern, and a set of indices, the *certificate*, decides which one. The direct sum therefore shatters all $3k$ points.
 
@@ -36,13 +36,7 @@ Section 2 fixes definitions. Sections 3 and 4 prove Theorems 1.1 and 1.2, respec
 
 ### 1.1 Related work
 
-**Direct sums in learning theory.** Hanneke, Moran and Waknine [9] posed the question together with three propositions: bounds on the Natarajan dimension that differ by two, additivity of the Littlestone dimension, and the lower bound $a+b-1$ for the DS dimension. The second was refuted by Dewasurendra [5] and the third by Shmalo [19], who proved the sharp lower bound $\max(a,b,a+b-2)$. Exact formulas are now known for the Natarajan dimension [18, 21] and the Littlestone dimension [21]. Omar [14] settled another question of [9] and bounded the graph dimension of a direct sum of $r$ classes by $2D\log_2(3r)$, where $D$ is the sum of their graph dimensions. More, Das and Gupta [12] study agnostic learning of direct sums.
-
-The work closest to ours is that of Wang [21], who proved the upper bound $\min(2a+b-1,a+2b-1)$ for the DS dimension and constructed classes attaining $a+b+\lfloor\min(a,b)/2\rfloor$. Wang also found the small values $M(1,b)=b+1$, $M(2,b)=b+3$ for $b\ge2$, and $M(3,3)\in\{7,8\}$, and bounded the graph dimension up to constant factors. The present paper determines the leading constant of $M(d,d)$. It identifies the worst graph dimension with Dudley's function $S(a,b)$, for which it gives new constants.
-
-**The density method for the DS dimension.** The upper bound in Section 3.1 rests on a density bound for classes of bounded DS dimension, which Daniely and Shalev-Shwartz [4] conjectured and Pabbaraju [15] proved by an algebraic argument. Wang [21, Lemma D.1] gives the form used here. The construction in Section 3.2 is new and shows that the coefficient 2 of $a$ in Wang's bound $2a+b-1$, for $a\le b$, cannot be lowered.
-
-**VC dimension of unions and intersections.** Dudley [6, 7] defined $S(a,b)$, proved that intersections, unions and product sets give the same maximum, and bounded it by counting traces with the Sauer–Shelah lemma. He also obtained $S(1,k)\le 2k+1$, with equality for $k\le 3$. Van der Vaart and Wellner [20] survey these facts and give explicit bounds for combinations of $m$ classes. Eisenstat and Angluin [8] and Csikós, Mustafa and Kupavskii [2] showed that for $d\ge5$, $k$-fold unions of classes of VC dimension $d$ can have VC dimension of order $dk\log k$. Their constructions target growth in the number of classes, whereas Theorems 4.3 and 4.4 concern the constant for two classes of equal dimension. The upper bound in Theorem 4.4 refines Dudley's count.
+The upper bound in Section 3.1 rests on a density bound for classes of bounded DS dimension, which Daniely and Shalev-Shwartz [4] conjectured and Pabbaraju [15] proved by an algebraic argument. Wang [21, Lemma D.1] gives the form used here. Van der Vaart and Wellner [20] survey Dudley's results on $S(a,b)$ and give explicit bounds for combinations of $m$ classes. Eisenstat and Angluin [8] and Csikós, Mustafa and Kupavskii [2] showed that for $d\ge5$, $k$-fold unions of classes of VC dimension $d$ can have VC dimension of order $dk\log k$. Their constructions target growth in the number of classes, whereas Theorems 4.3 and 4.4 concern the constant for two classes of equal dimension. More, Das and Gupta [12] study agnostic learning of direct sums.
 
 ## 2. Definitions and basic facts
 
@@ -60,15 +54,13 @@ The graph dimension $\mathrm d_G(\mathcal H)$ is the largest size of a graph-sha
 
 **VC dimension of a family of sets.** A family $\mathcal A$ of subsets of a set $\Omega$ shatters a finite set $W\subseteq\Omega$ if $\{A\cap W:A\in\mathcal A\}=2^W$. The largest size of a shattered set is $\mathrm{VC}(\mathcal A)$. Shattering is hereditary: subsets of shattered sets are shattered. Put
 $$\Phi_d(n)=\sum_{i=0}^{d}\binom ni.$$
-The Sauer–Shelah lemma [16, 17] bounds the number of traces on a finite set: if $\mathrm{VC}(\mathcal A)\le d$ and $|W|=n$, then $|\{A\cap W:A\in\mathcal A\}|\le\Phi_d(n)$. For a binary class $\{\mathbf 1_A:A\in\mathcal A\}$ the graph dimension equals $\mathrm{VC}(\mathcal A)$, as shown in the proof of Proposition 4.1.
+The Sauer–Shelah lemma [16, 17] bounds the number of traces on a finite set: if $\mathrm{VC}(\mathcal A)\le d$ and $|W|=n$, then $|\{A\cap W:A\in\mathcal A\}|\le\Phi_d(n)$.
 
 To estimate these counts we use the binary entropy $H(x)=-x\log_2x-(1-x)\log_2(1-x)$, with $H(0)=H(1)=0$. The standard estimates are $\binom{n}{xn}=2^{(H(x)+o(1))n}$ and, for $0\le x\le 1/2$, $\Phi_{xn}(n)\le2^{H(x)n}$.
 
 **The two extremal functions.** For the DS dimension we study
 $$M(a,b)=\max\{\mathrm{DS}(\mathcal F\otimes\mathcal G):\mathrm{DS}(\mathcal F)\le a,\ \mathrm{DS}(\mathcal G)\le b\},$$
 the largest DS dimension of a direct sum over all classes satisfying the two bounds, which is finite by Proposition 3.2. Section 4 studies the analogous maximum for the graph dimension, which Proposition 4.1 identifies with Dudley's function $S(a,b)$, defined in Section 4.1. Both functions are symmetric and nondecreasing in each argument.
-
-The following lemma says that pseudo-cubes survive restriction, that a point where all functions agree cannot be shattered, and that a direct sum has at least the DS dimension of each factor.
 
 **Lemma 2.1.** Let $P$ be a pseudo-cube on a finite set $W$.
 
@@ -88,8 +80,6 @@ form a pseudo-cube on them, because the second label is constant and the first i
 
 For the consequence, assume $b\ge a$ by symmetry, and $b\ge1$ since the case $b=0$ is trivial. The class $\{0,1\}^{[b]}$ of all binary functions on $[b]$ has DS dimension $b$. A class with one function has DS dimension $0$ by (b). Their direct sum therefore has DS dimension at least $b=\max(a,b)$. $\square$
 
-We use Lemma 2.1(a) repeatedly in the following form: the projection of a pseudo-cube onto some of its coordinates is again a pseudo-cube.
-
 ## 3. The DS dimension
 
 This section proves Theorem 1.1. Section 3.1 gives the upper bound $M(a,b)\le 2a+b-1$, Section 3.2 constructs classes that nearly reach it, and Section 3.3 combines the two.
@@ -99,8 +89,6 @@ This section proves Theorem 1.1. Section 3.1 gives the upper bound $M(a,b)\le 2a
 We prove Proposition 3.2, due to Wang [21, Thm. 6.2], which supplies the upper half of Theorem 1.1. The short proofs below follow [21]. The idea is to fix one function of the first factor that the pseudo-cube can change at only a few points. At all other points the second factor must change, so it shatters them.
 
 Let $V\subseteq\prod_{i\in I}Y_i$ be a finite nonempty set of functions on a finite set $I$ of coordinates, with $N=|V|$. With $V$ viewed as a class on the domain $I$, $\mathrm{DS}(V)$ is the largest $|W|$, $W\subseteq I$, such that $V|_W$ contains a pseudo-cube on $W$. For a coordinate $i$, two elements of $V$ are in the same *$i$-fibre* if they agree at all coordinates other than $i$. The $i$-fibres partition $V$. A coordinate $i$ is *active* at $v\in V$ if the $i$-fibre of $v$ has at least two elements, that is, if $v$ has an $i$-neighbour in $V$.
-
-The next lemma says that a class of small DS dimension has a member with few active coordinates.
 
 **Lemma 3.1 (density; [15], in this form [21, Lemma D.1]).** If $\mathrm{DS}(V)\le a$, then
 $$\sum_{i\in I}\sum_{E}(|E|-1)\le a(N - 1),$$
@@ -123,8 +111,6 @@ $$\sum_{i\in I}\sum_E(|E|-1)\le\sum_g|T(g)|\le a(N - 1).$$
 $$\sum_{i\in I}\sum_{|E|\ge2}|E|\le2\sum_{i\in I}\sum_E(|E|-1)\le2a(N - 1)<2aN.$$
 The average number of active coordinates is therefore below $2a$, giving some $v$ with at most $2a-1$. $\square$
 
-In a direct sum, one factor can therefore contribute at most about twice its dimension.
-
 **Proposition 3.2 ([21, Thm. 6.2]).** If $\mathrm{DS}(\mathcal F)\le a$ with $a\ge1$ and $\mathrm{DS}(\mathcal G)\le b$, then $\mathrm{DS}(\mathcal F\otimes\mathcal G)\le 2a+b-1$. Hence $M(a,b)\le\min(2a+b-1,\,a+2b-1)$ for $a,b\ge1$.
 
 *Proof.* Let $X$ and $X'$ be the domains of $\mathcal F$ and $\mathcal G$. Let $P$ be a pseudo-cube on $m$ distinct points $(x_1,x'_1),\dots,(x_m,x'_m)$ of $X\times X'$, consisting of restrictions of functions in $\mathcal F\otimes\mathcal G$. Put $A=\{x_1,\dots,x_m\}$, where repetitions among the $x_j$ are possible. Every $p\in P$ is the restriction of some $f\otimes g$. Its first components determine $f|_A$. Write $p^{(1)}=f|_A$. Let $V=\{p^{(1)}:p\in P\}\subseteq\mathcal F|_A$, so that $\mathrm{DS}(V)\le a$. By Lemma 3.1 with coordinate set $A$, choose $v\in V$ with at most $2a-1$ active points of $A$.
@@ -142,8 +128,6 @@ Lemma 3.1 with $a|V|$ in place of $a(|V|-1)$ is Pabbaraju's density theorem [15]
 ### 3.2 A construction that nearly reaches the upper bound
 
 We now prove Theorem 3.5, which supplies the lower half of Theorem 1.1. Section 6 describes a formal proof of it in Lean 4.
-
-As outlined in the introduction, both factors share $k$ *colour points* $\tau_i$ through the diagonal points $(\tau_i,\tau_i)$, and each factor has $k$ *follower points* $\xi_i$, each paired with a fixed point of the other factor. Within one factor, a forbidden pattern on the colours caps how many colour points and follower points can move together (Lemma 3.3). In the direct sum, a certificate decides which factor moves at each diagonal point (Lemma 3.4).
 
 **The class.** Let $k\ge0$ and $\varphi\ge1$ be integers. We use the following objects.
 
@@ -174,8 +158,6 @@ Suppose $|Q|\ge\varphi$ and take $K\subseteq Q$ with $|K|=\varphi$. By Lemma 2.1
 
 In particular $Z_K$ contains an element with $t_i=\chi(K)$ for all $i\in K$. It is the restriction of some $f_{t,x}\in\mathcal F$, whose colouring $t$ has $t_i=\chi(K)$ on all of $K$, contradicting $t\in \mathcal T$. Hence $|Q|\le\varphi-1$ and $|W|\le k+\varphi-1$. $\square$
 
-The bound is attained when $\varphi\le k+1$. Fix $Q\subseteq[k]$ with $|Q|=\varphi-1$. Every $K\in\mathcal K$ has an index outside $Q$, so all colourings with $t_i=\nu$ for $i\notin Q$ are admissible. The corresponding functions $f_{t,x}$, restricted to the $k+\varphi-1$ points $\xi_1,\dots,\xi_k$ and $\tau_i$ with $i\in Q$, form a pseudo-cube: each pair $(t_i,x_i)$ with $i\in Q$ moves freely on its cycle, and each $x_i$ with $i\notin Q$ takes both values allowed for $\nu$.
-
 **Certificates.** For the direct sum we need a set of pairs $(t,t')$ of admissible colourings in which, at every index, one of the two colourings can be changed. We describe it by certificates. For a colouring $t$ and $K\in\mathcal K$, the *agreeing indices* are $\mathrm{agr}_t(K)=\{i\in K:t_i=\chi(K)\}$. Fix an integer $h$ with $1\le h\le\varphi$, and call $K$ *high* for $t$ if $|\mathrm{agr}_t(K)|\ge h$. A high set is one that has come close enough to the forbidden pattern to need protection. A set $L\subseteq[k]$ *certifies* the pair $(t,t')$ if
 
 1. every $K$ high for $t$ contains an index $i\in L$ with $t_i\ne \chi(K)$, and
@@ -205,7 +187,7 @@ Otherwise, a set high for $t''$ but not for $t'$ is the unique $K_0$ with $\chi(
 
 Otherwise the newly high set is the unique $K_0$ with $\chi(K_0)=y$. It contains $i$ and has exactly $h$ agreeing indices for $t''$, leaving $\varphi-h>k/h\ge|W_2|$ of its indices with a colour other than $\chi(K_0)$ in $t''$. Choose one of them, $j\notin W_2$. Then $L\cup\{j\}$ certifies $(t'',t')$: it contains $W_1$, it is disjoint from $W_2$, and $j$ is a witness for $K_0$ inside $L\cup\{j\}$. $\square$
 
-**The direct sum.** For $e=0$, the next theorem says that the direct sum shatters $3k$ points while each factor shatters at most $k+\varphi-1$. The parameter $e$ serves unequal dimensions.
+**The direct sum.** The parameter $e$ of the next theorem serves unequal dimensions.
 
 **Theorem 3.5.** Let $h\ge1$ and $k,\varphi,e\ge0$ be integers with $k<h(\varphi-h)$. There are finite classes $\mathcal F$ and $\mathcal G$ with $\mathrm{DS}(\mathcal F)\le k+\varphi-1$, $\mathrm{DS}(\mathcal G)\le k+\varphi-1+e$ and $\mathrm{DS}(\mathcal F\otimes\mathcal G)\ge 3k+e$.
 
@@ -231,11 +213,11 @@ The set $[5]$ is high for $t$ when $t$ has at least two entries $1$. A set $L$ c
 
 To see a step of Lemma 3.4(b), start from $(t,t')=(10000,00000)$ with $L=\emptyset$ and change $t_2$ to $1$. Here $2\notin L$. The change makes $[5]$ high for $t''=11000$. Since its indices $3,4,5$ have colour $0$ and none of them is a witness for $t'$, we may add index $3$. Then $L=\{3\}$ certifies $(11000,00000)$.
 
-Theorem 3.5 with $e=0$ gives $\mathrm{DS}(\mathcal F\otimes\mathcal F)\ge15$ on the points $(\tau_i,\tau_i),(\xi_i,\ast),(\ast,\xi_i)$. This bound is below $9+9$, so the example only illustrates the mechanism. The construction beats Wang's lower bound $a+b+\lfloor a/2\rfloor$ [21] only for larger parameters (Section 3.3).
+Theorem 3.5 with $e=0$ gives $\mathrm{DS}(\mathcal F\otimes\mathcal F)\ge15$ on the points $(\tau_i,\tau_i),(\xi_i,\ast),(\ast,\xi_i)$. This bound is below $9+9$, so the example only illustrates the mechanism.
 
 ### 3.3 Proof of Theorem 1.1
 
-Theorem 1.1 states that $2a+b-6\sqrt a\le M(a,b)\le2a+b-1$ for all integers $1\le a\le b$, and that in particular $M(a,a)/a\to3$. It remains to choose the parameters of Theorem 3.5 so that $\varphi-1$, the excess of each factor over $k$, is of order $\sqrt a$.
+This subsection proves Theorem 1.1 by choosing the parameters of Theorem 3.5 so that $\varphi-1$, the excess of each factor over $k$, is of order $\sqrt a$.
 
 *Proof of Theorem 1.1.* The upper bound is Proposition 3.2. For the lower bound, note first that $M(a,b)\ge b$ by Lemma 2.1(c). This settles $a\le9$, because then $2a\le6\sqrt a$.
 
@@ -252,7 +234,7 @@ The bound $2a+b-6n$ obtained in this proof exceeds Wang's lower bound $a+b+\lflo
 
 ## 4. The graph dimension
 
-The largest graph dimension of a direct sum of two classes is exactly Dudley's function $S(a,b)$, a quantity defined through intersections of set families. Section 4.1 proves this identity and collects the known values of $S$. Sections 4.2 and 4.3 prove the lower and upper bounds on $S(k,k)$ stated in Theorem 1.2. Section 4.4 assembles the theorem. We treat direct sums of two factors.
+This section proves Theorem 1.2. Section 4.1 identifies the largest graph dimension of a direct sum with Dudley's function $S(a,b)$ and collects the known values of $S$. Sections 4.2 and 4.3 prove the lower and upper bounds on $S(k,k)$, and Section 4.4 assembles the theorem.
 
 ### 4.1 Reduction to Dudley's function
 
@@ -267,8 +249,6 @@ $$S(a,b)\le\max\{r:\Phi_a(r)\,\Phi_b(r)\ge2^r\},$$
 with a finite right side.
 
 **Finite form.** The number $S(a,b)$ is the largest $m$ for which there are families $\mathcal A,\mathcal B$ of subsets of $[m]$ with $\mathrm{VC}(\mathcal A)\le a$, $\mathrm{VC}(\mathcal B)\le b$ and $\mathcal A\sqcap\mathcal B=2^{[m]}$. To see this, restrict the families to a set $W$ of size $m$ shattered by $\mathcal A\sqcap\mathcal B$. Taking traces does not increase the VC dimension. Also $(A\cap W)\cap(B\cap W)=(A\cap B)\cap W$. By complements, the condition $\mathcal A\sqcap\mathcal B=2^{[m]}$ can be replaced by $\mathcal A\sqcup\mathcal B=2^{[m]}$, which we call the union form.
-
-Graph shattering of a direct sum is a pair of binary questions, "does $f$ hit the first pivot label" and "does $g$ hit the second". The function $f\otimes g$ hits the pivot at a point when both answers are yes. The next proposition makes this precise.
 
 **Proposition 4.1.** For all integers $a,b\ge0$, the largest graph dimension of $\mathcal F\otimes\mathcal G$ over all classes with $\mathrm d_G(\mathcal F)\le a$ and $\mathrm d_G(\mathcal G)\le b$ equals $S(a,b)$.
 
@@ -290,8 +270,6 @@ Since the map $T\mapsto T\triangle N$ is a bijection of $2^W$ for each fixed $N\
 Consider the diagonal points $(i,i)$, $i\in[m]$, with pivot $(1,1)$. We have $(\mathbf 1_A\otimes\mathbf 1_B)(i,i)=(1,1)$ exactly when $i\in A\cap B$. Since the sets $A\cap B$ run over all subsets of $[m]$, the class $\mathcal F\otimes\mathcal G$ graph-shatters these $m$ points. $\square$
 
 Omar [14] uses the same reduction and bounds this maximum by $2(a+b)\log_26\approx5.17(a+b)$.
-
-Placing two constructions on disjoint sets of points adds their dimensions, which makes $S$ superadditive and gives the growth rate of $S(k,k)$ a well-defined limit.
 
 **Lemma 4.2 (superadditivity).** For all integers $a_1,a_2,b_1,b_2\ge0$,
 $$S(a_1+a_2,\,b_1+b_2)\ge S(a_1,b_1)+S(a_2,b_2).$$
@@ -380,8 +358,6 @@ By the symmetry of $S$, Lemma 4.2 applied to this pair and the swapped pair give
 $$k=\lfloor\alpha m\rfloor+\lfloor(\delta+c+\varepsilon)m\rfloor\le(\alpha+\delta+c+\varepsilon)m.$$
 Since $\sigma=\sup_kS(k,k)/k$ by Lemma 4.2, we get $\sigma\ge2/(\alpha+\delta+c+\varepsilon)$. As $\varepsilon>0$ was arbitrary, $\sigma\ge2/(\alpha+\delta+c)>2/0.41925>4.770$. $\square$
 
-The same families give $S(a,b)\ge(2.385-o(1))(a+b)$ along the ratio $a:b=0.212:0.20725$.
-
 ### 4.3 The upper bound
 
 This subsection proves Theorem 4.4 by counting, and improves Dudley's counting bound by splitting each set according to its larger part. Every subset is a union $A\cup B$. Since the larger of $A$ and $B$ already covers at least half of it, the other one only has to be described on the remaining points.
@@ -400,7 +376,7 @@ $$H(u)\le H\Big(\min\Big(\tfrac12,\theta\Big)\Big)+\Big(1-\frac u2\Big)H\Big(\mi
 for all $u\in[0,1]$ with $um$ an integer.
 
 Let $\theta_0=1/8.3826$. Suppose that $\theta\le\theta_0$. Since the right side of (4.6) without its $O$-term is nondecreasing in $\theta$, (4.6) also holds with $\theta$ replaced by $\theta_0$. At $u=0.522$ we have $1-u/2=0.739$ and $\theta_0/0.739=0.161427\ldots<1/2$. Then
-$$H(0.522)-H(\theta_0)-0.739\,H(\theta_0/0.739)=2.89\cdot10^{-6}>0.$$
+$$H(0.522)-H(\theta_0)-0.739\,H(\theta_0/0.739)=2.8879\ldots\cdot10^{-6}>0.$$
 Because the difference is small, $\theta_0/0.739$ must be used without rounding. By continuity the difference stays bounded below by a positive constant at a density within $1/m$ of $0.522$ for which $um$ is an integer. So (4.6) fails there once $m$ is large. Since $m=S(k,k)\ge k$, large $k$ means large $m$, giving a contradiction for every large enough $k$. Hence $\theta>\theta_0$, that is, $S(k,k)=m<8.3826\,k$.
 
 Dividing by $k$ and letting $k\to\infty$ gives $\sigma\le8.3826$. By Lemma 4.2, $S(k,k)/k\le\sigma$ for every $k\ge1$, which gives the last statement. $\square$
@@ -409,27 +385,25 @@ Without its $O$-term, (4.6) holds at every $u$ of a grid of step $1/20000$ once 
 
 ### 4.4 Proof of Theorem 1.2
 
-Theorem 1.2 states that the largest graph dimension of a direct sum of classes of graph dimension at most $a$ and $b$ equals $S(a,b)$. It also states that the limit $\sigma=\lim_{k\to\infty}S(k,k)/k$ exists with $4.770<\sigma\le8.3826$, and that $S(k,k)\le8.3826\,k$ for every $k\ge1$.
-
 *Proof of Theorem 1.2.* The identity with $S(a,b)$ is Proposition 4.1. The existence of the limit is Lemma 4.2. The lower bound $\sigma>4.770$ is Theorem 4.3. The upper bound $\sigma\le8.3826$ and the bound on $S(k,k)$ for every $k\ge1$ are Theorem 4.4. $\square$
 
 ## 5. Open questions
 
-With the exact Natarajan and Littlestone formulas of [18, 21], the worst case for two factors is now known up to lower-order terms for three of the four dimensions in the question of [9], and up to a constant factor for the graph dimension. The Natarajan and Littlestone dimensions are additive up to a constant. For the DS dimension with $a\le b$, the worst case is $2a+b$ to leading order, so the factor of smaller dimension counts twice. For the graph dimension, the worst case $S(a,b)$ is of order $a+b$, and for $a=b=k$ it is $(\sigma+o(1))k$, where we know $\sigma$ only to within $4.770<\sigma\le 8.3826$.
+With the exact Natarajan and Littlestone formulas of [18, 21], the worst case for two factors is now known up to lower-order terms for three of the four dimensions in the question of [9], and up to a constant factor for the graph dimension. Two gaps remain. The first is the lower-order term of $M(a,b)$: is $M(a,b)=2a+b-\Theta(\sqrt a)$ for $a\le b$? The construction of Section 3.3 loses $6n<6\sqrt a$, because each factor spends $2n$ of its $a$ dimensions on the forbidden patterns, so a cheaper way to forbid the patterns would raise the lower bound. Wang's values $M(1,b)=b+1$ and $M(2,b)=b+3$ for $b\ge2$ attain the upper bound $2a+b-1$, which makes $M(3,3)\in\{7,8\}$ [21] the first case to decide. The second gap is the value of $\sigma$. We do not know whether either of its two bounds is sharp. The lower bound uses one fixed shape of families, a Hamming ball together with random codewords and their deletions. The upper bound counts the larger part of each union and the trace of the other part separately. Varying the shape, or counting the two parts jointly, are natural next steps. In the unbalanced case, we ask whether $S(1,k)=2k+1$ for all $k$, which is known for $k\le 3$ [7].
 
-Two gaps remain for two factors. The first is the lower-order term of $M(a,b)$: is $M(a,b)=2a+b-\Theta(\sqrt a)$ for $a\le b$? With the parameters of Section 3.3, our construction loses $6n<6\sqrt a$: each factor spends $2n$ of its $a$ dimensions on the forbidden patterns, so $k=a-2n$ and the direct sum shatters $3k+e=2a+b-6n$ points. A cheaper way to forbid the patterns would raise the lower bound. Wang's values $M(1,b)=b+1$ and $M(2,b)=b+3$ for $b\ge2$ attain the upper bound $2a+b-1$, which makes $M(3,3)\in\{7,8\}$ [21] the first case to decide. The second gap is the value of $\sigma$. We do not know whether either of its two bounds is sharp. The lower bound uses one fixed shape of families, a Hamming ball together with random codewords and their deletions. The upper bound counts the larger part of each union and the trace of the other part separately. Varying the shape, or counting the two parts jointly, are natural next steps. In the unbalanced case, we ask whether $S(1,k)=2k+1$ for all $k$, which is known for $k\le 3$ [7].
-
-Our theorems concern direct sums of two classes. For $r$ factors, the proof of Proposition 4.1 goes through with $r$-fold intersections in place of pairwise ones, since a point is hit exactly when every factor hits its pivot label. Their VC dimension is at most a constant times $(a_1+\dots+a_r)\log r$ [14, 20], this order occurs when all $a_i$ equal some $d\ge5$ [2, 8], and the leading constant is open. For the DS dimension we do not know the worst case for three or more factors.
+The theorems above concern direct sums of two classes. For $r$ factors, the proof of Proposition 4.1 goes through with $r$-fold intersections in place of pairwise ones, since a point is hit exactly when every factor hits its pivot label. Their VC dimension is at most a constant times $(a_1+\dots+a_r)\log r$ [14, 20], this order occurs when all $a_i$ equal some $d\ge5$ [2, 8], and the leading constant is open. For the DS dimension we do not know the worst case for three or more factors.
 
 ## 6. Computations and formal proof
 
-The proofs in Section 4 use two numbers that come from a finite computation of explicit formulas. The first is the constant $c$ of (4.2), the largest of the 6520 costs $c_j$. It is $c=0.0712469$, attained at $u=0.6094$ with $I_j=0.064581$ and $s_j=0.53350$, which gives $\alpha+\delta+c=0.4192469$. The second is the value $2.89\cdot10^{-6}$ at $\theta=1/8.3826$ and $u=0.522$ in the proof of Theorem 4.4, which can be checked with a calculator. The Python and C++ programs in [11] compute both numbers and the least $\theta=0.1192953$ discussed after Theorem 4.4.
+The proofs in Section 4 use two numbers that come from a finite computation of explicit formulas. The first is the constant $c$ of (4.2), the largest of the 6520 costs $c_j$. It is $c=0.0712469$, attained at $u=0.6094$ with $I_j=0.064581$ and $s_j=0.53350$, which gives $\alpha+\delta+c=0.4192469$. The second is the value $2.8879\cdot10^{-6}$ at $\theta=1/8.3826$ and $u=0.522$ in the proof of Theorem 4.4, which can be checked with a calculator. The Python and C++ programs in [11] compute both numbers and the least $\theta=0.1192953$ discussed after Theorem 4.4.
 
 Theorem 3.5 is also proved in Lean 4 (version 4.35.0-rc4 with Mathlib), using only the three standard axioms of Lean's classical logic: propositional extensionality, choice and quotient soundness. The formal statement reads: for all natural numbers $h,k,\varphi,e$ with $0<h$ and $k<h(\varphi-h)$ there are finite sets $X_1,X_2,Y$ and classes $\mathcal F\subseteq Y^{X_1}$, $\mathcal G\subseteq Y^{X_2}$ such that every set DS-shattered by $\mathcal F$ has at most $k+\varphi-1$ points, every set DS-shattered by $\mathcal G$ has at most $k+\varphi-1+e$ points, and $\mathcal F\otimes\mathcal G$ DS-shatters a set of $3k+e$ points. Pseudo-cubes and DS-shattering are defined as in Section 2. The formal proof takes $\ell=2^k+1$ labels and gives every subset of $[k]$ its own colour, with only the $\varphi$-element subsets forbidden. This is the class of Section 3.2 for one choice of $\ell$ and $\chi$. Lemma 3.1, Proposition 3.2, the arithmetic of Theorem 1.1 and Section 4 are outside the formal proof.
 
 All programs and the formal proof are in the folder `direct-sum-dimensions` of [11], whose README gives one command per check.
 
-**AI use.** Language models of Anthropic did the mathematical work, wrote the programs and wrote the text. Claude Opus 5.5 surveyed the earlier work and reduced the graph-dimension question to intersections of two set families. Claude Opus 5.6 found the construction of Section 3.2 and its proof, wrote the Lean 4 proof of Theorem 3.5, and found the random construction of Theorem 4.3, a first form of the counting bound of Theorem 4.4 and the identification with Dudley's function. Claude Opus 5.5 improved the constant of Theorem 4.4, completed the proof of Theorem 4.3 and wrote the two programs that compute the constants of Section 4. Claude Opus 5.6 turned notes into first versions of the sections of this paper. Claude Opus 5.5 assembled and revised the text and wrote the Chinese copy. A separate Claude Opus 5.6 agent recomputed the numbers with its own programs and checked the proofs. Claude Opus 5.6 refereed an earlier version of the English and Chinese PDFs by hand, in a separate session that held only these two files, and proposed the explicit parameters of Section 4.2 and the proof that Lemma 3.3 is sharp. I set the task, coordinated the models and checked the results, and I am responsible for the paper.
+## AI use
+
+Language models of Anthropic did the mathematical work, wrote the programs and wrote the text. Claude Opus 5.5 surveyed the earlier work and reduced the graph-dimension question to intersections of two set families. Claude Opus 5.6 found the construction of Section 3.2 and its proof, wrote the Lean 4 proof of Theorem 3.5, and found the random construction of Theorem 4.3, a first form of the counting bound of Theorem 4.4 and the identification with Dudley's function. Claude Opus 5.5 improved the constant of Theorem 4.4, completed the proof of Theorem 4.3 and wrote the two programs that compute the constants of Section 4. Claude Opus 5.6 turned notes into first versions of the sections of this paper. Claude Opus 5.5 assembled and revised the text and wrote the Chinese copy. Another instance of Claude Opus 5.6 recomputed the numbers with its own programs and checked the proofs. Claude Opus 5.6 also refereed an earlier version of the paper and proposed the explicit parameters of Section 4.2. I set the task, coordinated the models and checked the results, and I am responsible for the paper.
 
 ## References
 
