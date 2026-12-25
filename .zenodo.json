@@ -58,6 +58,16 @@
       "identifier": "https://aixiv.online/abs/2612.08523",
       "relation": "isSupplementTo",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://aixiv.online/abs/2612.10712",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://aixiv.online/abs/2612.10713",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
     }
   ]
 }

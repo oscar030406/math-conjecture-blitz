@@ -12,7 +12,7 @@ The Graham–Knuth–Patashnik recurrence is $T(n,k)=(\alpha n+\beta k+\gamma)T(
 
 On 25 December 2026 I searched aiXiv, arXiv, Zenodo, GitHub and the web for proofs of the two conjectures and found none.
 
-**Paper.** [English](docs/continued-fractions.pdf), [Chinese](docs/continued-fractions-zh.pdf).
+**Paper.** [English](docs/continued-fractions.pdf), [Chinese](docs/continued-fractions-zh.pdf), [aiXiv:2612.10712](https://aixiv.online/abs/2612.10712).
 
 There is no Lean proof. The proof works with formal power series in $t$ over polynomials in $x$ and $\kappa$, with derivatives in both variables, and with infinite continued fractions of such series. Mathlib has no continued fractions of this kind.
 

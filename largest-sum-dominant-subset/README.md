@@ -4,7 +4,7 @@ A finite set $A$ of integers is sum-dominant if $|A+A|>|A-A|$. Chu proved that f
 
 **Result.** The conjecture holds in both versions: for $n\ge16$ no subset of $\{0,1,\ldots,n-1\}$ that misses at most six elements is sum-dominant, and Chu's set with $n-7$ elements contains $0$ and $n-1$. For $n\ge19$ exactly four subsets with $n-7$ elements are sum-dominant. The proof shows that when $A$ misses few elements, the difference $|A+A|-|A-A|$ depends only on the missing elements near the two ends. So for $n\ge4r$ its largest value over the sets that miss at most $r$ elements is a number $G(r)$ that does not depend on $n$. For each $c\ge1$, the largest subsets with $|A+A|-|A-A|\ge c$ then have $n-r_c$ elements once $n\ge4r_c$, where $r_c$ is the least $r$ with $G(r)\ge c$. The paper proves $c\le r_c\le3c+4$ and computes $r_1,\ldots,r_{10}=7,8,13,16,19,22,25,28,31,34$.
 
-**Paper.** [English](docs/paper.pdf), [Chinese](docs/paper.zh-CN.pdf). On 25 December 2026 I searched aiXiv, arXiv, Zenodo, GitHub and the web and found no earlier proof of the conjecture.
+**Paper.** [English](docs/paper.pdf), [Chinese](docs/paper.zh-CN.pdf), [aiXiv:2612.10713](https://aixiv.online/abs/2612.10713). On 25 December 2026 I searched aiXiv, arXiv, Zenodo, GitHub and the web and found no earlier proof of the conjecture.
 
 There is no Lean proof. The two programs below check the finite parts of the proof: the value $G(6)=0$, the four extremal pairs for $r=7$, the cases $16\le n\le23$ and Table 1.
 
