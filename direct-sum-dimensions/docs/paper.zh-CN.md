@@ -25,7 +25,7 @@ $$2a+b-6\sqrt a\le M(a,b)\le 2a+b-1.$$
 
 上界来自 Wang [21, Thm. 6.2]，第 3.1 节收录了它的简短证明。下界是新的，来自一个显式的有限构造，即定理 3.5。取第 3.3 节的参数，当 $a\ge133$ 或 $121\le a\le129$ 时，这一构造超过了 Wang [21] 此前的下界 $a+b+\lfloor a/2\rfloor$。
 
-构造的思路是让两个因子共享同一个打散集合的一部分。每个因子给 $k$ 个*颜色点*（colour point）$\tau_i$ 着色，直和使用对角点 $(\tau_i,\tau_i)$。每个因子另有 $k$ 个*跟随点*（follower point），每个颜色点配一个，跟随点的标签让该颜色点的颜色沿一个圈变动。加上两个因子的跟随点，每个跟随点配上另一个因子的一个基点，直和共用 $3k$ 个点。取一个约为 $2\sqrt k$ 的整数 $\varphi$。每个由 $\varphi$ 个颜色点组成的集合都有一种专属颜色，任何函数都不能让这个集合整个取这种颜色。若一个因子打散的集合含有这样一个集合及其跟随点，它就必须实现这个禁止模式，所以每个因子单独的 DS 维数至多约为 $k+2\sqrt k$。直和只用带有*证书*（certificate）的着色对。证书是一个下标集合，它在每个对角点上决定由两个因子中的哪一个改变颜色。这样改动不会凑成禁止模式，改动后的着色对仍带有证书。因此直和能打散全部 $3k$ 个点。
+构造的思路是让两个因子共享同一个打散集合的一部分。每个因子给 $k$ 个*颜色点*（colour point）$\tau_i$ 着色，直和使用对角点 $(\tau_i,\tau_i)$。每个因子另有 $k$ 个*跟随点*（follower point），每个颜色点配一个，跟随点的标签让该颜色点的颜色沿一个圈变动。加上两个因子的跟随点，每个跟随点配上另一个因子的一个基点，直和共用 $3k$ 个点。取一个约为 $2\sqrt k$ 的整数 $\varphi$。每个由 $\varphi$ 个颜色点组成的集合都有一种专属颜色，任何函数都不能让这个集合整个取这种颜色。若一个因子打散的集合含有这样一个集合及其跟随点，它就必须实现这个禁止模式，所以每个因子单独的 DS 维数至多约为 $k+2\sqrt k$。直和所打散的伪立方体只用带有*证书*（certificate）的着色对。证书是一个下标集合，它在每个对角点上决定由两个因子中的哪一个改变颜色。这样改动不会凑成禁止模式，改动后的着色对仍带有证书。因此直和能打散全部 $3k$ 个点。
 
 对图维数，最坏情形恰是 Dudley 研究过的一个经典量。记 $S(a,b)$ 为两两交 $A\cap B$ 构成的集族所能达到的最大 VC 维数，其中 $A\in\mathcal A$，$B\in\mathcal B$，而集族取遍满足 $\mathrm{VC}(\mathcal A)\le a$ 和 $\mathrm{VC}(\mathcal B)\le b$ 的情形 [6]。它的增长此前只确定到常数因子。下面证明极限 $\sigma=\lim_{k\to\infty}S(k,k)/k$ 存在，并从上下两侧给出它的界。
 
@@ -245,7 +245,7 @@ $$\mathrm{DS}(\mathcal F\otimes\mathcal G)\ge3(a-2n)+(b-a)=2a+b-6n>2a+b-6\sqrt a
 
 **Dudley 函数。** 对集合 $\Omega$ 的子集族 $\mathcal A,\mathcal B$，记
 $$\mathcal A\sqcap\mathcal B=\{A\cap B:A\in\mathcal A,\ B\in\mathcal B\},\qquad \mathcal A\sqcup\mathcal B=\{A\cup B:A\in\mathcal A,\ B\in\mathcal B\}.$$
-令 $S(a,b)$ 为 $\mathrm{VC}(\mathcal A\sqcap\mathcal B)$ 的最大值，其中 $\Omega$ 取遍所有集合，集族取遍所有满足 $\mathrm{VC}(\mathcal A)\le a$ 和 $\mathrm{VC}(\mathcal B)\le b$ 的集族。Dudley [6, Thm. 9.2.7] 证明了，并集 $\mathcal A\sqcup\mathcal B$ 与乘积集 $\{A\times B\}$ 取到同一个最大值（另见 [20]）。Dudley 要求 VC 维数恰为 $a$ 和 $b$。这给出同一个最大值：把 $a$ 个新点的全部子集加入 $\mathcal A$，它的 VC 维数就恰为 $a$；对 $\mathcal B$ 用另外 $b$ 个新点同样处理；而扩充两个集族不会去掉任何交、并或乘积。
+令 $S(a,b)$ 为 $\mathrm{VC}(\mathcal A\sqcap\mathcal B)$ 的最大值，其中 $\Omega$ 取遍所有集合，集族取遍所有满足 $\mathrm{VC}(\mathcal A)\le a$ 和 $\mathrm{VC}(\mathcal B)\le b$ 的集族。Dudley [6, Thm. 9.2.7] 证明了，并集 $\mathcal A\sqcup\mathcal B$ 与乘积集 $\{A\times B\}$ 取到同一个最大值（另见 [20]）。Dudley 要求 VC 维数恰为 $a$ 和 $b$。这给出同一个最大值。若 $\mathrm{VC}(\mathcal A)=d<a$，取 $a-d$ 个新点组成的集合 $Z$，把 $\mathcal A$ 换成 $\{A\cup D:A\in\mathcal A,\ D\subseteq Z\}$。新集族打散的集合由一个被 $\mathcal A$ 打散的集合和 $Z$ 的一个子集组成，而一个被 $\mathcal A$ 打散的 $d$ 元集合并上 $Z$ 后仍被打散，所以 VC 维数恰好变为 $a$。对 $\mathcal B$ 用另外的新点同样处理。新集族包含原来的集族，所以不会失去任何交、并或乘积。
 
 对交与并而言，这一相等可由取补集得到。集族 $\mathcal A^c=\{\Omega\setminus A:A\in\mathcal A\}$ 与 $\mathcal A$ 的 VC 维数相同。此外 $(\Omega\setminus A)\cup(\Omega\setminus B)=\Omega\setminus(A\cap B)$。Dudley 的计数界 [6] 指出
 $$S(a,b)\le\max\{r:\Phi_a(r)\,\Phi_b(r)\ge2^r\},$$
@@ -294,7 +294,7 @@ $$(A_1\cup A_2)\cap(B_1\cup B_2)=(A_1\cap B_1)\cup(A_2\cap B_2)$$
 
 **定理 4.3。** 令 $\alpha=0.212$，$\delta=0.136$。令 $c$ 为下文 (4.2) 中定义的常数，其值保留五位小数为 $0.07125$。对每个 $\varepsilon>0$ 和每个足够大的 $m$，存在 $[m]$ 的子集族 $\mathcal A,\mathcal B$，满足 $\mathrm{VC}(\mathcal A)\le\alpha m$、$\mathrm{VC}(\mathcal B)\le(\delta+c+\varepsilon)m$ 以及 $\mathcal A\sqcup\mathcal B=2^{[m]}$。因此 $\sigma\ge2/(\alpha+\delta+c)>4.770$。
 
-**思路。** 把大小为 $um$ 的集合 $U$ 写成 $A\cup B$。这里 $B$ 来自一个与 $U$ 大致吻合的随机集合 $C$（称为*码字*，codeword），删去 $C$ 中多出的点即得 $B$。集合 $A$ 收集 $U$ 中被 $C$ 漏掉的点。如果允许 $U$ 与 $C$ 在许多位置上不同，所需的码字就很少。漏掉的点由汉明球承担，多出的点靠删除处理。码字族的 VC 维数很小，原因在于计数。密度为 $s$ 的随机集合平均包含固定集合 $Y$ 的 $t$-子集中比例为 $s^t$ 的那部分。所以当 $Ns^t<1$，即 $t>\log_2N/\log_2(1/s)$ 时，预计 $N$ 个码字会漏掉 $Y$ 的某个 $t$-子集，而被漏掉的子集不能由码字删去若干点后与 $Y$ 相交得到。第 2、3 步让这个论证对所有 $Y$ 同时成立。
+**思路。** 把大小为 $um$ 的集合 $U$ 写成 $A\cup B$。这里 $B$ 来自一个与 $U$ 大致吻合的随机集合 $C$（称为*码字*，codeword），删去 $C$ 中多出的点即得 $B$。集合 $A$ 收集 $U$ 中被 $C$ 漏掉的点。如果允许 $U$ 与 $C$ 在许多位置上不同，所需的码字就很少。漏掉的点由汉明球承担，多出的点靠删除处理。码字族的 VC 维数很小，原因在于计数。密度为 $s$ 的随机集合平均至多包含固定集合 $Y$ 的 $t$-子集中比例为 $s^t$ 的那部分。所以当 $Ns^t<1$，即 $t>\log_2N/\log_2(1/s)$ 时，预计 $N$ 个码字会漏掉 $Y$ 的某个 $t$-子集，而被漏掉的子集不能由码字删去若干点后与 $Y$ 相交得到。第 2、3 步把这个期望换成一个界，它对给定大小的所有 $Y$ 同时成立，限制的是码字删去若干点后与 $Y$ 相交所能得到的 $t$ 元集合的个数。
 
 **参数。** 下文略去把 $\alpha m$、$s_jm$ 等量取整的细节。取整只让每个密度改变 $O(1/m)$，可以并入 $o(1)$ 项。第 1 步中的界 $|A|\le\alpha m$ 和 $|C\setminus U|\le\delta m$ 没有余量，在那里把 $u_jm$ 向上取整，把 $a'_jm$ 和 $d'_jm$ 向下取整，所以码字的大小必须恰好是 (4.3) 这时要求的值。令 $\eta=10^{-4}$ 为网格步长。*网格密度*指满足 $\alpha-\eta<u_j<1-\delta$ 的数 $u_j=j\eta$，共有 6520 个。
 
