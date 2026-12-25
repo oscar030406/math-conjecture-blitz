@@ -11,11 +11,11 @@ abstract: |
 
 ## 1. 引言
 
-两个学习任务的直和中，一个样本 $(x,x')$ 带有两个标签。假设由两个任务各自的假设组成，记为 $f\otimes g$，作用方式为 $(f\otimes g)(x,x')=(f(x),g(x'))$。对概念类 $\mathcal F$ 和 $\mathcal G$，记 $\mathcal F\otimes\mathcal G$ 为所有这类对组成的类。Hanneke、Moran 和 Waknine 在 [9] 的公开问题 6 中提出如下问题：当 $\dim$ 取图维数（graph dimension）、Natarajan 维数、Littlestone 维数或 Daniely–Shalev-Shwartz 维数（Daniely–Shalev-Shwartz dimension, DS dimension）时，$\dim(\mathcal F\otimes\mathcal G)$ 如何随 $\dim(\mathcal F)$ 和 $\dim(\mathcal G)$ 变化？同一问题也是 [10] 的公开问题 7。这些维数决定多类学习的性质，其中 DS 维数刻画可学习性 [1]，图维数控制一致收敛和经验风险最小化 [3]。换成学习的说法，问题就是：同时学两个任务，代价能否高于分别学习每个任务。
+两个学习任务的直和中，一个样本 $(x,x')$ 带有两个标签。假设由两个任务各自的假设组成，记为 $f\otimes g$，作用方式为 $(f\otimes g)(x,x')=(f(x),g(x'))$。对概念类 $\mathcal F$ 和 $\mathcal G$，记 $\mathcal F\otimes\mathcal G$ 为所有这类对组成的类。Hanneke、Moran 和 Waknine 在 [9] 的公开问题 6 中提出如下问题：当 $\dim$ 取图维数（graph dimension）、Natarajan 维数、Littlestone 维数或 Daniely–Shalev-Shwartz 维数（Daniely–Shalev-Shwartz dimension, DS dimension）时，$\dim(\mathcal F\otimes\mathcal G)$ 如何随 $\dim(\mathcal F)$ 和 $\dim(\mathcal G)$ 变化？同一问题也是 [10] 的公开问题 7。这些维数决定多类学习的性质，其中 DS 维数刻画可学习性 [1]，图维数控制一致收敛和经验风险最小化 [3]。
 
 四个维数中有两个已有精确答案。记两个因子的维数为 $a$ 和 $b$。直和的 Natarajan 维数介于 $a+b-2$ 与 $a+b$ 之间 [9]。Shmalo [18] 和 Wang [21] 给出了精确公式，公式用到在一点固定标签后所得子类的维数。对 Littlestone 维数，Dewasurendra [5] 否定了 [9] 中断言的可加性，Wang [21] 证明了同类型的精确公式，其值等于两个维数之和，或比和少 1。
 
-另外两个维数的已知结果没那么精确。对 DS 维数，Shmalo [19] 否定了 [9, Prop. 3(2)] 给出的下界 $a+b-1$，并证明了紧的下界 $\max(a,b,a+b-2)$，这一下界也见于 [14, 21]。上界方面，Shmalo [19] 和 Omar [14] 证明了约为 $2(a+b)$ 的界，Wang [21, Thm. 6.2] 将其改进为 $\min(2a+b-1,a+2b-1)$，并给出了达到 $a+b+\lfloor\min(a,b)/2\rfloor$ 的构造。因此，对 DS 维数均为 $d$ 的两个类，最大可能值此前只知道介于约 $2.5d$ 与 $3d-1$ 之间。对图维数，Omar [14] 和 Wang [21] 证明了常数乘以 $a+b$ 形式的上界。阶由此确定，常数仍未解决。
+另外两个维数的已知结果没那么精确。对 DS 维数，Shmalo [19] 否定了 [9, Prop. 3(2)] 给出的下界 $a+b-1$，并证明了紧的下界 $\max(a,b,a+b-2)$，这一下界也见于 [14, 21]。上界方面，Shmalo [19] 和 Omar [14] 证明了约为 $2(a+b)$ 的界，Wang [21, Thm. 6.2] 将其改进为 $\min(2a+b-1,a+2b-1)$（$a,b\ge1$），并给出了达到 $a+b+\lfloor\min(a,b)/2\rfloor$ 的构造。因此，对 DS 维数均为 $d$ 的两个类，最大可能值此前只知道介于约 $2.5d$ 与 $3d-1$ 之间。对图维数，Omar [14] 和 Wang [21] 证明了常数乘以 $a+b$ 形式的上界。阶由此确定，常数仍未解决。
 
 本文证明，直和的 DS 维数几乎可以达到 Wang 的上界。记 $M(a,b)$ 为 $\mathcal F\otimes\mathcal G$ 的 DS 维数可取的最大值，其中两个类取遍满足 $\mathrm{DS}(\mathcal F)\le a$ 和 $\mathrm{DS}(\mathcal G)\le b$ 的类。
 
@@ -23,9 +23,9 @@ abstract: |
 $$2a+b-6\sqrt a\le M(a,b)\le 2a+b-1.$$
 特别地，当 $d\to\infty$ 时，$M(d,d)/d\to3$。
 
-上界来自 Wang [21, Thm. 6.2]，第 3.1 节收录了它的简短证明。下界是新的，来自一个显式的有限构造，即定理 3.5。当 $a\ge133$ 或 $121\le a\le129$ 时，这一构造超过了 Wang [21] 此前的下界 $a+b+\lfloor a/2\rfloor$（第 3.3 节）。
+上界来自 Wang [21, Thm. 6.2]，第 3.1 节收录了它的简短证明。下界是新的，来自一个显式的有限构造，即定理 3.5。取第 3.3 节的参数，当 $a\ge133$ 或 $121\le a\le129$ 时，这一构造超过了 Wang [21] 此前的下界 $a+b+\lfloor a/2\rfloor$。
 
-构造的思路是让两个因子共享同一个打散集合的一部分。每个因子给 $k$ 个*颜色点*（colour point）$\tau_i$ 着色，直和使用对角点 $(\tau_i,\tau_i)$。每个因子另有 $k$ 个*跟随点*（follower point），每个颜色点配一个，跟随点的标签让该颜色点的颜色沿一个圈变动。这样总共有 $3k$ 个点。每组约 $2\sqrt k$ 个颜色点都有一种专属颜色，任何函数都不能让整组都取这种颜色。若一个因子打散的集合含有完整的一组及其跟随点，它就必须实现这个禁止模式，所以每个因子单独的 DS 维数约为 $k+2\sqrt k$。在直和中，每个对角点上总有一个因子能改变颜色而不凑成禁止模式。由哪个因子来改，由一个下标集合决定，这个集合称为*证书*（certificate）。因此直和能打散全部 $3k$ 个点。
+构造的思路是让两个因子共享同一个打散集合的一部分。每个因子给 $k$ 个*颜色点*（colour point）$\tau_i$ 着色，直和使用对角点 $(\tau_i,\tau_i)$。每个因子另有 $k$ 个*跟随点*（follower point），每个颜色点配一个，跟随点的标签让该颜色点的颜色沿一个圈变动。加上两个因子的跟随点，每个跟随点配上另一个因子的一个基点，直和共用 $3k$ 个点。每组约 $2\sqrt k$ 个颜色点都有一种专属颜色，任何函数都不能让整组都取这种颜色。若一个因子打散的集合含有完整的一组及其跟随点，它就必须实现这个禁止模式，所以每个因子单独的 DS 维数至多约为 $k+2\sqrt k$。直和只用带有*证书*（certificate）的着色对。证书是一个下标集合，它在每个对角点上决定由两个因子中的哪一个改变颜色。这样改动不会凑成禁止模式，改动后的着色对仍带有证书。因此直和能打散全部 $3k$ 个点。
 
 对图维数，最坏情形恰是 Dudley 研究过的一个经典量。记 $S(a,b)$ 为两两交 $A\cap B$ 构成的集族所能达到的最大 VC 维数，其中 $A\in\mathcal A$，$B\in\mathcal B$，而集族取遍满足 $\mathrm{VC}(\mathcal A)\le a$ 和 $\mathrm{VC}(\mathcal B)\le b$ 的情形 [6]。它的增长此前只确定到常数因子。下面证明极限 $\sigma=\lim_{k\to\infty}S(k,k)/k$ 存在，并从上下两侧给出它的界。
 
@@ -33,7 +33,7 @@ $$2a+b-6\sqrt a\le M(a,b)\le 2a+b-1.$$
 
 作为对比，由 Dudley 的结果和引理 4.2 可得 $3.5\le\sigma\le9.089$（第 4.1 节）。
 
-定理 1.2(a) 之所以成立，是因为图打散在每个点上提出两个二元问题：$f$ 是否取到枢轴标签（pivot label），即该点上固定的参考标签；$g$ 是否取到。因此，直和图打散一个集合，当且仅当两个二元集族能把该集合的所有子集都表示成交集。这一归约也见于 [14]。(b) 的下界构造中，一个集族是汉明球，另一个由有限多种大小的随机集合构成，并含有它们删去少量元素后得到的集合。随机集合能匹配每个子集，误差由汉明球修补。上界方面，先转到并集形式：每个子集都写成 $A\cup B$，而 $A$ 与 $B$ 中较大的一个至少覆盖它的一半。借助这个较大部分计数，就改进了 Dudley 的计数界。
+定理 1.2(a) 之所以成立，是因为图打散在每个点上提出两个二元问题：$f$ 是否取到枢轴标签（pivot label），即该点上固定的参考标签；$g$ 是否取到。因此，直和图打散一个集合，当且仅当对某个枢轴，记录这两个回答的两个二元集族能把该集合的所有子集都表示成交集。这一归约也见于 [14]。(b) 的下界构造中，一个集族是汉明球。另一个由空集、全集和有限多种大小的随机集合构成，后两种集合还可以删去少量元素。随机集合能匹配每个大小居中的子集，误差由汉明球修补。上界方面，先转到并集形式：每个子集都写成 $A\cup B$，而 $A$ 与 $B$ 中较大的一个至少覆盖它的一半。借助这个较大部分计数，就改进了 Dudley 的计数界。
 
 第 2 节给出定义。第 3 节和第 4 节分别证明定理 1.1 和定理 1.2。第 5 节列出公开问题。第 6 节介绍计算部分，以及定理 3.5 在 Lean 4 中的形式化证明。
 
@@ -147,7 +147,7 @@ $$\mathcal T=\{t\in\mathbb Z_\ell^k:\ \text{对每个 }K\in\mathcal K\text{ 都�
 所考虑的类为
 $$\mathcal F=\{f_{t,x}:\ t\in \mathcal T,\ x\text{ 是 }t\text{ 的跟随向量}\}.$$
 
-跟随点使每一对 $(t_i,x_i)$ 在一个圈上移动。固定 $t_i$ 时，$x_i$ 恰有两个允许取值。固定 $x_i$ 时，$t_i$ 也恰有两个允许取值，即 $x_i$ 和 $x_i-1$，由于 $\ell\ge2$，二者互不相同。因此，允许的数对在 $\mathbb Z_\ell^2$ 中构成一个长为 $2\ell$ 的圈
+跟随点使每一对 $(t_i,x_i)$ 在一个圈上移动。条件 $x_i\in\{t_i,t_i+1\}$ 在固定 $t_i$ 时恰给 $x_i$ 留下两个取值，在固定 $x_i$ 时也恰给 $t_i$ 留下两个取值，即 $x_i$ 和 $x_i-1$，由于 $\ell\ge2$，二者互不相同。因此，允许的数对在 $\mathbb Z_\ell^2$ 中构成一个长为 $2\ell$ 的圈
 $$(0,0),\ (0,1),\ (1,1),\ (1,2),\ \dots,$$
 圈上各步交替改变 $x_i$ 和 $t_i$。
 
@@ -168,7 +168,7 @@ $$(0,0),\ (0,1),\ (1,1),\ (1,2),\ \dots,$$
 
 令 $R$ 为这样的对 $(t,t')$ 全体：存在某个 $L$ 是它的证书。记 $t[i\mapsto y]$ 为把 $t$ 的第 $i$ 个分量换成 $y$ 后得到的着色。
 
-证书把下标分给两个因子：第一个着色的每个高集在 $L$ 内保留一个*见证下标*（witness），即颜色不同于该集合专属颜色的下标，第二个着色的每个高集则在 $L$ 外保留一个见证下标。要改变下标 $i$ 处的颜色时，若 $i\in L$，就改第二个着色，否则改第一个着色，这样不会碰到任何见证下标。下一个引理说明，按这条规则改动，得到的对总在 $R$ 中。
+证书把下标分给两个因子：第一个着色的每个高集在 $L$ 内保留一个*见证下标*（witness），即颜色不同于该集合专属颜色的下标，第二个着色的每个高集则在 $L$ 外保留一个见证下标。要改变下标 $i$ 处的颜色时，若 $i\in L$，就改第二个着色，否则改第一个着色，这样不会碰到被改着色的任何见证下标。下一个引理说明，当 $k<h(\varphi-h)$ 时，按这条规则改动，得到的对总在 $R$ 中。
 
 **引理 3.4。** (a) $R\subseteq \mathcal T\times \mathcal T$。由常值着色 $(\nu,\dots,\nu)$ 与 $(\nu,\dots,\nu)$ 组成的对属于 $R$。
 
@@ -220,7 +220,7 @@ $$(t_i,t'_i),\quad(x_i,0),\quad(0,x'_i),\qquad(0,\beta_j).$$
 
 ### 3.3 定理 1.1 的证明
 
-本小节选取定理 3.5 中的参数，使每个因子超出 $k$ 的量 $\varphi-1$ 的量级为 $\sqrt a$，由此证明定理 1.1。
+本小节选取定理 3.5 中的参数，使定理 3.5 中两个因子的界分别超出 $k$ 和 $k+e$ 的量 $\varphi-1$ 的量级为 $\sqrt a$，由此证明定理 1.1。
 
 *定理 1.1 的证明。* 上界即命题 3.2。对于下界，先注意到由引理 2.1(c) 有 $M(a,b)\ge b$。这就解决了 $a\le9$ 的情形，因为此时 $2a\le6\sqrt a$。
 
@@ -233,7 +233,7 @@ $$\mathrm{DS}(\mathcal F\otimes\mathcal G)\ge3(a-2n)+(b-a)=2a+b-6n>2a+b-6\sqrt a
 
 当 $a=b$ 时，两个界给出 $3-6/\sqrt a\le M(a,a)/a\le3-1/a$，因此 $M(a,a)/a\to3$。$\square$
 
-这一证明得到的界 $2a+b-6n$，在每个 $a\ge133$ 以及 $121\le a\le129$ 时都严格大于 Wang 的下界 $a+b+\lfloor a/2\rfloor$ [21]。对其余的 $a$，Wang 的界至少一样大。
+这一证明得到的界 $2a+b-6n$ 严格大于 Wang 的下界 $a+b+\lfloor a/2\rfloor$ [21]，当且仅当 $a\ge12n+1$。由 $n$ 的取法，$(n-1)(n+2)\le a<n(n+3)$，所以这在每个 $a\ge133$ 以及 $121\le a\le129$ 时成立。对其余的 $a$，Wang 的界至少一样大。
 
 ## 4. 图维数
 
@@ -245,7 +245,7 @@ $$\mathrm{DS}(\mathcal F\otimes\mathcal G)\ge3(a-2n)+(b-a)=2a+b-6n>2a+b-6\sqrt a
 
 **Dudley 函数。** 对集合 $\Omega$ 的子集族 $\mathcal A,\mathcal B$，记
 $$\mathcal A\sqcap\mathcal B=\{A\cap B:A\in\mathcal A,\ B\in\mathcal B\},\qquad \mathcal A\sqcup\mathcal B=\{A\cup B:A\in\mathcal A,\ B\in\mathcal B\}.$$
-令 $S(a,b)$ 为 $\mathrm{VC}(\mathcal A\sqcap\mathcal B)$ 的最大值，其中 $\Omega$ 取遍所有集合，集族取遍所有满足 $\mathrm{VC}(\mathcal A)\le a$ 和 $\mathrm{VC}(\mathcal B)\le b$ 的集族。Dudley [6, Thm. 9.2.7] 证明了，并集 $\mathcal A\sqcup\mathcal B$ 与乘积集 $\{A\times B\}$ 取到同一个最大值（另见 [20]）。Dudley 要求 VC 维数恰为 $a$ 和 $b$。这给出同一个最大值，因为集族可以在新点上扩充到任意更大的 VC 维数，而在原有的点上不变。
+令 $S(a,b)$ 为 $\mathrm{VC}(\mathcal A\sqcap\mathcal B)$ 的最大值，其中 $\Omega$ 取遍所有集合，集族取遍所有满足 $\mathrm{VC}(\mathcal A)\le a$ 和 $\mathrm{VC}(\mathcal B)\le b$ 的集族。Dudley [6, Thm. 9.2.7] 证明了，并集 $\mathcal A\sqcup\mathcal B$ 与乘积集 $\{A\times B\}$ 取到同一个最大值（另见 [20]）。Dudley 要求 VC 维数恰为 $a$ 和 $b$。这给出同一个最大值：把 $a$ 个新点的全部子集加入 $\mathcal A$，它的 VC 维数就恰为 $a$；对 $\mathcal B$ 用另外 $b$ 个新点同样处理；而扩充两个集族不会去掉任何交、并或乘积。
 
 对交与并而言，这一相等可由取补集得到。集族 $\mathcal A^c=\{\Omega\setminus A:A\in\mathcal A\}$ 与 $\mathcal A$ 的 VC 维数相同。此外 $(\Omega\setminus A)\cup(\Omega\setminus B)=\Omega\setminus(A\cap B)$。Dudley 的计数界 [6] 指出
 $$S(a,b)\le\max\{r:\Phi_a(r)\,\Phi_b(r)\ge2^r\},$$
@@ -286,17 +286,17 @@ $$(A_1\cup A_2)\cap(B_1\cup B_2)=(A_1\cap B_1)\cup(A_2\cap B_2)$$
 
 因此序列 $s_k=S(k,k)$ 是超可加的，且由 Dudley 计数界得 $s_k=O(k)$。Fekete 引理给出极限的存在性，并说明极限等于上确界。$\square$
 
-**已知取值。** 下面列出此前的界，仅供对比。Dudley [7, Thm. 4.27, Prop. 4.38] 证明了对所有 $k\ge1$ 有 $S(1,k)\le2k+1$，且当 $k=1,2,3$ 时等号成立（另见 [20]）。特别地，$S(1,1)=3$，这与 [14] 的结果一致：$a=b=1$ 时最大图维数为 3。结合引理 4.2 得 $S(4,4)\ge S(1,3)+S(3,1)=14$，从而当 4 整除 $k$ 时 $S(k,k)\ge3.5k$。另一方向上，Dudley 计数界给出 $S(k,k)\le(9.0886+o(1))k$，原因是 $\Phi_k(r)^2\ge2^r$ 迫使 $H(k/r)\ge1/2$ 在相差 $o(1)$ 的意义下成立。这里 $H(x)=1/2$ 在 $[0,1/2]$ 中的解为 $x=0.11003$。所以在本文之前，已知的界是 $3.5\le\sigma\le9.089$。
+**已知取值。** 下面列出此前的界，仅供对比。Dudley [7, Thm. 4.27, Prop. 4.38] 证明了对所有 $k\ge1$ 有 $S(1,k)\le2k+1$，且当 $k=1,2,3$ 时等号成立（另见 [20]）。特别地，$S(1,1)=3$，这与 [14] 的结果一致：$a=b=1$ 时最大图维数为 3。结合引理 4.2 得 $S(4,4)\ge S(1,3)+S(3,1)=14$，从而当 4 整除 $k$ 时 $S(k,k)\ge3.5k$。另一方向上，记 $x_0=0.110027\ldots$ 为 $H(x)=1/2$ 在 $[0,1/2]$ 中的解。Dudley 计数界给出 $S(k,k)\le k/x_0$：当 $r\ge2k$ 时，估计 $\Phi_k(r)\le2^{H(k/r)r}$ 把 $\Phi_k(r)^2\ge2^r$ 化为 $H(k/r)\ge1/2$，即 $r\le k/x_0$，而更小的 $r$ 本来就满足这个不等式。由于 $1/x_0=9.08860\ldots$，在本文之前，已知的界是 $3.5\le\sigma\le9.089$。
 
 ### 4.2 下界
 
-本小节以并集形式直接构造两个集族，由此证明定理 4.3。第一个集族是汉明球，由所有至多含 $\alpha m$ 个点的集合组成，用来修补小误差。另一个集族由有限多种大小的随机集合组成，每个集合允许删去至多 $\delta m$ 个点。
+本小节以并集形式直接构造两个集族，由此证明定理 4.3。第一个集族是汉明球，由所有至多含 $\alpha m$ 个点的集合组成，用来修补小误差。另一个集族由空集，以及 $[m]$ 和有限多种大小的随机集合组成，后两种集合都允许删去至多 $\delta m$ 个点。
 
 **定理 4.3。** 令 $\alpha=0.212$，$\delta=0.136$。令 $c$ 为下文 (4.2) 中定义的常数，其值保留五位小数为 $0.07125$。对每个 $\varepsilon>0$ 和每个足够大的 $m$，存在 $[m]$ 的子集族 $\mathcal A,\mathcal B$，满足 $\mathrm{VC}(\mathcal A)\le\alpha m$、$\mathrm{VC}(\mathcal B)\le(\delta+c+\varepsilon)m$ 以及 $\mathcal A\sqcup\mathcal B=2^{[m]}$。因此 $\sigma\ge2/(\alpha+\delta+c)>4.770$。
 
-**思路。** 把大小为 $um$ 的集合 $U$ 写成 $A\cup B$。这里 $B$ 来自一个与 $U$ 大致吻合的随机集合 $C$（称为*码字*，codeword），删去 $C$ 中多出的点即得 $B$。集合 $A$ 收集 $U$ 中被 $C$ 漏掉的点。如果允许 $U$ 与 $C$ 在许多位置上不同，所需的码字就很少。漏掉的点由汉明球承担，多出的点靠删除处理。码字族的 VC 维数很小，原因是：由 $N$ 个密度为 $s$ 的集合组成的随机族，只能打散大约 $\log_2N/\log_2(1/s)$ 个点。每个集合大约包含给定集合的 $t$-子集中比例为 $s^t$ 的那部分，所以当 $Ns^t<1$ 时，这个族会漏掉其中一些子集。
+**思路。** 把大小为 $um$ 的集合 $U$ 写成 $A\cup B$。这里 $B$ 来自一个与 $U$ 大致吻合的随机集合 $C$（称为*码字*，codeword），删去 $C$ 中多出的点即得 $B$。集合 $A$ 收集 $U$ 中被 $C$ 漏掉的点。如果允许 $U$ 与 $C$ 在许多位置上不同，所需的码字就很少。漏掉的点由汉明球承担，多出的点靠删除处理。码字族的 VC 维数很小，原因在于计数。密度为 $s$ 的随机集合平均包含固定集合 $Y$ 的 $t$-子集中比例为 $s^t$ 的那部分。所以当 $Ns^t<1$，即 $t>\log_2N/\log_2(1/s)$ 时，预计 $N$ 个码字会漏掉 $Y$ 的某个 $t$-子集，而被漏掉的子集不能由码字删去若干点后与 $Y$ 相交得到。第 2、3 步让这个论证对所有 $Y$ 同时成立。
 
-**参数。** 下文略去把 $\alpha m$、$s_jm$ 等量取整的细节。取整只让每个密度改变 $O(1/m)$，可以并入 $o(1)$ 项。第 1 步中的界 $|A|\le\alpha m$ 和 $|C\setminus U|\le\delta m$ 没有余量，在那里把 $u_jm$ 向上取整，把 $a'_jm$ 和 $d'_jm$ 向下取整。令 $\eta=10^{-4}$ 为网格步长。*网格密度*指满足 $\alpha-\eta<u_j<1-\delta$ 的数 $u_j=j\eta$，共有 6520 个。
+**参数。** 下文略去把 $\alpha m$、$s_jm$ 等量取整的细节。取整只让每个密度改变 $O(1/m)$，可以并入 $o(1)$ 项。第 1 步中的界 $|A|\le\alpha m$ 和 $|C\setminus U|\le\delta m$ 没有余量，在那里把 $u_jm$ 向上取整，把 $a'_jm$ 和 $d'_jm$ 向下取整，所以码字的大小必须恰好是 (4.3) 这时要求的值。令 $\eta=10^{-4}$ 为网格步长。*网格密度*指满足 $\alpha-\eta<u_j<1-\delta$ 的数 $u_j=j\eta$，共有 6520 个。
 
 对网格密度 $u=u_j$，令 $a'_j=\alpha-\eta$，$d'_j=\min\big(\delta,(1-u)(1-a'_j/u)\big)$，$s_j=u-a'_j+d'_j$，并令
 $$I_j=H(s_j)-u\,H\Big(\frac{a'_j}{u}\Big)-(1-u)\,H\Big(\frac{d'_j}{1-u}\Big),\qquad c_j=\frac{I_j}{\log_2(1/s_j)}.\tag{4.1}$$
@@ -304,13 +304,13 @@ $$I_j=H(s_j)-u\,H\Big(\frac{a'_j}{u}\Big)-(1-u)\,H\Big(\frac{d'_j}{1-u}\Big),\qq
 $$\binom{um}{a'_jm}\binom{(1-u)m}{d'_jm}\Big/\binom{m}{s_jm}.$$
 称 $c_j$ 为 $u_j$ 的*代价*（cost）。由于 $s_j\le u+\delta<1$，代价是有限的。若 $d'_j<\delta$，则 $s_j=1-a'_j/u$，且 $I_j=0$。令
 $$c=\max_jc_j.\tag{4.2}$$
-最大代价为 $c=0.0712469\ldots$，在 $u=0.6094$ 处取到，该处 $d'_j=\delta$，于是 $\alpha+\delta+c<0.41925$（第 6 节）。
+最大代价为 $c=0.0712469$（保留七位小数），在 $u=0.6094$ 处取到，该处 $d'_j=\delta$，于是 $\alpha+\delta+c<0.41925$（第 6 节）。
 
 *定理 4.3 的证明。* 设 $\varepsilon>0$。令 $\zeta=c+\varepsilon/3$，$y=c+\delta+2\varepsilon/3$，于是 $y>\zeta+\delta$。令 $\lambda=\min_j\log_2(1/s_j)$，由于每个 $s_j<1$，它是正数。令
 $$\gamma=y\,H(\zeta/y)-(\zeta+\delta)\,H\big(\zeta/(\zeta+\delta)\big).$$
 函数 $x\mapsto xH(\zeta/x)$ 是 $\binom{xm}{\zeta m}$ 的指数增长率，在 $x>\zeta$ 上严格递增，所以 $\gamma>0$。取定 $\varepsilon'$，使 $0<\varepsilon'<\min(\gamma,\varepsilon\lambda/9)$。
 
-令 $\mathcal A=\{A\subseteq[m]:|A|\le\alpha m\}$，则 $\mathrm{VC}(\mathcal A)=\lfloor\alpha m\rfloor$。对每个网格下标 $j$，令 $\mathcal C_j$ 为由 $N_j=2^{(I_j+\varepsilon')m}$ 个 $[m]$ 的均匀随机子集组成的列表，这些子集相互独立，大小均为 $s_jm$。令
+令 $\mathcal A=\{A\subseteq[m]:|A|\le\alpha m\}$，则 $\mathrm{VC}(\mathcal A)=\lfloor\alpha m\rfloor$。对每个网格下标 $j$，令 $\mathcal C_j$ 为由 $N_j=2^{(I_j+\varepsilon')m}$ 个 $[m]$ 的均匀随机子集组成的列表，这些子集相互独立，大小均为 $\lceil u_jm\rceil-\lfloor a'_jm\rfloor+\lfloor d'_jm\rfloor$，与 $s_jm$ 相差不到 $2$。令
 $$\mathcal B=\{\emptyset\}\cup\{[m]\setminus D:|D|\le\delta m\}\cup\bigcup_j\{C\setminus D:C\in\mathcal C_j,\ |D|\le\delta m\}.$$
 第 1 步证明这些并集覆盖 $2^{[m]}$。第 2、3 步给出 $\mathrm{VC}(\mathcal B)$ 的上界，第 4 步由此推出关于 $\sigma$ 的界。
 
@@ -322,11 +322,11 @@ $$|U'\setminus C|=a'_jm\quad\text{且}\quad|C\setminus U'|=d'_jm.\tag{4.3}$$
 $$|A|\le|U\setminus U'|+|U'\setminus C|<(\eta+a'_j)m\le\alpha m,$$
 故 $A\in\mathcal A$。又因为 $|C\setminus U|\le|C\setminus U'|=d'_jm\le\delta m$，所以 $B\in\mathcal B$。
 
-剩下要对每个 $U'$ 找到这样的 $C$。固定大小为 $u_jm$ 的 $U'$，$\mathcal C_j$ 中每个码字满足 (4.3) 的概率为 $p_j=2^{-(I_j+o(1))m}$。没有任何码字满足 (4.3) 的概率至多为
-$$(1-p_j)^{N_j}\le\exp(-p_jN_j)=\exp\big(-2^{(\varepsilon'-o(1))m}\big).$$
+剩下要对每个 $U'$ 找到这样的 $C$。固定大小为 $u_jm$ 的 $U'$，$\mathcal C_j$ 中每个码字满足 (4.3) 的概率为 $\pi_j=2^{-(I_j+o(1))m}$。没有任何码字满足 (4.3) 的概率至多为
+$$(1-\pi_j)^{N_j}\le\exp(-\pi_jN_j)=\exp\big(-2^{(\varepsilon'-o(1))m}\big).$$
 对至多 $2^m$ 个集合 $U'$ 和 6520 个网格下标取联合界，第 1 步即告完成。
 
-**第 2 步（与给定集合相交的码字计数）。** 对集合 $Y\subseteq[m]$、网格下标 $j$ 和满足 $0\le\rho\le m$ 的整数 $\rho$，令 $n_j(Y,\rho)$ 为满足 $|C\cap Y|=\rho$ 的 $C\in\mathcal C_j$ 的个数，按重数计。令 $p_j(Y,\rho)$ 为一个大小为 $s_jm$ 的随机码字满足 $|C\cap Y|=\rho$ 的概率，于是 $\mathbb E\,n_j(Y,\rho)=N_jp_j(Y,\rho)$。下面证明以 $1-o(1)$ 的概率有
+**第 2 步（与给定集合相交的码字计数）。** 对集合 $Y\subseteq[m]$、网格下标 $j$ 和满足 $0\le\rho\le m$ 的整数 $\rho$，令 $n_j(Y,\rho)$ 为满足 $|C\cap Y|=\rho$ 的 $C\in\mathcal C_j$ 的个数，按重数计。令 $p_j(Y,\rho)$ 为 $\mathcal C_j$ 中一个码字 $C$ 满足 $|C\cap Y|=\rho$ 的概率，于是 $\mathbb E\,n_j(Y,\rho)=N_jp_j(Y,\rho)$。下面证明以 $1-o(1)$ 的概率有
 $$n_j(Y,\rho)\le2^{\varepsilon'm}\big(1+N_jp_j(Y,\rho)\big)\quad\text{对所有 }Y,\ j\text{ 和 }\rho\text{ 同时成立}.\tag{4.4}$$
 把 $n_j(Y,\rho)$ 和 $p_j(Y,\rho)$ 简记为 $n_j$ 和 $p_j$。由于 $n_j$ 是 $N_j$ 个独立示性变量之和，对每个整数 $q\ge1$ 有
 $$\Pr[n_j\ge q]\le\binom{N_j}{q}p_j^q\le\Big(\frac{eN_jp_j}{q}\Big)^q.$$
@@ -345,13 +345,13 @@ $$\sum_j\sum_{\rho=\zeta m}^{(\zeta+\delta)m}2^{\varepsilon'm}\big(1+N_jp_j(Y,\r
 $$6520\,(m+1)\,2^{\varepsilon'm}\binom{(\zeta+\delta)m}{\zeta m}=2^{((\zeta+\delta)H(\zeta/(\zeta+\delta))+\varepsilon'+o(1))m}.$$
 由于 $\varepsilon'<\gamma$，这部分比 $\binom{ym}{\zeta m}=2^{(yH(\zeta/y)+o(1))m}$ 指数级地小。
 
-对于 (4.5) 中含 $N_jp_j(Y,\rho)$ 的部分，用两种方式计算大小为 $s_jm$ 的随机码字 $C$ 所含 $Y$ 的 $t$-子集的期望个数：
-$$\sum_\rho p_j(Y,\rho)\binom{\rho}{t}=\mathbb E\binom{|C\cap Y|}{t}=\binom{ym}{t}\frac{\binom{m-t}{s_jm-t}}{\binom{m}{s_jm}}\le\binom{ym}{t}s_j^{\,t}.$$
-取 $t=\zeta m$，并代入 $N_j=2^{(I_j+\varepsilon')m}$，这部分至多为
-$$\binom{ym}{\zeta m}\sum_j2^{(I_j+2\varepsilon'-\zeta\log_2(1/s_j))m}.$$
+对于 (4.5) 中含 $N_jp_j(Y,\rho)$ 的部分，用两种方式计算 $\mathcal C_j$ 中一个码字 $C$ 所含 $Y$ 的 $t$-子集的期望个数：
+$$\sum_\rho p_j(Y,\rho)\binom{\rho}{t}=\mathbb E\binom{|C\cap Y|}{t}=\binom{ym}{t}\frac{\binom{m-t}{|C|-t}}{\binom{m}{|C|}}\le\binom{ym}{t}\Big(\frac{|C|}{m}\Big)^{t}.$$
+取 $t=\zeta m$，并代入 $|C|<s_jm+2$ 和 $N_j=2^{(I_j+\varepsilon')m}$，这部分至多为
+$$\binom{ym}{\zeta m}\sum_j2^{(I_j+2\varepsilon'-\zeta\log_2(1/s_j)+o(1))m}.$$
 对每个 $j$ 都有 $I_j=c_j\log_2(1/s_j)\le c\log_2(1/s_j)$，因此
 $$I_j-\zeta\log_2(1/s_j)\le-\frac{\varepsilon}{3}\log_2(1/s_j)\le-\frac{\varepsilon\lambda}{3}<-3\varepsilon'.$$
-所以每个指数都严格小于 $-\varepsilon'm$，这部分同样比 $\binom{ym}{\zeta m}$ 指数级地小。
+所以当 $m$ 足够大时，每个指数都严格小于 $-\varepsilon'm$，这部分同样比 $\binom{ym}{\zeta m}$ 指数级地小。
 
 于是当 $m$ 较大时，能实现的、大小为 $\zeta m$ 的集合 $Z\subseteq Y$ 严格少于 $\binom{ym}{\zeta m}$ 个，这与 $\mathcal B$ 打散 $Y$ 的假设矛盾。可打散集合的每个子集同样可打散，所以对所有足够大的 $m$ 有 $\mathrm{VC}(\mathcal B)<ym<(\delta+c+\varepsilon)m$。结合第 1 步，关于集族的结论得证。
 
@@ -363,7 +363,7 @@ $$k=\lfloor\alpha m\rfloor+\lfloor(\delta+c+\varepsilon)m\rfloor\le(\alpha+\delt
 
 ### 4.3 上界
 
-本小节用计数法证明定理 4.4，并按每个集合中较大的部分将其拆分，以此改进 Dudley 的计数界。每个子集都是一个并集 $A\cup B$。$A$ 与 $B$ 中较大的那个已覆盖该子集的至少一半，所以另一个只需在剩余的点上加以描述。
+本小节用计数法证明定理 4.4，并按每个集合中较大的部分将其拆分，以此改进 Dudley 的计数界。每个子集都是一个并集 $A\cup B$。$A$ 与 $B$ 中较大的那个已覆盖该子集的至少一半，所以另一个只需在较大部分之外的点上加以描述。
 
 **定理 4.4。** 对每个充分大的 $k$，有 $S(k,k)<8.3826\,k$。因此 $\sigma\le8.3826$。由于 $\sigma=\sup_kS(k,k)/k$，实际上对每个 $k\ge1$ 都有 $S(k,k)\le8.3826\,k$。
 
@@ -380,11 +380,11 @@ $$H(u)\le H\Big(\min\Big(\tfrac12,\theta\Big)\Big)+\Big(1-\frac u2\Big)H\Big(\mi
 
 令 $\theta_0=1/8.3826$。假设 $\theta\le\theta_0$。(4.6) 右端去掉 $O$ 项后关于 $\theta$ 单调不减，所以把 $\theta$ 换成 $\theta_0$ 后 (4.6) 仍成立。在 $u=0.522$ 处，$1-u/2=0.739$，且 $\theta_0/0.739=0.161427\ldots<1/2$。于是
 $$H(0.522)-H(\theta_0)-0.739\,H(\theta_0/0.739)=2.8879\ldots\cdot10^{-6}>0.$$
-这个差很小，所以 $\theta_0/0.739$ 必须不经舍入直接使用。由连续性，存在一个与 $0.522$ 相距不超过 $1/m$、且使 $um$ 为整数的密度，在该处这个差仍以某个正常数为下界。因此当 $m$ 足够大时，(4.6) 在该处不成立。又因为 $m=S(k,k)\ge k$，$k$ 大就意味着 $m$ 大，从而对每个充分大的 $k$ 都得到矛盾。故 $\theta>\theta_0$，即 $S(k,k)=m<8.3826\,k$。
+由连续性，存在一个与 $0.522$ 相距不超过 $1/m$、且使 $um$ 为整数的密度，在该处这个差仍以某个正常数为下界。因此当 $m$ 足够大时，(4.6) 在该处不成立。又因为 $m=S(k,k)\ge k$，$k$ 大就意味着 $m$ 大，从而对每个充分大的 $k$ 都得到矛盾。故 $\theta>\theta_0$，即 $S(k,k)=m<8.3826\,k$。
 
 除以 $k$ 并令 $k\to\infty$，得 $\sigma\le8.3826$。由引理 4.2，对每个 $k\ge1$ 有 $S(k,k)/k\le\sigma$，最后一个结论随之成立。$\square$
 
-去掉 $O$ 项后，只要 $\theta\ge0.1192953$，(4.6) 就在步长为 $1/20000$ 的网格的每个格点 $u$ 处成立（第 6 节）。这表明，断言给不出比 $8.3826$ 小很多的常数。Dudley 的界对应于不利用较大部分的情形：把 $\binom{m}{um}$ 对 $u$ 求和，再与 $\Phi_a(m)\Phi_b(m)$ 比较，得到 $9.0886$。
+去掉 $O$ 项后，只要 $\theta\ge0.1192953$，(4.6) 就在步长为 $1/20000$ 的网格的每个格点 $u$ 处成立（第 6 节）。这提示，断言给不出比 $8.3826$ 小很多的常数。Dudley 的界对应于不利用较大部分的情形：把 $\binom{m}{um}$ 对 $u$ 求和，再与 $\Phi_a(m)\Phi_b(m)$ 比较，得到 $1/x_0=9.08860\ldots$。
 
 ### 4.4 定理 1.2 的证明
 
@@ -392,13 +392,13 @@ $$H(0.522)-H(\theta_0)-0.739\,H(\theta_0/0.739)=2.8879\ldots\cdot10^{-6}>0.$$
 
 ## 5. 公开问题
 
-借助 [18, 21] 中 Natarajan 维数和 Littlestone 维数的精确公式，对于两个因子，[9] 所提问题中四种维数里有三种的最坏情形现在已在相差低阶项的意义下确定，图维数的最坏情形则确定到常数因子。还剩两处缺口。第一处是 $M(a,b)$ 的低阶项：当 $a\le b$ 时，是否有 $M(a,b)=2a+b-\Theta(\sqrt a)$？第 3.3 节的构造损失了 $6n<6\sqrt a$，因为每个因子要在 $a$ 维中拿出 $2n$ 维用于禁止模式，所以若能更省地禁止这些模式，下界就会提高。Wang 的结果 $M(1,b)=b+1$ 和 $M(2,b)=b+3$（$b\ge2$）达到了上界 $2a+b-1$，因此 $M(3,3)\in\{7,8\}$ [21] 是第一个有待确定的情形。第二处缺口是 $\sigma$ 的值。它的两个界是否紧，都还不知道。下界只用了一种固定形状的集族，即一个汉明球，外加随机码字及其删除。上界分别计数每个并集中较大的部分和另一部分的迹。改变形状，或对两部分联合计数，都是自然的下一步。在不平衡情形，可以问是否对所有 $k$ 都有 $S(1,k)=2k+1$。对 $k\le 3$，这一点已经知道 [7]。
+借助 [18, 21] 中 Natarajan 维数和 Littlestone 维数的精确公式，对于两个因子，[9] 所提问题中四种维数里有三种的最坏情形现在已在相差低阶项的意义下确定，图维数的最坏情形则确定到常数因子。还剩两处缺口。第一处是 $M(a,b)$ 的低阶项：当 $a\le b$ 时，是否有 $M(a,b)=2a+b-\Theta(\sqrt a)$？第 3.3 节的构造损失了 $6n<6\sqrt a$，因为每个因子都要拿出 $2n$ 维用于禁止模式，所以若能更省地禁止这些模式，下界就会提高。Wang 的结果 $M(1,b)=b+1$ 和 $M(2,b)=b+3$（$b\ge2$）达到了上界 $2a+b-1$，因此 $M(3,3)\in\{7,8\}$ [21] 是第一个有待确定的情形。第二处缺口是 $\sigma$ 的值。它离两个界各有多近，都还不知道。下界只用了一种固定形状的集族，即一个汉明球，外加随机码字及其删除。上界分别计数每个并集中较大的部分和另一部分的迹。改变形状，或对两部分联合计数，都是自然的下一步。在不平衡情形，可以问是否对所有 $k$ 都有 $S(1,k)=2k+1$。对 $k\le 3$，这一点已经知道 [7]。
 
 本文的定理只涉及两个类的直和。对于 $r$ 个因子，命题 4.1 的证明照样适用，只是把两两交集换成 $r$ 重交集，因为一个点被命中，当且仅当每个因子都命中自己的枢轴标签。这些交集的 VC 维数至多为 $(a_1+\dots+a_r)\log r$ 的常数倍 [14, 20]，当所有 $a_i$ 都等于某个 $d\ge5$ 时这一量级可以达到 [2, 8]，首项常数仍未确定。对于 DS 维数，三个及更多因子的最坏情形还不知道。
 
 ## 6. 计算与形式化证明
 
-第 4 节的证明用到两个数值，它们来自对显式公式的有限计算。第一个是 (4.2) 中的常数 $c$，即 6520 个代价 $c_j$ 中的最大者。它等于 $c=0.0712469$，在 $u=0.6094$ 处取到，该处 $I_j=0.064581$，$s_j=0.53350$，由此得 $\alpha+\delta+c=0.4192469$。第二个是定理 4.4 证明中 $\theta=1/8.3826$、$u=0.522$ 处的值 $2.8879\cdot10^{-6}$，用计算器即可复算。[11] 中的 Python 和 C++ 程序计算这两个数值，以及定理 4.4 之后讨论的最小值 $\theta=0.1192953$。
+第 4 节的证明用到两个数值，它们来自对显式公式的有限计算。第一个是 (4.2) 中的常数 $c$，即 6520 个代价 $c_j$ 中的最大者。四舍五入后，$c=0.0712469$，在 $u=0.6094$ 处取到，该处 $I_j=0.064581$，$s_j=0.5335$，由此得 $\alpha+\delta+c=0.4192469$。第二个是定理 4.4 证明中 $\theta=1/8.3826$、$u=0.522$ 处的值 $2.8879\cdot10^{-6}$，用计算器即可复算。[11] 中的 Python 和 C++ 程序用双精度浮点数计算这两个数值。余量 $0.41925-(\alpha+\delta+c)>3\cdot10^{-6}$ 和 $2.8879\cdot10^{-6}$ 远大于舍入误差。程序还计算使去掉 $O$ 项的 (4.6) 在步长为 $1/20000$ 的网格上成立的最小 $\theta$，保留七位小数为 $0.1192953$。
 
 定理 3.5 另有 Lean 4（版本 4.35.0-rc4，配合 Mathlib）中的形式化证明，只用到 Lean 经典逻辑的三条标准公理：命题外延性、选择公理和商的可靠性。形式化陈述为：对所有满足 $0<h$ 和 $k<h(\varphi-h)$ 的自然数 $h,k,\varphi,e$，存在有限集 $X_1,X_2,Y$ 以及类 $\mathcal F\subseteq Y^{X_1}$、$\mathcal G\subseteq Y^{X_2}$，使 $\mathcal F$ DS 打散的每个集合至多含 $k+\varphi-1$ 个点，$\mathcal G$ DS 打散的每个集合至多含 $k+\varphi-1+e$ 个点，且 $\mathcal F\otimes\mathcal G$ DS 打散一个含 $3k+e$ 个点的集合。伪立方体和 DS 打散的定义与第 2 节相同。形式化证明取 $\ell=2^k+1$ 个标签，让 $[k]$ 的每个子集各有一种颜色，只禁止含 $\varphi$ 个元素的子集。这是第 3.2 节的类在 $\ell$ 和 $\chi$ 取特定值时的情形。引理 3.1、命题 3.2、定理 1.1 中的算术以及第 4 节都不在形式化证明的范围内。
 
@@ -406,7 +406,7 @@ $$H(0.522)-H(\theta_0)-0.739\,H(\theta_0/0.739)=2.8879\ldots\cdot10^{-6}>0.$$
 
 ## AI 使用说明
 
-Anthropic 的语言模型完成了数学工作，编写了程序，也撰写了正文。Claude Opus 5.5 梳理了已有工作，把图维数问题归结为两个集族的交集问题。Claude Opus 5.6 找到了第 3.2 节的构造及其证明，写出定理 3.5 的 Lean 4 证明，还找到了定理 4.3 的随机构造、定理 4.4 计数界的最初形式，以及与 Dudley 函数的对应。Claude Opus 5.5 改进了定理 4.4 的常数，补全了定理 4.3 的证明，并编写了计算第 4 节常数的两个程序。Claude Opus 5.6 把笔记整理成本文各节的初稿。Claude Opus 5.5 汇总并修订全文，写出中文版。另一个 Claude Opus 5.6 实例用自己的程序重算了文中数值，并核查了证明。Claude Opus 5.6 还审阅了本文的上一版，并提出了第 4.2 节的显式参数。我设定任务，协调这些模型，核对结果，并对论文负责。
+Anthropic 的语言模型完成了数学工作，编写了程序，也撰写了正文。Claude Opus 5.5 梳理了已有工作，把图维数问题归结为两个集族的交集问题。Claude Opus 5.6 找到了第 3.2 节的构造及其证明，写出定理 3.5 的 Lean 4 证明，还找到了定理 4.3 的随机构造、定理 4.4 计数界的最初形式，以及与 Dudley 函数的对应。Claude Opus 5.5 改进了定理 4.4 的常数，补全了定理 4.3 的证明，并编写了计算第 4 节常数的两个程序。Claude Opus 5.6 把笔记整理成本文各节的初稿。Claude Opus 5.5 汇总并修订全文，写出中文版。另一个 Claude Opus 5.6 实例用自己的程序重算了文中数值，并核查了证明。Claude Opus 5.6 还审阅了本文的一个早先版本，并提出了第 4.2 节的显式参数。GPT-6.3 Astra（OpenAI）审阅了这次修订。我设定任务，协调这些模型，核对结果，并对论文负责。
 
 ## 参考文献
 

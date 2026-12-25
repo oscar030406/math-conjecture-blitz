@@ -8,11 +8,11 @@ abstract: |
 
 ## 1. Introduction
 
-In a direct sum of two learning tasks, one example $(x,x')$ carries two labels. A hypothesis is a pair $f\otimes g$ of hypotheses for the two tasks, acting by $(f\otimes g)(x,x')=(f(x),g(x'))$. For concept classes $\mathcal F$ and $\mathcal G$, we write $\mathcal F\otimes\mathcal G$ for the class of all such pairs. Hanneke, Moran and Waknine [9, Open Question 6] asked how $\dim(\mathcal F\otimes\mathcal G)$ scales in terms of $\dim(\mathcal F)$ and $\dim(\mathcal G)$ when $\dim$ is the graph, Natarajan, Littlestone or Daniely–Shalev-Shwartz (DS) dimension. The same question is Open Question 7 of [10]. These dimensions govern multiclass learning, with the DS dimension characterizing learnability [1] and the graph dimension controlling uniform convergence and empirical risk minimization [3]. In learning terms, the question asks whether learning two tasks jointly can cost more than learning each task alone.
+In a direct sum of two learning tasks, one example $(x,x')$ carries two labels. A hypothesis is a pair $f\otimes g$ of hypotheses for the two tasks, acting by $(f\otimes g)(x,x')=(f(x),g(x'))$. For concept classes $\mathcal F$ and $\mathcal G$, we write $\mathcal F\otimes\mathcal G$ for the class of all such pairs. Hanneke, Moran and Waknine [9, Open Question 6] asked how $\dim(\mathcal F\otimes\mathcal G)$ scales in terms of $\dim(\mathcal F)$ and $\dim(\mathcal G)$ when $\dim$ is the graph, Natarajan, Littlestone or Daniely–Shalev-Shwartz (DS) dimension. The same question is Open Question 7 of [10]. These dimensions govern multiclass learning, with the DS dimension characterizing learnability [1] and the graph dimension controlling uniform convergence and empirical risk minimization [3].
 
 For two of the four dimensions the answer is exact. Write $a$ and $b$ for the dimensions of the two factors. The Natarajan dimension of the direct sum lies between $a+b-2$ and $a+b$ [9]. Shmalo [18] and Wang [21] gave exact formulas in terms of the dimensions of the subclasses that fix the label at one point. For the Littlestone dimension, Dewasurendra [5] refuted the additivity stated in [9], and Wang [21] proved an exact formula of the same kind, whose value is the sum of the two dimensions or one less.
 
-The other two dimensions were known less precisely. For the DS dimension, Shmalo [19] refuted the lower bound $a+b-1$ stated in [9, Prop. 3(2)] and proved the sharp lower bound $\max(a,b,a+b-2)$, which also appears in [14, 21]. At the upper end, Shmalo [19] and Omar [14] proved bounds of about $2(a+b)$, which Wang [21, Thm. 6.2] improved to $\min(2a+b-1,a+2b-1)$, together with constructions reaching $a+b+\lfloor\min(a,b)/2\rfloor$. For two classes of DS dimension $d$, the largest possible value was thus known to lie between about $2.5d$ and $3d-1$. For the graph dimension, Omar [14] and Wang [21] proved an upper bound of a constant times $a+b$, which settles the order and leaves the constant open.
+The other two dimensions were known less precisely. For the DS dimension, Shmalo [19] refuted the lower bound $a+b-1$ stated in [9, Prop. 3(2)] and proved the sharp lower bound $\max(a,b,a+b-2)$, which also appears in [14, 21]. At the upper end, Shmalo [19] and Omar [14] proved bounds of about $2(a+b)$, which Wang [21, Thm. 6.2] improved to $\min(2a+b-1,a+2b-1)$ for $a,b\ge1$, together with constructions reaching $a+b+\lfloor\min(a,b)/2\rfloor$. For two classes of DS dimension $d$, the largest possible value was thus known to lie between about $2.5d$ and $3d-1$. For the graph dimension, Omar [14] and Wang [21] proved an upper bound of a constant times $a+b$, which settles the order and leaves the constant open.
 
 We show that the DS dimension of a direct sum can nearly reach Wang's upper bound. Let $M(a,b)$ be the largest DS dimension of $\mathcal F\otimes\mathcal G$ over classes with $\mathrm{DS}(\mathcal F)\le a$ and $\mathrm{DS}(\mathcal G)\le b$.
 
@@ -20,9 +20,9 @@ We show that the DS dimension of a direct sum can nearly reach Wang's upper boun
 $$2a+b-6\sqrt a\le M(a,b)\le 2a+b-1.$$
 In particular, $M(d,d)/d\to3$ as $d\to\infty$.
 
-The upper bound is Wang's [21, Thm. 6.2], with its short proof included in Section 3.1. The lower bound is new and comes from an explicit finite construction, Theorem 3.5. This construction improves on the earlier lower bound $a+b+\lfloor a/2\rfloor$ of Wang [21] for all $a\ge133$ and for $121\le a\le129$ (Section 3.3).
+The upper bound is Wang's [21, Thm. 6.2], with its short proof included in Section 3.1. The lower bound is new and comes from an explicit finite construction, Theorem 3.5. With the parameters of Section 3.3, this construction improves on the earlier lower bound $a+b+\lfloor a/2\rfloor$ of Wang [21] for all $a\ge133$ and for $121\le a\le129$.
 
-The construction makes the two factors share part of a shattered set. Each factor gives colours to $k$ *colour points* $\tau_i$, and the direct sum uses the diagonal points $(\tau_i,\tau_i)$. Each factor also has $k$ *follower points*, one for each colour point, whose labels make its colour move around a cycle. This gives $3k$ points in total. Each group of about $2\sqrt k$ colour points has a colour of its own, which no function may give to the whole group. A set shattered by one factor that contains a whole group with its followers would have to realize this forbidden pattern, so each factor alone has DS dimension about $k+2\sqrt k$. In the direct sum, at each diagonal point one of the two factors can change its colour without completing a forbidden pattern, and a set of indices, the *certificate*, decides which one. The direct sum therefore shatters all $3k$ points.
+The construction makes the two factors share part of a shattered set. Each factor gives colours to $k$ *colour points* $\tau_i$, and the direct sum uses the diagonal points $(\tau_i,\tau_i)$. Each factor also has $k$ *follower points*, one for each colour point, whose labels make its colour move around a cycle. With the followers of both factors, each paired with a base point of the other factor, the direct sum uses $3k$ points. Each group of about $2\sqrt k$ colour points has a colour of its own, which no function may give to the whole group. A set shattered by one factor that contains a whole group with its followers would have to realize this forbidden pattern, so each factor alone has DS dimension at most about $k+2\sqrt k$. The direct sum uses only pairs of colourings that have a *certificate*, a set of indices that decides at each diagonal point which of the two factors changes its colour. The change completes no forbidden pattern, and the new pair again has a certificate. The direct sum therefore shatters all $3k$ points.
 
 For the graph dimension, the worst case is a classical quantity of Dudley. Let $S(a,b)$ be the largest VC dimension of the family of pairwise intersections $A\cap B$, with $A\in\mathcal A$ and $B\in\mathcal B$, over set families with $\mathrm{VC}(\mathcal A)\le a$ and $\mathrm{VC}(\mathcal B)\le b$ [6]. Its growth was known only up to a constant factor. We show that the limit $\sigma=\lim_{k\to\infty}S(k,k)/k$ exists and bound it from both sides.
 
@@ -30,7 +30,7 @@ For the graph dimension, the worst case is a classical quantity of Dudley. Let $
 
 For comparison, Dudley's results and Lemma 4.2 give $3.5\le\sigma\le9.089$ (Section 4.1).
 
-Part (a) holds because graph shattering asks two binary questions at each point: whether $f$ hits the pivot label, the reference label fixed at that point, and whether $g$ does. A direct sum thus graph-shatters a set exactly when two binary families realize all subsets of it as intersections. This reduction also appears in [14]. For the lower bound in (b), one family is a Hamming ball and the other consists of random sets of finitely many sizes with small deletions; the random sets match every subset up to errors that the Hamming ball repairs. For the upper bound, we pass to unions, where every subset is written as $A\cup B$ and the larger of $A$ and $B$ covers at least half of it. Counting through this larger part improves Dudley's counting bound.
+Part (a) holds because graph shattering asks two binary questions at each point: whether $f$ hits the pivot label, the reference label fixed at that point, and whether $g$ does. A direct sum thus graph-shatters a set exactly when, for some pivot, the two binary families that record these answers realize all subsets of it as intersections. This reduction also appears in [14]. For the lower bound in (b), one family is a Hamming ball. The other consists of the empty set, the whole ground set and random sets of finitely many sizes, the last two with small deletions. The random sets match every subset of intermediate size up to errors that the Hamming ball repairs. For the upper bound, we pass to unions, where every subset is written as $A\cup B$ and the larger of $A$ and $B$ covers at least half of it. Counting through this larger part improves Dudley's counting bound.
 
 Section 2 fixes definitions. Sections 3 and 4 prove Theorems 1.1 and 1.2, respectively. Section 5 lists open questions. Section 6 describes the computations and the formal proof of Theorem 3.5 in Lean 4.
 
@@ -144,7 +144,7 @@ $$\mathcal T=\{t\in\mathbb Z_\ell^k:\ \text{for every }K\in\mathcal K\text{ some
 The class is
 $$\mathcal F=\{f_{t,x}:\ t\in \mathcal T,\ x\text{ a follower vector for }t\}.$$
 
-The followers make each pair $(t_i,x_i)$ move on a cycle. For fixed $t_i$ exactly two values of $x_i$ are allowed. For fixed $x_i$ exactly two values of $t_i$ are allowed, namely $x_i$ and $x_i-1$, which are distinct as $\ell\ge2$. The allowed pairs therefore form a cycle of length $2\ell$ in $\mathbb Z_\ell^2$,
+The followers make each pair $(t_i,x_i)$ move on a cycle. For fixed $t_i$ the condition $x_i\in\{t_i,t_i+1\}$ allows exactly two values of $x_i$. For fixed $x_i$ it allows exactly two values of $t_i$, namely $x_i$ and $x_i-1$, which are distinct as $\ell\ge2$. The allowed pairs therefore form a cycle of length $2\ell$ in $\mathbb Z_\ell^2$,
 $$(0,0),\ (0,1),\ (1,1),\ (1,2),\ \dots,$$
 whose steps alternately change $x_i$ and $t_i$.
 
@@ -165,7 +165,7 @@ In particular $Z_K$ contains an element with $t_i=\chi(K)$ for all $i\in K$. It 
 
 Let $R$ be the set of pairs $(t,t')$ that some $L$ certifies. We write $t[i\mapsto y]$ for $t$ with its $i$-th entry replaced by $y$.
 
-A certificate splits the indices between the two factors: each high set of the first colouring keeps a *witness*, an index whose colour differs from the private colour of the set, inside $L$, and each high set of the second colouring keeps a witness outside $L$. To change the colour at index $i$, we change the second colouring if $i\in L$ and the first colouring otherwise, so no witness is touched. The next lemma says that this rule always leaves a pair in $R$.
+A certificate splits the indices between the two factors: each high set of the first colouring keeps a *witness*, an index whose colour differs from the private colour of the set, inside $L$, and each high set of the second colouring keeps a witness outside $L$. To change the colour at index $i$, we change the second colouring if $i\in L$ and the first colouring otherwise, so no witness of the changed colouring is touched. The next lemma shows that, if $k<h(\varphi-h)$, this rule always leaves a pair in $R$.
 
 **Lemma 3.4.** (a) $R\subseteq \mathcal T\times \mathcal T$. The pair of constant colourings $(\nu,\dots,\nu)$, $(\nu,\dots,\nu)$ lies in $R$.
 
@@ -217,7 +217,7 @@ Theorem 3.5 with $e=0$ gives $\mathrm{DS}(\mathcal F\otimes\mathcal F)\ge15$ on 
 
 ### 3.3 Proof of Theorem 1.1
 
-This subsection proves Theorem 1.1 by choosing the parameters of Theorem 3.5 so that $\varphi-1$, the excess of each factor over $k$, is of order $\sqrt a$.
+This subsection proves Theorem 1.1 by choosing the parameters of Theorem 3.5 so that $\varphi-1$, by which the bounds of Theorem 3.5 on the two factors exceed $k$ and $k+e$, is of order $\sqrt a$.
 
 *Proof of Theorem 1.1.* The upper bound is Proposition 3.2. For the lower bound, note first that $M(a,b)\ge b$ by Lemma 2.1(c). This settles $a\le9$, because then $2a\le6\sqrt a$.
 
@@ -230,7 +230,7 @@ $$\mathrm{DS}(\mathcal F\otimes\mathcal G)\ge3(a-2n)+(b-a)=2a+b-6n>2a+b-6\sqrt a
 
 For $a=b$ the two bounds give $3-6/\sqrt a\le M(a,a)/a\le3-1/a$ and therefore $M(a,a)/a\to3$. $\square$
 
-The bound $2a+b-6n$ obtained in this proof exceeds Wang's lower bound $a+b+\lfloor a/2\rfloor$ [21] for every $a\ge133$ and for $121\le a\le129$; for the remaining values of $a$ Wang's bound is at least as large.
+The bound $2a+b-6n$ obtained in this proof exceeds Wang's lower bound $a+b+\lfloor a/2\rfloor$ [21] exactly when $a\ge12n+1$. Since $(n-1)(n+2)\le a<n(n+3)$ by the choice of $n$, this holds for every $a\ge133$ and for $121\le a\le129$, and for the remaining values of $a$ Wang's bound is at least as large.
 
 ## 4. The graph dimension
 
@@ -242,7 +242,7 @@ This subsection proves Proposition 4.1, which turns the graph-dimension question
 
 **Dudley's function.** For families $\mathcal A,\mathcal B$ of subsets of a set $\Omega$, write
 $$\mathcal A\sqcap\mathcal B=\{A\cap B:A\in\mathcal A,\ B\in\mathcal B\},\qquad \mathcal A\sqcup\mathcal B=\{A\cup B:A\in\mathcal A,\ B\in\mathcal B\}.$$
-We define $S(a,b)$ as the largest value of $\mathrm{VC}(\mathcal A\sqcap\mathcal B)$ over all sets $\Omega$ and all families with $\mathrm{VC}(\mathcal A)\le a$ and $\mathrm{VC}(\mathcal B)\le b$. Dudley [6, Thm. 9.2.7] showed that unions $\mathcal A\sqcup\mathcal B$ and product sets $\{A\times B\}$ attain the same maximum (see also [20]). Dudley requires VC dimensions exactly $a$ and $b$. This gives the same maximum, since a family can be extended on new points to any larger VC dimension without changing it on the old points.
+We define $S(a,b)$ as the largest value of $\mathrm{VC}(\mathcal A\sqcap\mathcal B)$ over all sets $\Omega$ and all families with $\mathrm{VC}(\mathcal A)\le a$ and $\mathrm{VC}(\mathcal B)\le b$. Dudley [6, Thm. 9.2.7] showed that unions $\mathcal A\sqcup\mathcal B$ and product sets $\{A\times B\}$ attain the same maximum (see also [20]). Dudley requires VC dimensions exactly $a$ and $b$. This gives the same maximum: adding to $\mathcal A$ all subsets of a set of $a$ new points makes its VC dimension exactly $a$, likewise for $\mathcal B$ with $b$ other new points, and enlarging the two families removes no intersection, union or product.
 
 For intersections and unions the equality follows from complements. The family $\mathcal A^c=\{\Omega\setminus A:A\in\mathcal A\}$ has the same VC dimension as $\mathcal A$. Also $(\Omega\setminus A)\cup(\Omega\setminus B)=\Omega\setminus(A\cap B)$. Dudley's counting bound [6] states that
 $$S(a,b)\le\max\{r:\Phi_a(r)\,\Phi_b(r)\ge2^r\},$$
@@ -283,17 +283,17 @@ give all subsets of the union of the two ground sets, which has $m_1+m_2$ points
 
 The sequence $s_k=S(k,k)$ is therefore superadditive, with $s_k=O(k)$ by Dudley's counting bound. Fekete's lemma gives the limit and its equality with the supremum. $\square$
 
-**Known values.** We recall the earlier bounds, which serve only for comparison. Dudley [7, Thm. 4.27 and Prop. 4.38] proved $S(1,k)\le2k+1$ for all $k\ge1$, with equality for $k=1,2,3$ (see also [20]). In particular $S(1,1)=3$, which matches the result of [14] that the largest graph dimension for $a=b=1$ is 3. With Lemma 4.2 we get $S(4,4)\ge S(1,3)+S(3,1)=14$, and hence $S(k,k)\ge3.5k$ when 4 divides $k$. In the other direction, Dudley's counting bound gives $S(k,k)\le(9.0886+o(1))k$, because $\Phi_k(r)^2\ge2^r$ forces $H(k/r)\ge1/2$ up to $o(1)$. Here the solution of $H(x)=1/2$ in $[0,1/2]$ is $x=0.11003$. The bounds before this paper were thus $3.5\le\sigma\le9.089$.
+**Known values.** We recall the earlier bounds, which serve only for comparison. Dudley [7, Thm. 4.27 and Prop. 4.38] proved $S(1,k)\le2k+1$ for all $k\ge1$, with equality for $k=1,2,3$ (see also [20]). In particular $S(1,1)=3$, which matches the result of [14] that the largest graph dimension for $a=b=1$ is 3. With Lemma 4.2 we get $S(4,4)\ge S(1,3)+S(3,1)=14$, and hence $S(k,k)\ge3.5k$ when 4 divides $k$. In the other direction, let $x_0=0.110027\ldots$ be the solution of $H(x)=1/2$ in $[0,1/2]$. Dudley's counting bound gives $S(k,k)\le k/x_0$: for $r\ge2k$ the estimate $\Phi_k(r)\le2^{H(k/r)r}$ turns $\Phi_k(r)^2\ge2^r$ into $H(k/r)\ge1/2$, that is, $r\le k/x_0$, and smaller $r$ satisfy this anyway. Since $1/x_0=9.08860\ldots$, the bounds before this paper were $3.5\le\sigma\le9.089$.
 
 ### 4.2 The lower bound
 
-This subsection proves Theorem 4.3 by building the two families directly, in the union form. One family is a Hamming ball, consisting of all sets of at most $\alpha m$ points, which repairs small errors. The other consists of random sets of finitely many sizes, each allowed to lose up to $\delta m$ points.
+This subsection proves Theorem 4.3 by building the two families directly, in the union form. One family is a Hamming ball, consisting of all sets of at most $\alpha m$ points, which repairs small errors. The other consists of the empty set, and of $[m]$ and random sets of finitely many sizes, each allowed to lose up to $\delta m$ points.
 
 **Theorem 4.3.** Let $\alpha=0.212$ and $\delta=0.136$. Let $c$ be the constant defined in (4.2) below, which is $0.07125$ to five decimals. For every $\varepsilon>0$ and every large enough $m$ there are families $\mathcal A,\mathcal B$ of subsets of $[m]$ with $\mathrm{VC}(\mathcal A)\le\alpha m$, $\mathrm{VC}(\mathcal B)\le(\delta+c+\varepsilon)m$ and $\mathcal A\sqcup\mathcal B=2^{[m]}$. Consequently $\sigma\ge2/(\alpha+\delta+c)>4.770$.
 
-**Idea.** We write a set $U$ of size $um$ as $A\cup B$. Here $B$ is a random set $C$ (a *codeword*) roughly matching $U$, with the extra points of $C$ deleted. The set $A$ collects the points of $U$ that $C$ missed. Few codewords are needed when $U$ may differ from $C$ in many places. The Hamming ball pays for the misses, and the deletions pay for the extras. The codeword family has small VC dimension because a random family of $N$ sets of density $s$ shatters only about $\log_2N/\log_2(1/s)$ points: each set contains about a fraction $s^t$ of the $t$-subsets of a given set, so the family misses some of them once $Ns^t<1$.
+**Idea.** We write a set $U$ of size $um$ as $A\cup B$. Here $B$ is a random set $C$ (a *codeword*) roughly matching $U$, with the extra points of $C$ deleted. The set $A$ collects the points of $U$ that $C$ missed. Few codewords are needed when $U$ may differ from $C$ in many places. The Hamming ball pays for the misses, and the deletions pay for the extras. The codeword family has small VC dimension for a counting reason. A random set of density $s$ contains on average a fraction $s^t$ of the $t$-subsets of a fixed set $Y$. So for $Ns^t<1$, that is, for $t>\log_2N/\log_2(1/s)$, the $N$ codewords are expected to miss some $t$-subset of $Y$, and a missed subset is not cut out of $Y$ by a codeword with deletions. Steps 2 and 3 make this argument hold for all $Y$ at once.
 
-**Parameters.** We ignore the rounding of $\alpha m$, $s_jm$ and similar quantities to integers, which changes every density by $O(1/m)$ and is absorbed in the $o(1)$ terms. In Step 1 the bounds $|A|\le\alpha m$ and $|C\setminus U|\le\delta m$ have no slack, and there we round $u_jm$ up and $a'_jm$ and $d'_jm$ down. Let $\eta=10^{-4}$ be the grid step. The *grid densities* are the numbers $u_j=j\eta$ with $\alpha-\eta<u_j<1-\delta$; there are 6520 of them.
+**Parameters.** We ignore the rounding of $\alpha m$, $s_jm$ and similar quantities to integers, which changes every density by $O(1/m)$ and is absorbed in the $o(1)$ terms. In Step 1 the bounds $|A|\le\alpha m$ and $|C\setminus U|\le\delta m$ have no slack, and there we round $u_jm$ up and $a'_jm$ and $d'_jm$ down, so the codewords must have exactly the size that (4.3) then requires. Let $\eta=10^{-4}$ be the grid step. The *grid densities* are the numbers $u_j=j\eta$ with $\alpha-\eta<u_j<1-\delta$; there are 6520 of them.
 
 For a grid density $u=u_j$ put $a'_j=\alpha-\eta$, $d'_j=\min\big(\delta,(1-u)(1-a'_j/u)\big)$, $s_j=u-a'_j+d'_j$ and
 $$I_j=H(s_j)-u\,H\Big(\frac{a'_j}{u}\Big)-(1-u)\,H\Big(\frac{d'_j}{1-u}\Big),\qquad c_j=\frac{I_j}{\log_2(1/s_j)}.\tag{4.1}$$
@@ -301,13 +301,13 @@ Up to a factor $2^{o(m)}$, the number $2^{-I_jm}$ is the probability that a unif
 $$\binom{um}{a'_jm}\binom{(1-u)m}{d'_jm}\Big/\binom{m}{s_jm}.$$
 We call $c_j$ the *cost* of $u_j$. It is finite because $s_j\le u+\delta<1$. If $d'_j<\delta$, then $s_j=1-a'_j/u$ and $I_j=0$. Let
 $$c=\max_jc_j.\tag{4.2}$$
-The largest cost is $c=0.0712469\ldots$, attained at $u=0.6094$ where $d'_j=\delta$, so that $\alpha+\delta+c<0.41925$ (Section 6).
+The largest cost is $c=0.0712469$ to seven decimals, attained at $u=0.6094$ where $d'_j=\delta$, so that $\alpha+\delta+c<0.41925$ (Section 6).
 
 *Proof of Theorem 4.3.* Let $\varepsilon>0$. Put $\zeta=c+\varepsilon/3$ and $y=c+\delta+2\varepsilon/3$, so that $y>\zeta+\delta$. Let $\lambda=\min_j\log_2(1/s_j)$, which is positive because every $s_j<1$. Put
 $$\gamma=y\,H(\zeta/y)-(\zeta+\delta)\,H\big(\zeta/(\zeta+\delta)\big).$$
 The function $x\mapsto xH(\zeta/x)$, which is the exponential growth rate of $\binom{xm}{\zeta m}$, is strictly increasing for $x>\zeta$, so $\gamma>0$. Fix $\varepsilon'$ with $0<\varepsilon'<\min(\gamma,\varepsilon\lambda/9)$.
 
-Let $\mathcal A=\{A\subseteq[m]:|A|\le\alpha m\}$, for which $\mathrm{VC}(\mathcal A)=\lfloor\alpha m\rfloor$. For each grid index $j$ let $\mathcal C_j$ be a list of $N_j=2^{(I_j+\varepsilon')m}$ independent uniformly random subsets of $[m]$ of size $s_jm$. Let
+Let $\mathcal A=\{A\subseteq[m]:|A|\le\alpha m\}$, for which $\mathrm{VC}(\mathcal A)=\lfloor\alpha m\rfloor$. For each grid index $j$ let $\mathcal C_j$ be a list of $N_j=2^{(I_j+\varepsilon')m}$ independent uniformly random subsets of $[m]$ of size $\lceil u_jm\rceil-\lfloor a'_jm\rfloor+\lfloor d'_jm\rfloor$, which differs from $s_jm$ by less than $2$. Let
 $$\mathcal B=\{\emptyset\}\cup\{[m]\setminus D:|D|\le\delta m\}\cup\bigcup_j\{C\setminus D:C\in\mathcal C_j,\ |D|\le\delta m\}.$$
 Step 1 shows that the unions cover $2^{[m]}$. Steps 2 and 3 bound $\mathrm{VC}(\mathcal B)$. Step 4 deduces the bound on $\sigma$.
 
@@ -319,11 +319,11 @@ Put $A=U\setminus C$ and $B=U\cap C=C\setminus(C\setminus U)$, which gives $A\cu
 $$|A|\le|U\setminus U'|+|U'\setminus C|<(\eta+a'_j)m\le\alpha m,$$
 which gives $A\in\mathcal A$. Also $B\in\mathcal B$, because $|C\setminus U|\le|C\setminus U'|=d'_jm\le\delta m$.
 
-It remains to find such a $C$ for every $U'$. For a fixed $U'$ of size $u_jm$, each codeword in $\mathcal C_j$ satisfies (4.3) with probability $p_j=2^{-(I_j+o(1))m}$. The probability that no codeword does is at most
-$$(1-p_j)^{N_j}\le\exp(-p_jN_j)=\exp\big(-2^{(\varepsilon'-o(1))m}\big).$$
+It remains to find such a $C$ for every $U'$. For a fixed $U'$ of size $u_jm$, each codeword in $\mathcal C_j$ satisfies (4.3) with probability $\pi_j=2^{-(I_j+o(1))m}$. The probability that no codeword does is at most
+$$(1-\pi_j)^{N_j}\le\exp(-\pi_jN_j)=\exp\big(-2^{(\varepsilon'-o(1))m}\big).$$
 A union bound over the at most $2^m$ sets $U'$ and the 6520 grid indices finishes Step 1.
 
-**Step 2 (counts of codewords meeting a set).** For a set $Y\subseteq[m]$, a grid index $j$ and an integer $\rho$ with $0\le\rho\le m$, let $n_j(Y,\rho)$ be the number of $C\in\mathcal C_j$, counted with multiplicity, with $|C\cap Y|=\rho$. Let $p_j(Y,\rho)$ be the probability that one random codeword of size $s_jm$ has $|C\cap Y|=\rho$, which gives $\mathbb E\,n_j(Y,\rho)=N_jp_j(Y,\rho)$. We show that with probability $1-o(1)$,
+**Step 2 (counts of codewords meeting a set).** For a set $Y\subseteq[m]$, a grid index $j$ and an integer $\rho$ with $0\le\rho\le m$, let $n_j(Y,\rho)$ be the number of $C\in\mathcal C_j$, counted with multiplicity, with $|C\cap Y|=\rho$. Let $p_j(Y,\rho)$ be the probability that a codeword $C$ of $\mathcal C_j$ has $|C\cap Y|=\rho$, which gives $\mathbb E\,n_j(Y,\rho)=N_jp_j(Y,\rho)$. We show that with probability $1-o(1)$,
 $$n_j(Y,\rho)\le2^{\varepsilon'm}\big(1+N_jp_j(Y,\rho)\big)\quad\text{for all }Y,\ j\text{ and }\rho\text{ simultaneously}.\tag{4.4}$$
 Write $n_j$ and $p_j$ for $n_j(Y,\rho)$ and $p_j(Y,\rho)$. Since $n_j$ is a sum of $N_j$ independent indicators, every integer $q\ge1$ satisfies
 $$\Pr[n_j\ge q]\le\binom{N_j}{q}p_j^q\le\Big(\frac{eN_jp_j}{q}\Big)^q.$$
@@ -342,13 +342,13 @@ The part of (4.5) coming from the summand 1 is at most
 $$6520\,(m+1)\,2^{\varepsilon'm}\binom{(\zeta+\delta)m}{\zeta m}=2^{((\zeta+\delta)H(\zeta/(\zeta+\delta))+\varepsilon'+o(1))m}.$$
 Since $\varepsilon'<\gamma$, this part is exponentially smaller than $\binom{ym}{\zeta m}=2^{(yH(\zeta/y)+o(1))m}$.
 
-For the part of (4.5) containing $N_jp_j(Y,\rho)$, we count the expected number of $t$-subsets of $Y$ inside a random codeword $C$ of size $s_jm$ in two ways:
-$$\sum_\rho p_j(Y,\rho)\binom{\rho}{t}=\mathbb E\binom{|C\cap Y|}{t}=\binom{ym}{t}\frac{\binom{m-t}{s_jm-t}}{\binom{m}{s_jm}}\le\binom{ym}{t}s_j^{\,t}.$$
-With $t=\zeta m$ and $N_j=2^{(I_j+\varepsilon')m}$, this part is at most
-$$\binom{ym}{\zeta m}\sum_j2^{(I_j+2\varepsilon'-\zeta\log_2(1/s_j))m}.$$
+For the part of (4.5) containing $N_jp_j(Y,\rho)$, we count the expected number of $t$-subsets of $Y$ inside a codeword $C$ of $\mathcal C_j$ in two ways:
+$$\sum_\rho p_j(Y,\rho)\binom{\rho}{t}=\mathbb E\binom{|C\cap Y|}{t}=\binom{ym}{t}\frac{\binom{m-t}{|C|-t}}{\binom{m}{|C|}}\le\binom{ym}{t}\Big(\frac{|C|}{m}\Big)^{t}.$$
+With $t=\zeta m$, $|C|<s_jm+2$ and $N_j=2^{(I_j+\varepsilon')m}$, this part is at most
+$$\binom{ym}{\zeta m}\sum_j2^{(I_j+2\varepsilon'-\zeta\log_2(1/s_j)+o(1))m}.$$
 For every $j$ we have $I_j=c_j\log_2(1/s_j)\le c\log_2(1/s_j)$, and hence
 $$I_j-\zeta\log_2(1/s_j)\le-\frac{\varepsilon}{3}\log_2(1/s_j)\le-\frac{\varepsilon\lambda}{3}<-3\varepsilon'.$$
-Every exponent is therefore less than $-\varepsilon'm$, and this part is also exponentially smaller than $\binom{ym}{\zeta m}$.
+For large $m$ every exponent is therefore less than $-\varepsilon'm$, and this part is also exponentially smaller than $\binom{ym}{\zeta m}$.
 
 So for large $m$ fewer than $\binom{ym}{\zeta m}$ sets $Z\subseteq Y$ of size $\zeta m$ are realized, which contradicts the assumption that $\mathcal B$ shatters $Y$. Since every subset of a shattered set is shattered, $\mathrm{VC}(\mathcal B)<ym<(\delta+c+\varepsilon)m$ for all large $m$. With Step 1, this proves the statement about the families.
 
@@ -360,7 +360,7 @@ Since $\sigma=\sup_kS(k,k)/k$ by Lemma 4.2, we get $\sigma\ge2/(\alpha+\delta+c+
 
 ### 4.3 The upper bound
 
-This subsection proves Theorem 4.4 by counting, and improves Dudley's counting bound by splitting each set according to its larger part. Every subset is a union $A\cup B$. Since the larger of $A$ and $B$ already covers at least half of it, the other one only has to be described on the remaining points.
+This subsection proves Theorem 4.4 by counting, and improves Dudley's counting bound by splitting each set according to its larger part. Every subset is a union $A\cup B$. Since the larger of $A$ and $B$ already covers at least half of it, the other one only has to be described on the points outside the larger one.
 
 **Theorem 4.4.** $S(k,k)<8.3826\,k$ for every large enough $k$. Consequently $\sigma\le8.3826$. Since $\sigma=\sup_kS(k,k)/k$, in fact $S(k,k)\le8.3826\,k$ for every $k\ge1$.
 
@@ -377,11 +377,11 @@ for all $u\in[0,1]$ with $um$ an integer.
 
 Let $\theta_0=1/8.3826$. Suppose that $\theta\le\theta_0$. Since the right side of (4.6) without its $O$-term is nondecreasing in $\theta$, (4.6) also holds with $\theta$ replaced by $\theta_0$. At $u=0.522$ we have $1-u/2=0.739$ and $\theta_0/0.739=0.161427\ldots<1/2$. Then
 $$H(0.522)-H(\theta_0)-0.739\,H(\theta_0/0.739)=2.8879\ldots\cdot10^{-6}>0.$$
-Because the difference is small, $\theta_0/0.739$ must be used without rounding. By continuity the difference stays bounded below by a positive constant at a density within $1/m$ of $0.522$ for which $um$ is an integer. So (4.6) fails there once $m$ is large. Since $m=S(k,k)\ge k$, large $k$ means large $m$, giving a contradiction for every large enough $k$. Hence $\theta>\theta_0$, that is, $S(k,k)=m<8.3826\,k$.
+By continuity the difference stays bounded below by a positive constant at a density within $1/m$ of $0.522$ for which $um$ is an integer. So (4.6) fails there once $m$ is large. Since $m=S(k,k)\ge k$, large $k$ means large $m$, giving a contradiction for every large enough $k$. Hence $\theta>\theta_0$, that is, $S(k,k)=m<8.3826\,k$.
 
 Dividing by $k$ and letting $k\to\infty$ gives $\sigma\le8.3826$. By Lemma 4.2, $S(k,k)/k\le\sigma$ for every $k\ge1$, which gives the last statement. $\square$
 
-Without its $O$-term, (4.6) holds at every $u$ of a grid of step $1/20000$ once $\theta\ge0.1192953$ (Section 6). This suggests that the Claim cannot give a constant much below $8.3826$. Dudley's bound is the case where the larger part is not used: comparing $\binom{m}{um}$ summed over $u$ with $\Phi_a(m)\Phi_b(m)$ gives $9.0886$.
+Without its $O$-term, (4.6) holds at every $u$ of a grid of step $1/20000$ once $\theta\ge0.1192953$ (Section 6). This suggests that the Claim cannot give a constant much below $8.3826$. Dudley's bound is the case where the larger part is not used: comparing $\binom{m}{um}$ summed over $u$ with $\Phi_a(m)\Phi_b(m)$ gives $1/x_0=9.08860\ldots$.
 
 ### 4.4 Proof of Theorem 1.2
 
@@ -389,13 +389,13 @@ Without its $O$-term, (4.6) holds at every $u$ of a grid of step $1/20000$ once 
 
 ## 5. Open questions
 
-With the exact Natarajan and Littlestone formulas of [18, 21], the worst case for two factors is now known up to lower-order terms for three of the four dimensions in the question of [9], and up to a constant factor for the graph dimension. Two gaps remain. The first is the lower-order term of $M(a,b)$: is $M(a,b)=2a+b-\Theta(\sqrt a)$ for $a\le b$? The construction of Section 3.3 loses $6n<6\sqrt a$, because each factor spends $2n$ of its $a$ dimensions on the forbidden patterns, so a cheaper way to forbid the patterns would raise the lower bound. Wang's values $M(1,b)=b+1$ and $M(2,b)=b+3$ for $b\ge2$ attain the upper bound $2a+b-1$, which makes $M(3,3)\in\{7,8\}$ [21] the first case to decide. The second gap is the value of $\sigma$. We do not know whether either of its two bounds is sharp. The lower bound uses one fixed shape of families, a Hamming ball together with random codewords and their deletions. The upper bound counts the larger part of each union and the trace of the other part separately. Varying the shape, or counting the two parts jointly, are natural next steps. In the unbalanced case, we ask whether $S(1,k)=2k+1$ for all $k$, which is known for $k\le 3$ [7].
+With the exact Natarajan and Littlestone formulas of [18, 21], the worst case for two factors is now known up to lower-order terms for three of the four dimensions in the question of [9], and up to a constant factor for the graph dimension. Two gaps remain. The first is the lower-order term of $M(a,b)$: is $M(a,b)=2a+b-\Theta(\sqrt a)$ for $a\le b$? The construction of Section 3.3 loses $6n<6\sqrt a$, because each factor spends $2n$ of its dimensions on the forbidden patterns, so a cheaper way to forbid the patterns would raise the lower bound. Wang's values $M(1,b)=b+1$ and $M(2,b)=b+3$ for $b\ge2$ attain the upper bound $2a+b-1$, which makes $M(3,3)\in\{7,8\}$ [21] the first case to decide. The second gap is the value of $\sigma$. We do not know how close it is to either bound. The lower bound uses one fixed shape of families, a Hamming ball together with random codewords and their deletions. The upper bound counts the larger part of each union and the trace of the other part separately. Varying the shape, or counting the two parts jointly, are natural next steps. In the unbalanced case, we ask whether $S(1,k)=2k+1$ for all $k$, which is known for $k\le 3$ [7].
 
 The theorems above concern direct sums of two classes. For $r$ factors, the proof of Proposition 4.1 goes through with $r$-fold intersections in place of pairwise ones, since a point is hit exactly when every factor hits its pivot label. Their VC dimension is at most a constant times $(a_1+\dots+a_r)\log r$ [14, 20], this order occurs when all $a_i$ equal some $d\ge5$ [2, 8], and the leading constant is open. For the DS dimension we do not know the worst case for three or more factors.
 
 ## 6. Computations and formal proof
 
-The proofs in Section 4 use two numbers that come from a finite computation of explicit formulas. The first is the constant $c$ of (4.2), the largest of the 6520 costs $c_j$. It is $c=0.0712469$, attained at $u=0.6094$ with $I_j=0.064581$ and $s_j=0.53350$, which gives $\alpha+\delta+c=0.4192469$. The second is the value $2.8879\cdot10^{-6}$ at $\theta=1/8.3826$ and $u=0.522$ in the proof of Theorem 4.4, which can be checked with a calculator. The Python and C++ programs in [11] compute both numbers and the least $\theta=0.1192953$ discussed after Theorem 4.4.
+The proofs in Section 4 use two numbers that come from a finite computation of explicit formulas. The first is the constant $c$ of (4.2), the largest of the 6520 costs $c_j$. Rounded, it is $c=0.0712469$, attained at $u=0.6094$ with $I_j=0.064581$ and $s_j=0.5335$, which gives $\alpha+\delta+c=0.4192469$. The second is the value $2.8879\cdot10^{-6}$ at $\theta=1/8.3826$ and $u=0.522$ in the proof of Theorem 4.4, which can be checked with a calculator. The Python and C++ programs in [11] compute both numbers in double precision. The margins $0.41925-(\alpha+\delta+c)>3\cdot10^{-6}$ and $2.8879\cdot10^{-6}$ are far larger than the rounding errors. The programs also compute the least $\theta$ for which (4.6) without its $O$-term holds on the grid of step $1/20000$, which is $0.1192953$ to seven decimals.
 
 Theorem 3.5 is also proved in Lean 4 (version 4.35.0-rc4 with Mathlib), using only the three standard axioms of Lean's classical logic: propositional extensionality, choice and quotient soundness. The formal statement reads: for all natural numbers $h,k,\varphi,e$ with $0<h$ and $k<h(\varphi-h)$ there are finite sets $X_1,X_2,Y$ and classes $\mathcal F\subseteq Y^{X_1}$, $\mathcal G\subseteq Y^{X_2}$ such that every set DS-shattered by $\mathcal F$ has at most $k+\varphi-1$ points, every set DS-shattered by $\mathcal G$ has at most $k+\varphi-1+e$ points, and $\mathcal F\otimes\mathcal G$ DS-shatters a set of $3k+e$ points. Pseudo-cubes and DS-shattering are defined as in Section 2. The formal proof takes $\ell=2^k+1$ labels and gives every subset of $[k]$ its own colour, with only the $\varphi$-element subsets forbidden. This is the class of Section 3.2 for one choice of $\ell$ and $\chi$. Lemma 3.1, Proposition 3.2, the arithmetic of Theorem 1.1 and Section 4 are outside the formal proof.
 
@@ -403,7 +403,7 @@ All programs and the formal proof are in the folder `direct-sum-dimensions` of [
 
 ## AI use
 
-Language models of Anthropic did the mathematical work, wrote the programs and wrote the text. Claude Opus 5.5 surveyed the earlier work and reduced the graph-dimension question to intersections of two set families. Claude Opus 5.6 found the construction of Section 3.2 and its proof, wrote the Lean 4 proof of Theorem 3.5, and found the random construction of Theorem 4.3, a first form of the counting bound of Theorem 4.4 and the identification with Dudley's function. Claude Opus 5.5 improved the constant of Theorem 4.4, completed the proof of Theorem 4.3 and wrote the two programs that compute the constants of Section 4. Claude Opus 5.6 turned notes into first versions of the sections of this paper. Claude Opus 5.5 assembled and revised the text and wrote the Chinese copy. Another instance of Claude Opus 5.6 recomputed the numbers with its own programs and checked the proofs. Claude Opus 5.6 also refereed an earlier version of the paper and proposed the explicit parameters of Section 4.2. I set the task, coordinated the models and checked the results, and I am responsible for the paper.
+Language models of Anthropic did the mathematical work, wrote the programs and wrote the text. Claude Opus 5.5 surveyed the earlier work and reduced the graph-dimension question to intersections of two set families. Claude Opus 5.6 found the construction of Section 3.2 and its proof, wrote the Lean 4 proof of Theorem 3.5, and found the random construction of Theorem 4.3, a first form of the counting bound of Theorem 4.4 and the identification with Dudley's function. Claude Opus 5.5 improved the constant of Theorem 4.4, completed the proof of Theorem 4.3 and wrote the two programs that compute the constants of Section 4. Claude Opus 5.6 turned notes into first versions of the sections of this paper. Claude Opus 5.5 assembled and revised the text and wrote the Chinese copy. Another instance of Claude Opus 5.6 recomputed the numbers with its own programs and checked the proofs. Claude Opus 5.6 also refereed an earlier version of the paper and proposed the explicit parameters of Section 4.2. GPT-6.3 Astra (OpenAI) refereed this revision. I set the task, coordinated the models and checked the results, and I am responsible for the paper.
 
 ## References
 
