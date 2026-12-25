@@ -18,10 +18,6 @@ globs = [
   "StackPlaneEquiv", "StackDecorations", "StackSchroeder"
 ]
 
-[[lean_lib]]
-name = "CyclicStack"
-srcDir = "zhan-bie-conjecture-1/lean"
-
 # Alspach's conjecture: strong sequenceability
 [[lean_lib]]
 name = "GroupSequencing"
