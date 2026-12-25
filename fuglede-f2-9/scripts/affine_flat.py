@@ -134,7 +134,7 @@ def check():
             assert len(chosen) == 15
             assert all(cls.bit_count() == 2 for _, part in chosen for cls in part)
     print("Four-flat: 40 planes, 2259 supports S, 79 up to permutations of the five coordinates.")
-    print("Table 6: maximal cliques of 9, 9 and 15 planes. The masses exclude both seven-element cases.")
+    print("Table 7: maximal cliques of 9, 9 and 15 planes. The masses exclude both seven-element cases.")
 
 
 if __name__ == "__main__":

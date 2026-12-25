@@ -88,7 +88,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="fuglede-slices-") as tmp:
         program = compile_check("critical_slices", Path(tmp))
         for (row, line), (d, threshold, terms) in models.items():
-            print(f"Table 8, row {row}, generator {line}:", flush=True)
+            print(f"Table 9, row {row}, generator {line}:", flush=True)
             inputs = [d, line, threshold, *CENSUS[row, line], *monomial_masks(terms)]
             subprocess.run([program, *map(str, inputs)], check=True)
     print("All critical models covered for contraction ranks seven and eight.")

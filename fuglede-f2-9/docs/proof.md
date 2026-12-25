@@ -6,7 +6,7 @@ header-includes:
   - \usepackage{needspace}
   - \AddToHook{env/longtable/before}{\needspace{18\baselineskip}}
 abstract: |
-  Fuglede's conjecture in the group $\mathbb F_2^9$ says that a nonempty subset is spectral if and only if it tiles the group by translation. Ferguson and Iosevich proved that every tile is spectral and that every spectral set tiles unless it has 64 points. We prove that every 64-point spectral set tiles. This completes the proof of the conjecture in $\mathbb F_2^9$. If all linear character weights on the set are divisible by eight, a three-dimensional subspace is a complement. In general a nonlinear complement can be necessary, by an example of Ferguson and Iosevich. The proof splits by the contraction rank of the cubic moment tensor of the set, which is 0, 3, 5, 6, 7, 8 or 9. Ranks zero and three reduce to a theorem on 64-point sets in eight dimensions. This theorem also settles the case of four equal fibers that Ferguson and Iosevich left open at rank three. The other ranks use the classification of Boolean cubic forms by Khoruzhii, Gelß and Pokutta. Several steps are exact finite enumerations, which programs in the accompanying repository repeat, and Lean 4 checks three auxiliary lemmas. The proof uses reductions from the preprint arXiv:2610.30712v1 of Ferguson and Iosevich.
+  Fuglede's conjecture in the group $\mathbb F_2^9$ says that a nonempty subset is spectral if and only if it tiles the group by translation. Ferguson and Iosevich proved that every tile is spectral and that every spectral set tiles unless it has 64 points. We prove that every 64-point spectral set tiles. This completes the proof of the conjecture in $\mathbb F_2^9$. If all linear evaluation words on the set have weights divisible by eight, a three-dimensional subspace is a complement. In general a nonlinear complement can be necessary, by an example of Ferguson and Iosevich. The proof splits by the contraction rank of the cubic moment tensor of the set, which is 0, 3, 5, 6, 7, 8 or 9. Ranks zero and three reduce to a theorem on 64-point sets in eight dimensions. This theorem also settles the case of four equal fibers that Ferguson and Iosevich left open at rank three. The proof of this theorem and the cases of ranks seven, eight and nine use the classification of Boolean cubic forms by Khoruzhii, Gelß and Pokutta. Several steps are exact finite enumerations, which programs in the accompanying repository repeat, and Lean 4 checks three auxiliary lemmas. The proof uses reductions from the preprint arXiv:2610.30712v1 of Ferguson and Iosevich.
 ---
 
 ## 1. Introduction
@@ -21,7 +21,7 @@ Ferguson and Iosevich proved the conjecture in $\mathbb F_2^8$ [1, 3]. In $\math
 
 *Proof.* Combine Theorem 1.1 with [1, Thm. 1.2]. $\square$
 
-A nonlinear complement can be necessary. The example of [2] has 512 complements and none of them is a subspace. Its cubic moment tensor has contraction rank six (Example 2.8).
+A nonlinear complement can be necessary. The example of [2] has 512 complements, eight of them through zero, and none of them is a subspace. Its cubic moment tensor has contraction rank six (Example 2.8).
 
 **The case split.** After translations and the reductions of [1] in Lemma 2.2, the cubic moment tensor $T_E$ of §2.2 is an alternating trilinear form on the frequency space. Its contraction rank $\rho$ is the codimension of its radical. By Lemma 2.7, $\rho$ is one of $0,3,5,6,7,8,9$. Table 1 lists where each value is treated.
 
@@ -47,7 +47,7 @@ Rank zero means that $E$ is triply even (Lemma 2.5). The central step is Theorem
 - Cor. 6.11: the half-density lemma in seven dimensions.
 - §§6.5–6.11, with Thm. 6.8: the rank-three label model, and the proof of all its cases except four equal fibers.
 
-**Computations and formal proofs.** Several steps are exact finite computations: the classification in §4, the lift enumeration in §5, the subspace bounds in §6, the finite configurations in §7.1, the arrays in §§8–9, the slice enumeration in §10 and the parity certificates and fiber tests in §11. The text describes each computation so that it can be implemented again. Programs that repeat them, with their data, are in the folder `fuglede-f2-9` of the repository [9], whose README gives the command and the expected output for each section. Together they run in a few minutes. They use the first 348 rows of the catalogue [7], stored in the repository, and an option compares these rows with the original data. Lean 4 checks three auxiliary statements: the four-bit code bound in §6, the nonzero corners of Lemma 9.2 and the centered third moment in Lemma 10.2.
+**Computations and formal proofs.** Several steps are exact finite computations: the classification in §4, the lift enumeration in §5, the subspace bounds in §6, the finite configurations in §7.1, the arrays in §§8–9, the slice enumeration in §10 and the parity flats and fiber tests in §11. The text describes each computation so that it can be implemented again. Programs that repeat them, with their data, are in the folder `fuglede-f2-9` of the repository [9], whose README gives the command and the expected output for each section. They use the first 348 rows of the catalogue [7], stored in the repository. Lean 4 checks three auxiliary statements: the four-bit code bound in §6, the nonzero corners of Lemma 9.2 and the centered third moment in Lemma 10.2.
 
 **Organization.** Section 2 collects notation and facts about spectral pairs, the cubic moment and the critical map. Section 3 proves the ranks zero and three from Theorem 3.1, which §§4–6 prove. Section 7 proves two tiling criteria and a property of tiles without subspace complements. Sections 8–11 treat the ranks five, six, seven and eight, and nine. Section 12 assembles the proof of Theorem 1.1.
 
@@ -63,7 +63,7 @@ $$
 $$
 so $W_A(v)=|A|-2\operatorname{wt}_A(v)$. The *word* of $v$ on $A$ is the binary vector of its values on $A$, and $\operatorname{wt}_A(v)$ is the weight of this word. The same notation applies in other dimensions. A set is *triply even* if all its linear evaluation words have weights divisible by eight. A *plane* is a two-dimensional linear subspace. A *missing direction* of $A$ is a nonzero vector outside $A+A$. A vector $p\ne0$ is a *period* of $A$ if $A+p=A$. Characters with frequencies $a,b$ are *orthogonal* on $A$ if $W_A(a+b)=0$.
 
-For a 64-point spectral pair the character matrix $((-1)^{x\cdot e})_{e\in E,\,x\in X}$ is a Hadamard matrix of order 64. Its rows are orthogonal as well as its columns. Column orthogonality says that $W_E$ vanishes on $(X+X)\setminus\{0\}$, and row orthogonality says that $W_X$ vanishes on $(E+E)\setminus\{0\}$. In particular $(X,E)$ is again a spectral pair, so every result below also holds with the two members exchanged. Translating either member multiplies rows or columns by signs. Hence translates of spectral pairs are spectral pairs, and translation does not change whether a set tiles.
+For a 64-point spectral pair the character matrix $((-1)^{x\cdot e})_{e\in E,\,x\in X}$ is a Hadamard matrix of order 64. Its rows are orthogonal as well as its columns. Column orthogonality says that $W_E$ vanishes on $(X+X)\setminus\{0\}$, and row orthogonality says that $W_X$ vanishes on $(E+E)\setminus\{0\}$. In particular $(X,E)$ is again a spectral pair, so every result below also applies to $(X,E)$ when $(X,E)$ satisfies its hypotheses. Translating either member multiplies rows or columns by signs. Hence translates of spectral pairs are spectral pairs, and translation does not change whether a set tiles.
 
 **Lemma 2.1 (support test).** Let $(E,X)$ be a 64-point spectral pair in $\mathbb F_2^9$, and let $T$ be a set of eight points with $W_X(t+t')\ne0$ for all distinct $t,t'\in T$. Then $E\oplus T=\mathbb F_2^9$. In particular, a three-dimensional subspace complements $E$ when $W_X$ is nonzero at its seven nonzero vectors.
 
@@ -133,11 +133,49 @@ $$
 
 *Proof.* The form induces a nondegenerate alternating form on $V/R$, which needs three independent vectors. On a four-dimensional space $Y$, fix a nonzero alternating four-form $\Omega$. The map $w\mapsto\Omega(w,\cdot,\cdot,\cdot)$ is injective from $Y$ to the four-dimensional space of alternating three-forms, so every three-form is $\Omega(w,\cdot,\cdot,\cdot)$ for some $w$. Then $w$ lies in its radical. $\square$
 
+Table 2 lists the 31 rows of [7] of natural dimension at most eight, which §§4 and 10 use. Rows and variable indices are counted from one, and 123 means $x_1x_2x_3$.
+
+| Row | Cubic representative |
+|---:|---|
+| 1 | 123 |
+| 2 | 123 + 345 |
+| 3 | 123 + 156 + 234 + 246 + 345 |
+| 4 | 123 + 456 |
+| 5 | 123 + 156 + 345 |
+| 6 | 123 + 145 + 167 |
+| 7 | 123 + 145 + 167 + 357 |
+| 8 | 123 + 156 + 234 + 246 + 345 + 367 |
+| 9 | 123 + 345 + 567 |
+| 10 | 123 + 145 + 167 + 246 + 357 |
+| 11 | 123 + 167 + 246 + 357 |
+| 12 | 123 + 145 + 178 + 246 |
+| 13 | 123 + 345 + 678 |
+| 14 | 123 + 145 + 168 + 246 + 257 + 356 + 456 |
+| 15 | 123 + 145 + 168 + 246 + 257 |
+| 16 | 123 + 178 + 345 + 567 |
+| 17 | 123 + 145 + 257 + 258 + 268 + 348 + 467 |
+| 18 | 123 + 145 + 457 + 678 |
+| 19 | 123 + 145 + 168 + 267 + 347 |
+| 20 | 123 + 145 + 258 + 347 + 368 + 567 |
+| 21 | 123 + 145 + 178 + 246 + 258 + 347 |
+| 22 | 123 + 145 + 268 + 347 |
+| 23 | 123 + 145 + 167 + 178 + 258 + 267 + 347 + 356 |
+| 24 | 123 + 145 + 167 + 246 + 257 + 267 + 368 |
+| 25 | 123 + 145 + 168 + 256 + 347 |
+| 26 | 123 + 145 + 246 + 468 + 578 |
+| 27 | 123 + 145 + 278 + 356 + 467 |
+| 28 | 123 + 145 + 258 + 356 + 478 + 567 |
+| 29 | 123 + 145 + 178 + 246 + 258 + 347 + 356 + 456 |
+| 30 | 123 + 145 + 257 + 278 + 368 + 467 |
+| 31 | 123 + 145 + 168 + 258 + 267 + 347 |
+
+Table: Rows 1–31 of the catalogue [7].
+
 **Example 2.8.** Ferguson and Iosevich list a 64-point tile $E$ and its spectrum $X$ in [2, ancillary file `example.json`]. Both contain zero, and $X$ spans $V$. In the integer encoding of that file, take the frequencies $1,20,34,11,22,39,64,128,256$ as a basis $e_1,\dots,e_9$ of $V$. Summing the products of the three evaluations over the 64 points of $E$ gives $T_E(e_i,e_j,e_k)=1$ exactly for $\{i,j,k\}=\{1,2,3\}$ and $\{4,5,6\}$. Hence $p_0=x_1x_2x_3+x_4x_5x_6$ in Lemma 2.6(ii), the radical $R$ is spanned by $e_7,e_8,e_9$, and $\rho=6$. Solving $Ax=Q_0(x)$ for $x$ in a basis of $V$ inside $X$ gives the critical map
 $$
  G(x)=\bigl(x_2x_3+x_2+x_3+x_5+x_6,\ x_1x_3+x_6,\ x_1x_2+x_2+x_4+x_5,\ x_5x_6,\ x_4x_6,\ x_4x_5+x_4,\ 0,\ 0,\ 0\bigr)
 $$
-in the dual basis. Its last three entries vanish, as Lemma 2.6(i) requires, and its zero set is exactly $X$.
+in the dual basis. Its last three entries vanish, as Lemma 2.6(i) requires, and its zero set is exactly $X$. An eight-point set $T$ complements $E$ exactly when $(T+T)\cap(E+E)=\{0\}$, and this criterion gives the eight complements of $E$ that contain zero.
 
 ## 3. Ranks zero and three
 
@@ -191,15 +229,15 @@ $$
 $$
 for a function $u:B\to\mathbb F_2$. The characters of $\mathbb F_2^7$ are the frequencies of $\mathbb F_2^8$ with last bit zero, and their words on $B$ are their words on $Q$. Hence $B$ is a triply even set of 64 points. If $B+t=\mathbb F_2^7\setminus B$ for some $t$, the inverse image of $\langle t\rangle$ is a plane that complements $Q$. It remains to treat the sets $B$ without such a translation.
 
-**Proposition 4.1.** Let $B\subset\mathbb F_2^7$ be a triply even set of 64 points such that no translate $B+t$ equals $\mathbb F_2^7\setminus B$. Then $B$ is affinely equivalent to $B_0\times\mathbb F_2^{7-d}$ for one of the eight sets $B_0\subset\mathbb F_2^d$ in Table 3.
+**Proposition 4.1.** Let $B\subset\mathbb F_2^7$ be a triply even set of 64 points such that no translate $B+t$ equals $\mathbb F_2^7\setminus B$. Then $B$ is affinely equivalent to $B_0\times\mathbb F_2^{7-d}$ for one of the eight sets $B_0\subset\mathbb F_2^d$ in Table 4.
 
 *Proof.* The Boolean polynomial $f=1_B$ has degree at most three. Indeed, triple evenness makes the pair intersections of evaluation words divisible by four and the triple intersections even, by the weight formula in the proof of Lemma 2.4. Thus every monomial of degree at most three has an even sum over $B$, and so has the constant. By Boolean inversion the coefficient of the squarefree monomial indexed by $I$ in $f$ is $\sum_{y\in B}\prod_{j\notin I}(1+y_j)\bmod2$, which vanishes when $|I|\ge4$. The phase $F=(-1)^f$ is balanced, and its unnormalized Walsh coefficients are divisible by 32: at nonzero frequencies they equal $-2W_B$.
 
 The support of the transform of a phase consists of the frequencies with nonzero coefficients. By Fourier inversion, a translation $t$ interchanges $B$ with $\mathbb F_2^7\setminus B$ exactly when $a(t)=1$ for every frequency $a$ in the support. Equivalently, the affine span of the support omits zero. Every balanced phase of degree at most two has such a translation. For a quadratic $f$, the difference $f(y+t)+f(y)$ is constant when $t$ lies in the polar radical $H$, and it is a nonconstant affine function otherwise. If the constant were zero for all $t\in H$, grouping the products $F(y)F(y')$ by $y+y'$ would give $(\sum_yF(y))^2=128|H|$, contrary to balance.
 
-It remains to treat cubic $f$. Its cubic part corresponds to an alternating three-form. The first eleven rows of the catalogue [7] give the nonzero types of natural dimension at most seven, extended by zero coordinates. For each row fix the representative cubic $p$ and add every squarefree quadratic correction. There are 21 quadratic coefficients. Translating $p$ by $t$ adds $\sum_it_iq_i$ to their vector, where $q_i$ is the quadratic part of $D_ip$. As $t$ varies, these additions run through the whole span of the $q_i$, so it suffices to enumerate a binary linear complement of that span. An arbitrary affine correction still has to be allowed. Adding a linear function translates the Walsh support, and adding a constant changes all signs. Neither changes divisibility of the Walsh coefficients by 32, so we test divisibility before these changes. Table 2 counts the quadratic representatives that pass, with translations already removed. All other rows of natural dimension at most seven give none.
+It remains to treat cubic $f$. Its cubic part corresponds to an alternating three-form. Rows 1–11 of Table 2 give the nonzero types of natural dimension at most seven, extended by zero coordinates. For each row fix the representative cubic $p$ and add every squarefree quadratic correction. There are 21 quadratic coefficients. Translating $p$ by $t$ adds $\sum_it_iq_i$ to their vector, where $q_i$ is the quadratic part of $D_ip$. As $t$ varies, these additions run through the whole span of the $q_i$, so it suffices to enumerate a binary linear complement of that span. An arbitrary affine correction still has to be allowed. Adding a linear function translates the Walsh support, and adding a constant changes all signs. Neither changes divisibility of the Walsh coefficients by 32, so we test divisibility before these changes. Table 3 counts the quadratic representatives that pass, with translations already removed. Rows 3, 4 and 6–11 give none.
 
-To speed up this test, the program first uses the sections $x_i=x_j=1$. Divisibility of the phase transform by 32 makes the size of $\{f=1\}\cap\{x_i=x_j=1\}$ divisible by four, as one sees by expanding the two coordinate indicators in characters. On the five free bits, half of this size modulo two is an affine function of the quadratic correction coefficients. Indeed the product of two correction monomials has degree at most four on five bits and so an even sum, and their cross term in the weight formula vanishes modulo four. The program solves these necessary affine equations first and then checks all Walsh coefficients.
+The sections $x_i=x_j=1$ give necessary conditions. Divisibility of the phase transform by 32 makes the size of $\{f=1\}\cap\{x_i=x_j=1\}$ divisible by four, as one sees by expanding the two coordinate indicators in characters. On the five free bits, half of this size modulo two is an affine function of the quadratic correction coefficients. Indeed the product of two correction monomials has degree at most four on five bits and so an even sum, and their cross term in the weight formula vanishes modulo four. The program solves these necessary affine equations first and then checks all Walsh coefficients.
 
 | Row of [7] | (support size, affine dimension, number of representatives) |
 |---:|---|
@@ -209,9 +247,9 @@ To speed up this test, the program first uses the sections $x_i=x_j=1$. Divisibi
 
 Table: Cubic phases on $\mathbb F_2^7$ with Walsh coefficients divisible by 32, by the support of the transform.
 
-Let a representative have support $S$. A linear correction $l$ translates the support to $S+l$. The new phase is balanced exactly when $l\notin S$, and it has no translation to its negative exactly when $l\in\operatorname{aff}S$, because then zero lies in the new affine span. For each such $l$ the new support spans a linear space of dimension $d=\dim\operatorname{aff}S$. Hence $B$ is the inverse image of a set $B_0\subset\mathbb F_2^d$ of half size. We enumerate these corrections and both constant signs. Identification up to affine equivalence leaves the eight sets of Table 3. To identify two sets, the program extends a map on a frequency basis of the $d$-space one basis vector at a time, and it tests the signed Walsh values on the current span after each step. Besides the linear change of frequency it allows multiplication by a character, which accounts for translation in point space. Agreement on the full space implies affine equivalence by Fourier inversion. $\square$
+Let a representative have support $S$. A linear correction $l$ translates the support to $S+l$. The new phase is balanced exactly when $l\notin S$, and it has no translation to its negative exactly when $l\in\operatorname{aff}S$, because then zero lies in the new affine span. For each such $l$ the new support spans a linear space of dimension $d=\dim\operatorname{aff}S$. Hence $B$ is the inverse image of a set $B_0\subset\mathbb F_2^d$ of half size. We enumerate these corrections and both constant signs. Identification up to affine equivalence leaves the eight sets of Table 4. To identify two sets, the program extends a map on a frequency basis of the $d$-space one basis vector at a time, and it tests the signed Walsh values on the current span after each step. Besides the linear change of frequency it allows multiplication by a character, which accounts for translation in point space. Agreement on the full space implies affine equivalence by Fourier inversion. $\square$
 
-In Table 3 a point mask encodes $B_0$ as $\sum_{x\in B_0}2^x$ in hexadecimal, with the first coordinate of $x$ as the low bit. The index counts from zero within each row of [7]. The image is $B=B_0\times\mathbb F_2^{7-d}$.
+In Table 4 a point mask encodes $B_0$ as $\sum_{x\in B_0}2^x$ in hexadecimal, with the first coordinate of $x$ as the low bit. The index counts from zero within each row of [7]. The image is $B=B_0\times\mathbb F_2^{7-d}$.
 
 | Row, index | $d$ | Point mask | Row, index | $d$ | Point mask |
 |---|---:|---|---|---:|---|
@@ -222,13 +260,13 @@ In Table 3 a point mask encodes $B_0$ as $\sum_{x\in B_0}2^x$ in hexadecimal, wi
 
 Table: The eight images $B_0$ of Proposition 4.1.
 
-**Lemma 4.2.** If $B$ comes from row and index $(2,0)$ or $(2,2)$ of Table 3, then at most 32 characters are mutually orthogonal on $Q$.
+**Lemma 4.2.** If $B$ comes from row and index $(2,0)$ or $(2,2)$ of Table 4, then at most 32 characters are mutually orthogonal on $Q$.
 
 *Proof.* We first show that at most four characters are mutually orthogonal on $B_0\subset\mathbb F_2^5$. Translate a family so that it contains zero. The other members then lie among the frequencies $a\ne0$ with $W_{B_0}(a)=0$, and their pairwise differences also have this property. There are 18 and 15 such frequencies, respectively, and a direct check finds no four of them whose six pairwise differences are also among them. Families of four exist, for example $\{0,31,22,12\}$ and $\{0,31,27,4\}$. On $B=B_0\times\mathbb F_2^2$ we have $W_B(a,c)=4W_{B_0}(a)$ when $c=0$ and $W_B(a,c)=0$ otherwise. Hence an orthogonal family on $B$ has at most four members with each value of $c$, and at most sixteen in all. For two characters of $Q$ with the same last frequency bit, orthogonality on $Q$ is orthogonality on $B$ of their first seven bits. Hence at most 32 characters are orthogonal on $Q$. $\square$
 
 ## 5. Graph lifts
 
-This section treats the six images of Table 3 other than $(2,0)$ and $(2,2)$. For each of them it enumerates the functions $u$ with a triply even graph $Q$ and removes the graphs that two short tests already settle (Proposition 5.2). Section 6 bounds the remaining graphs.
+This section treats the six images of Table 4 other than $(2,0)$ and $(2,2)$. For each of them it enumerates the functions $u$ with a triply even graph $Q$ and removes the graphs that two short tests already settle (Proposition 5.2). Section 6 bounds the remaining graphs.
 
 Index the 64 positions by $y\in B$. Let $\mathcal C$ be the binary space of affine evaluation words on $B$, of dimension eight, and let $\mathcal C^{(2)}$ be spanned by all pointwise products of two words of $\mathcal C$. All weights of $\mathcal C$ are divisible by eight, so its triple intersections are even and $\mathcal C\subset(\mathcal C^{(2)})^\perp$. We regard $u$ as a binary word of length 64.
 
@@ -256,9 +294,9 @@ Let $D_Q=\{a\ne0:W_Q(a)\ne0\}$. The pair differences of an orthogonal family on 
 
 Table: Graph words modulo $\mathcal C$ that pass Lemma 5.1, the words removed by the two tests in the order shown, and the orbits of the rest.
 
-The last column groups the remaining words modulo $\mathcal C$ under explicit affine permutations of $B$: affine permutations of $B_0$, translations in the free coordinates and elementary shears into a free coordinate. The program verifies that each generator preserves $B$ and extends to an affine map of $\mathbb F_2^7$. It applies the generators and reduces modulo $\mathcal C$ until each orbit closes. Each image is again among the remaining words, and the orbit sizes sum to the previous column, which verifies coverage. Any subgroup of the affine stabilizer of $B$ suffices for this procedure.
+The last column groups the remaining words modulo $\mathcal C$ into the orbits of a group generated by some affine permutations of $B_0$, the translations in the free coordinates and the elementary shears into a free coordinate. All these maps preserve $B$. The program applies the generators and reduces modulo $\mathcal C$ until each orbit closes. Each image is again among the remaining words, and the orbit sizes sum to the previous column, which verifies coverage. Any subgroup of the affine stabilizer of $B$ would serve for this procedure, possibly with more orbits; the counts in the last column are for the group generated by the maps above.
 
-**Proposition 5.2.** Let $Q$ satisfy the hypotheses of Theorem 3.1, and let its image $B$ be one of the six images of Table 3 other than $(2,0)$ and $(2,2)$. Then $Q$ has a plane complement, or at most 32 characters are orthogonal on $Q$, or $Q$ is affinely equivalent to the graph of one of the 157 orbit representatives of Table 4.
+**Proposition 5.2.** Let $Q$ satisfy the hypotheses of Theorem 3.1, and let its image $B$ be one of the six images of Table 4 other than $(2,0)$ and $(2,2)$. Then $Q$ has a plane complement, or at most 32 characters are orthogonal on $Q$, or $Q$ is affinely equivalent to the graph of one of the 157 orbit representatives of Table 5.
 
 *Proof.* This summarizes the enumeration above, by Lemma 5.1 and the two tests. $\square$
 
@@ -268,31 +306,31 @@ This section bounds the orthogonal families on the 157 graphs of Proposition 5.2
 
 **Lemma 6.1.** If five frequencies of $\mathbb F_2^8$ have all ten pair differences in $D_Q$, then at most 32 characters are mutually orthogonal on $Q$.
 
-*Proof.* Translate one of the five frequencies to zero. If their span has dimension three, their differences cover this three-dimensional space $S$: for $s\in S\setminus\{0\}$ the five-point set and its translate by $s$ meet, since $5+5>8$. An orthogonal family then has at most one member in each coset of $S$, hence at most 32 members. If the span has dimension four, use the four nonzero frequencies as a basis of it. Their differences forbid Hamming distances one and two inside each coset of this four-dimensional space. A binary code of length four and minimum distance three has at most two words. Indeed, appending a parity bit makes all distances even and at least four. After translation every nonzero word then has weight four in five positions, and two such distinct words have distance two. Lean 4 checks this bound. Hence each of the sixteen cosets holds at most two members of the family. $\square$
+*Proof.* Translate one of the five frequencies to zero. If their span has dimension three, their differences cover this three-dimensional space $S$: for $s\in S\setminus\{0\}$ the five-point set and its translate by $s$ meet, since $5+5>8$. An orthogonal family then has at most one member in each coset of $S$, hence at most 32 members. If the span has dimension four, use the four nonzero frequencies as a basis of it. Their differences forbid Hamming distances one and two inside each coset of this four-dimensional space. A binary code of length four and minimum distance three has at most two words. Indeed, appending a parity bit makes all distances even and at least four. After translation every nonzero word then has weight four in five positions, and two such distinct words have distance two. Hence each of the sixteen cosets holds at most two members of the family. $\square$
 
-Lemma 6.1 applies to 144 of the 157 representatives. For each of the remaining 13 the subspace $H$ of Table 5, with its basis in eight-bit masks, gives a bound of at most 36. Table 5 identifies these representatives by their graph words $u$ in hexadecimal. Bit $j$ of a word is the value of $u$ at the $j$th point of $B=B_0\times\mathbb F_2^{7-d}$, where the points are in increasing order of their masks, and $Q$ has $u$ as its eighth coordinate. Each representative is the smallest word of its orbit after reduction modulo $\mathcal C$, and the orbit indices count from zero in the order of the enumeration. The last column bounds an orthogonal family inside one coset of $H$. To check it, form all sums of the listed basis vectors. Keep $N=\{h\in H\setminus\{0\}:h\notin D_Q\}$ and join two vertices of $N$ when their difference lies outside $D_Q$. A family in one coset can be translated to contain zero, and its other members then form a clique in $N$. So the bound $b$ holds when $N$ contains no clique of size $b$. A direct recursion checks this: take one vertex, include it with its neighbors or omit it, and stop a branch when fewer than the required number of vertices remain.
+Lemma 6.1 applies to 144 of the 157 representatives. For each of the remaining 13 the subspace $H$ of Table 6, with its basis in eight-bit masks, gives a bound of at most 36. Table 6 identifies these representatives by their graph words $u$ in hexadecimal. Bit $j$ of a word is the value of $u$ at the $j$th point of $B=B_0\times\mathbb F_2^{7-d}$, where the points are in increasing order of their masks, and $Q$ has $u$ as its eighth coordinate. Each representative is the smallest word of its orbit after reduction modulo $\mathcal C$. The last column bounds an orthogonal family inside one coset of $H$. To check it, form all sums of the listed basis vectors. Keep $N=\{h\in H\setminus\{0\}:h\notin D_Q\}$ and join two vertices of $N$ when their difference lies outside $D_Q$. A family in one coset can be translated to contain zero, and its other members then form a clique in $N$. So the bound $b$ holds when $N$ contains no clique of size $b$. A direct recursion checks this: take one vertex, include it with its neighbors or omit it, and stop a branch when fewer than the required number of vertices remain.
 
-| Row, index | Orbit | Graph word | Basis of $H$ | Bound $b$ |
-|---|---:|---|---|---:|
-| 2, 3 | 1 | `02010751328c37dc` | $1,130,4,8,16,32$ | 8 |
-| 2, 3 | 7 | `02010157328cf71c` | $1,130,4,8,16,32$ | 8 |
-| 2, 3 | 24 | `0009424b0009424b` | $17,2,20,8,128$ | 4 |
-| 2, 3 | 25 | `00000f7400000f74` | $145,146,148,152,160$ | 4 |
-| 2, 3 | 27 | `00000fc900000fc9` | $17,20,8,32,128$ | 4 |
-| 5, 1 | 3 | `0000057b09771799` | $1,130,196,136,208,32$ | 9 |
-| 5, 1 | 4 | `000011bd77602b99` | $1,2,4,8,144,160$ | 9 |
-| 5, 1 | 6 | `00090c1b00090c1b` | $1,2,132,8,16,32$ | 9 |
-| 5, 1 | 43 | `001e11a0001e11a0` | $33,162,164,8,48$ | 4 |
-| 5, 1 | 60 | `001e1884001e1884` | $1,130,132,8,48$ | 4 |
-| 5, 1 | 66 | `003603bb003603bb` | $161,2,132,40,16$ | 4 |
-| 5, 1 | 68 | `0003331400033314` | $161,2,132,40,16$ | 4 |
-| 5, 1 | 69 | `00307b6900307b69` | $161,2,132,40,16$ | 4 |
+| Row, index | Graph word | Basis of $H$ | Bound $b$ |
+|---|---|---|---:|
+| 2, 3 | `02010751328c37dc` | $1,130,4,8,16,32$ | 8 |
+| 2, 3 | `02010157328cf71c` | $1,130,4,8,16,32$ | 8 |
+| 2, 3 | `0009424b0009424b` | $17,2,20,8,128$ | 4 |
+| 2, 3 | `00000f7400000f74` | $145,146,148,152,160$ | 4 |
+| 2, 3 | `00000fc900000fc9` | $17,20,8,32,128$ | 4 |
+| 5, 1 | `0000057b09771799` | $1,130,196,136,208,32$ | 9 |
+| 5, 1 | `000011bd77602b99` | $1,2,4,8,144,160$ | 9 |
+| 5, 1 | `00090c1b00090c1b` | $1,2,132,8,16,32$ | 9 |
+| 5, 1 | `001e11a0001e11a0` | $33,162,164,8,48$ | 4 |
+| 5, 1 | `001e1884001e1884` | $1,130,132,8,48$ | 4 |
+| 5, 1 | `003603bb003603bb` | $161,2,132,40,16$ | 4 |
+| 5, 1 | `0003331400033314` | $161,2,132,40,16$ | 4 |
+| 5, 1 | `00307b6900307b69` | $161,2,132,40,16$ | 4 |
 
 Table: Subspace bounds for the 13 representatives that Lemma 6.1 does not cover.
 
 Multiplying $b$ by the number $256/|H|$ of cosets gives a bound of 32 or 36 in every row.
 
-*Proof of Theorem 3.1.* Let $Q$ have no plane complement. By §4 its image is one of the eight sets of Table 3. For $(2,0)$ and $(2,2)$, Lemma 4.2 bounds the orthogonal families by 32. For the other six images, Proposition 5.2, Lemma 6.1 and Table 5 bound them by 36. This contradicts the hypothesis of at least 37 orthogonal characters. $\square$
+*Proof of Theorem 3.1.* Let $Q$ have no plane complement. By §4 its image is one of the eight sets of Table 4. For $(2,0)$ and $(2,2)$, Lemma 4.2 bounds the orthogonal families by 32. For the other six images, Proposition 5.2, Lemma 6.1 and Table 6 bound them by 36. This contradicts the hypothesis of at least 37 orthogonal characters. $\square$
 
 ## 7. Two tiling criteria
 
@@ -310,7 +348,7 @@ The members of $D$ restrict to zero on $Z$, and the other 48 members of $X$ rest
 
 *Which restriction classes can occur together?* We now assume that the intersection contains no triangle and reduce to a configuration on six symbols. Choose five independent elements of $S$ as coordinate units of $Z^*$. The 155 planes of $Z$ are represented by $\{a,b,a+b\}$ with $0<a<b<a+b$ in integer masks, and all five units restrict nontrivially to 40 of them. As $S$ contains no triangle, it omits the ten sums of two units, which leaves sixteen further possible elements. Enumerate their subsets. Keep $S$ only if the intersection of $G(U)$ over the planes $U$ among the 40 on which every element of $S$ restricts nontrivially also contains no triangle. A triangle there would lie in every actual $G(U_L)$ and give a complement. There are 2,259 such supports $S$, or 79 up to permutations of the five coordinates.
 
-For each remaining $S$, a plane with basis $a,b$ partitions $S$ into three classes by the nonzero values of $(a\cdot s,b\cdot s)$. Each class of a layer plane is nonempty and has mass 16. A class of one plane strictly inside a class of another plane therefore excludes these two planes from being layer planes together. Join two planes when this obstruction is absent. The actual layer planes form a clique of this finite graph, which lies in a maximal clique, and the intersection of $G(U)$ over the maximal clique is contained in the actual intersection. Table 6 lists all maximal cliques for which this intersection contains no triangle.
+For each remaining $S$, a plane with basis $a,b$ partitions $S$ into three classes by the nonzero values of $(a\cdot s,b\cdot s)$. Each class of a layer plane is nonempty and has mass 16. A class of one plane strictly inside a class of another plane therefore excludes these two planes from being layer planes together. Join two planes when this obstruction is absent. The actual layer planes form a clique of this finite graph, which lies in a maximal clique, and the intersection of $G(U)$ over the maximal clique is contained in the actual intersection. Table 7 lists all maximal cliques for which this intersection contains no triangle.
 
 | Elements of $S$ | Planes in the maximal clique | Consequence |
 |---|---:|---|
@@ -326,7 +364,7 @@ In the six-element case the functionals $f_1,\dots,f_6$ have exactly one linear 
 
 *The six halfsets.* Fix members $\lambda_i\in X$ over the six functionals and write the six fibers of $X$ as $\lambda_i+B_i$ with halfsets $B_i\subset D$ of eight elements. Let $I_{ij}$ be the set of layers whose matching pairs $i$ and $j$. On a layer $L$ the sum $\sum_{x\in L}(-1)^{(\lambda_i+\lambda_j)\cdot x}$ is zero when the restrictions of $f_i,f_j$ to $U_L$ differ, and it is $\pm4$ when they agree. Dividing by four gives a function $g_{ij}$ of the layer, supported exactly on $I_{ij}$. Orthogonality between the two fibers forces its Fourier transform to vanish on $B_i+B_j$.
 
-Every $I_{ij}$ is nonempty, so some $d\in D$ lies outside $B_i+B_j$, and then $B_i+d=D\setminus B_j$. Hence $B_i$ and $B_j$ have the same group of periods. Applying this to every pair gives one group $R$ for all six halfsets. The shifts outside $B_i+B_j$ form one coset of $R$. A function whose Fourier support lies in one coset of $R$ has absolute value invariant under translation by $R^\perp$. Hence $|I_{ij}|\ge16/|R|$. There are 15 pairs and 48 pairs in the sixteen matchings, so $15\cdot16/|R|\le48$ and $|R|\ge8$. Since $|B_i|=8$, each $B_i$ is a coset of the same three-dimensional space $R$.
+Every $I_{ij}$ is nonempty, so some $d\in D$ lies outside $B_i+B_j$, and then $B_i+d=D\setminus B_j$. Hence $B_i$ and $B_j$ have the same group of periods. Applying this to every pair gives one group $R$ for all six halfsets. The shifts outside $B_i+B_j$ form one coset of $R$. A function whose Fourier support lies in one coset of $R$ has absolute value invariant under translation by $R^\perp$. Hence $|I_{ij}|\ge16/|R|$. The 15 pairs occur 48 times in the sixteen matchings, so $15\cdot16/|R|\le48$ and $|R|\ge8$. Since $|B_i|=8$, each $B_i$ is a coset of the same three-dimensional space $R$.
 
 Every nonzero $r\in R$ is therefore a period of $X$. Indeed $r$ lies in $D$, because $B_i\subseteq D$ and $B_i+r=B_i$. So $r$ preserves $D$ and each fiber $\lambda_i+B_i$. By Lemma 2.2(b), $E$ tiles.
 
@@ -346,7 +384,7 @@ where $Y$ is a six-dimensional subspace of $\mathbb F_2^9$.
 
 *Proof.* A set $T$ of eight points complements $E$ if and only if $(T+T)\cap(E+E)=\{0\}$. Start with an eight-point complement $T$. If four distinct members of $T$ sum to zero, they form an affine plane $a+P$. Choose a fifth member $b$. The differences of $T$ contain $P$ and $a+b+P$, hence the three-dimensional subspace $P+\langle a+b\rangle$, and this subspace complements $E$.
 
-Assume now that no four members sum to zero. An affine relation of $T$ is an even subset with sum zero, so all nonempty relations have six or eight members. The symmetric difference of two different relations is a nonempty relation with at most four members, so there is at most one relation. If it has six members, translate one of them to zero. These six span a four-dimensional space because they satisfy no smaller relation, and their fifteen pair differences are distinct and fill its nonzero part. Any three-dimensional subspace of it complements $E$. If the relation has eight members, removing one leaves an affine basis, and this gives the configuration $C$.
+Assume now that no four members sum to zero. An affine relation of $T$ is an even subset with sum zero, so all nonempty relations have six or eight members. The symmetric difference of two different nonempty relations is a nonempty relation with at most four members, so there is at most one nonempty relation. If it has six members, translate one of them to zero. These six span a four-dimensional space because they satisfy no smaller relation, and their fifteen pair differences are distinct and fill its nonzero part. Any three-dimensional subspace of it complements $E$. If the relation has eight members, removing one leaves an affine basis, and this gives the configuration $C$.
 
 In the remaining case $T$ is an affine basis of a seven-dimensional space. Take $T=\{0,e_1,\ldots,e_7\}$. Every section $B$ of $E$ in a coset of this seven-dimensional space tiles it with $T$. The Walsh transform $W_T(s)=8-2\operatorname{wt}(s)$ vanishes only at weight four, so the tiling identity $\widehat{1_B}\,W_T=0$ away from zero puts the Fourier support of $1_B$ at zero and at weight four. By Fourier inversion the all-ones vector $j$ is a period of every section. Replacing each $e_i$ in $T$ by $e_i+j$ therefore gives the same translates of $E$. The new eight points lie in the hyperplane of even weight, span it, since $x\mapsto x+\operatorname{wt}(x)j$ is linear with kernel $\langle j\rangle$, and sum to zero. Their unique relation has eight members, so again they give $C$. The same seven-coordinate argument appears in [2, §7.1]. $\square$
 
@@ -397,7 +435,7 @@ for linear forms $t,b_1,\dots,b_4$ on $V$. A three-form of contraction rank seve
 
 For $u\in H$ the function $x\mapsto G(x)(u)$ has the same polar form as $x\mapsto t(x)\,\omega(b(u),b(x))$, so their difference is linear. As $G$ vanishes on $X$ and $b(H)=P$, every coordinate of $t(x)b(x)$ agrees on $X$ with an affine function on $V$. The same holds for $(1+t(x))b(x)$. Hence every affine function of the labels on one sheet, extended by zero on the other sheet, agrees on $X$ with an affine function on $V$.
 
-Let $d_0,d_1$ be the affine dimensions of the label sets of the two sheets. The differences within the sheets span spaces $U_0,U_1$ with $U_0+U_1=H$, since one more difference between the sheets spans $V$. Hence $d_0+d_1\ge2r$. The label functions on the two sheets give $1+d_0$ and $1+d_1$ affine functions with disjoint supports. Since $X$ spans, restriction of affine functions to $X$ is injective. We can therefore use $t$, the label coordinates of the two sheets and a constant as part of an affine coordinate system. In these coordinates
+Let $d_0,d_1$ be the affine dimensions of the label sets of the two sheets. The differences within the sheets span spaces $U_0,U_1$ with $U_0+U_1=H$, since one more difference between the sheets spans $V$. Hence $d_0+d_1\ge2r$. On each sheet, the constant and $d_i$ affine coordinates of its label set give $1+d_i$ functions that are linearly independent on that sheet. Extended by zero to the other sheet, they agree on $X$ with affine functions on $V$. The two families vanish on different sheets, so all $2+d_0+d_1$ functions are linearly independent on $X$. Since $X$ spans, restriction of affine functions to $X$ is injective, so the corresponding affine functions on $V$ are independent, and their span contains the constant and $t$. We can therefore use $t$, the label coordinates of the two sheets and a constant as part of an affine coordinate system. In these coordinates
 $$
  X_0=\{(0,p,0,w)\in X\},\qquad X_1=\{(1,0,z,w)\in X\},
  \qquad w\in\mathbb F_2^{8-d_0-d_1}.
@@ -406,7 +444,7 @@ We call the set of points of $X$ with a fixed sheet and label a *cell*. Each cel
 $$
  W_X(s,u,v,h)=F_h(u)+(-1)^sJ_h(v).                                  \tag{8.1}
 $$
-An affine change of coordinates multiplies $W_X$ by an overall sign, which does not affect the support test. Let $m_0=F_0(0)$ and $m_1=J_0(0)$ be the sizes of the two sheets. On every nonzero frequency $u$ of the first label space $|F_0(u)|<m_0$, since both signs occur. The second sheet satisfies the corresponding strict inequality.
+An affine change $x\mapsto Lx+v$ of the coordinates of $X$ replaces $W_X(a)$ by $(-1)^{a\cdot v}W_X(L^{\mathsf T}a)$. It moves the support of $W_X$ by an invertible linear map, which carries three-dimensional subspaces to three-dimensional subspaces, so it does not affect the support test. Let $m_0=F_0(0)$ and $m_1=J_0(0)$ be the sizes of the two sheets. On every nonzero frequency $u$ of the first label space $|F_0(u)|<m_0$, since both signs occur. The second sheet satisfies the corresponding strict inequality.
 
 ### 8.2 Rank five before the two uniform profiles
 
@@ -416,19 +454,19 @@ For $(1,4)$ the two cells of the first sheet hold at most eight points each. By 
 
 At eight points we use Proposition 7.5 for the hyperplane $t=0$, which cuts $X$ into 8 and 56 points. It requires that every frequency $x\in H$ has weight on $E$ divisible by eight, that is $q(x)=0$. The restriction $L(x)=G(x)|_H$ for $x\in H$ is linear, because $T_E(H,H,H)=0$. For a difference $\delta=x+x'$ of two members of $X$ we have $G(\delta)=T_E(x,\delta,\cdot)$. Hence $L(\delta)=0$ for $\delta\in U_0$, and $L(\delta)=\omega(b(\delta),b(\cdot))$ for $\delta\in U_1$. For $x=y_0+y_1$ with $y_i\in U_i$ it follows that $q(x)=L(x)(x)=\omega(b(y_1),b(y_0))$. Here $d_0=0$ gives $b(y_0)=0$, so $q$ vanishes on $H$, and Proposition 7.5 gives a subspace complement of $E$.
 
-For $(2,2)$ each sheet has four cells of total size 32, at least three of them nonempty, each with at most 16 points. The union of two cells of a sheet is an affine section of $X$, so its size is a multiple of four different from four. The affine group of a binary plane permutes its four points arbitrarily. Sorting the cell sizes of each sheet gives ten profiles and 55 unordered pairs of profiles.
+For $(2,2)$ each sheet has four cells of total size 32, at least three of them nonempty, each with at most 16 points. The union of two cells of a sheet is an affine section of $X$, so its size is a multiple of four different from four. The affine group of a binary plane permutes its four points arbitrarily. Sorting the cell sizes of a sheet gives one of ten profiles, so the two sheets give one of 55 unordered pairs of profiles, repetitions allowed.
 
-For $(1,3)$ let $i\le j$ be the sizes of the two cells of the first sheet. They belong to $\{8,12,16\}$, and $m_0=i+j<m_1=64-m_0$. Suppose $|J_0(v)|\notin\{m_0,j-i\}$ for some $v\ne0$. Then the four shifts with all values of $(s,u)$ and $v=0$, together with their four translates by $v$, pass the support test by (8.1). Otherwise enumerate the seven values $J_0(v)\in\{\pm m_0,\pm(j-i)\}$ for $v\ne0$, and invert the transform with $J_0(0)=m_1$. Keep the integer cell sizes between 0 and 16 whose cells span the three label coordinates. Each cut $(m_1\pm J_0(v))/2$ must be a multiple of four different from four. This gives 7,462 labeled arrays.
+For $(1,3)$ let $i\le j$ be the sizes of the two cells of the first sheet. They belong to $\{8,12,16\}$, and $m_0=i+j<m_1=64-m_0$. Suppose $|J_0(v)|\notin\{m_0,j-i\}$ for some $v\ne0$. Then the four shifts with all values of $(s,u)$ and $v=0$, together with their four translates by $v$, pass the support test by (8.1). Otherwise enumerate the seven values $J_0(v)\in\{\pm m_0,\pm(j-i)\}$ for $v\ne0$, and invert the transform with $J_0(0)=m_1$. Keep the integer cell sizes between 0 and 16 whose cells span the three label coordinates. Each cut $(m_1\pm J_0(v))/2$ must be a multiple of four different from four. For the five pairs $(i,j)=(8,8),(8,12),(8,16),(12,12),(12,16)$ this gives 1,219, 4,496, 1,576, 43 and 128 labeled arrays, 7,462 in all.
 
-For each array the program tests the 155 three-dimensional subspaces of the five coordinates $(s,u,v)$. A subspace passes if (8.1) at $h=0$ is nonzero at its seven nonzero points. Only two profiles fail this test. In $(2,2)$ all eight cells have eight points. In $(1,3)$ the two cells of the first sheet have eight points, and the second sheet has six cells of eight points and two empty cells. Any two choices of the empty labels are affinely equivalent.
+For each array the program tests the 155 three-dimensional subspaces of the five coordinates $(s,u,v)$. A subspace passes if (8.1) at $h=0$ is nonzero at its seven nonzero points. One pair of profiles in $(2,2)$ and 28 arrays in $(1,3)$ fail this test. In the pair all eight cells have eight points. In the 28 arrays the two cells of the first sheet have eight points, and the second sheet has six cells of eight points and two empty cells, at any two of its eight labels. Any two choices of the empty labels are affinely equivalent.
 
 ### 8.3 Eight shifts for the uniform profiles
 
 In both remaining profiles the eight occupied cells contain eight points each, in a free space of size sixteen. By Fourier inversion some $h\ne0$ has a nonzero coefficient for at least one cell.
 
-First consider $(2,2)$. At $h=0$, each nonzero frequency of the first label space, with second label frequency zero and either sign $s$, has Walsh magnitude 32. The same holds with the two sheets exchanged. Hence four shifts that run over one label plane at level zero, with an arbitrary sign at each shift, have all their differences in the support of $W_X$. Put $F=F_h$ and $J=J_h$. If both functions are nowhere zero, take the first-axis plane at level zero with the signs $\operatorname{sgn}F(u)$, and the second-axis plane at level $h$ with the signs $\operatorname{sgn}J(v)$. Then the two terms of (8.1) have the same sign at every difference between the two planes.
+First consider $(2,2)$. At $h=0$, each nonzero frequency of the first label space, with second label frequency zero and either sign $s$, has Walsh magnitude 32. The same holds with the two sheets exchanged. For a level $h$ and a fixed $v$, call four shifts $(s_u,u,v,h)$, one for each $u$ in the first label space and with arbitrary sign bits $s_u$, a *first-axis set*, and define *second-axis sets* $(s_v,u,v,h)$ with fixed $u$ likewise. Only their projections to the label space are planes, and Lemma 2.1 needs only their differences. A first-axis set with $v=0$ at level zero has all its differences in the support of $W_X$, and so has a second-axis set with $u=0$ at level zero. Put $F=F_h$ and $J=J_h$. If both functions are nowhere zero, take the first-axis set with $v=0$ at level zero with the signs $\operatorname{sgn}F(u)$, and the second-axis set with $u=0$ at level $h$ with the signs $\operatorname{sgn}J(v)$. Then the two terms of (8.1) have the same sign at every difference between the two sets.
 
-If $F$ has a zero and $J(v_0)\ne0$, take two first-axis planes, over $v=0$ at level zero and over $v=v_0$ at level $h$. A difference between the planes is nonzero in (8.1) if the sign bit at $u$ equals a prescribed value $\ell(u)$ wherever $|F(u)|=|J(v_0)|$. There are at most three prescribed points, and any bits on three distinct points of a binary plane extend to an affine function $\ell(u)=c+l(u)$. Use the sign bits $l(u)$ on the first plane and $c+l(u)$ on the second. At the difference $u+u'$ the sign bit is then $\ell(u+u')$, as required. In the remaining cases $J$ has a zero and $F$ does not vanish identically. Indeed, either $F$ is nowhere zero, or $J$ vanishes identically, and then some cell of the first sheet has a nonzero coefficient at $h$. Since $W_X(s,u,v,h)=(-1)^s\bigl(J_h(v)+(-1)^sF_h(u)\bigr)$, the argument for a zero of $F$ applies with the two sheets exchanged.
+If $F$ has a zero and $J(v_0)\ne0$, take two first-axis sets, with $v=0$ at level zero and with $v=v_0$ at level $h$. A difference between the sets is nonzero in (8.1) if the sign bit at $u$ equals a prescribed value $\ell(u)$ wherever $|F(u)|=|J(v_0)|$. There are at most three prescribed points, and any bits on three distinct points of a binary plane extend to an affine function $\ell(u)=c+l(u)$. Use the sign bits $l(u)$ on the first set and $c+l(u)$ on the second. At the difference $u+u'$ the sign bit is then $\ell(u+u')$, as required. In the remaining cases $J$ has a zero and $F$ does not vanish identically. Indeed, either $F$ is nowhere zero, or $J$ vanishes identically, and then some cell of the first sheet has a nonzero coefficient at $h$. Since $W_X(s,u,v,h)=(-1)^s\bigl(J_h(v)+(-1)^sF_h(u)\bigr)$, the argument for a zero of $F$ applies with the two sheets exchanged.
 
 For $(1,3)$ the two empty labels of the second sheet differ by a direction, and the six occupied labels form the three other pairs in this direction. The two cells of the first sheet form a pair in an independent direction. Modulo these two directions the four pairs are affinely independent. Label the pairs by $g=0,e_1,e_2,e_3$, and use the first pair bit on pair $0$ and the second on the other pairs. For example, if the two pair bits come first, the eight occupied positions are $0,1,4,6,8,10,16,18$.
 
@@ -457,7 +495,7 @@ If $\delta\ge3$, the total capacity is $2^{8-\delta}+2^{8-\Delta}$, which reache
 
 ## 9. Contraction rank six
 
-This section proves tiling at contraction rank six. Section 9.1 chooses coordinates in which the critical map is explicit, §9.2 enumerates the possible arrays of labels and cell sizes, and §9.3 settles the one array that remains. A three-dimensional subspace complement need not exist at this rank, by the example of [2] (Example 2.8).
+This section proves tiling at contraction rank six. Section 9.1 chooses coordinates in which the critical map is explicit, §9.2 enumerates the arrays of labels and cell sizes that pass necessary conditions, and §9.3 settles the one product that remains. A three-dimensional subspace complement need not exist at this rank, by the example of [2] (Example 2.8).
 
 **Theorem 9.1.** Let $(E,X)$ be a 64-point spectral pair in $\mathbb F_2^9$ with $\rho(T_E)=6$. Then $E$ tiles.
 
@@ -473,9 +511,9 @@ For $s=3$ all 64 labels $z$ would have to occur. But $Q(e_i+e_j)=T(e_i,e_j,\cdot
 
 ### 9.2 A finite enumeration of labels and cell sizes
 
-The enumeration runs over all twenty-bit forms, so this step needs no catalogue. Coordinate permutations preserve the normalization above. For each unvisited nonzero form, the program generates its permutation orbit with the five adjacent transpositions. For a representative it computes the six rows $Q(h+e_i)+Q(h)$ of each contraction $T(h,\cdot,\cdot)$, and it keeps the form when the contraction is zero only at $h=0$. The kept representatives with 0, 7 and 14 contractions of rank two number 268, 874 and 750, and no other count occurs. These three classes are the three orbits of $GL(6,2)$ on nondegenerate forms, with 166,656, 468,720 and 357,120 forms.
+The enumeration runs over all twenty-bit forms, so this step needs no catalogue. Coordinate permutations preserve the normalization above. For each unvisited nonzero form, the program generates its permutation orbit with the five adjacent transpositions. For a representative it computes the six rows $Q(h+e_i)+Q(h)$ of each contraction $T(h,\cdot,\cdot)$, and it keeps the form when the contraction is zero only at $h=0$. The kept representatives of permutation orbits with 0, 7 and 14 contractions of rank two number 268, 874 and 750, and no other count occurs. The forms with these three counts are the three orbits of $GL(6,2)$ on nondegenerate forms, and they number 166,656, 468,720 and 357,120.
 
-For each kept form, take $D$ in turn equal to zero, to each line and to each plane of the six-dimensional space $U^*$. The coordinates on a plane can be taken in the order $0,a,b,a+b$ with $a<b<a+b$ in binary notation. List all possible augmented labels. An affine function cuts this list into two halves. If the total capacity of a half, $c$ times its number of labels, lies strictly between zero and eight, the half must be empty in $X$ by Lemma 2.4(iii). Remove it and repeat. Discard lists of total capacity below 64, lists that lose a required label and lists that no longer span. Every surviving list has at most twenty labels and $s=0$ or $1$.
+For each kept form, take $D$ in turn equal to zero, to each line and to each plane of the six-dimensional space $U^*$. The coordinates on a plane can be taken in the order $0,a,b,a+b$ with $a<b<a+b$ in binary notation. List all possible augmented labels. An affine function cuts this list into two parts. If the total capacity of a part, $c$ times its number of labels, lies strictly between zero and eight, the part must be empty in $X$ by Lemma 2.4(iii). Remove it and repeat. Discard lists of total capacity below 64, lists that lose a required label and lists that no longer span. Every surviving list has at most twenty labels and $s=0$ or $1$.
 
 Let $m_j$ be the number of points of $X$ at label $j$. The affine coordinate functions and the constant give binary rows $r$ indexed by the labels. Write
 $$
@@ -487,7 +525,7 @@ $$
 $$
 The program solves these two binary systems in this order. For each pair of solutions it adds multiples of four to reach the total 64, within the capacity and with the seven required labels nonempty. At capacity eight, two full cells form an affine four-flat in $X$, and Proposition 7.1 already gives the conclusion. It therefore suffices to enumerate zero or one full cell, and all other additions are zero or four. These conditions can keep arrays that no spectrum realizes, and the following tests cover those too.
 
-Table 7 counts the arrays of this enumeration in their normalized coordinates, so at capacity eight it contains only arrays with at most one full cell. An array can occur for more than one choice of basis.
+Table 8 counts the arrays of this enumeration over all kept representatives and all spaces $D$, in the coordinates above. At capacity eight it therefore contains only arrays with at most one full cell, and an array can occur for more than one choice of basis.
 
 | First test that applies | Arrays |
 |---|---:|
@@ -499,9 +537,9 @@ Table 7 counts the arrays of this enumeration in their normalized coordinates, s
 
 Table: The weight arrays at contraction rank six, by the first test that settles them.
 
-The tests are as follows. At capacity eight, a full cell and a cell with seven points lie in one affine four-flat. At capacity four, the program searches for four augmented labels forming a plane with total mass at least fifteen, whose inverse image is a four-flat. In both cases Proposition 7.1 shows that $E$ tiles. Otherwise take the Walsh transform of the array on $U\oplus D$, with zero at the missing labels. A nonzero frequency with a coefficient of absolute value above 48 gives a hyperplane section with fewer than eight points, which Lemma 2.4(iii) excludes. For the third test the program lists the 1,395 three-dimensional subspaces of six bits or the 11,811 of seven bits, and it looks for one on whose seven nonzero members the transform is nonzero. These frequencies correspond to points of $V^*$ under the dual of the quotient map, with the same values of $W_X$, so Lemma 2.1 gives a complement.
+The tests are as follows. At capacity eight, a full cell and a cell with seven points lie in one affine four-flat. At capacity four, the program searches for four augmented labels forming a plane with total mass at least fifteen, whose inverse image is a four-flat. In both cases Proposition 7.1 shows that $E$ tiles. Otherwise take the Walsh transform of the array on $U\oplus D$, with zero at the missing labels. A nonzero frequency with a coefficient of absolute value above 48 gives a hyperplane section with fewer than eight points, which Lemma 2.4(iii) excludes. For the third test the program lists the 1,395 three-dimensional subspaces of six bits or the 11,811 of seven bits, and it looks for one on whose seven nonzero members the transform is nonzero. These frequencies correspond to points of $V^*$ under the dual of the quotient map, at which $W_X$ equals the transform of the array, so Lemma 2.1 gives a complement.
 
-In each of the remaining 39 arrays, $s=0$ and sixteen labels carry four points each. The program finds two four-point subsets containing zero, each spanning a three-dimensional space, whose sums are exactly the sixteen labels. To reproduce this step, take all triples of distinct nonzero labels with nonzero sum, adjoin zero, and test each pair of the resulting four-point sets by its sixteen sums. The labels span six dimensions, so the two spans are complementary. One product remains, which §9.3 settles.
+In each of the remaining 39 arrays, $s=0$ and sixteen labels carry four points each. The program finds two four-point subsets containing zero, each spanning a three-dimensional space, whose sums are exactly the sixteen labels. To reproduce this step, take all triples of distinct nonzero labels with nonzero sum, adjoin zero, and test each pair of the resulting four-point sets by its sixteen sums. The labels span six dimensions, so the two spans are complementary. After a change of coordinates all 39 arrays are the same product, which §9.3 settles.
 
 ### 9.3 Four nonzero corners in two character bases
 
@@ -517,7 +555,7 @@ where $C$ uses the two even bases and $U,V$ are orthogonal rational matrices. In
 $$
  \sum_{i,k}\Bigl(\sum_jC_{ij}(UC)_{kj}\Bigr)\Bigl(\sum_l(CV)_{il}(UCV)_{kl}\Bigr)=\sum_{i,k}\bigl((CC^{\mathsf T}U^{\mathsf T})_{ik}\bigr)^2 ,
 $$
-because $VV^{\mathsf T}=I$ makes the two inner sums equal. This is $\|CC^{\mathsf T}U^{\mathsf T}\|_{\rm F}^2>0$, since $CC^{\mathsf T}\ne0$ and $U$ is invertible. Lean 4 checks this lemma. $\square$
+because $VV^{\mathsf T}=I$ makes the two inner sums equal. This is $\|CC^{\mathsf T}U^{\mathsf T}\|_{\rm F}^2>0$, since $CC^{\mathsf T}\ne0$ and $U$ is invertible. $\square$
 
 *Proof of Theorem 9.1.* Lemma 9.2 gives four nonzero coefficients at level $h$. Their positions form a coset of a plane $P$ in the six base frequency bits, whose two generators change a row index and a column index from even to odd weight. At free frequency zero the transform factors as $4W_A(u)W_A(v)$. On three bits $W_A(u)=4-2\operatorname{wt}(u)$, which is nonzero at zero and at every $u$ of odd weight. Hence the nonzero vectors of $P$ pass the support test at level zero, and the coset passes at level $h$. Together they form a three-dimensional space of shifts that complements $E$ by Lemma 2.1. $\square$
 
@@ -545,7 +583,7 @@ Put $D=\operatorname{im}B$, $s=\dim D$ and $c=2^{9-d-s}$. We call $z$ *eligible*
 
 The sum of $g$ over an intersection of at most two affine hyperplanes is even, since the character expansion of its indicator has denominator at most four. Hence the products of any two affine evaluations on $S$ have even sums. For $m>0$ the affine evaluation code on $S$ is therefore self-orthogonal, and its dimension $1+\dim\operatorname{aff}S$ is at most $m/2$. This excludes $m=2,4,6$. At $m=10$ the affine span of $S$ has dimension four. On the sixteen points of this four-flat, the eleven monomials of degree at most two in four affine coordinates are linearly independent functions. Their orthogonal complement in the functions on the flat is the five-dimensional space of affine functions, since the product of an affine function with such a monomial has degree below four and so an even sum. Then the indicator of $S$ would be an affine function of weight ten, which does not exist. If $m=0$, the vector $r$ is a period of $X$.
 
-For $m=8$, each nonzero coefficient of $g$ is $\pm8$, and Parseval's identity gives 32 of them. One coefficient of magnitude eight determines the signs on $S$ up to an overall sign. All coefficients of magnitude eight then form a coset of the annihilator of the direction space $J$ of $S$. Thus $S$ is an affine three-flat with direction $J$, and the points $u$ with $u\cdot r=1$ and $W_X(u)\ne0$ form a coset of $J^\perp$. On each of the 32 cosets of $J$, sum the masses of the fibers of $X$ and divide by two. The resulting integer function $f$ has mean one and value four on the coset $S$. For $F=f-1$ we have $F\ge-1$, so $F^3-F\ge0$, with strict inequality at $S$. Summation gives $\sum F^3>0$. Lean 4 checks this inequality. As $\widehat F(0)=0$, Fourier inversion of $\sum F^3$ gives three distinct nonzero frequencies $a,b,a+b\in J^\perp$ with nonzero coefficients of $F$. At these points $W_X=2W_f\ne0$. Their plane and its translate into the coset found above form a three-dimensional space that complements $E$ by Lemma 2.1. $\square$
+For $m=8$, each nonzero coefficient of $g$ is $\pm8$, and Parseval's identity gives 32 of them. One coefficient of magnitude eight determines the signs on $S$ up to an overall sign. All coefficients of magnitude eight then form a coset of the annihilator of the direction space $J$ of $S$. Thus $S$ is an affine three-flat with direction $J$, and the points $u$ with $u\cdot r=1$ and $W_X(u)\ne0$ form a coset of $J^\perp$. On each of the 32 cosets of $J$, sum the masses of the fibers of $X$ and divide by two. The resulting integer function $f$ has mean one and value four on the coset $S$. For $F=f-1$ we have $F\ge-1$, so $F^3-F\ge0$, with strict inequality at $S$. Summation gives $\sum F^3>0$. As $\widehat F(0)=0$, Fourier inversion of $\sum F^3$ gives three distinct nonzero frequencies $a,b,a+b\in J^\perp$ with nonzero coefficients of $F$. At these points $W_X=2W_f\ne0$, where $W_f(a)=\sum_Cf(C)(-1)^{a\cdot c}$ sums over the cosets $C$ of $J$, with any $c\in C$. Their plane and its translate into the coset found above form a three-dimensional space that complements $E$ by Lemma 2.1. $\square$
 
 **Lemma 10.3.** Let $(E,X)$ be reduced and let $H\subset V$ be a subspace of codimension two with $T(H,H,H)=0$. If a coset of $H$ contains more than 32 members of $X$, then $E$ has a three-dimensional subspace complement.
 
@@ -564,48 +602,52 @@ $$
 $$
 The sum in (10.1) equals $(\sum_Jw_h+S)/2$. Thus one integer square root bounds $L$ for every $A$.
 
-The catalogue [7] gives six types of natural dimension seven (rows 6–11) and twenty of natural dimension eight (rows 12–31). Row 6 has the cubic $x_1(x_2x_3+x_4x_5+x_6x_7)$, so Proposition 8.2 covers it. For every other row, check $D=0$ and every possible image line. At $c=1$ we need $L\ge64$. At $c=2$, Lemma 10.2 settles $L\le37$, applied to the projection along $\ker B$. At $c=4$, $L\le16$ leaves too little capacity or forces sixteen full fibers, which give a period. Thus the thresholds at the capacities $1,2,4$ are $64,38,17$. Only $d=7$ permits $s=2$. For each image plane $\{0,a,b,a+b\}$, the program computes $\sum_{h\in D^\perp}w_h$ from the sums over the three hyperplanes $a^\perp,b^\perp,(a+b)^\perp$, which add up to the total plus twice the desired sum. In every type still under consideration this sum is less than 256, and (10.1) gives $L<64$.
+Table 2 gives the six types of natural dimension seven (rows 6–11) and the twenty of natural dimension eight (rows 12–31). Row 6 has the cubic $x_1(x_2x_3+x_4x_5+x_6x_7)$, so Proposition 8.2 covers it. For every other row, check $D=0$ and every possible image line. At $c=1$ we need $L\ge64$. At $c=2$, Lemma 10.2 settles $L\le37$, applied to the projection along $\ker B$. At $c=4$, $L\le16$ leaves too little capacity or forces sixteen full fibers, which give a period. Thus at least 64, 38 or 17 labels must be occupied when each label has capacity $c=1$, 2 or 4. We call these numbers the thresholds. Only $d=7$ permits $s=2$. For each image plane $\{0,a,b,a+b\}$, the program computes $\sum_{h\in D^\perp}w_h$ from the sums over the three hyperplanes $a^\perp,b^\perp,(a+b)^\perp$, which add up to the total plus twice the desired sum. In every type still under consideration this sum is less than 256, and (10.1) gives $L<64$.
 
-For example, row 13 restricts to $p_0=x_1x_2x_3+x_3x_4x_5+x_6x_7x_8$. At $D=0$ the total is $\sum_hw_h=900$, and the bound gives $L\le45$, above the threshold 38. For the line generated by the first unit it gives $L\le49$, below 64. For the third unit it gives $L\le69$. Table 8 lists the ten pairs of row and image that survive these bounds. A line is encoded by the binary mask of its generator, with the first coordinate as the low bit.
+For example, row 13 restricts to $p_0=x_1x_2x_3+x_3x_4x_5+x_6x_7x_8$. At $D=0$ the total is $\sum_hw_h=900$, and the bound gives $L\le45$, above the threshold 38. For the line generated by the first unit it gives $L\le49$, below 64. For the third unit it gives $L\le69$. Table 9 lists the ten pairs of row and image that survive these bounds. A line is encoded by the binary mask of its generator, with the first coordinate as the low bit.
 
 ### 10.4 Enumerating the affine equations on each slice
 
-For a row and image in Table 8 let $\pi:U^*\to U^*/D$ be the quotient map. Choose a largest coordinate subspace $I\subset U$ of dimension $k$ on which $\pi Q=0$, and a coordinate complement $Y$. For $y\in Y$ put $\delta_y(i)=\pi T(y,i,\cdot)$ and $A_I=(\pi A)|_I$. Given the value $(\pi A)(y)$, the eligible points of the slice $y+I$ satisfy an affine equation with linear part $\delta_y+A_I$. A nonempty solution set has exactly $n_y=|\ker(\delta_y+A_I)|$ elements.
+For a row and image in Table 9 let $\pi:U^*\to U^*/D$ be the quotient map. Choose a largest coordinate subspace $I\subset U$ of dimension $k$ on which $\pi Q=0$, taking the one with the smallest binary mask when there are several, and let $Y$ be spanned by the other coordinates. Table 9 lists the coordinates that span $I$. For $y\in Y$ put $\delta_y(i)=\pi T(y,i,\cdot)$ and $A_I=(\pi A)|_I$. Given the value $(\pi A)(y)$, the eligible points of the slice $y+I$ satisfy an affine equation with linear part $\delta_y+A_I$. A nonempty solution set has exactly $n_y=|\ker(\delta_y+A_I)|$ elements.
 
-Choose a slice that meets $X$ with the largest solution capacity among such slices, and translate a member of $X$ in it to zero. Replacing $G(v)$ by $G(v+t)$ for this member $t$ keeps the constant term zero and adds $T(t,v,\cdot)$ to the linear part. It preserves $T$ and $D$ and permutes the slices with their capacities. With $\rho_I=\operatorname{rank}A_I$ in the new coordinates, the capacity at zero is $2^{k-\rho_I}$. All slices with larger $n_y$ contain no point of $X$ and can be omitted. Thus at most $2^{d-\rho_I}$ positions remain. Each threshold exceeds $2^{d-3}$, so it suffices to enumerate $\rho_I=0,1,2$. List each possible image subspace of that dimension, and map the $k$ units to its members in all ways that span it.
+Among the slices that meet $X$ choose one with the largest $n_y$, and translate a member of $X$ in it to zero. Replacing $G(v)$ by $G(v+t)$ for this member $t$ keeps the constant term zero and adds $T(t,v,\cdot)$ to the linear part. It preserves $T$ and $D$ and permutes the slices with their capacities. With $\rho_I=\operatorname{rank}A_I$ in the new coordinates, $n_0=2^{k-\rho_I}$. All slices with larger $n_y$ contain no point of $X$, and the enumeration omits them. Thus at most $2^{d-\rho_I}$ positions remain. Each threshold exceeds $2^{d-3}$, so it suffices to enumerate $\rho_I=0,1,2$. List each possible image subspace of that dimension, and map the $k$ units to its members in all ways that span it.
 
-To extend $A_I$, group the points of each slice $y$ by $v=\pi Q(y+i)+A_Ii$. A group contributes its size exactly when the outer linear map sends $y$ to $v$. If the outer map is fixed on $J_0\subseteq Y$, each trial value at $t\notin J_0$ fixes all values on $t+J_0$. Sum the sizes of the selected groups. Adding the maximum of this sum on each unassigned coset to the number already obtained bounds the size under any extension, so a branch below the threshold can be discarded. Here the size counts the labels that can still carry points of $X$, so it bounds the number of occupied labels. The thresholds of §10.3 apply to this number, because their arguments use only the occupied labels. Trying all remaining values on one coset doubles the assigned space. At a full assignment the retained labels contain the projection of $X$ for every realization in this normalization. If one side of a nonconstant cut on the $z$ coordinates has capacity below eight, Lemma 2.4(iii) excludes the realization.
+It remains to choose the outer map $\alpha=(\pi A)|_Y$, a linear map $Y\to U^*/D$. In each slice $y$ that is not omitted, group the points $y+i$ by $v=\pi Q(y+i)+A_Ii$. A group has $n_y$ points, and they are eligible exactly when $\alpha(y)=v$. Thus the pair $(A_I,\alpha)$ retains the labels
+$$
+ Z=\bigl\{y+i:\ n_y\le2^{k-\rho_I},\ \pi Q(y+i)+A_Ii=\alpha(y)\bigr\},
+$$
+and $Z$ contains the labels of $X$ for every realization in this normalization. We call $(A_I,\alpha)$ a *full assignment* if $|Z|$ reaches the threshold of §10.3, which applies to $|Z|$ because its arguments use only the occupied labels. To find all full assignments, suppose that $\alpha$ is fixed on a subspace $J_0\subseteq Y$, starting with $J_0=0$. On an unassigned coset $t+J_0$, each trial value $\alpha(t)$ fixes $\alpha$ on $t+J_0$ by linearity and selects one group in each slice of $t+J_0$. For each unassigned coset take the largest total size of the selected groups over all trial values. Adding these maxima to $|Z\cap(J_0+I)|$ bounds $|Z|$ under any extension, so a branch below the threshold can be discarded. Otherwise the program tries on one unassigned coset all values that can still reach the threshold, which doubles $J_0$. If one side of a nonconstant cut on the $z$ coordinates has capacity below eight, Lemma 2.4(iii) excludes the realization.
 
-For $D=0$ the program tests all subspaces of codimension two in $U$ and keeps those on which the tensor vanishes, by evaluating it on all triples of basis vectors. Their inverse images in $V$ satisfy the hypothesis of Lemma 10.3. If the capacity outside one coset is less than 32, that coset contains more than 32 members of $X$, and Lemma 10.3 applies. This test uses the tensor and the positions in the same coordinates for every assignment. For both surviving image lines all assignments already fail the cut test.
+For $D=0$ the program tests all subspaces of codimension two in $U$ and keeps those on which the tensor vanishes, by evaluating it on all triples of basis vectors. Their inverse images in $V$ satisfy the hypothesis of Lemma 10.3. If the capacity outside one coset is less than 32, that coset contains more than 32 members of $X$, and Lemma 10.3 applies. For both surviving image lines all assignments already fail the cut test.
 
-| Row of [7] | Generator | Full assignments | Pass cuts | Majority | 18 labels | 26 labels |
-|---:|---:|---:|---:|---:|---:|---:|
-| 7 | 0 | 645,120 | 0 | 0 | 0 | 0 |
-| 9 | 0 | 809,728 | 56,320 | 56,064 | 0 | 256 |
-| 10 | 0 | 288 | 288 | 0 | 288 | 0 |
-| 11 | 0 | 76,800 | 28,416 | 28,416 | 0 | 0 |
-| 12 | 0 | 43,008 | 0 | 0 | 0 | 0 |
-| 13 | 0 | 23,296 | 1,024 | 1,024 | 0 | 0 |
-| 16 | 0 | 256 | 256 | 256 | 0 | 0 |
-| 18 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 12 | 1 | 2,048 | 0 | 0 | 0 | 0 |
-| 13 | 4 | 2,048 | 0 | 0 | 0 | 0 |
-| Total | | 1,602,592 | 86,304 | 85,760 | 288 | 256 |
+| Row of [7] | Generator | $I$ | Full assignments | Pass cuts | Majority | 18 labels | 26 labels |
+|----------:|---------:|-----:|-----------:|-------:|--------:|-------:|-------:|
+| 7 | 0 | 246 | 645,120 | 0 | 0 | 0 | 0 |
+| 9 | 0 | 146 | 809,728 | 56,320 | 56,064 | 0 | 256 |
+| 10 | 0 | 34 | 288 | 288 | 0 | 288 | 0 |
+| 11 | 0 | 145 | 76,800 | 28,416 | 28,416 | 0 | 0 |
+| 12 | 0 | 3567 | 43,008 | 0 | 0 | 0 | 0 |
+| 13 | 0 | 146 | 23,296 | 1,024 | 1,024 | 0 | 0 |
+| 16 | 0 | 2468 | 256 | 256 | 256 | 0 | 0 |
+| 18 | 0 | 246 | 0 | 0 | 0 | 0 | 0 |
+| 12 | 1 | 23578 | 2,048 | 0 | 0 | 0 | 0 |
+| 13 | 4 | 12456 | 2,048 | 0 | 0 | 0 | 0 |
+| Total | | | 1,602,592 | 86,304 | 85,760 | 288 | 256 |
 
-Table: The slice enumeration at ranks seven and eight. The column "Majority" counts the assignments that Lemma 10.3 settles.
+Table: The slice enumeration at ranks seven and eight. The column $I$ lists the coordinates that span $I$, and the column "Majority" counts the assignments that Lemma 10.3 settles.
 
-The first count includes only complete assignments that reach the threshold after the slice omissions, and different assignments may give the same set of labels. In the example of row 13, every one of the 1,024 assignments with $D=0$ that pass the cut test has a strict majority. The line with generator 4 gives no assignment that passes the cuts.
+Each column counts full assignments $(A_I,\alpha)$, and different assignments may give the same set $Z$. The last two columns count the assignments whose set $Z$ has 18 or 26 labels. In the example of row 13, every one of the 1,024 assignments with $D=0$ that pass the cut test has a strict majority. The line with generator 4 gives no assignment that passes the cuts.
 
 ### 10.5 The two families of rank seven
 
-*Eighteen labels.* Each of the 288 assignments in row 10 gives eighteen cells of capacity four. Use the weight test of §9.2 with seven quotient bits and no required nonempty cell. Write $m_j=a_j+2b_j+4d_j$ for the cell sizes with binary digits. The rows $r$ that evaluate the seven coordinates and the constant on the labels satisfy
+*Eighteen labels.* For each of the 288 assignments in row 10 the set $Z$ has eighteen labels, each of capacity four. Use the weight test of §9.2 with seven quotient bits and no required nonempty cell. Write $m_j=a_j+2b_j+4d_j$ for the cell sizes with binary digits. The rows $r$ that evaluate the seven coordinates and the constant on the labels satisfy
 $$
  \sum_jr_jr'_ja_j\equiv0\pmod2,\qquad
  \sum_jr_jb_j\equiv\tfrac12\sum_jr_ja_j\pmod2 .
 $$
-The first relation says that affine evaluation words meet evenly, and the second that a word has weight divisible by four. The program solves these binary systems in turn and then chooses the fours with $0\le m_j\le4$ and $\sum_jm_j=64$. This gives 51,840 arrays over the 288 assignments, and each of them passes one of the following tests. A label plane with mass at least fifteen lifts to fifteen members of $X$ in an affine four-flat, and Proposition 7.1 applies. An affine cut with fewer than eight points is excluded by Lemma 2.4(iii). Otherwise the program finds a three-dimensional space of points on whose seven nonzero elements the transform of the array is nonzero, and Lemma 2.1 applies, since these points have the same values of $W_X$.
+The first relation says that affine evaluation words meet evenly, and the second that a word has weight divisible by four. The program solves these binary systems in turn and then chooses the fours with $0\le m_j\le4$ and $\sum_jm_j=64$. This gives 51,840 arrays over the 288 assignments, and each of them passes one of the following tests. A label plane with mass at least fifteen lifts to fifteen members of $X$ in an affine four-flat, and Proposition 7.1 applies. An affine cut with fewer than eight points is excluded by Lemma 2.4(iii). Otherwise the program finds a three-dimensional space of points on whose seven nonzero elements the transform of the array is nonzero, and Lemma 2.1 applies, since at these points $W_X$ equals the transform of the array.
 
-*Twenty-six labels.* For all 256 assignments in row 9, the program finds a subspace of codimension two as in §10.4 whose four cosets contain $18,4,4,0$ eligible labels. Call the coset with 18 labels the central sheet $S_0$ and the two cosets with four labels $S_1,S_2$. The program checks the following facts for every assignment, since the counts alone do not imply them. In the seven-dimensional label space it finds a direction such that the quotient by this line maps $S_0$ to a nine-point set. The images of $S_1$ and $S_2$ are affine planes with independent direction spaces $I_1,I_2$, and the image of $S_0$ is a translate of $(I_1\setminus\{0\})+(I_2\setminus\{0\})$. After subtracting this translation, one point from each outer plane extends $I_1+I_2$ by two independent directions. These tests give two independent sheet bits and a two-bit row coordinate $i\in I_1$. The center has the rows $i=1,2,3$, with six labels in each row. Sheet $S_1$ meets each of the four rows once, and $i$ is constant on $S_2$. An affine change by the sheet bit of $S_2$ makes this constant zero. Every coordinate used on the collapsed labels pulls back to an affine evaluation on $X$.
+*Twenty-six labels.* For each of the 256 assignments in row 9, the program finds a subspace of codimension two as in §10.4 whose four cosets $C_0,C_1,C_2,C_3$ contain $18,4,4,0$ labels of $Z$. Call $S_0=Z\cap C_0$ the central sheet and $S_1=Z\cap C_1$, $S_2=Z\cap C_2$ the outer sheets. The program checks the following facts for every assignment, since the counts alone do not imply them. In the seven-dimensional label space it finds a direction such that the quotient by this line maps $S_0$ to a nine-point set. The images of $S_1$ and $S_2$ are affine planes with independent direction spaces $I_1,I_2$, and the image of $S_0$ is a translate of $(I_1\setminus\{0\})+(I_2\setminus\{0\})$. After subtracting this translation, one point from each outer plane extends $I_1+I_2$ by two independent directions. These tests give two independent sheet bits and a two-bit row coordinate $i\in I_1$. The center has the rows $i=1,2,3$, with six labels in each row. Sheet $S_1$ meets each of the four rows once, and $i$ is constant on $S_2$. An affine change by the sheet bit of $S_2$ makes this constant zero. Every coordinate used on the collapsed labels pulls back to an affine evaluation on $X$.
 
 If one of the outer sheets has fewer than sixteen points of $X$, the central coset has more than 32, and Lemma 10.3 applies. Otherwise both outer sheets have sixteen points, four per cell. Let $r_i$ be the numbers of points in the central rows, with total 32, and put $\Gamma(u)=\sum_{i\ne0}r_i(-1)^{u\cdot i}$ for $u\in I_1^*$. For $u\ne0$ the contribution of $S_1$ cancels. At the point with row frequency $u$, sheet bits $t_1,t_2$ and all other coordinates zero, the transform equals, up to one overall sign,
 $$
@@ -613,11 +655,11 @@ $$
 $$
 Since $\sum_{u\ne0}\Gamma(u)=-32$, at most two of the three values $\Gamma(u)$ have magnitude sixteen: three numbers of magnitude sixteen sum to an odd multiple of sixteen. Only those $u$ constrain the sign $(-1)^{t_2}$. Two distinct nonzero $u$ are linearly independent, so the required signs extend to $t_2=\ell(u)$ for a linear functional $\ell$. The map $(u,t_1)\mapsto(u,t_1,\ell(u))$ is linear and injective, so its image is a three-dimensional space of points. At $u=0$ and $t_1=1$ the transform is $32-16+16=32$ up to sign. Thus $W_X$ is nonzero at all seven nonzero points of this space, and it complements $E$ by Lemma 2.1.
 
-This settles every row of Table 8 and proves Theorem 10.1. $\square$
+This settles every row of Table 9 and proves Theorem 10.1. $\square$
 
 ## 11. Contraction rank nine
 
-This section proves the following theorem. A character bound reduces the 317 types of nondegenerate forms in nine variables to ten (§11.2), and §§11.3–11.6 exclude these ten or show that they give a tiling.
+This section proves the following theorem. A character bound reduces the 317 types of nondegenerate forms in nine variables to ten and excludes three of them (§11.2), and §§11.3–11.6 exclude the other seven or show that they give a tiling.
 
 **Theorem 11.1.** Let $(E,X)$ be a 64-point spectral pair in $\mathbb F_2^9$ with $\rho(T_E)=9$. Then $E$ has a three-dimensional subspace complement, and $X$ tiles.
 
@@ -637,7 +679,7 @@ $$
 $$
 The same bound for the quadratic function $q(x+h)+q(x)$ gives $(512-2\operatorname{wt}(q))^2\le32\,\Omega$. A cubic Boolean function in nine variables without constant term has weight divisible by four: in the integer expansion of an exclusive or of monomials, a product of $j$ monomials contributes a multiple of $2^{j-1+9-\min(9,3j)}$, and these exponents are at least two. Thus $\operatorname{wt}(q)$ is at least the first multiple of four at or above $(512-\lfloor\sqrt{32\,\Omega}\rfloor)/2$. Call it $m$. Since $q(0)=0$, we may subtract the $m$ smallest weights $w_h$ with $h\ne0$ from $\Omega$ in (11.2).
 
-The catalogue [7] gives representatives in ten coordinates. A nondegenerate form in nine variables acquires a one-dimensional radical when one adds a zero coordinate, and conversely it descends to the quotient by that radical. This identifies the types we need with the rows of natural dimension nine, of which there are 317. The nine-variable classification [8] has 349 classes, which matches the zero form and the 348 rows of [7] of natural dimension at most nine. The program reads these 348 rows, chooses coordinate vectors with independent contractions and restricts the form to their span, which represents the quotient. On the 317 rows of natural dimension nine it computes all 512 ranks $r_h$. For 268 rows $\Omega<1024$. For another 39 rows the subtraction above violates (11.2). Table 9 lists the remaining ten rows, with the row numbers and variable indices of [7] counted from one. The notation 123 means $x_1x_2x_3$.
+The catalogue [7] gives representatives in ten coordinates. A nondegenerate form in nine variables acquires a one-dimensional radical when one adds a zero coordinate, and conversely it descends to the quotient by that radical. This identifies the types we need with the rows of natural dimension nine, of which there are 317. The nine-variable classification [8] has 349 classes, which matches the zero form and the 348 rows of [7] of natural dimension at most nine. The program reads these 348 rows, chooses coordinate vectors with independent contractions and restricts the form to their span, which represents the quotient. On the 317 rows of natural dimension nine it computes all 512 ranks $r_h$. For 268 rows $\Omega<1024$. For another 39 rows the subtraction above violates (11.2). Table 10 lists the remaining ten rows in the notation of Table\ 2.
 
 | Row | Cubic representative | Argument |
 |---:|---|---|
@@ -647,10 +689,10 @@ The catalogue [7] gives representatives in ten coordinates. A nondegenerate form
 | 37 | 123 + 178 + 345 + 379 + 567 | Critical fibers (§11.5) |
 | 38 | 123 + 456 + 789 | Product (§11.3) |
 | 41 | 134 + 247 + 356 + 389 + 456 | Critical fibers (§11.5) |
-| 46 | 158 + 246 + 368 + 567 + 789 | Parity certificate (§11.2) |
-| 52 | 123 + 178 + 345 + 379 + 568 | Parity certificate (§11.2) |
+| 46 | 158 + 246 + 368 + 567 + 789 | Parity flats (§11.2) |
+| 52 | 123 + 178 + 345 + 379 + 568 | Parity flats (§11.2) |
 | 55 | 123 + 345 + 567 + 789 | Eight layers (§11.6) |
-| 64 | 123 + 145 + 168 + 279 + 357 | Parity certificate (§11.2) |
+| 64 | 123 + 145 + 168 + 279 + 357 | Parity flats (§11.2) |
 
 Table: The ten types of rank nine that survive the bound (11.2).
 
@@ -659,7 +701,11 @@ $$
  \sum_{q(h)=0}w_h
  =\Omega-k\operatorname{wt}(q)+\sum_{w_h<k}(k-w_h)-\sum_{q(h)\ne b_h}|w_h-k| .
 $$
-For each row a certificate in the repository [9] gives lists of nonzero vectors whose evaluation rows sum to zero on every monomial of degree one and two. The sum of $p_0(h)+b_h$ over each list is odd, so by (11.1) $q$ and $b$ disagree somewhere on the list. Give each list its stated positive multiplicity. The total multiplicity at each $h$ is at most its cost, so the last sum in the identity is at least the total multiplicity, which is 30, 28 and 30 for the three rows. Here $m=160$, and $\Omega$ is 1216, 1232 and 1232. Substituting $\operatorname{wt}(q)\ge m$ bounds the first three terms on the right by 1024, 1040 and 1040. Subtracting the losses leaves at most 994, 1012 and 1010, which contradicts (11.2). The program checks every list against its tensor and the 45 monomials.
+For each row we collect affine three-flats of nonzero vectors on which $q$ and $b$ must disagree somewhere. Every monomial of degree one or two sums to zero over an affine three-flat, so by (11.1) the sum of $q(h)+p_0(h)$ over such a flat is zero. Hence, if the sum of $p_0(h)+b_h$ over a flat is odd, then $q$ and $b$ disagree somewhere on the flat. Encode vectors as integers with the first coordinate as the low bit, and give each nonzero $h$ an allowance equal to its cost $|w_h-k|$. Run through the quadruples $x<y<z<h$ of nonzero vectors in lexicographic order and form
+$$
+ F=(x,\ y,\ z,\ x+y+z,\ h,\ x+y+h,\ x+z+h,\ y+z+h).
+$$
+Keep $F$ when its entries increase strictly, all of them have positive allowance and the sum of $p_0+b$ over them is odd, and then lower the allowance of each entry by one. This keeps 32, 30 and 38 flats for the three rows. Each kept flat contains a point with $q(h)\ne b_h$, and each $h$ lies in at most $|w_h-k|$ kept flats, so the last sum in the identity is at least the number of kept flats. Here $m=160$, and $\Omega$ is 1216, 1232 and 1232. Substituting $\operatorname{wt}(q)\ge m$ bounds the first three terms on the right by 1024, 1040 and 1040. Subtracting the numbers of flats leaves at most 992, 1010 and 1002, which contradicts (11.2).
 
 ### 11.3 Two layers and a product
 
@@ -695,7 +741,7 @@ For $r=0$, the layer $11$ has capacity two. The kernel at $10$ is $Z_2+\langle c
 
 If its rank is three, both $p$ and $\ell$ lie in $Z_4^*$, because a rank-one perturbation can lower the rank only when its output and input covectors lie in the image and the row space. At $00$, $10$, $01$ the kernels are $Z_3+Z_2+\langle c\rangle$, $Z_1+Z_2+\langle c\rangle$ and $Z_3+\langle c\rangle$ for a hyperplane $Z_3$ and a line $Z_1$ in $Z_4$. The restricted ranks of $(B_1,B_2,B_1+B_2)$ are $(2,2,4)$, $(0,2,2)$ and $(2,0,2)$. Bound (11.3) gives $36+12+12=60$.
 
-If $M+B_1$ has rank four, its eight-point kernel coset is full, and $B_2$ vanishes on it. Hence $\ell\notin Z_4^*$, since otherwise $Z_2$ would lie in this kernel. If $p$ were also outside $Z_4^*$, the rank would rise to five. Thus $p\in Z_4^*$, and $M+B_2$ has rank at least two. If $\ell(c)=0$, all horizontal kernels contain $c$. The full layer $10$ must sit at the unique label at which both vertical equations are invariant under adding $c$. The other two layers use at most half of their kernel cosets, which gives at most $8+32+16=56$ points. If $\ell(c)=1$, the kernel at $00$ projects bijectively onto $Z_4+Z_2$. Its three restricted ranks are $4,2,6$, and (11.3) gives 30. Now neither $p$ nor $\ell$ lies in $Z_2^*$, so $M+B_2$ has rank three, and the total is at most $30+8+16=54$. This completes rows 33 and 34.
+If $M+B_1$ has rank four, its eight-point kernel coset is full, and the restriction of $B_2$ to the kernel is zero. Hence $\ell\notin Z_4^*$, since otherwise $Z_2$ would lie in this kernel. If $p$ were also outside $Z_4^*$, the rank would rise to five. Thus $p\in Z_4^*$, and $M+B_2$ has rank at least two. If $\ell(c)=0$, all horizontal kernels contain $c$. The full layer $10$ must sit at the unique label at which both vertical equations are invariant under adding $c$. The other two layers use at most half of their kernel cosets, which gives at most $8+32+16=56$ points. If $\ell(c)=1$, the kernel at $00$ projects bijectively onto $Z_4+Z_2$. Its three restricted ranks are $4,2,6$, and (11.3) gives 30. Now neither $p$ nor $\ell$ lies in $Z_2^*$, so $M+B_2$ has rank three, and the total is at most $30+8+16=54$. This completes rows 33 and 34.
 
 ### 11.5 The critical fibers of rows 37 and 41
 
@@ -703,9 +749,9 @@ For each of these tensors the ranks $0,2,4,6$ occur $1,19,108,384$ times. Thus $
 $$
  e=|\{h\in L:q(h)=1\}|+2|\{h:r_h=2,\ q(h)=1\}| .
 $$
-Inequality (11.2) gives $\operatorname{wt}(q)+e\le172$, hence $e\le20$. The correction $q+p_0$ in (11.1) has 45 coefficients, one for each monomial of degree one or two. Evaluate these monomials on $L$. The resulting matrix has rank 28, and the program finds four disjoint bases of its row space among the rows. Some basis has at most five rows with $q=1$. For each basis and each pattern of values of $q$ on its rows with at most five ones, the values of the correction $q+p_0$ on these rows determine its values on $L$ by linearity, and the program computes $e$. Only the zero pattern on $L$ has $e\le20$. Solving $q|_L=0$ leaves 17 free bits. Of the $2^{17}$ resulting truth tables exactly 1,536 have weight at most 172, and each of them has weight 160.
+Inequality (11.2) gives $\operatorname{wt}(q)+e\le172$, hence $e\le20$. The correction $q+p_0$ in (11.1) has 45 coefficients, one for each monomial of degree one or two. Evaluate these monomials on $L$. The resulting matrix has rank 28, and its rows contain four disjoint bases of its row space; the program finds them by a greedy choice from the rows in random order. Some basis has at most five rows with $q=1$. For each basis and each pattern of values of $q$ on its rows with at most five ones, the values of the correction $q+p_0$ on these rows determine its values on $L$ by linearity, and the program computes $e$. Only the zero pattern on $L$ has $e\le20$. Solving $q|_L=0$ leaves 17 free bits. Of the $2^{17}$ resulting truth tables exactly 1,536 have weight at most 172, and each of them has weight 160.
 
-For each table the margin in (11.2) is 24. Call $h$ *live* if the character sum of $x\mapsto h\cdot G(x)$ is nonzero. Suppose $q(h)=q(d)=0$, $T(h,d,\cdot)=0$ and $q(h+d)=1$. Then (11.1) gives $h\cdot G(d)+d\cdot G(h)=1$. If both $h$ and $d$ were live, both terms would vanish by the radical condition of §11.2. For each $h$, sum the weights $w_d$ of all such conflicting $d$. A sum greater than 24 forces $h$ to be inactive. For each of the 1,536 tables exactly three directions fail in this way, all of rank two. Their weights use up the margin of 24, so every other zero direction is live.
+For each table the margin $\sum_{q(h)=0}w_h-1024$ in (11.2) is 24. Call $h$ *live* if the character sum of $x\mapsto h\cdot G(x)$ is nonzero. Suppose $q(h)=q(d)=0$, $T(h,d,\cdot)=0$ and $q(h+d)=1$. Then (11.1) gives $h\cdot G(d)+d\cdot G(h)=1$. If both $h$ and $d$ were live, both terms would vanish by the radical condition of §11.2. For each $h$, sum the weights $w_d$ of all such conflicting $d$. A sum greater than 24 forces $h$ to be inactive. For each of the 1,536 tables exactly three directions fail in this way, all of rank two. Their weights use up the margin of 24. Since an inactive direction contributes nothing to the average that gives (11.2), every other zero direction is live.
 
 Choose the upper triangular matrix $A_0$ with $q+p_0=x\cdot A_0x$. Every other matrix with this property is $A_0+N$ with $N$ alternating. For every live zero direction $h$ and every $d$ in its polar radical we obtain the linear equation
 $$
@@ -725,7 +771,7 @@ If all ranks are at least three, all eight layers must fill affine three-dimensi
 
 First let $H$ be a four-dimensional subspace with $T(H,H,\cdot)=0$. Then $\psi(d)=(G(d)+G(0))|_H$ is a linear map $H\to H^*$, and we show that it has rank at most one. Let $x$ and $x+d$ be two members of $X$ in one coset $c+H$. Then $G(d)+G(0)=T(c,d,\cdot)$, and $\psi(d)=0$ because $T(d,H,\cdot)=0$. In each occupied coset fix one member of $X$. Its differences with the other members of $X$ in that coset are distinct nonzero vectors $d\in\ker\psi$. For each such $d$, the equation $T(c,d,\cdot)=G(d)+G(0)$ has at most $2^{5-r_d}$ solutions $c$ in $V/H$, because $T(\cdot,d,\cdot)$ descends to $V/H$ with rank $r_d$. Counting the fixed members and then the other members gives $|X|\le32+\sum_{0\ne d\in\ker\psi}2^{5-r_d}$. All $r_d\ge2$ by full contraction rank, so a map $\psi$ of rank at least two would give at most $32+3\cdot8=56$ points.
 
-Apply this to the nine four-dimensional spaces $H=W+N_1+N_2$ with lines $N_i\subset U_i$. On these spaces $\psi$ is the restriction of the bilinear form of $M$. Enumerate the 651 planes in the six-dimensional dual. A matrix of rank two has an image plane and a row plane. Fix a basis of the first, and take the six ordered bases of the second to obtain the six matrices for this pair of planes. On $H$ the restriction has rank two exactly when both planes restrict with rank two to $H$. Discarding such pairs leaves 15,600 matrices of rank two. The ranks zero and one give one and 3,969 matrices.
+Apply this to the nine four-dimensional spaces $H=W+N_1+N_2$ with lines $N_i\subset U_i$. On these spaces $\psi$ is the restriction of the bilinear form of $M$. Enumerate the 651 planes in the six-dimensional dual. A matrix of rank two has an image plane and a row plane. Fix a basis of the first, and take the six ordered bases of the second to obtain the six matrices for this pair of planes. On $H$ the restriction has rank two exactly when both planes restrict with rank two to $H$. Discarding such pairs leaves 15,600 matrices of rank two. The ranks zero and one give one and 3,969 matrices. Of these matrices of ranks zero, one and two, 1, 3,969 and 14,872 have the least rank among the four $M_z$, as the translation above requires.
 
 Write $S_t\subseteq\mathbb F_2^2$ for the occupied labels with a given $t$, and $L_t$ for the direction of their affine span. Both sets are nonempty, and $L_0+L_1=\mathbb F_2^2$ because $X$ spans. Identify $W$ with the two label coordinates by their dot product. The equations in the $W$ coordinates give $ta$ and $tb$ as affine evaluations on $X$, and they imply
 $$
@@ -735,17 +781,17 @@ Indeed $t(d\cdot z)$ agrees on the occupied labels with an affine function of $z
 
 By the same equations, each line section of $S_t$, with the other value of $t$ suppressed, is an affine evaluation on $X$. With fewer than four occupied labels each nonempty layer therefore has a size divisible by four and at least eight. With four occupied labels the size of every pair of layers is divisible by four and at least eight, so the four sizes have the same residue, zero or two, modulo four. If both values of $t$ occur at $z$, subtracting their horizontal equations requires a common covector $\tau$ with $\tau+z_W\in\operatorname{im}M_z$, where $z_W$ evaluates $w$ as $aw_1+bw_2$.
 
-Before the two outer quadratic equations are applied, the equation indexed by $t$ restricts each layer to a coset with direction $K'_z=K_z\cap\ker(\ell+z_W)$ for a single covector $\ell$. Use (11.3) on that kernel. For $v\in K'_z\cap W$, the two outer equations change by $(S+tI)v$ for a common two-by-two matrix $S$ of linear terms. Hence a character term in (11.3) is zero if its linear combination has nonzero slope there. The program tries the 64 possible $\ell$, the 16 matrices $S$ and all pairs $(S_0,S_1)$ of nonempty sets of occupied labels, with the same $\ell$ and $S$ for all layers. For each value of $t$ it rounds the bounds from (11.3) down to the conditions above. With four occupied labels it tries the common residues zero and two, and it requires every size to be positive and every sum of two sizes to be at least eight. With fewer labels it requires sizes divisible by four and at least eight. Table 10 gives the numbers of matrices that survive each necessary condition.
+Before the two outer quadratic equations are applied, the equation indexed by $t$ restricts each layer to a coset with direction $K'_z=K_z\cap\ker(\ell+z_W)$ for a single covector $\ell$. Use (11.3) on that kernel. For $v\in K'_z\cap W$, the two outer equations change by $(S+tI)v$ for a common two-by-two matrix $S$ of linear terms. Hence a character term in (11.3) is zero if its linear combination has nonzero slope there. The program tries the 64 possible $\ell$, the 16 matrices $S$ and all pairs $(S_0,S_1)$ of nonempty sets of occupied labels, with the same $\ell$ and $S$ for all layers. For each value of $t$ and each admissible residue, zero or two with four occupied labels and zero otherwise, it lowers every bound from (11.3) to the largest number not above it with that residue modulo four. It rejects the residue if some size is not positive, if two sizes sum to less than eight with four labels, or if some size is below eight with fewer labels, and it keeps the largest total over the remaining residues. A choice passes when the totals for $t=0$ and $t=1$ add up to at least 64. The first test uses these rounded bounds from (11.3) on the kernels $K_z$, together with the label conditions above and a common $\tau$. The second uses $K'_z$ for a common $\ell$, and the third adds the cancellations from a common $S$. Table 11 gives the numbers of matrices that survive each test.
 
-| Least rank | Matrices | Label and common $\tau$ tests | Common $\ell$ | Common $S$ |
-|---:|---:|---:|---:|---:|
-| 0 | 1 | 1 | 1 | 1 |
-| 1 | 3,969 | 396 | 12 | 0 |
-| 2 | 15,600 | 36 | 0 | 0 |
+| Rank of $M$ | Matrices | Least rank | Label and common $\tau$ tests | Common $\ell$ | Common $S$ |
+|----------:|--------:|---------:|--------------------:|---------:|----------:|
+| 0 | 1 | 1 | 1 | 1 | 1 |
+| 1 | 3,969 | 3,969 | 396 | 12 | 0 |
+| 2 | 15,600 | 14,872 | 36 | 0 | 0 |
 
-Table: The matrices $M$ for row 55 that survive each test.
+Table: The matrices $M$ for row 55 that survive each test. The column "Least rank" counts those of least rank among the four $M_z$.
 
-The two final configurations differ by exchanging $t=0$ and $t=1$. Choose $t$ so that $M=0$, $\ell=0$, $S=0$, all four labels occur at $t=0$, and only $z=00$ occurs at $t=1$. At $t=0$ the bounds in the order $00,10,01,11$ are $36,6,6,2$, and the remaining layer has capacity 16. A nonempty layer $11$ forces the residue two, so the sizes are $34,6,6,2,16$.
+Only the zero matrix survives, with two choices of $(\ell,S,S_0,S_1)$. They differ by exchanging $t=0$ and $t=1$, which replaces $S$ by $S+I$. Choose $t$ so that $M=0$, $\ell=0$, $S=0$, all four labels occur at $t=0$, and only $z=00$ occurs at $t=1$. At $t=0$ the bounds in the order $00,10,01,11$ are $36,6,6,2$, and the remaining layer has capacity 16. A nonempty layer $11$ forces the residue two, so the sizes are $34,6,6,2,16$.
 
 On $t=0$, $z=00$, the solutions of all critical equations are invariant under $W$. Their number is a multiple of four between 34 and 36, so adding the two missing points gives 36 points. These form a union of cosets of the plane $W$, so their sum is zero. In the other three layers at $t=0$ all solutions occur, by equality with the bounds. In each of them, adding a vector of $W$ annihilated by $z_W$ preserves every equation. These three layers split into $3,3,1$ pairs along the three different lines of $W$, and their three sums add to zero. In the last layer $t=1$, $z=00$, the two outer equations give the two $W$ coordinates as quadratic functions of the four outer coordinates, since their slope on $W$ is the identity. This graph has all 16 inputs. Every polynomial of degree at most two on four bits has even weight, so this layer also has sum zero. The enlarged 66-point set therefore has sum zero. Removing two different points gives a nonzero sum for $X$, which contradicts Lemma 2.4(ii). This excludes the last configuration and completes the proof of Theorem 11.1. $\square$
 
@@ -757,7 +803,7 @@ If $E$ is triply even, it has a three-dimensional subspace complement: by Lemma 
 
 ## AI use
 
-GPT-6.2 Astra (OpenAI) found the proofs in this paper, wrote the programs that check the finite steps and the Lean 4 proofs of the auxiliary lemmas, and wrote first versions of the text. Instances of GPT-6.2 Sol (OpenAI) started by Astra repeated the computations with separate programs: the eight images, the graph orbits and the thirteen subspace bounds of §§4–6, the configurations of §7.1, the profiles and arrays of §8, the example of [2], the case $m=8$ of Lemma 10.2, the ten rows of Table 8, the screen of the 317 types and the certificates for rows 46, 52 and 64. They also checked the arguments of §7. Claude Opus 5.5 (Anthropic) refereed the proof. With its own programs it recomputed the classification of §4 and the enumeration of §5, computed the largest orthogonal families on the 13 remaining graphs of §6 and compared the catalogue with [7]. Other instances of Claude Opus 5.5 rechecked §§7–11. Claude Opus 5.5 assembled and revised this paper and wrote the Chinese copy. GPT-6.2 Astra refereed an earlier version of the paper. I set the task, coordinated the models and checked the results, and I am responsible for the paper.
+GPT-6.2 Astra (OpenAI) found the proofs in this paper, wrote the programs that check the finite steps and the Lean 4 proofs of the auxiliary lemmas, and wrote first versions of the text. Instances of GPT-6.2 Sol (OpenAI) started by Astra repeated the computations with separate programs: the eight images, the graph orbits and the thirteen subspace bounds of §§4–6, the configurations of §7.1, the profiles and arrays of §8, the example of [2], the case $m=8$ of Lemma 10.2, the ten rows of Table 9 and the screen of the 317 types. They also checked the arguments of §7. Claude Opus 5.5 (Anthropic) refereed the proof. With its own programs it recomputed the classification of §4 and the enumeration of §5, computed the largest orthogonal families on the 13 remaining graphs of §6 and compared the catalogue with [7]. Other instances of Claude Opus 5.5 rechecked §§7–11. Claude Opus 5.5 assembled and revised this paper and wrote the Chinese copy. GPT-6.2 Astra refereed an earlier version of the paper. GPT-6.3 Astra (OpenAI) refereed this revision and proposed the construction of the flats in §11.2. I set the task, coordinated the models and checked the results, and I am responsible for the paper.
 
 ## References
 

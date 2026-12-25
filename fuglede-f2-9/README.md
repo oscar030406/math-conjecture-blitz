@@ -37,7 +37,7 @@ Several steps of the proof are finite enumerations. These scripts repeat them an
 | `python scripts/rank_five.py` | Theorem 8.1 (§8) | 1 s |
 | `python scripts/cubic_orbits.py --rank-six` | Theorem 9.1 (§9.2) | 40 s |
 | `python scripts/high_radical.py` | Theorem 10.1 (§10) | 1 min |
-| `python scripts/cubic_orbits.py` | Theorem 11.1 (§11) | 5 s |
+| `python scripts/cubic_orbits.py` | Theorem 11.1 (§11) | 10 s |
 | `python scripts/verify.py` | Example 2.8 | 1 s |
 
 Two optional comparisons use files published by other authors:

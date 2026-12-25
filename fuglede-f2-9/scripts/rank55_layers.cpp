@@ -104,7 +104,7 @@ int slice_size(int occupied, const Caps& caps) {
 struct Search {
     std::array<Mask, 64> perpendicular{};
     std::array<std::vector<Shape>, 16> shapes;
-    std::array<int, 3> totals{};
+    std::array<int, 3> totals{}, least{};
     std::array<std::array<int, 3>, 3> passes{};
     std::vector<std::array<int, 4>> terminal;
 
@@ -138,6 +138,7 @@ struct Search {
             if (std::popcount(kernels[z]) > (64 >> r)) return;
             coarse[z] = capacity(kernels[z], 0, 0);
         }
+        ++least[r];
         std::vector<Shape> allowed;
         for (Shape shape : shapes[middle_kernel]) {
             Mask shared = ~Mask(0);
@@ -218,14 +219,16 @@ int main() {
                 for (int b : {rows.a, rows.b, rows.a ^ rows.b})
                     if (a != b) search.inspect(2,image.a,image.b,a,b);
         }
-    const std::array<int,3> totals = {1,3969,15600};
+    const std::array<int,3> totals = {1,3969,15600}, least = {1,3969,14872};
     const std::array<std::array<int,3>,3> passes = {{{1,1,1},{396,12,0},{36,0,0}}};
-    require(search.totals == totals && search.passes == passes, "Horizontal rank census");
+    require(search.totals == totals && search.least == least && search.passes == passes,
+            "Horizontal rank census");
     std::sort(search.terminal.begin(), search.terminal.end());
     const std::vector<std::array<int,4>> expected = {{0,0,15,1},{0,9,1,15}};
     require(search.terminal == expected, "Terminal labels, slopes and occupied slices");
     for (int r = 0; r < 3; ++r)
-        std::cout << "Horizontal rank " << r << ": " << totals[r] << " matrices, "
+        std::cout << "Horizontal rank " << r << ": " << totals[r] << " matrices, " << least[r]
+                  << " of least rank, "
                   << passes[r][0] << ", " << passes[r][1] << ", " << passes[r][2] << " survive.\n";
     std::cout << "Both terminal configurations use the zero matrix and exchange the two slices.\n";
 }

@@ -4,7 +4,6 @@ import argparse
 from collections import Counter
 from functools import reduce
 from itertools import combinations
-import json
 from math import isqrt
 from operator import xor
 import os
@@ -113,37 +112,44 @@ def screen(forms):
     require(stages == {"gauss": 268, "weight": 39}, "Contraction census")
     require(set(survivors) == {32,33,34,37,38,41,46,52,55,64}, "Remaining orbits")
     print("317 types of natural dimension nine: 268 have Omega < 1024, 39 fail the weight "
-          "subtraction, and the 10 rows of Table 9 remain.", flush=True)
+          "subtraction, and the 10 rows of Table 10 remain.", flush=True)
     return survivors
 
 
-def check_parity_witnesses(survivors):
-    certificates = json.loads((HERE / "cubic_parity.json").read_text(encoding="ascii"))
-    require(set(certificates) == {"46", "52", "64"}, "Parity certificate indices")
-    for label, record in certificates.items():
-        terms, weights, minimum = survivors[int(label)]
+PARITY_FLATS = {46: (32, 0), 52: (30, 16), 64: (38, 16)}
+
+
+def parity_flats(survivors, k=2):
+    """Count affine three-flats on which q must differ from b, each h in at most |w_h - k|."""
+    for label, expected in PARITY_FLATS.items():
+        terms, weights, minimum = survivors[label]
         cubic = cubic_truth(terms)
-        threshold = record["threshold"]
-        require(threshold > 0, "Parity threshold must be positive")
-        target = [int(w < threshold) for w in weights]
-        costs = [abs(w - threshold) for w in weights]
-        costs[0] = 0
-        margin = (sum(weights) - threshold * minimum
-                  + sum(max(threshold - w, 0) for w in weights) - 1024)
-        penalty = 0
-        for multiplicity, points in record["checks"]:
-            require(multiplicity > 0 and len(set(points)) == len(points) and
-                    all(0 < x < 512 for x in points), "Invalid parity check")
-            require(reduce(xor, (ROWS[x] for x in points), 0) == 0,
-                    "A check fails to annihilate a quadratic coordinate")
-            require(sum(cubic[x] ^ target[x] for x in points) % 2 == 1,
-                    "A parity check misses its target")
-            for x in points:
-                costs[x] -= multiplicity
-                require(costs[x] >= 0, "Overlapping witness exceeds a point's cost")
-            penalty += multiplicity
-        require(penalty > margin, "Parity loss does not exclude the orbit")
-        print(f"Row {label}: loss {penalty} exceeds margin {margin}.")
+        target = [int(w < k) for w in weights]
+        allowance = [abs(w - k) for w in weights]
+        allowance[0] = 0
+        margin = sum(weights) - k * minimum + sum(max(k - w, 0) for w in weights) - 1024
+        eligible = [h for h in range(1, 512) if allowance[h]]
+        flats = 0
+        for x, y, z in combinations(eligible, 3):
+            w = x ^ y ^ z
+            if w <= z or not (allowance[x] and allowance[y] and allowance[z] and allowance[w]):
+                continue
+            for h in eligible:
+                if h <= w:
+                    continue
+                flat = (x, y, z, w, h, x ^ y ^ h, x ^ z ^ h, y ^ z ^ h)
+                if any(a >= b for a, b in zip(flat, flat[1:])) or not all(allowance[v] for v in flat):
+                    continue
+                if sum(cubic[v] ^ target[v] for v in flat) % 2:
+                    require(reduce(xor, (ROWS[v] for v in flat), 0) == 0,
+                            "A flat fails to annihilate a quadratic coordinate")
+                    for v in flat:
+                        allowance[v] -= 1
+                    flats += 1
+                    if not (allowance[x] and allowance[y] and allowance[z] and allowance[w]):
+                        break
+        require((flats, margin) == expected and flats > margin, "Parity flats")
+        print(f"Row {label}: {flats} parity flats exceed the margin {margin}.", flush=True)
 
 
 def solve(rows):
@@ -233,7 +239,7 @@ def main():
             subprocess.run([compile_check("rank_six", Path(tmp))], check=True)
         return
     survivors = screen(args.forms)
-    check_parity_witnesses(survivors)
+    parity_flats(survivors)
     with tempfile.TemporaryDirectory(prefix="fuglede-cubic-") as tmp:
         directory = Path(tmp)
         fibers = compile_check("critical_fibers", directory)

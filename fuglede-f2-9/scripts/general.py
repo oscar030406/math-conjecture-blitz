@@ -122,7 +122,7 @@ def verify_lifts(model, core, executable):
         residual += 1
     require(not bounds, "Unused terminal certificate")
     print(f"Image {model['points'][2:]}: {counts[0]:,} valid words, {counts[3]:,} remaining, "
-          f"{len(orbits)} orbits, {residual} bounds from Table 5.", flush=True)
+          f"{len(orbits)} orbits, {residual} bounds from Table 6.", flush=True)
     return counts[3], len(orbits), residual
 
 
@@ -153,7 +153,7 @@ def main():
             total += n
             local += r
     require((small, words, total, local) == (2, 220029, 157, 13), "Final affine core or graph coverage")
-    print("157 orbits of 220,029 words: Lemma 6.1 settles 144 and Table 5 settles 13. "
+    print("157 orbits of 220,029 words: Lemma 6.1 settles 144 and Table 6 settles 13. "
           "No graph admits more than 36 mutually orthogonal characters.")
 
 

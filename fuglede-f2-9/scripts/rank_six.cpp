@@ -102,7 +102,7 @@ void run() {
     require(census.tested == 179075565 && census.flat == 12110281 && census.cut == 7043081 &&
             census.support == 159922164 && census.product == 39, "Weight census");
     std::cout << "Forms with 0, 7 and 14 contractions of rank two: 268, 874, 750.\n"
-              << "Table 7. At least 15 members of X in an affine four-flat: " << census.flat << ".\n"
+              << "Table 8. At least 15 members of X in an affine four-flat: " << census.flat << ".\n"
               << "Proper affine span or a four-point hyperplane section: " << census.cut << ".\n"
               << "A three-dimensional space in the support of the transform: " << census.support << ".\n"
               << "Uniform product of two four-point affine bases: " << census.product << ".\n"

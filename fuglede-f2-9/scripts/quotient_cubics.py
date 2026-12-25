@@ -222,4 +222,4 @@ def classify(models, source):
                 2: {(13, 5): 10, (16, 5): 6, (16, 6): 30}, 5: {(16, 6): 7}}
     require(rows == set(range(1, 12)) and profiles == expected and seen == targets.keys(),
             "Cubic enumeration or affine core coverage")
-    print("Table 2: 1576, 46 and 7 cubic phases in rows 1, 2 and 5. Table 3: eight images B_0.")
+    print("Table 3: 1576, 46 and 7 cubic phases in rows 1, 2 and 5. Table 4: eight images B_0.")
