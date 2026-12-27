@@ -31,3 +31,7 @@ srcDir = "fuglede-f2-9/lean"
 [[lean_lib]]
 name = "DirectSumDims"
 srcDir = "direct-sum-dimensions/lean"
+
+[[lean_lib]]
+name = "SumDominant"
+srcDir = "largest-sum-dominant-subset/lean"
