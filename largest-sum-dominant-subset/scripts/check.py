@@ -1,199 +1,133 @@
-"""Finite computations behind the proof of Chu's conjecture on sum-dominant sets.
+"""Finite computations for the paper "The largest sum-dominant subsets of an interval".
 
-A finite set A of integers is sum-dominant when |A+A| > |A-A|. Run with Python 3.10 or later
-(standard library only):
+Run with Python 3.10 or later (standard library only):
 
     python scripts/check.py
 
-The script stops with an AssertionError at the first value that differs from the paper and
-prints "all checks passed" at the end. Sets are bit masks: bit x of a mask is set when x
-belongs to the set.
+The program stops with an AssertionError at the first value that differs from the paper and
+prints "all checks passed" at the end. A finite set of nonnegative integers is a bit mask:
+bit x is set when x belongs to the set.
 """
-import itertools
-import random
+from itertools import combinations
 
 
-def popcount(m):
-    return bin(m).count("1")
+def mask(elements):
+    return sum(1 << x for x in elements)
 
 
-def excess(mask, n):
-    """|A+A| - |A-A| for the set A contained in [0, n-1] that `mask` describes."""
-    sums = diffs = 0
-    for a in range(n):
-        if mask >> a & 1:
-            sums |= mask << a
-            diffs |= (mask << (n - 1)) >> a
-    return popcount(sums) - popcount(diffs)
+def interval(a, b):
+    return mask(range(a, b + 1))
 
 
-def removals(n, k):
-    """Masks of the subsets of [0, n-1] that miss exactly k elements, with the missing elements."""
-    full = (1 << n) - 1
-    for removed in itertools.combinations(range(n), k):
-        mask = full
-        for x in removed:
-            mask ^= 1 << x
-        yield mask, removed
-
-
-def sums_below(x, y, w):
-    """Mask of (X+Y) intersected with [0, w-1]."""
+def add(a, b):
+    """The sumset of two sets."""
     out = 0
-    for a in range(w):
-        if x >> a & 1:
-            out |= y << a
-    return out & ((1 << w) - 1)
+    while a:
+        low = a & -a
+        out |= b * low
+        a ^= low
+    return out
+
+
+def sizes(a, n):
+    """|A+A| and |A-A| for a subset A of [0, n-1]. A-A is a translate of A + (n-1-A)."""
+    sums = differences = 0
+    for x in range(n):
+        if a >> x & 1:
+            sums |= a << x
+            differences |= a << (n - 1 - x)
+    return sums.bit_count(), differences.bit_count()
+
+
+def excess(a, n):
+    sums, differences = sizes(a, n)
+    return sums - differences
 
 
 def fringe_value(p, q):
-    """F(P, Q) for finite sets P, Q of positive integers (Section 2).
-
-    X and Y are the complements of P and Q in the nonnegative integers. Every missing sum lies
-    in P or in Q (Lemma 2.2), so it suffices to count the sums in [0, w-1], w = max(P, Q) + 1.
-    """
-    w = max(p.bit_length(), q.bit_length(), 1)
-    full = (1 << w) - 1
-    x, y = full ^ p, full ^ q
-    missing = lambda a, b: w - popcount(sums_below(a, b, w))
+    """F(P, Q). Every integer missing from X+X, Y+Y or X+Y lies in P or in Q (Lemma 2.2)."""
+    everything = (1 << max(p.bit_length(), q.bit_length())) - 1
+    x, y = everything & ~p, everything & ~q
+    missing = lambda a, b: (everything & ~add(a, b)).bit_count()
     return 2 * missing(x, y) - missing(x, x) - missing(y, y)
 
 
-def elements(mask):
-    return [i for i in range(mask.bit_length()) if mask >> i & 1]
+def ends(p, q, n):
+    """The set A_{P,Q}: the interval [0, n-1] without P and without the reflection of Q."""
+    return interval(0, n - 1) & ~p & ~mask(n - 1 - x for x in range(n) if q >> x & 1)
 
 
-def check_fringe_formula(trials=4000):
-    """Proposition 2.3: Delta(A) = F(P, Q) when 0, n-1 lie in A, |R| <= r and n >= 2r+1."""
-    rng = random.Random(20261225)
-    for _ in range(trials):
-        r = rng.randint(1, 9)
-        n = rng.randint(2 * r + 1, 4 * r + 20)
-        removed = rng.sample(range(1, n - 1), min(rng.randint(0, r), n - 2))
-        mask = (1 << n) - 1
-        p = q = 0
-        for x in removed:
-            mask ^= 1 << x
-            if x < 2 * r:
-                p |= 1 << x
-            if x >= n - 2 * r:
-                q |= 1 << (n - 1 - x)
-        assert excess(mask, n) == fringe_value(p, q), (n, sorted(removed))
-    print(f"Proposition 2.3 holds for {trials} random sets")
-
-
-def check_fringe_maxima():
-    """G(r) for r <= 8 from its definition: 0 for r <= 6, 1 for r = 7, 2 for r = 8."""
-    expected = [0, 0, 0, 0, 0, 0, 1, 2]
-    for r, value in enumerate(expected, start=1):
-        masks = range(0, 1 << r, 2)  # subsets of [1, r-1]
-        pairs = [(p, q) for p in masks for q in masks if popcount(p) + popcount(q) <= r]
-        g = max(fringe_value(p, q) for p, q in pairs)
-        assert g == value, (r, g)
+def check_first_values():
+    """G(r) for r <= 8 and the pairs that attain G(7)."""
+    values = []
+    for r in range(1, 9):
+        subsets = range(0, 1 << r, 2)  # the subsets of [1, r-1]
+        pairs = [(p, q) for p in subsets for q in subsets if p.bit_count() + q.bit_count() <= r]
+        value = {pair: fringe_value(*pair) for pair in pairs}
+        values.append(max(value.values()))
         if r == 6:
             assert len(pairs) == 848
-            print(f"G(6) = 0: no pair among the {len(pairs)} pairs for r = 6 has a positive fringe value")
-    print("G(1), ..., G(8) =", ", ".join(map(str, expected)))
+        if r == 7:
+            k, l = (mask({3, 5, 6}), mask({2, 4, 5, 6})), (mask({3, 4, 6}), mask({1, 4, 5, 6}))
+            assert {pair for pair in pairs if value[pair] == 1} == {k, k[::-1], l, l[::-1]}
+    assert values == [0, 0, 0, 0, 0, 0, 1, 2]
+    print("G(1), ..., G(8) =", *values)
 
 
-def check_theorem_3_1():
-    """Theorem 3.1 by brute force for (n, r) = (24, 6) and (28, 7), and Corollary 3.2.
-
-    The largest excess of a subset of [0, n-1] that misses at most r elements is G(6) = 0 for
-    n = 24 and G(7) = 1 for n = 28. For n = 28 exactly four sets reach it.
-    """
-    for n, r, value, size in ((24, 6, 0, 190051), (28, 7, 1, 1683218)):
-        best, where, tested = None, [], 0
-        for k in range(r + 1):
-            for mask, removed in removals(n, k):
-                tested += 1
-                e = excess(mask, n)
-                if best is None or e > best:
-                    best, where = e, []
-                if e == best:
-                    where.append(removed)
-        assert (best, tested) == (value, size), (n, best, tested)
-        print(f"n = {n}: the largest excess of the {tested} sets with at most {r} missing elements is {best}")
-    four = [(1, 4, 5, 6, 21, 23, 24), (2, 4, 5, 6, 21, 22, 24),
-            (3, 4, 6, 21, 22, 23, 26), (3, 5, 6, 21, 22, 23, 25)]
-    assert sorted(where) == four, where
-    for removed in four:
-        print(f"    sum-dominant for n = 28: [0, 27] minus {list(removed)}")
-
-
-def check_small_n():
-    """Theorem 1.1 for 16 <= n <= 23: no sum-dominant subset misses at most 6 elements.
-
-    For n = 15 the only sum-dominant sets that miss at most 6 elements are Chu's set
-    {0, 1, 2, 4, 5, 9, 12, 13, 14} and its reflection.
-    """
-    total = 0
-    for n in range(15, 24):
-        found, tested = [], 0
-        for k in range(7):
-            for mask, removed in removals(n, k):
-                tested += 1
-                if excess(mask, n) > 0:
-                    found.append(removed)
+def check_intervals():
+    """The sum-dominant subsets of [0, n-1] that miss at most seven elements, 15 <= n <= 27."""
+    cases = 0
+    for n in range(15, 28):
+        full, found = interval(0, n - 1), []
+        for k in range(8):
+            for missing in combinations([1 << x for x in range(n)], k):
+                gone = sum(missing)
+                if excess(full - gone, n) > 0:
+                    found.append(gone)
+                cases += 16 <= n <= 23 and k <= 6
         if n == 15:
-            assert found == [(3, 4, 6, 7, 8, 11), (3, 6, 7, 8, 10, 11)], found
+            chu = full - mask({0, 1, 2, 4, 5, 9, 12, 13, 14})
+            assert {g for g in found if g.bit_count() <= 6} == {chu, mask(14 - x for x in range(15) if chu >> x & 1)}
+            continue
+        assert all(g.bit_count() == 7 for g in found)
+        k_n, l_n = {3, 5, 6, n - 7, n - 6, n - 5, n - 3}, {3, 4, 6, n - 7, n - 6, n - 5, n - 2}
+        assert mask(k_n) in found
+        if n <= 18:
+            assert len(found) == {16: 6, 17: 10, 18: 8}[n]
         else:
-            assert not found, (n, found)
-            total += tested
-        print(f"n = {n}: {tested} sets miss at most 6 elements, {len(found)} of them sum-dominant")
-    assert total == 509822, total
-    print(f"16 <= n <= 23: {total} cases (n, R), none sum-dominant")
+            assert set(found) == {mask(s) for t in (k_n, l_n) for s in (t, {n - 1 - x for x in t})}
+        print(f"n = {n}: no sum-dominant subset misses at most 6 elements, {len(found)} miss 7")
+    assert cases == 509822
 
 
-def check_chu_sets(n_max=60):
-    """Chu's set [0, n-1] minus {3, 5, 6, n-7, n-6, n-5, n-3} has excess 1 for 16 <= n <= n_max."""
-    for n in range(16, n_max + 1):
-        mask = (1 << n) - 1
-        for x in (3, 5, 6, n - 7, n - 6, n - 5, n - 3):
-            mask ^= 1 << x
-        assert excess(mask, n) == 1, n
-    print(f"Chu's set K_n has |K+K| - |K-K| = 1 for 16 <= n <= {n_max}")
+def check_bases():
+    """The three sets B listed in the proof of Proposition 5.3."""
+    first = mask({0, 1, 3, 4, 9, 14, 16, 21, 22, 24, 25})
+    assert interval(0, 50) & ~add(first, first) == mask({11})
+    second = mask({0, 1, 3, 4, 9, 11, 16, 18, 23, 24, 26, 27})
+    assert add(second, second) == interval(0, 54)
+    third = mask({0, 1, 3, 4, 9, 11, 16, 21, 23, 28, 29, 31, 32})
+    assert add(third, third) == interval(0, 64)
+    print("the sets B for c = 29, 30 <= c <= 32 and 33 <= c <= 38 have the stated sums")
 
 
-def check_small_n_needed():
-    """The remark after Corollary 3.2: for n < 4r the largest excess can exceed G(r)."""
-    for n, removed, value in ((15, (3, 6, 7, 8, 10, 11), 1), (18, (2, 6, 7, 9, 10, 11, 14), 2)):
-        mask = (1 << n) - 1
-        for x in removed:
-            mask ^= 1 << x
-        assert excess(mask, n) == value, n
-        print(f"n = {n}: [0, {n - 1}] minus {list(removed)} has excess {value}")
-
-
-def check_families(k_max=12):
-    """Proposition 5.1(b) and (c) for k <= k_max.
-
-    P_k = {1} + {5j+4, 5j+5, 5j+6}, Q_k = {5j+3, 5j+4, 5j+6} give F = 2k - 1, and
-    P'_k = {2, 4} + {5j+7, 5j+8, 5j+9}, Q'_k = {3, 4} + {5j+6, 5j+8, 5j+9} give F = 2k,
-    with j running over 0, ..., k-1.
-    """
-    def mask(xs):
-        return sum(1 << x for x in xs)
-
-    for k in range(1, k_max + 1):
-        def blocks(offsets):
-            return [5 * j + t for j in range(k) for t in offsets]
-
-        for p, q, size, top, value in (
-            (mask([1] + blocks((4, 5, 6))), mask(blocks((3, 4, 6))), 6 * k + 1, 5 * k + 1, 2 * k - 1),
-            (mask([2, 4] + blocks((7, 8, 9))), mask([3, 4] + blocks((6, 8, 9))), 6 * k + 4, 5 * k + 4, 2 * k),
-        ):
-            assert popcount(p) + popcount(q) == size and max(p.bit_length(), q.bit_length()) == top + 1
-            assert fringe_value(p, q) == value, (k, value)
-    print(f"Proposition 5.1: F(P_k, Q_k) = 2k - 1 and F(P'_k, Q'_k) = 2k for k <= {k_max}")
+def check_examples():
+    """The sizes of A+A and A-A for the examples in Sections 3, 5.1 and 6.2."""
+    assert excess(interval(0, 17) & ~mask({2, 6, 7, 9, 10, 11, 14}), 18) == 2
+    p, q = interval(1, 50), interval(0, 50) & ~mask({0, 1, 3, 4, 9, 14, 16, 21, 22, 24, 25})
+    a = ends(p, q, 360)
+    assert (a.bit_count(), *sizes(a, 360)) == (270, 668, 639)
+    digits = lambda i, j: mask(4**i * s + 4**j * t for s in range(4) for t in range(4))
+    p = interval(0, 255) & ~(digits(0, 1) | digits(2, 3))
+    q = interval(0, 255) & ~(digits(0, 3) | digits(1, 2))
+    a = ends(p, q, 1800)
+    assert (a.bit_count(), *sizes(a, 1800)) == (1800 - 450, 3599, 3437)
+    print("the examples with n = 18, 360 and 1800 have the stated numbers of sums and differences")
 
 
 if __name__ == "__main__":
-    check_fringe_formula()
-    check_fringe_maxima()
-    check_theorem_3_1()
-    check_small_n()
-    check_chu_sets()
-    check_small_n_needed()
-    check_families()
+    check_first_values()
+    check_bases()
+    check_examples()
+    check_intervals()
     print("all checks passed")
