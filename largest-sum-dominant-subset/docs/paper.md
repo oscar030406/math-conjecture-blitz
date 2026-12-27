@@ -1,14 +1,14 @@
 ---
 title: The largest sum-dominant subsets of an interval
 author: Zexin Lin
-date: "25 December 2026"
+date: "27 December 2026"
 abstract: |
-  A finite set $A$ of integers is sum-dominant if $|A+A|>|A-A|$. Chu proved that for $n\ge16$ the largest sum-dominant subsets of $\{0,1,\dots,n-1\}$ have between $n-7$ and $n-4$ elements, and he conjectured that they have exactly $n-7$. We prove this conjecture, both as stated in the journal version and in the arXiv version, which asks in addition that the set contain $0$ and $n-1$. For $n\ge19$ there are exactly four sum-dominant subsets with $n-7$ elements. The proof rests on a formula for $|A+A|-|A-A|$ when $A$ misses few elements of $\{0,1,\dots,n-1\}$: the difference then depends only on the missing elements near the two ends. Hence, for $n\ge4r$, the largest difference over the sets that miss at most $r$ elements is a number $G(r)$ that does not depend on $n$. A computation over 848 pairs of subsets of $\{1,\dots,5\}$ gives $G(6)=0$, which settles all $n\ge24$, and an exhaustive search settles $16\le n\le23$. The same formula answers the question for larger differences. Let $r_c$ be the least $r$ with $G(r)\ge c$. For $n\ge4r_c$ the largest subsets $A$ with $|A+A|-|A-A|\ge c$ have $n-r_c$ elements. We show $c\le r_c\le3c+4$ for every integer $c\ge1$, and we compute $r_1,\dots,r_{10}=7,8,13,16,19,22,25,28,31,34$, so the upper bound is attained for every $c\le10$ except $c=2$.
+  A finite set $A$ of integers is sum-dominant if $|A+A|>|A-A|$. Chu proved that for $n\ge16$ the largest sum-dominant subsets of $\{0,1,\dots,n-1\}$ have between $n-7$ and $n-4$ elements, and conjectured that they have exactly $n-7$. Zhang proved this conjecture in October 2026, both as stated in the journal version and in the arXiv version, which asks in addition that the set contain $0$ and $n-1$. We give a second proof, and we show that for $n\ge19$ there are exactly four sum-dominant subsets with $n-7$ elements. The proof rests on a formula for $|A+A|-|A-A|$ when $A$ misses few elements of $\{0,1,\dots,n-1\}$: the difference then depends only on the missing elements near the two ends. Hence, for $n\ge4r$, the largest difference over the sets that miss at most $r$ elements is a number $G(r)$ that does not depend on $n$. A computation over 848 pairs of subsets of $\{1,\dots,5\}$ gives $G(6)=0$, which settles all $n\ge24$, and an exhaustive search settles $16\le n\le23$. The same formula answers the question for larger differences. Let $r_c$ be the least $r$ with $G(r)\ge c$. For $n\ge4r_c$ the largest subsets $A$ with $|A+A|-|A-A|\ge c$ have $n-r_c$ elements. We show $c\le r_c\le3c+4$ for every integer $c\ge1$, and we compute $r_1,\dots,r_{10}=7,8,13,16,19,22,25,28,31,34$, so the upper bound is attained for every $c\le10$ except $c=2$.
 ---
 
 ## 1. Introduction
 
-For a finite set $A$ of integers write $A+A=\{a+b:a,b\in A\}$ and $A-A=\{a-b:a,b\in A\}$. The set $A$ is *sum-dominant* if $|A+A|>|A-A|$. Such sets are also called MSTD sets, for "more sums than differences". Since $a+b=b+a$ while $a-b\ne b-a$ for $a\ne b$, one expects more differences than sums. Martin and O'Bryant [7] proved nonetheless that a positive proportion of the subsets of $\{0,1,\dots,n-1\}$ is sum-dominant, and Zhao [10] showed that this proportion converges, by studying the sums and differences that are missing near the two ends. Hegarty [4] proved with a computer search that a sum-dominant set has at least 8 elements. Chu [1] gave a proof without computers that a sum-dominant set has at least 7 elements, and Do and Nguyen [3] proved without computers that sets of 7 elements are not sum-dominant.
+For a finite set $A$ of integers write $A+A=\{a+b:a,b\in A\}$ and $A-A=\{a-b:a,b\in A\}$. The set $A$ is *sum-dominant* if $|A+A|>|A-A|$. Such sets are also called MSTD sets, for "more sums than differences". Since $a+b=b+a$ while $a-b\ne b-a$ for $a\ne b$, one expects more differences than sums. Martin and O'Bryant [7] proved nonetheless that a positive proportion of the subsets of $\{0,1,\dots,n-1\}$ is sum-dominant, and Zhao [11] showed that this proportion converges, by studying the sums and differences that are missing near the two ends. Hegarty [4] proved with a computer search that a sum-dominant set has at least 8 elements. Chu [1] gave a proof without computers that a sum-dominant set has at least 7 elements, and Do and Nguyen [3] proved without computers that sets of 7 elements are not sum-dominant.
 
 Chu [2] asked how large a sum-dominant subset of an interval can be. Write $[a,b]$ for the set of integers $x$ with $a\le x\le b$, and $I_n=[0,n-1]$.
 
@@ -16,9 +16,9 @@ Chu [2] asked how large a sum-dominant subset of an interval can be. Write $[a,b
 
 **Conjecture (Chu [2, Conjecture 1.3]).** For every $n\ge16$, $N=n-7$.
 
-In the journal version of [2], Theorem 1.2 and Conjecture 1.3 let $N$ be the cardinality of "the largest sum-dominant subset(s) of $\{0, 1, \dots, n-1\}$", as above. In both versions of the arXiv preprint (arXiv:1906.03793), the same sentence continues with "that contain(s) $0$ and $n-1$", so there the theorem and the conjecture concern only the subsets of $I_n$ that contain $0$ and $n-1$. The lower bound comes from an explicit set that contains $0$ and $n-1$, the set $K_n$ of Theorem 1.1 below (see [2, Lemma 4.1] for $n\ge17$ and Section 4 for $n=16$). Since $N\le n-4$, it remains to show in both versions that no sum-dominant subset of $I_n$ misses only four, five or six elements. Chu checked the conjecture by computer for $16\le n\le34$ [2, p. 3], and Table 1 of Mathur and Wong [8] lists the value $n-7$ for $16\le n\le47$.
+In the journal version of [2], Theorem 1.2 and Conjecture 1.3 let $N$ be the cardinality of "the largest sum-dominant subset(s) of $\{0, 1, \dots, n-1\}$", as above. In both versions of the arXiv preprint (arXiv:1906.03793), the same sentence continues with "that contain(s) $0$ and $n-1$", so there the theorem and the conjecture concern only the subsets of $I_n$ that contain $0$ and $n-1$. The lower bound comes from an explicit set that contains $0$ and $n-1$, the set $K_n$ of Theorem 1.1 below (see [2, Lemma 4.1] for $n\ge17$ and Section 4 for $n=16$). Since $N\le n-4$, it remains to show in both versions that no sum-dominant subset of $I_n$ misses only four, five or six elements. Chu checked the conjecture by computer for $16\le n\le34$ [2, p. 3], and Table 1 of Mathur and Wong [8] lists the value $n-7$ for $16\le n\le47$. Zhang [10] proved the conjecture in both versions in October 2026.
 
-We prove the conjecture in both versions.
+We give a second proof. It also finds the extremal sets for $n\ge19$, and it leads to the question for larger differences that Theorem 1.2 treats.
 
 **Theorem 1.1.** Let $n\ge16$. No subset of $I_n$ that misses at most six elements is sum-dominant, and the set
 $$K_n=I_n\setminus\{3,5,6,n-7,n-6,n-5,n-3\}$$
@@ -26,13 +26,13 @@ is sum-dominant. Hence the largest sum-dominant subsets of $I_n$ have $n-7$ elem
 $$L_n=I_n\setminus\{3,4,6,n-7,n-6,n-5,n-2\},$$
 and the images of $K_n$ and $L_n$ under the reflection $x\mapsto n-1-x$.
 
-The set $K_n$ is the set of [2, Lemma 4.1], which Chu proved sum-dominant for $n\ge17$. The condition $n\ge16$ cannot be dropped: the set $\{0,1,2,4,5,9,12,13,14\}$ of [2] misses six elements of $I_{15}$ and is sum-dominant. For $n=16$, $17$ and $18$ there are $6$, $10$ and $8$ sum-dominant subsets of $I_n$ with $n-7$ elements.
+That the largest sum-dominant subsets have $n-7$ elements is Zhang's theorem [10]. The list of these subsets is new. The set $K_n$ is the set of [2, Lemma 4.1], which Chu proved sum-dominant for $n\ge17$. The condition $n\ge16$ cannot be dropped: the set $\{0,1,2,4,5,9,12,13,14\}$ of [2] misses six elements of $I_{15}$ and is sum-dominant. For $n=16$, $17$ and $18$ there are $6$, $10$ and $8$ sum-dominant subsets of $I_n$ with $n-7$ elements.
 
 The proof reduces the question to the two ends of the interval. Let $A\subseteq I_n$ miss at most $r$ elements. If $n$ is large compared with $r$, then $A+A$ contains every integer far from the ends of $[0,2n-2]$, and $A-A$ contains every integer of small absolute value. Such an integer has many representations as a sum or a difference of two elements of $I_n$, and each missing element spoils only one or two of them (Lemma 2.1). So $|A+A|-|A-A|$ is decided by the missing elements near $0$, which form a set $P$, and the missing elements near $n-1$, which after the reflection $x\mapsto n-1-x$ form a set $Q$. When $A$ contains $0$ and $n-1$, Proposition 2.3 shows that $|A+A|-|A-A|$ equals the *fringe value* $F(P,Q)$: if $X$ and $Y$ are the complements of $P$ and $Q$ in $\{0,1,2,\dots\}$, it is twice the number of integers missing from $X+Y$ minus the numbers of integers missing from $X+X$ and from $Y+Y$. Theorem 3.1 then shows that for $n\ge4r$ the largest value of $|A+A|-|A-A|$ over all $A$ that miss at most $r$ elements is the maximum $G(r)$ of $F(P,Q)$ over the pairs of subsets of $[1,r-1]$ with $|P|+|Q|\le r$. This maximum does not depend on $n$. For $r=6$ there are 848 such pairs, and none of them has a positive fringe value, which settles all $n\ge24$. For $16\le n\le23$ a computer checks every set $I_n\setminus R$ with $|R|\le6$, which are 509,822 cases.
 
 The same reduction answers the question for a larger difference $|A+A|-|A-A|$.
 
-**Theorem 1.2.** For each integer $c\ge1$ let $r_c$ be the least $r$ with $G(r)\ge c$. Then $c\le r_c\le3c+4$. For $n\ge4r_c$ the largest subsets $A$ of $I_n$ with $|A+A|-|A-A|\ge c$ have $n-r_c$ elements, and some of them contain $0$ and $n-1$. Moreover $r_1,\dots,r_{10}=7,8,13,16,19,22,25,28,31,34$.
+**Theorem 1.2.** For each integer $c\ge1$ let $r_c$ be the least $r$ with $G(r)\ge c$. Then $c\le r_c\le3c+4$. For $n\ge4r_c$ the largest subsets $A$ of $I_n$ with $|A+A|-|A-A|\ge c$ have $n-r_c$ elements, and some of them contain $0$ and $n-1$. A computation gives $r_1,\dots,r_{10}=7,8,13,16,19,22,25,28,31,34$.
 
 For $c=1$, Theorem 1.1 lowers the condition $n\ge4r_1=28$ to $n\ge16$. Table 1 lists $G(r)$ for $r\le34$. For $10\le r\le34$ it shows $G(r)=\lfloor(r-4)/3\rfloor$, the lower bound that Proposition 5.1 gives, and we ask whether this holds for every $r\ge10$ (Question 5.2). A positive answer would give $r_c=3c+4$ for every $c\ge3$.
 
@@ -40,7 +40,7 @@ Section 2 proves the fringe formula, Section 3 the reduction to $G(r)$, Section 
 
 ### 1.1 Related work
 
-Fixing the elements near the two ends and letting the middle supply all other sums and differences is the usual way to construct sum-dominant sets [7, 9], and Zhao [10] showed that for a random set the elements near the ends matter most. Here the middle is the whole interval minus a few elements. Lemma 2.1 shows that $A+A$ and $A-A$ then contain every sum and difference far from the ends, so the elements near the ends decide $|A+A|-|A-A|$ exactly. Chu [2] proved $N\le n-4$ by cases on the positions of at most three missing elements, and the computations of [2] and [8] cover $n\le34$ and $n\le47$. The proof for four, five and six missing elements and every $n\ge16$ is new here. Kumar, Mohan and Pandey [5] recently extended the first main result of [2] to two arithmetic progressions with different common differences. Neither their paper nor [3] treats the conjecture.
+Fixing the elements near the two ends and letting the middle supply all other sums and differences is the usual way to construct sum-dominant sets [7, 9], and Zhao [11] showed that for a random set the elements near the ends matter most. Here the middle is the whole interval minus a few elements. Lemma 2.1 shows that $A+A$ and $A-A$ then contain every sum and difference far from the ends, so the elements near the ends decide $|A+A|-|A-A|$ exactly. Chu [2] proved $N\le n-4$ by cases on the positions of at most three missing elements, and the computations of [2] and [8] cover $n\le34$ and $n\le47$. Zhang [10] was the first to prove $N=n-7$ for every $n\ge16$. That proof uses Zhao's enumeration of the possible ends of a sum-dominant set and minimum vertex covers. Versions 1 and 2 of this paper did not cite this proof. Kumar, Mohan and Pandey [5] recently extended the first main result of [2] to two arithmetic progressions with different common differences. Neither their paper nor [3] treats the conjecture.
 
 ## 2. The fringe formula
 
@@ -119,6 +119,8 @@ Finally let $A$ be any subset of $I_n$ that misses at most $r$ elements. Let $a=
 For (b) let $n\ge28$, and let $A\subseteq I_n$ miss seven elements and satisfy $\Delta(A)\ge1$. If $A$ missed $0$ or $n-1$, the translate $A'$ in the last paragraph of the proof of Theorem 3.1 would miss $r'\le6$ elements, and that paragraph would give $\Delta(A)\le G(r')\le G(6)=0$. So $A$ contains $0$ and $n-1$. Let $\hat P$ and $\hat Q$ be the sets of Proposition 2.3 for $r=7$, and let $P=\hat P\cap[1,6]$ and $Q=\hat Q\cap[1,6]$. By the third paragraph of the proof of Theorem 3.1, $1\le\Delta(A)\le F(P,Q)\le G(7)=1$. Suppose that $|P|+|Q|\le6$. The pair $(P,Q)$ need not be admissible for $G(6)$, since $P$ and $Q$ may contain $6$, but Theorem 3.1 with $r=7$ gives $F(P,Q)=\Delta(A_{P,Q})$, and Theorem 3.1 with $r=6$, applied to the set $A_{P,Q}$, which misses at most six elements, gives $\Delta(A_{P,Q})\le G(6)=0$, a contradiction. So $|P|+|Q|=7$, every missing element of $A$ lies in $P\cup(n-1-Q)$, and $A=A_{P,Q}$ with $F(P,Q)=1$. The pair $(\{3,5,6\},\{2,4,5,6\})$ gives $K_n$ and the pair $(\{3,4,6\},\{1,4,5,6\})$ gives $L_n$. Swapping $P$ and $Q$ corresponds to the reflection $x\mapsto n-1-x$. Conversely, Theorem 3.1 shows that these four sets have $\Delta=1$. $\square$
 
 The condition $n\ge4r$ of Theorem 3.1 cannot be dropped. For $n=15$ the set $\{0,1,2,4,5,9,12,13,14\}$ misses six elements and has $\Delta=1>G(6)$, and for $n=18$ the set $I_{18}\setminus\{2,6,7,9,10,11,14\}$ misses seven elements and has $\Delta=2>G(7)$. In the proof, $n\ge4r$ keeps apart the parts of $R$ near the two ends. For $r=6$, Theorem 1.1 shows that the largest value of $\Delta$ over the subsets of $I_n$ that miss at most six elements is $G(6)=0$ for every $n\ge16$.
+
+A published computation confirms $G(6)=0$. Chu found by computer that the largest sum-dominant subsets of $I_{24}$ have $17$ elements [2, p. 3]. So no subset of $I_{24}$ that misses six elements is sum-dominant, and Theorem 3.1 with $r=6$ and $n=24$ gives $G(6)\le0$.
 
 ## 4. Proof of Theorem 1.1
 
@@ -217,7 +219,7 @@ Language models of Anthropic did the mathematical work, wrote the programs and w
 
 [4] P. V. Hegarty, *Some explicit constructions of sets with more sums than differences*, Acta Arithmetica 130 (2007), 61–77.
 
-[5] M. Kumar, Mohan and R. K. Pandey, *The union of two arithmetic progressions with different common differences is not an MSTD set*, Zenodo (2026), doi:10.5281/zenodo.19949768.
+[5] M. Kumar, Mohan and R. K. Pandey, *The union of two arithmetic progressions with different common differences is not an MSTD set*, Integers 26 (2026), #A58.
 
 [6] Z. Lin, *math-conjecture-blitz: proofs and counterexamples for open conjectures*, software repository, folder `largest-sum-dominant-subset`, https://github.com/oscar030406/math-conjecture-blitz, archived on Zenodo, doi:10.5281/zenodo.24593180.
 
@@ -227,4 +229,6 @@ Language models of Anthropic did the mathematical work, wrote the programs and w
 
 [9] S. J. Miller, B. Orosz and D. Scheinerman, *Explicit constructions of infinite families of MSTD sets*, Journal of Number Theory 130 (2010), 1221–1233.
 
-[10] Y. Zhao, *Sets characterized by missing sums and differences*, Journal of Number Theory 131 (2011), 2107–2134.
+[10] Z.-L. Zhang, *Maximum cardinality of MSTD subsets of integer intervals*, Zenodo (2026), doi:10.5281/zenodo.23204248.
+
+[11] Y. Zhao, *Sets characterized by missing sums and differences*, Journal of Number Theory 131 (2011), 2107–2134.
