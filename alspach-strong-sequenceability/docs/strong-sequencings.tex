@@ -7,7 +7,7 @@
 
 A \emph{sequencing} of a finite set $A$ of nonzero elements of an abelian group is an ordering of $A$ in which no block of consecutive terms sums to $0$, except possibly the whole ordering.
 A finite abelian group $G$ is \emph{strongly sequenceable} if every subset of $G\setminus\{0\}$ has a sequencing.
-Alspach and Kalinowski asked which groups are strongly sequenceable (see \cite[Research problem~1.2]{AL20}), and Ollis records the conjecture that every finite abelian group is \cite[Conjecture~38]{Ollis25}.
+Alspach and Kalinowski asked which groups are strongly sequenceable, as Alspach and Liversidge record \cite[Research problem~1.2]{AL20}, and Ollis records the conjecture that every finite abelian group is \cite[Conjecture~38]{Ollis25}.
 
 We prove three main theorems.
 \begin{itemize}
@@ -170,7 +170,8 @@ Every set of $14$ nonzero elements of an abelian group with the sum $0$ is seque
 \end{theorem}
 
 Here the group can be infinite.
-In a minimal counterexample, a few integer combinations of the elements vanish and many others do not, and this gives a finite list of cases (Section~\ref{sec:thirteen}).
+Suppose that a set has no sequencing, but every proper subset has one.
+Then a few integer combinations of its elements vanish and many others do not, and this gives a finite list of cases (Section~\ref{sec:thirteen}).
 For each of the $68$ cases with at most $13$ elements that are not contradictory from the start, a computer search finds a finite tree of orderings which shows that the case cannot occur.
 A separate program checks the trees.
 The statement for $14$ elements follows from the subsets of $13$ elements (Lemma~\ref{lem:zero-sum}).
@@ -179,11 +180,13 @@ The statement for $14$ elements follows from the subsets of $13$ elements (Lemma
 Every set of at most $22$ distinct nonzero vectors in a vector space over $\F_3$ is sequenceable.
 \end{theorem}
 
-The proof maps $A$ to the quotient by a line, which we choose such that the sum of the image is not $0$ (Section~\ref{sec:ternary}).
-The image is a multiset in a space of smaller dimension, and a sequencing of the multiset lifts to a sequencing of $A$.
+By Lemma~\ref{lem:zero-sum}, a counterexample $A$ of least size has a nonzero sum.
 In dimension at most $3$, Theorem~\ref{thm:small} applies directly.
+In higher dimensions we choose a line $H$ such that the sum of $A$ stays nonzero in the quotient by $H$.
+The images of the elements of $A\setminus H$ form a multiset, and a sequencing of this multiset lifts to a sequencing of $A$ (Section~\ref{sec:ternary}).
 In dimension $4$, a computer search orders $13{,}622{,}716$ representatives of the multisets in $\F_3^3$.
-In dimension at least $5$, some line has at most one pair, and a block of the quotient replaces this pair.
+In dimension at least $5$, we can choose $H$ such that at most one pair of elements of $A$ has a common image.
+If this image is not $0$, we treat the pair, sometimes together with a third element, as one block.
 
 \subsection{Constructions and reductions}
 
@@ -195,7 +198,7 @@ Moreover, for every order $(y_1,\dots,y_m)$ of $Y$, there is such a linear seque
 \end{theorem}
 
 Modulo $H$, the partial sums change only at the elements of $Y$, and since $m<q$, they never return to an earlier value.
-Greedy blocks of elements of $K$ fill the gaps between the elements of $Y$ (Section~\ref{sec:coset}).
+We divide $K$ into at most $m+1$ blocks that are path lists and place them before, between and after the elements of $Y$ (Section~\ref{sec:coset}).
 
 \begin{theorem}\label{thm:delete}
 Let $(b_1,\dots,b_n)$ be a list of elements of $G$ with sum $0$ and pairwise distinct partial sums $b_1,\ b_1+b_2,\ \dots,\ b_1+\dots+b_n$.
@@ -423,8 +426,9 @@ We call $q_1,\dots,q_{\ell-1}$ the \emph{internal} partial sums.
 For $u\in Q$ and $v\in T$, the \emph{edge} of colour $v$ at the base $u$ is the set $\{u,u+v\}$, and $u+v$ is its \emph{target}.
 These meanings of base and target are unrelated to those of Section~\ref{sec:thirteen}.
 For a set $W\subseteq Q$, a \emph{matching} for $(W,T)$ is a family of bases $u_v\in W$, one for each $v\in T$, such that the $t$ edges $\{u_v,u_v+v\}$ are pairwise disjoint.
-A matching gives each pair two fibres of its own, one over the base and one over the target.
-The pair fills the fibre over its base, and the order of its two elements avoids the only possible collision, which lies over the target.
+Under the hypotheses of the next lemma, a matching reserves two fibres for each pair.
+The insertion fills the fibre over the base of the pair.
+The fibre over its target holds at most one other partial sum, and one of the two orders of the pair avoids it.
 
 \begin{lemma}[Pair insertion]\label{lem:bin-pairs}
 Suppose that the ordering of $S$ is a sequencing, and let $W$ be a set of its partial sums.
@@ -855,7 +859,8 @@ This proves Theorem~\ref{thm:small} for the orders at most $32$.
 Before us, Rao checked the cyclic groups of order at most $31$ \cite{Rao26}, and Simnitt those of order at most $41$ \cite{Sim26}.
 We know no earlier complete check of the $12$ noncyclic groups of order $22$ to $32$.
 
-The group $\Z_2^5=\F_2^5$ needs by far the most search steps, and Sections~\ref{sec:cover} and~\ref{sec:certificate} give a second proof for it.
+The longest search for a single subset occurs in $\Z_2^5=\F_2^5$ and takes $2{,}548{,}859$ steps.
+Sections~\ref{sec:cover} and~\ref{sec:certificate} give a second proof for this group.
 
 A Python script checks this program in two ways.
 First, it builds the abelian groups of each order $n\le32$ from elementary divisors.
@@ -1043,7 +1048,7 @@ Let $\mathcal R$ be the set of the vectors $\mathbf 1_I$ for the nonempty proper
 Then some nonzero rational vector is orthogonal to $\mathcal R$, and after we clear denominators, some nonzero $w\in\Z^k$ is orthogonal to $\mathcal R$.
 Let $E=\{(a_i,w_i):1\le i\le k\}\subseteq G\times\Z$.
 The elements of $E$ are nonzero and pairwise distinct, because the $a_i$ are.
-Since $w$ is orthogonal to $\mathcal R$, every relation in $\mathcal R$ also holds for the elements of $E$, so the lift keeps every proper interval of $A$ with the sum $0$.
+Since $w$ is orthogonal to $\mathcal R$, every relation in $\mathcal R$ also holds for the elements of $E$, so a proper interval with the sum $0$ in an ordering of $A$ also has the sum $0$ in the corresponding ordering of $E$.
 Consider an ordering of $E$.
 The first coordinates form an ordering of $A$, and $A$ has no sequencing.
 So some proper interval has a label set $I$ with $\sum_{i\in I}a_i=0$.
@@ -1592,7 +1597,7 @@ In every case $A$ is sequenceable, a contradiction.
 \section{Proof of \texorpdfstring{Theorem~\ref{thm:coset}}{the theorem on sets in two cosets}}\label{sec:coset}
 
 This section proves Theorem~\ref{thm:coset}.
-Modulo $H$, the partial sums change only at the elements of $Y$ and never return to an earlier value, so blocks of elements of $K$ can fill the gaps between the elements of $Y$ if each block is a path list.
+Modulo $H$, the partial sums change only at the elements of $Y$ and never return to an earlier value, so it suffices to divide $K$ into at most $m+1$ blocks that are path lists and to place them before, between and after the $m$ elements of $Y$.
 We first show how few such blocks are enough: at most two for sets of at most $14$ elements (Corollary~\ref{cor:two}), and at most $g$ for sets of fewer than $2^g$ elements (Lemma~\ref{lem:greedy}).
 
 \subsection{Sets of at most seven elements}\label{sec:small}
@@ -1899,7 +1904,7 @@ The \emph{general family} of constraints consists of the intervals of $(1,\dots,
 The \emph{zero-sum family} consists of the proper intervals of $(1,\dots,k)$ with at least two terms that contain both or neither of the labels $k-1$ and $k$.
 It says that the list in which the last two terms are merged into one is a sequencing.
 
-An induction on the search tree needs the following property of every state that is not closed.
+The completeness argument of \cite[Section~3]{CDFV26} needs the following property of every state that is not closed.
 If the elements of a set satisfy the rows and the initial constraints, and the current ordering is not a sequencing, then the elements also satisfy the new row of some child.
 Gaps~1 to~3 give states without this property.
 
@@ -1959,10 +1964,10 @@ The list below names the check of each result.
 \item Theorem~\ref{thm:small}, orders at most $32$. The C++ search of Section~\ref{sec:brute}, and a Python script that checks it on small groups.
 \item Theorem~\ref{thm:small}, orders $33$ to $43$. The C++ orbit search of Section~\ref{sec:orbits} with Corollary~\ref{cor:reduce}, and a Python script for its orbit counts.
 \item Theorem~\ref{thm:small} for $\F_2^5$, second proof. Lean checks the certificate in its kernel: \code{BinaryFive.sequenceableByExtensions} proves Lemmas~\ref{lem:cover} and~\ref{lem:complement} together, and \code{BinaryFive.binaryFiveGroup} proves the result. A Python script also checks the certificate.
-\item Theorem~\ref{thm:thirteen}. A search program writes the trees of Lemma~\ref{lem:th-trees}, and a second program checks them. For at most $7$ elements (Lemma~\ref{lem:small}), Lean checks a certificate in its kernel: \code{GroupSequencing.smallSequenceable}.
+\item Theorem~\ref{thm:thirteen}. A search program writes the trees of Lemma~\ref{lem:th-trees}, and a second program checks them. For at most $7$ elements (Lemma~\ref{lem:small}), Lean checks seven certificates in its kernel, one for each size: \code{GroupSequencing.smallSequenceable}.
 \item Theorem~\ref{thm:ternary}. The C++ program of Section~\ref{sec:ternary}.
-\item Theorem~\ref{thm:coset}. Lean: \code{GroupSequencing.cosetSequencing}, with a homomorphism in place of the quotient map. The bounds of Remark~\ref{rem:variants}(b) follow from the Lean theorem \code{GroupSequencing.cosetSequencingOfSmall}, for $13$ elements together with Theorem~\ref{thm:thirteen}.
-\item Theorem~\ref{thm:delete}. Lean: \code{GroupSequencing.deleteAtCut}, which states that every nonempty interval of the list, including the whole list, has a nonzero sum.
+\item Theorem~\ref{thm:coset}. Lean: \code{GroupSequencing.cosetSequencing}, where a homomorphism $f$ replaces the quotient map: $f$ vanishes on $K$ and has the same value $c$ on all of $Y$, and $jc\ne0$ for $1\le j\le m$. The bounds of Remark~\ref{rem:variants}(b) follow from the Lean theorem \code{GroupSequencing.cosetSequencingOfSmall}, for $13$ elements together with Theorem~\ref{thm:thirteen}.
+\item Theorem~\ref{thm:delete}. Lean: \code{GroupSequencing.deleteAtCut}, which states that after the deletion every nonempty interval of the resulting list, including the whole list, has a nonzero sum.
 \item Theorem~\ref{thm:onecoset}. A hand proof. For $|A|\le2q$, Lean proves that it suffices to check the windows of length $q$ (\code{GroupSequencing.cosetShortCheck}).
 \item Proposition~\ref{prop:order} and Corollary~\ref{cor:finite}. Hand proofs.
 \item Section~\ref{sec:audit}. A Python script checks the witnesses.

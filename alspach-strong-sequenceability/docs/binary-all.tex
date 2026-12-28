@@ -18,7 +18,8 @@ This contradiction proves the theorem.
 \paragraph{Idea.}
 Because $A$ is dense in $V$, there is a subspace $K$ such that every coset of $K$ contains many elements of $A$.
 We write $V=Q\oplus K$, where $Q$ has $8$, $16$ or $32$ points, and call the cosets of $K$ \emph{rows}.
-In Section~\ref{sec:binary} a quotient by a line pairs up elements of $A$; here the quotient $Q$ is small, and we first fix a walk in $Q$ and then expand its edges.
+In Section~\ref{sec:binary}, a quotient by a line maps the two elements of a pair to one point.
+Here the quotient $Q$ is small, and we first fix a walk in $Q$ and then expand its edges.
 An element of $A$ is a step that changes the row by its component in $Q$.
 In $Q$ we take a cycle $P$ that visits every nonzero point once and uses every nonzero step once.
 An edge of $P$ then stands for an odd number of elements of $A$ with the same component in $Q$, and we replace it by a walk that uses all of them and alternates between two rows.
@@ -88,7 +89,7 @@ These $12$ points are pairwise distinct, they avoid $30$, and the steps are the 
 
 \paragraph{Normalized segments.}
 Take one segment with the set $B$, and measure the heights in each of its two rows from the endpoint of the segment in this row.
-Then both endpoints have height $0$, and every step $x\in B$ becomes $x+\sum B$, because the heights of the two endpoints differ by $\sum B$.
+Then both endpoints have height $0$, and every step $x\in B$ becomes $x+\sum B$, because the original heights of the two endpoints differ by $\sum B$.
 The new set has odd size and the sum $0$, because $|B|$ is odd.
 A \emph{segment set} is a subset of $K$ of odd size with the sum $0$.
 It may contain $0$.
@@ -508,7 +509,8 @@ Then there are $x_j\in D_j$ such that $\ell_i\ne0$ for all $i$.
 \end{lemma}
 
 The proof takes the forms of one family once and those of the other family twice in a product.
-So every variable has degree at most three, and four values for each variable suffice.
+Linear independence gives a monomial of largest total degree that has a nonzero coefficient and in which every exponent is at most three.
+So four values for each variable suffice.
 
 \begin{proof}
 Let $I_0$ and $I_1$ be the index sets of the two families, and write $C$ for the matrix $(c_{ij})$.
@@ -543,8 +545,9 @@ X=\{0,2,4,6\}\subset T,\qquad Y=\{0,1,4,5\}\subset T .
 These are the elements whose last digit is $0$ and those whose middle digit is $0$.
 We regard $X$ and $Y$ as disjoint, and we write $8,9,\mathtt C,\mathtt D$ for the points $0,1,4,5$ of $Y$.
 An \emph{edge} joins $x\in X$ and $y\in Y$, and its \emph{colour} is $x+y\in T$.
-In the application, the steps of one colour form a set, and an edge of $P$ becomes a segment, which needs an odd number of steps.
-If the set of a colour has even size, then $J$ takes one of its steps, and otherwise $J$ takes none or two; $E$ is the set of the colours of the first kind.
+In the application, the steps of each colour form a set, and most of them go into a segment, which needs an odd number of steps.
+So we take one separate step from each set of even size and none or two from each set of odd size.
+In the next lemma, $E$ is the set of the colours whose sets have even size.
 
 \begin{lemma}\label{lem:ba-eight}
 Let $E\subseteq T$ be a set of odd size with the sum $0$.

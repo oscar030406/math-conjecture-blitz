@@ -5,7 +5,7 @@ This section proves Theorem~\ref{thm:dissociated}: a set of $n$ nonzero elements
 In this section the abelian group $G$ may be infinite.
 
 Kuang and Wang prove that a dissociated subset suffices if its size is at least a certain absolute constant times $(\log n)^2/\log\log n$ \cite[Theorem~1.8]{KW26}.
-They mention an asymptotically sharp refinement of this theorem, which their paper does not present.
+In the AI declaration of their paper they also mention an asymptotically sharp refinement, without a proof.
 They also note that every set of $n$ nonzero elements contains a dissociated subset with at least $\log_3(n+1)$ elements, with equality for the set of all nonzero vectors of a finite vector space over $\F_3$.
 So the term $15\log_2n$ is less than $24$ times the size that every set guarantees.
 Our contribution is a complete proof with explicit constants.
@@ -161,8 +161,9 @@ So it suffices to show for each fixed $\ell\le t$ that round $\ell$ is a move an
 Here $v$ is the vertex reached in round $\ell$, and the two cases together give the factor $1+\frac1{39}$.
 
 The difficulty is that $v$ is unknown while the walk runs.
-The set $v+X$ is a translate of a known set, so one known vertex in it determines $v$.
-The first marked move will give such a vertex, and in all later marked rounds $v$ is known.
+The set $v+X$ is a translate of a known set, so $v$ is determined as soon as we know one vertex $v+x$ and its element $x\in X$.
+If $0\notin v+X$, the first marked move gives such a vertex, once we have fixed the order in which the vertices of $v+X$ are reached.
+If $0\in v+X$, the start vertex gives $v$ before the walk starts.
 We mark rounds as in part~(a), now for the $j+1$ vertices of $v+(X\cup\{0\})$, except for the start vertex $0$ if it is among them.
 The vertex $v$ is reached by the last step of round $\ell$, so round $\ell$ is the last marked round.
 

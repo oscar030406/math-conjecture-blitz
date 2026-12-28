@@ -458,7 +458,7 @@ We show that the sum of the probabilities over all vectors with $s_i\ge64t$ for 
 For $h=1$ there is one vector, and this is trivial, so let $h\ge2$.
 
 We replace the random ordering by independent choices, because the probability is then a product over the terms.
-The point $\omega$ below makes all vectors of gap lengths equally likely.
+Averaged over the random point $\omega$ below, all vectors of gap lengths are equally likely.
 Take a uniformly random point $\omega$ of the simplex $\{\omega_1+\dots+\omega_h=1,\ \omega_i\ge0\}$.
 Given $\omega$, put each term of $W$ independently into the gap $i$ with probability $\omega_i$.
 Let $s_i$ be the number of terms in the gap $i$.
@@ -769,7 +769,7 @@ If $A\cap H$ has more than half of the elements of $H$, then sums of three eleme
 Otherwise we use the growth lemma, and we need that no proper subgroup of $H$ contains nearly all of $A\cap H$.
 So we choose $H$ as a subgroup of $H_0$ whose index is as large as possible.
 In the proof, $w_Q$ is the number of elements that we allow for one target, and $f_Q$ bounds the number of elements of $A$ outside $H$ in units of $n/2048$.
-The numbers $f_Q$ grow so fast that a subgroup of larger index misses more elements than the construction for $H$ uses up, so elements outside such a subgroup remain available for every target.
+If the index $[H_0:H]$ is $1$ or $2$, the choice of the numbers $f_Q$ guarantees that at every moment of the construction enough unused elements of $A\cap H$ lie outside each proper subgroup of $H$.
 
 \begin{lemma}\label{lem:lg-return}
 Let $n\ge2^{30}$, and suppose that $A$ is not sequenceable.

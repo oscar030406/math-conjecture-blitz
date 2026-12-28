@@ -96,7 +96,7 @@ We call $b(\tau)$ the \emph{displacement} of $\tau$.
 The sum of $\tau^-$ is $-b(\tau)$.
 In the families of tokens below, all entries of all lists are different elements of $A$, and we call them the \emph{token steps}.
 
-The two lists of a token have the sum $0$ together, so we can use the forward list at once and account for the backward list later.
+The two lists of a token have the sum $0$ together, so we can use the forward list $\tau^+$ at once and account for the backward list $\tau^-$ later.
 A token that we do not need can be divided into zero blocks and inserted at edges of the path.
 A token that we need can serve two purposes.
 We can walk along $\tau^+$ from a vertex $u$ to $u+b(\tau)$, and then the entries of $\tau^-$ are still missing.
@@ -196,7 +196,7 @@ We consider a process that names tables one after another.
 When a table is named, we choose one of its rows, and this row must not conflict with a row that was chosen before.
 The next table may depend on the rows chosen so far, and a table may be named several times.
 At certain times the process may \emph{retire} a table, which is then never named again.
-A retired table no longer has to keep available rows.
+For a retired table it does not matter how many of its rows conflict with the rows chosen so far.
 There is an upper bound for the number of steps.
 
 \begin{lemma}\label{lem:ds-choice}
