@@ -18,6 +18,7 @@ This contradiction proves the theorem.
 \paragraph{Idea.}
 Because $A$ is dense in $V$, there is a subspace $K$ such that every coset of $K$ contains many elements of $A$.
 We write $V=Q\oplus K$, where $Q$ has $8$, $16$ or $32$ points, and call the cosets of $K$ \emph{rows}.
+In Section~\ref{sec:binary} a quotient by a line pairs up elements of $A$; here the quotient $Q$ is small, and we first fix a walk in $Q$ and then expand its edges.
 An element of $A$ is a step that changes the row by its component in $Q$.
 In $Q$ we take a cycle $P$ that visits every nonzero point once and uses every nonzero step once.
 An edge of $P$ then stands for an odd number of elements of $A$ with the same component in $Q$, and we replace it by a walk that uses all of them and alternates between two rows.
@@ -87,7 +88,7 @@ These $12$ points are pairwise distinct, they avoid $30$, and the steps are the 
 
 \paragraph{Normalized segments.}
 Take one segment with the set $B$, and measure the heights in each of its two rows from the endpoint of the segment in this row.
-Then both endpoints have height $0$, and every step $x\in B$ becomes $x+\sum B$.
+Then both endpoints have height $0$, and every step $x\in B$ becomes $x+\sum B$, because the heights of the two endpoints differ by $\sum B$.
 The new set has odd size and the sum $0$, because $|B|$ is odd.
 A \emph{segment set} is a subset of $K$ of odd size with the sum $0$.
 It may contain $0$.
@@ -135,7 +136,7 @@ By reversal it is also the set of the right sides.
 Let $B'$ be a segment set that comes before $B$, and suppose that its left side $L'\in\mathcal S_{B'}$ is already fixed.
 For $b\ne0$ and $\delta\in\{0,b\}$, let $\mathcal X$ be the set of all $L\in\mathcal S_B$ such that $B'$ has a route with the left side $L'$ and a right side $R$ that satisfies~\eqref{eq:ba-fit}.
 We call $\mathcal X$ a \emph{choice set} for $B$.
-It depends on $B'$, $L'$, $b$ and $\delta$.
+It depends on $B'$, $L'$, $b$ and $\delta$, and it contains the left sides that are still possible for $B$ after the left side of the segment before it is fixed.
 Let $\mathcal N_B(\mathcal X)$ be the set of the right sides of the routes of $B$ whose left side lies in $\mathcal X$.
 
 \begin{lemma}\label{lem:ba-small}
@@ -173,7 +174,7 @@ The second column counts the images under $\GL(5,2)$.}\label{tab:ba-small}
 Removing $0$ from the segment sets that contain it gives a bijection between the segment sets with at most seven elements and the subsets of $\F_2^5\setminus\{0\}$ with at most seven elements and the sum $0$.
 Exactly nine representatives of the certificate in Section~\ref{sec:certificate} have at most seven elements and the sum $0$.
 So Lemma~\ref{lem:cover} shows that every segment set with at most seven elements is an image of one of the nine sets in the table.
-Linear maps preserve all the sets defined above.
+An invertible linear map carries the routes, the sides and the choice sets to those of the images.
 So it suffices to take $B'$ from the table and to let $B$ run through all images.
 The program lists the routes of the nine sets by going through all orderings, forms all choice sets from the definition, and finds the two minima.
 Part~(a) says that the fourth column is positive.
@@ -189,6 +190,7 @@ We define two sets with $15$ elements,
 S^+_\lambda=\{x\ne0:\lambda(x)=0\},\qquad S^-_{\lambda,b}=\{x\ne b:\lambda(x)=1\}.
 \]
 We write $S^\varepsilon_{\lambda,b}$ for both, where the sign $\varepsilon$ is $+$ or $-$ and $S^+_{\lambda,b}=S^+_\lambda$.
+The signs give the two segments in a common row disjoint parts of this row: we use equal signs for their two sides if $\delta=b$, and different signs if $\delta=0$.
 For $b\ne0$, let $\Lambda_b$ be the set of the $16$ functionals $\lambda$ with $\lambda(b)=1$.
 A pair $(D,D')$ of subsets of $\F_2^5$ \emph{admits} a segment set $B$ if $B$ has a route with its left side in $D$ and its right side in $D'$.
 We call $B$ \emph{whole} if $B=H\setminus\{0\}$ for a subspace $H$.
@@ -362,7 +364,7 @@ Y_0&\underset{B_{10}}{\longleftrightarrow}&X_1
 \]
 Each of the four sets is a coset of $H$ in one of the two rows.
 We choose an origin in each of them and measure heights from it.
-Then $X_0,X_1,Y_0,Y_1$ are four different rows with heights in $H$, although $X_0$ and $Y_0$ consist of the same elements of $K$.
+Then $X_0,X_1,Y_0,Y_1$ are four different rows with heights in $H$, although $X_0$ and $Y_0$ consist of the same elements of $K$, and points with equal heights in different rows are different.
 The change of origins adds one fixed vector to all steps in $B_{ij}$, so these steps become distinct elements of $H$.
 An odd subset of $B_{ij}$ is therefore the set of a segment between $X_i$ and $Y_j$, and Lemma~\ref{lem:ba-odd} applies to these rows.
 Below we write all points as elements of $K$.
@@ -505,6 +507,9 @@ For each $j$, let $D_j\subseteq K$ be a set with at least four elements.
 Then there are $x_j\in D_j$ such that $\ell_i\ne0$ for all $i$.
 \end{lemma}
 
+The proof takes the forms of one family once and those of the other family twice in a product.
+So every variable has degree at most three, and four values for each variable suffice.
+
 \begin{proof}
 Let $I_0$ and $I_1$ be the index sets of the two families, and write $C$ for the matrix $(c_{ij})$.
 Since the rows in $I_0$ are independent, there is a set $I_0'$ of columns such that the square matrix $C[I_0,I_0']$ is invertible.
@@ -518,7 +523,7 @@ Let $d_j$ be the sum of $1$ if $j\in I_0'$ and of $2$ if $j\in I_1'$, so $d_j\in
 Then $\deg\Phi\le|I_0|+2|I_1|=\sum_jd_j$.
 
 We compute the coefficient of the monomial $\prod_jx_j^{d_j}$.
-Its degree is the largest possible one, so no constant term $a_i$ or $a_i^2$ contributes.
+Its total degree is $|I_0|+2|I_1|$, the largest possible one, so no constant term $a_i$ or $a_i^2$ contributes.
 In a product of the other terms that gives this monomial, suppose that $x_j$ is taken from $\alpha_j$ factors in $I_0$ and $x_j^2$ from $\beta_j$ factors in $I_1$.
 Then $\alpha_j+2\beta_j=d_j$, so $\alpha_j$ is odd for $j\in I_0'$.
 Since $\sum_j\alpha_j=|I_0|=|I_0'|$, we get $\alpha_j=1$ for $j\in I_0'$ and $\alpha_j=0$ for all other $j$.
@@ -538,6 +543,8 @@ X=\{0,2,4,6\}\subset T,\qquad Y=\{0,1,4,5\}\subset T .
 These are the elements whose last digit is $0$ and those whose middle digit is $0$.
 We regard $X$ and $Y$ as disjoint, and we write $8,9,\mathtt C,\mathtt D$ for the points $0,1,4,5$ of $Y$.
 An \emph{edge} joins $x\in X$ and $y\in Y$, and its \emph{colour} is $x+y\in T$.
+In the application, the steps of one colour form a set, and an edge of $P$ becomes a segment, which needs an odd number of steps.
+If the set of a colour has even size, then $J$ takes one of its steps, and otherwise $J$ takes none or two; $E$ is the set of the colours of the first kind.
 
 \begin{lemma}\label{lem:ba-eight}
 Let $E\subseteq T$ be a set of odd size with the sum $0$.

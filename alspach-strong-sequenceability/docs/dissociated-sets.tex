@@ -5,7 +5,7 @@ This section proves Theorem~\ref{thm:dissociated}: a set of $n$ nonzero elements
 In this section the abelian group $G$ may be infinite.
 
 Kuang and Wang prove that a dissociated subset suffices if its size is at least a certain absolute constant times $(\log n)^2/\log\log n$ \cite[Theorem~1.8]{KW26}.
-In the AI declaration of their paper they report an asymptotically sharp refinement of this theorem, which the paper does not present.
+They mention an asymptotically sharp refinement of this theorem, which their paper does not present.
 They also note that every set of $n$ nonzero elements contains a dissociated subset with at least $\log_3(n+1)$ elements, with equality for the set of all nonzero vectors of a finite vector space over $\F_3$.
 So the term $15\log_2n$ is less than $24$ times the size that every set guarantees.
 Our contribution is a complete proof with explicit constants.
@@ -162,6 +162,7 @@ Here $v$ is the vertex reached in round $\ell$, and the two cases together give 
 
 The difficulty is that $v$ is unknown while the walk runs.
 The set $v+X$ is a translate of a known set, so one known vertex in it determines $v$.
+The first marked move will give such a vertex, and in all later marked rounds $v$ is known.
 We mark rounds as in part~(a), now for the $j+1$ vertices of $v+(X\cup\{0\})$, except for the start vertex $0$ if it is among them.
 The vertex $v$ is reached by the last step of round $\ell$, so round $\ell$ is the last marked round.
 
@@ -430,7 +431,7 @@ L_1,\ E_1,\ L_2,\ E_2,\ \dots,\ L_{43},\ E_{43}.
 Its sum is $0$, so its partial sums are the vertices of a closed walk.
 The indices of the $L_i$ and the $E_i$ are read modulo $43$.
 
-The order inside each link is chosen at the end.
+The order inside each link is chosen at the end, after we have excluded every coincidence that does not depend on these orders.
 A different order inside a link changes only the \emph{inner vertices} of this link, that is, the vertices between two of its elements.
 Every other vertex belongs to exactly one list $L_i$, where the first vertex of $E_i$ is the last vertex of $L_i$ and the last vertex of $E_i$ is the first vertex of $L_{i+1}$.
 An empty $L_i$ has one vertex.
@@ -572,6 +573,6 @@ Moreover,
 \[
 \log_2n\le\frac{|D_0|}{15}\le\frac{43b+82}{15}\le3b+4,
 \]
-where the last inequality is equivalent to $b\ge11$.
+where the last inequality says that $43b+82\le45b+60$, that is, $b\ge11$.
 Lemma~\ref{lem:dis-cycle} applies.
 \end{proof}

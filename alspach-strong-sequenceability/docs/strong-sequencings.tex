@@ -7,7 +7,7 @@
 
 A \emph{sequencing} of a finite set $A$ of nonzero elements of an abelian group is an ordering of $A$ in which no block of consecutive terms sums to $0$, except possibly the whole ordering.
 A finite abelian group $G$ is \emph{strongly sequenceable} if every subset of $G\setminus\{0\}$ has a sequencing.
-Alspach and Kalinowski asked which groups are strongly sequenceable \cite[Research problem~1.2]{AL20}, and Ollis records the conjecture that every finite abelian group is \cite[Conjecture~38]{Ollis25}.
+Alspach and Kalinowski asked which groups are strongly sequenceable (see \cite[Research problem~1.2]{AL20}), and Ollis records the conjecture that every finite abelian group is \cite[Conjecture~38]{Ollis25}.
 
 We prove three main theorems.
 \begin{itemize}
@@ -16,13 +16,15 @@ So the conjecture holds for all elementary abelian $2$-groups.
 \item Theorem~\ref{thm:large}: every finite set of at least $2^{96}$ nonzero elements of an abelian group has a sequencing.
 \item Theorem~\ref{thm:dissociated}: a set of $n$ nonzero elements of an abelian group has a sequencing if it contains a set of at least $\max\{599,15\log_2n\}$ elements whose subset sums are pairwise distinct.
 \end{itemize}
-We also prove the conjecture for every abelian group of order at most $43$ (Theorem~\ref{thm:small}), and we find sequencings for every set of at most $13$ nonzero elements of an abelian group (Theorem~\ref{thm:thirteen}) and for every set of at most $22$ nonzero vectors over $\F_3$ (Theorem~\ref{thm:ternary}).
+We also prove the conjecture for every abelian group of order at most $43$ (Theorem~\ref{thm:small}).
+We find sequencings for every set of at most $13$ nonzero elements of an abelian group, for every set of $14$ nonzero elements with the sum $0$ (Theorem~\ref{thm:thirteen}), and for every set of at most $22$ nonzero vectors over $\F_3$ (Theorem~\ref{thm:ternary}).
 Three further theorems construct sequencings in special situations.
 A minimal set without a sequencing generates a group whose order is bounded in terms of its size (Proposition~\ref{prop:order}).
 With Theorem~\ref{thm:large}, this makes the conjecture a finite problem with an explicit bound (Corollary~\ref{cor:finite}), but the bound is far too large for a search.
 The general conjecture stays open.
 
-Theorems~\ref{thm:binary}, \ref{thm:small}, \ref{thm:thirteen} and~\ref{thm:ternary} depend on finite computations, and Section~\ref{sec:status} lists the program for each of them.
+Theorems~\ref{thm:binary}, \ref{thm:small}, \ref{thm:thirteen} and~\ref{thm:ternary} depend on finite computations, and the proof of Theorem~\ref{thm:coset} uses a small certificate.
+Section~\ref{sec:status} lists the program for each of them.
 
 \section{Definitions and notation}\label{sec:defs}
 
@@ -126,7 +128,9 @@ Proposition~\ref{prop:bin-start} and Lemma~\ref{lem:bin-order} show that $A$ has
 So $V$ has a subspace $K$ of index $8$, $16$ or $32$ all of whose cosets contain many elements of $A$.
 In the quotient $V/K$ we merge two orders of its elements into one walk, which decides at which step each coset is used.
 An edge of this walk that stands for many elements of $A$ is then replaced by a walk that alternates between two cosets of $K$.
-The new idea is that the merged walk brings the two edges that meet in a coset to two different points there, and a linear functional that separates these points gives each edge its own half of the coset, so that the problem splits into independent problems of the same kind in smaller cosets.
+The new idea is as follows.
+If the cosets are large, the merged walk brings the two edges that meet in a coset to two different points there.
+A linear functional that separates these points gives each edge its own half of the coset, so the problem splits into independent problems of the same kind in smaller cosets.
 An induction reduces everything to cosets with at most $32$ points, where finite computations suffice.
 
 \begin{theorem}\label{thm:large}
@@ -158,7 +162,6 @@ Every abelian group of order at most $43$ is strongly sequenceable.
 The proof uses two computer searches (Section~\ref{sec:small-groups}).
 For each of the $55$ abelian groups $G$ of order at most $32$, a program finds a sequencing of every subset of $G\setminus\{0\}$.
 For the $16$ abelian groups of order $33$ to $43$, a second program sequences one set in each orbit of the automorphism group on two classes of sets, and Corollary~\ref{cor:reduce} handles the other sets.
-A separate routine checks each sequencing against the definition.
 Section~\ref{sec:certificate} gives a second proof for $G=\F_2^5$, which Lean checks.
 
 \begin{theorem}\label{thm:thirteen}
@@ -167,29 +170,20 @@ Every set of $14$ nonzero elements of an abelian group with the sum $0$ is seque
 \end{theorem}
 
 Here the group can be infinite.
-The proof has four steps (Section~\ref{sec:thirteen}).
-\begin{enumerate}
-\item A minimal counterexample $A$ has a nonzero sum, and its elements can be labelled so that a few integer combinations of them vanish and many others do not (Lemma~\ref{lem:th-config}).
-The $3+\lfloor(k-1)/2\rfloor$ cases for $k$ elements depend on the number of pairs $\{x,-x\}\subseteq A$ and on whether $s$ or $-s$ lies in $A$.
-\item A finite tree of orderings of the labels shows that a case cannot occur (Lemma~\ref{lem:th-descent} and Corollary~\ref{cor:th-tree}).
-Each node holds a lattice of integer relations among the elements, and its ordering is a sequencing unless one of a few further relations holds.
-If one of them holds, the first of them that holds gives a child whose lattice also contains this relation.
-\item A computer search finds such a tree for each of the $68$ cases with at most $13$ elements whose relations do not contradict each other, and a separate program checks the trees (Lemma~\ref{lem:th-trees}).
-In the remaining case, which has $3$ elements, the relations already contradict each other.
-\item A set of $14$ elements with the sum $0$ follows from its subsets of $13$ elements (Lemma~\ref{lem:zero-sum}).
-\end{enumerate}
+In a minimal counterexample, a few integer combinations of the elements vanish and many others do not, and this gives a finite list of cases (Section~\ref{sec:thirteen}).
+For each of the $68$ cases with at most $13$ elements that are not contradictory from the start, a computer search finds a finite tree of orderings which shows that the case cannot occur.
+A separate program checks the trees.
+The statement for $14$ elements follows from the subsets of $13$ elements (Lemma~\ref{lem:zero-sum}).
 
 \begin{theorem}\label{thm:ternary}
 Every set of at most $22$ distinct nonzero vectors in a vector space over $\F_3$ is sequenceable.
 \end{theorem}
 
-The proof uses a quotient by a line (Section~\ref{sec:ternary}).
-\begin{enumerate}
-\item The quotient maps $A$ to a multiset in a space of smaller dimension, and a sequencing of this multiset lifts to a sequencing of $A$ (Lemma~\ref{lem:ter-multiset}).
-\item In dimension at most $3$, Theorem~\ref{thm:small} for $\F_3^3$ applies.
-In dimension $4$, a computer search orders $13{,}622{,}716$ representatives of the multisets in $\F_3^3$ (Section~\ref{sec:ter-four}).
-\item In dimension at least $5$, some line has at most one pair, and Lemma~\ref{lem:ter-pair} replaces this pair by a block of the quotient.
-\end{enumerate}
+The proof maps $A$ to the quotient by a line, which we choose such that the sum of the image is not $0$ (Section~\ref{sec:ternary}).
+The image is a multiset in a space of smaller dimension, and a sequencing of the multiset lifts to a sequencing of $A$.
+In dimension at most $3$, Theorem~\ref{thm:small} applies directly.
+In dimension $4$, a computer search orders $13{,}622{,}716$ representatives of the multisets in $\F_3^3$.
+In dimension at least $5$, some line has at most one pair, and a block of the quotient replaces this pair.
 
 \subsection{Constructions and reductions}
 
@@ -200,7 +194,8 @@ If $t<15\cdot2^{m-1}$, then $A$ has a linear sequencing.
 Moreover, for every order $(y_1,\dots,y_m)$ of $Y$, there is such a linear sequencing that lists $Y$ in this order.
 \end{theorem}
 
-The quotient map $G\to G/H$ separates the elements of $Y$, and greedy blocks of elements of $K$ fill the gaps between them (Section~\ref{sec:coset}).
+Modulo $H$, the partial sums change only at the elements of $Y$, and since $m<q$, they never return to an earlier value.
+Greedy blocks of elements of $K$ fill the gaps between the elements of $Y$ (Section~\ref{sec:coset}).
 
 \begin{theorem}\label{thm:delete}
 Let $(b_1,\dots,b_n)$ be a list of elements of $G$ with sum $0$ and pairwise distinct partial sums $b_1,\ b_1+b_2,\ \dots,\ b_1+\dots+b_n$.
@@ -251,8 +246,6 @@ Its partial sums are $q_{r+i}-q_r$ for $i=0,\dots,n-1$.
 These $n$ elements are pairwise distinct, so the list is a path list.
 \end{proof}
 
-The Lean theorem \code{GroupSequencing.deleteAtCut} proves Theorem~\ref{thm:delete} for lists of the form $l\mathbin{+\!\!+}[x]\mathbin{+\!\!+}r$.
-It states that every nonempty interval of $r\mathbin{+\!\!+}l$, including the whole list, has a nonzero sum.
 For the cyclic group $\Z_n$ of odd order, Hicks, Ollis and Schmitt use the same deletion for rotational sequencings, in a result that they credit to Bode and Harborth \cite[Theorem~4.3]{HOS19}.
 
 \begin{corollary}\label{cor:reduce}
@@ -356,8 +349,6 @@ Because $f(U)=U$, the same map sends $T$ onto $U\setminus B$, which is sequencea
 Remark~\ref{rem:hom} again gives a sequencing of $T$.
 \end{proof}
 
-The Lean theorem \code{BinaryFive.sequenceableByExtensions} states and proves Lemmas~\ref{lem:cover} and~\ref{lem:complement} together for an arbitrary abelian group $V$ with decidable equality.
-
 \begin{example}[The same method in $\F_2^3$]\label{ex:F23}
 Take $V=\F_2^3$, $U=V\setminus\{0\}$ and $N=3$, so $|U|=7=2N+1$.
 Write $e_1,e_2,e_3$ for the standard basis.
@@ -406,11 +397,7 @@ Properties 1 to 4 give the hypothesis of Lemma~\ref{lem:cover}.
 Property 5 gives the hypothesis of Lemma~\ref{lem:complement}.
 So Lemma~\ref{lem:complement} shows that every subset of $\F_2^5\setminus\{0\}$ is sequenceable.
 
-The Lean theorem \code{BinaryFive.binaryFiveGroup} checks the same certificate in the Lean kernel and proves Theorem~\ref{thm:small} for $\F_2^5$.
-A Python script writes the certificate as a Lean module.
-A checker in Lean, written as a Boolean function, tests properties 2, 3 and~5, and for each pair $(B,b)$ it tests that the certificate names an extension.
-The Lean kernel evaluates this function on the certificate, and a proof in Lean shows that an accepted certificate satisfies the hypotheses of Lemmas~\ref{lem:cover} and~\ref{lem:complement}.
-So the Lean proof does not depend on the Python checker.
+Lean checks the same certificate in its kernel, so this proof of Theorem~\ref{thm:small} for $\F_2^5$ does not depend on the Python checker (Section~\ref{sec:status}).
 
 \subsection{Pairs over a quotient}\label{sec:bin-pairs}
 
@@ -436,6 +423,8 @@ We call $q_1,\dots,q_{\ell-1}$ the \emph{internal} partial sums.
 For $u\in Q$ and $v\in T$, the \emph{edge} of colour $v$ at the base $u$ is the set $\{u,u+v\}$, and $u+v$ is its \emph{target}.
 These meanings of base and target are unrelated to those of Section~\ref{sec:thirteen}.
 For a set $W\subseteq Q$, a \emph{matching} for $(W,T)$ is a family of bases $u_v\in W$, one for each $v\in T$, such that the $t$ edges $\{u_v,u_v+v\}$ are pairwise disjoint.
+A matching gives each pair two fibres of its own, one over the base and one over the target.
+The pair fills the fibre over its base, and the order of its two elements avoids the only possible collision, which lies over the target.
 
 \begin{lemma}[Pair insertion]\label{lem:bin-pairs}
 Suppose that the ordering of $S$ is a sequencing, and let $W$ be a set of its partial sums.
@@ -481,7 +470,6 @@ In case~(a) this holds because $w\ne0$, and in case~(b) because all $q_j$ are di
 So at most one $P_j$ lies over $w$, and one of the two orders of the pair gives a middle partial sum different from this $P_j$.
 We choose this order for each pair.
 The choices for different pairs concern different fibres, so they do not interact.
-The Lean theorem \code{GroupSequencing.BinaryLift.fiberPair} proves this choice of order for one pair.
 Over every other point $w$, only partial sums $P_j$ with $q_j=w$ occur.
 In case~(b) there is at most one of them.
 In case~(a) there is at most one, except over $w=0$ when $\pi(s)=0$, where both $P_0=0$ and $P_\ell$ occur.
@@ -519,8 +507,6 @@ So at most $2|U|=4(i-1)$ elements of $W$ are excluded by $U$, and at most $|Z|$ 
 Since $4(i-1)+|Z|\le4(t-1)+|Z|<|W|$, a base $u\in W$ remains.
 The colour $v_i$ is nonzero, so $u\ne u+v_i$.
 \end{proof}
-
-The Lean theorem \code{GroupSequencing.BinaryLift.disjointEdges} proves Lemma~\ref{lem:bin-greedy}.
 
 The next lemma takes $W$ to be the set of internal partial sums, so it applies whether or not $\pi(s)=0$.
 
@@ -690,21 +676,7 @@ The run stores $650{,}793$ missing sets, including $\varnothing$, and treats $13
 It checks $12{,}359{,}582$ maps.
 It finds $50{,}652$ orderings by rotation and $600{,}140$ by search.
 The proof needs only the extension property, and it does not need that the stored sets lie in distinct orbits.
-A Python script counts the orbits of $\GL(6,2)$ on the $m$-element subsets of $U$ by Burnside's lemma, by summing over the conjugacy classes of $\GL(6,2)$.
-Its counts equal $|\mathcal R_m|$ for every $m\le19$, and these numbers are as follows.
-\[
-\begin{array}{r|rrrrrrrrrr}
-m&0&1&2&3&4&5&6&7&8&9\\\hline
-|\mathcal R_m|&1&1&1&2&3&5&10&19&35&72
-\end{array}
-\]
-\[
-\begin{array}{r|rrrrrrrrrr}
-m&10&11&12&13&14&15&16&17&18&19\\\hline
-|\mathcal R_m|&155&340&791&1907&4708&11780&29236&70729&164818&366180
-\end{array}
-\]
-Their sum is the number $650{,}793$ of stored sets.
+By Burnside's lemma, a Python script counts the orbits of $\GL(6,2)$ on the $m$-element subsets of $U$, and the counts equal $|\mathcal R_m|$ for every $m\le19$.
 So the program keeps exactly one missing set in each orbit.
 This completes the proof of the first assertion of Proposition~\ref{prop:bin-start}.
 
@@ -883,15 +855,7 @@ This proves Theorem~\ref{thm:small} for the orders at most $32$.
 Before us, Rao checked the cyclic groups of order at most $31$ \cite{Rao26}, and Simnitt those of order at most $41$ \cite{Sim26}.
 We know no earlier complete check of the $12$ noncyclic groups of order $22$ to $32$.
 
-Table~\ref{tab:brute} gives the $23$ groups of order $22$ to $32$.
-The group $\Z_2^5=\F_2^5$ needs by far the most search steps.
-Sections~\ref{sec:cover} and~\ref{sec:certificate} give a second proof for this group.
-
-\begin{table}[h]
-\centering\small
-\input{brute-force-table}
-\caption{The direct search for the abelian groups of order $22$ to $32$. The column ``retried'' counts the subsets whose first search reached its limit. The column ``most steps'' gives the largest number of search steps for one subset. The times are for $24$ hardware threads.}\label{tab:brute}
-\end{table}
+The group $\Z_2^5=\F_2^5$ needs by far the most search steps, and Sections~\ref{sec:cover} and~\ref{sec:certificate} give a second proof for it.
 
 A Python script checks this program in two ways.
 First, it builds the abelian groups of each order $n\le32$ from elementary divisors.
@@ -1079,6 +1043,7 @@ Let $\mathcal R$ be the set of the vectors $\mathbf 1_I$ for the nonempty proper
 Then some nonzero rational vector is orthogonal to $\mathcal R$, and after we clear denominators, some nonzero $w\in\Z^k$ is orthogonal to $\mathcal R$.
 Let $E=\{(a_i,w_i):1\le i\le k\}\subseteq G\times\Z$.
 The elements of $E$ are nonzero and pairwise distinct, because the $a_i$ are.
+Since $w$ is orthogonal to $\mathcal R$, every relation in $\mathcal R$ also holds for the elements of $E$, so the lift keeps every proper interval of $A$ with the sum $0$.
 Consider an ordering of $E$.
 The first coordinates form an ordering of $A$, and $A$ has no sequencing.
 So some proper interval has a label set $I$ with $\sum_{i\in I}a_i=0$.
@@ -1264,18 +1229,15 @@ For $1\le r\le m$, the candidate $c_r$ has the \emph{child}
 \]
 unless $L+\Z c_r$ contains $c_q$ for some $q<r$; then $c_r$ has no child.
 The list of the child is $E$ followed by all earlier candidates, also those without a child.
-Lemma~\ref{lem:th-descent} below explains this choice.
-Suppose that the labelled elements have the relation lattice $R$, that $L\subseteq R$, that no target of the node lies in $R$, and that the ordering of the node is not a sequencing.
-Then the lemma goes to the child of the first candidate in $R$, and the earlier candidates do not lie in $R$.
 
 Suppose that $L_0$ contains no target.
 A \emph{refinement tree} for the configuration is a finite rooted tree of nodes with an ordering of the labels at each node, in which the root is $(L_0,\varnothing)$ and the children of each node are the children of its candidates for its ordering.
 A node without candidates is a \emph{leaf}.
 \end{definition}
 
-Suppose that a list $(a_1,\dots,a_k)$ has the configuration, and that its relation lattice $R$ contains $L$ and no target of the node $(L,E)$.
-If the ordering of the node is not a sequencing, then some candidate lies in $R$, by the next lemma.
-The child of the first such candidate describes the same list.
+A node $(L,E)$ stands for all lists $(a_1,\dots,a_k)$, in any abelian group, that have the configuration and whose relation lattice $R$ contains $L$ and no target of the node.
+If the ordering of the node is not a sequencing of such a list, then some candidate lies in $R$, by the next lemma.
+The child of the first such candidate stands for the same list, because the earlier candidates, which become targets of the child, do not lie in $R$.
 So the ordering of a leaf is a sequencing of every such list.
 
 \begin{lemma}[Descent]\label{lem:th-descent}
@@ -1404,7 +1366,7 @@ The new coordinates of an element $y$ of $\Gamma$ are those of $yC$: dropped in 
 The homomorphism of the root comes in the same way from the identity map of $\Z^k$, by adding the generators of $L_0$ one at a time.
 All arithmetic is exact.
 The quotient steps use $64$-bit integers with an overflow check on each operation, and a step is repeated with $128$-bit integers, with the same checks, if a value leaves the $64$-bit range.
-Elsewhere the program checks that every free coordinate stays below $2^{56}$ in absolute value, and it forms products with $128$-bit integers.
+Elsewhere the program checks that every free coordinate stays below $2^{56}\approx7.2\cdot10^{16}$ in absolute value, and it forms products with $128$-bit integers.
 If a quotient step overflows also in $128$ bits, or a value leaves one of these bounds, the program stops with an error.
 \end{proof}
 
@@ -1630,7 +1592,7 @@ In every case $A$ is sequenceable, a contradiction.
 \section{Proof of \texorpdfstring{Theorem~\ref{thm:coset}}{the theorem on sets in two cosets}}\label{sec:coset}
 
 This section proves Theorem~\ref{thm:coset}.
-The quotient map separates the elements of $Y$, and blocks of elements of $K$ fill the gaps between them.
+Modulo $H$, the partial sums change only at the elements of $Y$ and never return to an earlier value, so blocks of elements of $K$ can fill the gaps between the elements of $Y$ if each block is a path list.
 We first show how few such blocks are enough: at most two for sets of at most $14$ elements (Corollary~\ref{cor:two}), and at most $g$ for sets of fewer than $2^g$ elements (Lemma~\ref{lem:greedy}).
 
 \subsection{Sets of at most seven elements}\label{sec:small}
@@ -1686,11 +1648,7 @@ Every such combination uses at most $5$ vectors with coefficients $\pm1$.
 For example, one node for $k=7$ uses the label sets $\{2,3\}$, $\{5,6\}$ and $\{2,3,5,6,7\}$.
 Then $(e_2+e_3)+(e_5+e_6)-(e_2+e_3+e_5+e_6+e_7)=-e_7$, which gives $x_7=0$.
 
-The Lean theorem \code{GroupSequencing.smallSequenceable} proves Lemma~\ref{lem:small}.
-A Python script writes the seven certificates as Lean modules, and the Lean kernel evaluates a checker on them.
-For each interval of a named ordering, the Lean module stores which of the two cases applies, so the kernel does not search for the recorded vector of case~1.
-The checker requires that each child holds one more vector than its parent, and the Lean proof is an induction on the number of recorded vectors.
-The kernel needs about $13$ minutes and $8.5$~GB of memory for the $25{,}961$ nodes of $k=7$.
+Lean checks the seven certificates in its kernel and proves Lemma~\ref{lem:small} (Section~\ref{sec:status}).
 
 \begin{corollary}\label{cor:two}
 Let $X\subseteq G\setminus\{0\}$ with $|X|\le14$.
@@ -1744,10 +1702,6 @@ By induction, some ordering of $R$ is the concatenation of at most $g-1$ path li
 We put the linear sequencing of $W$ in front of these blocks, and we get at most $g$ path lists.
 \end{proof}
 
-The Lean lemma \code{GroupSequencing.kernelBlocksTwo} proves a variant of the second statement of Lemma~\ref{lem:greedy} by the same induction on $g$: if every set of at most $b$ nonzero elements has an ordering that is the concatenation of at most $2$ path lists, then every finite set $X\subseteq G\setminus\{0\}$ with $|X|<(b+1)2^g$ has an ordering that is the concatenation of at most $g+2$ path lists.
-Corollary~\ref{cor:two} gives this hypothesis for $b=14$.
-The Lean proof adds elements at the front of the block instead of the end, which is the same argument in reverse order.
-
 \begin{lemma}[Weaving]\label{lem:weave}
 Let $\varphi\colon G\to Q$ be a homomorphism of abelian groups.
 Let $B_0,\dots,B_m$ be lists of elements of $\ker\varphi$, and let each $B_i$ be empty or a path list.
@@ -1763,9 +1717,6 @@ The map $\varphi$ sends every block element to $0$.
 So $\varphi$ sends the sum of $I$ to $\varphi(y_a)+\dots+\varphi(y_b)$, which is a nonzero interval sum in $Q$.
 Hence the sum of $I$ is nonzero.
 \end{proof}
-
-The Lean theorem \code{GroupSequencing.weaveOpenPath} proves Lemma~\ref{lem:weave}.
-In the Lean files, the predicate \code{OpenPath} is our notion of a path list.
 
 \begin{proof}[Proof of Theorem~\ref{thm:coset}]
 Let $\varphi\colon G\to G/H$ be the quotient map.
@@ -1788,10 +1739,6 @@ Lemma~\ref{lem:weave} shows that $B_0,y_1,B_1,\dots,y_m,B_m$ is a path list.
 This list is an ordering of $A$, so it is a linear sequencing of $A$.
 It lists $Y$ in the order $(y_1,\dots,y_m)$.
 \end{proof}
-
-The Lean theorem \code{GroupSequencing.cosetSequencing} proves Theorem~\ref{thm:coset}, including the prescribed order of $Y$.
-Its proof uses the Lean proofs of Lemmas~\ref{lem:small}, \ref{lem:greedy} and~\ref{lem:weave} and of Corollary~\ref{cor:two}.
-In the Lean statement, a homomorphism $f\colon G\to Q$ replaces the quotient map: $f$ vanishes on $K$, it maps each $y_i$ to the same element $c$, and $jc\ne0$ for $1\le j\le m$.
 
 \begin{example}[The construction in $\Z_3\times\Z_7$]\label{ex:worked}
 Let $G=\Z_3\times\Z_7$, $H=\{0\}\times\Z_7$ and $c=(1,0)$, so $q=3$.
@@ -1828,7 +1775,7 @@ These nine elements are pairwise distinct, so the ordering is a linear sequencin
 \item Theorem~\ref{thm:thirteen} proves the statement of Lemma~\ref{lem:small} for $|A|\le13$.
 With it, the proof of Corollary~\ref{cor:two} works for $|X|\le26$, with $13$ in place of $7$ and $14$ candidates for $x$.
 Then the proof of Theorem~\ref{thm:coset} gives the bound $t<27\cdot2^{m-1}$.
-For every integer $r\ge2$, the Lean theorem \code{GroupSequencing.cosetSequencingOfSmall} proves the bound $t<(2r+1)\cdot2^{m-1}$ under the hypothesis that every set of at most $r$ nonzero elements is sequenceable.
+In the same way, for every integer $r\ge2$ the bound $t<(2r+1)\cdot2^{m-1}$ holds if every set of at most $r$ nonzero elements is sequenceable, which Lean also proves (Section~\ref{sec:status}).
 Theorem~\ref{thm:thirteen} gives this hypothesis for $r=13$.
 \item If $A$ has a sequencing, then it has a linear sequencing with any prescribed order of $Y$.
 Indeed, permute the elements of $Y$ among their positions in the sequencing.
@@ -1905,7 +1852,6 @@ An interval with $\ell$ terms has the image $\ell c$, so its sum can be $0$ only
 If $m\le q$, no proper interval has a length divisible by $q$, and every ordering is a sequencing.
 If $q<m\le2q$, the only length to check is $\ell=q$, and $2\le q<m$.
 Lemma~\ref{lem:windows} with $z=0$ gives an ordering with no zero window of length $q$, which is a sequencing.
-The Lean theorem \code{GroupSequencing.cosetShortCheck} proves that, for $m\le2q$, it suffices to check the windows of length $q$.
 
 Now let $m=2q+1$.
 A proper interval can have the length $q$ or $2q$.
@@ -1936,7 +1882,7 @@ Costa, Della Fiore, Fontana and Vena state larger bounds than Theorem~\ref{thm:t
 Their proof is a computer search, and they publish its code as a single Python file (Zenodo record 18997905).
 The paper claims that a finished search excludes every counterexample \cite[Section~3, ``Correctness and completeness'']{CDFV26}.
 This section describes four gaps between this claim and the code, and gives a witness for each.
-A page of the Erd\H{o}s problems wiki also describes the gaps \cite{EPW26}.
+The first version of this paper (27 November 2026) described these gaps, and so does a page of the Erd\H{o}s problems wiki, first released on 3 December 2026 \cite{EPW26}.
 The witnesses do not show that the bounds are false: each witness set of Gaps~1 to~3 has a sequencing.
 
 \paragraph{The algorithm.}
@@ -1953,7 +1899,7 @@ The \emph{general family} of constraints consists of the intervals of $(1,\dots,
 The \emph{zero-sum family} consists of the proper intervals of $(1,\dots,k)$ with at least two terms that contain both or neither of the labels $k-1$ and $k$.
 It says that the list in which the last two terms are merged into one is a sequencing.
 
-The completeness argument needs the following property of every state that is not closed.
+An induction on the search tree needs the following property of every state that is not closed.
 If the elements of a set satisfy the rows and the initial constraints, and the current ordering is not a sequencing, then the elements also satisfy the new row of some child.
 Gaps~1 to~3 give states without this property.
 
@@ -2001,7 +1947,6 @@ This state still closes correctly, because $R_4-R_1-R_3=e_6-e_8$.
 
 \paragraph{Conclusion.}
 Because of Gaps~1 to~3, a finished run of the public code does not by itself prove the bounds $20$, $22$ and $23$.
-The gaps concern the completeness argument, not the truth of the bounds.
 For zero-sum sets of at most $10$ elements, the wiki page \cite{EPW26} gives a search that avoids these gaps.
 
 \section{Proof status and reproduction}\label{sec:status}
@@ -2013,12 +1958,12 @@ The list below names the check of each result.
 \item Theorems~\ref{thm:large} and~\ref{thm:dissociated}. Hand proofs. Three Python scripts check their numerical inequalities with exact fractions and rational bounds.
 \item Theorem~\ref{thm:small}, orders at most $32$. The C++ search of Section~\ref{sec:brute}, and a Python script that checks it on small groups.
 \item Theorem~\ref{thm:small}, orders $33$ to $43$. The C++ orbit search of Section~\ref{sec:orbits} with Corollary~\ref{cor:reduce}, and a Python script for its orbit counts.
-\item Theorem~\ref{thm:small} for $\F_2^5$, second proof. Lean: \code{BinaryFive.sequenceableByExtensions} proves Lemmas~\ref{lem:cover} and~\ref{lem:complement} together, and \code{BinaryFive.binaryFiveGroup} proves the result. A Python script also checks the certificate.
-\item Theorem~\ref{thm:thirteen}. A search program writes the trees of Lemma~\ref{lem:th-trees}, and a second program checks them. For at most $7$ elements (Lemma~\ref{lem:small}), Lean: \code{GroupSequencing.smallSequenceable}.
+\item Theorem~\ref{thm:small} for $\F_2^5$, second proof. Lean checks the certificate in its kernel: \code{BinaryFive.sequenceableByExtensions} proves Lemmas~\ref{lem:cover} and~\ref{lem:complement} together, and \code{BinaryFive.binaryFiveGroup} proves the result. A Python script also checks the certificate.
+\item Theorem~\ref{thm:thirteen}. A search program writes the trees of Lemma~\ref{lem:th-trees}, and a second program checks them. For at most $7$ elements (Lemma~\ref{lem:small}), Lean checks a certificate in its kernel: \code{GroupSequencing.smallSequenceable}.
 \item Theorem~\ref{thm:ternary}. The C++ program of Section~\ref{sec:ternary}.
-\item Theorem~\ref{thm:coset}. Lean: \code{GroupSequencing.cosetSequencing}. The bound $t<27\cdot2^{m-1}$ of Remark~\ref{rem:variants}(b) follows from the Lean theorem \code{GroupSequencing.cosetSequencingOfSmall} and Theorem~\ref{thm:thirteen}.
-\item Theorem~\ref{thm:delete}. Lean: \code{GroupSequencing.deleteAtCut}.
-\item Theorem~\ref{thm:onecoset}. A hand proof. Lean proves the reduction to windows of length $q$ for $|A|\le2q$ (\code{GroupSequencing.cosetShortCheck}).
+\item Theorem~\ref{thm:coset}. Lean: \code{GroupSequencing.cosetSequencing}, with a homomorphism in place of the quotient map. The bounds of Remark~\ref{rem:variants}(b) follow from the Lean theorem \code{GroupSequencing.cosetSequencingOfSmall}, for $13$ elements together with Theorem~\ref{thm:thirteen}.
+\item Theorem~\ref{thm:delete}. Lean: \code{GroupSequencing.deleteAtCut}, which states that every nonempty interval of the list, including the whole list, has a nonzero sum.
+\item Theorem~\ref{thm:onecoset}. A hand proof. For $|A|\le2q$, Lean proves that it suffices to check the windows of length $q$ (\code{GroupSequencing.cosetShortCheck}).
 \item Proposition~\ref{prop:order} and Corollary~\ref{cor:finite}. Hand proofs.
 \item Section~\ref{sec:audit}. A Python script checks the witnesses.
 \end{itemize}
@@ -2027,6 +1972,7 @@ The largest of them treats about $2\cdot10^{11}$ orbit representatives.
 
 The files are in the folder \code{alspach-strong-sequenceability} of the repository \url{https://github.com/oscar030406/math-conjecture-blitz}.
 Zenodo archives each release of this repository under the DOI \url{https://doi.org/10.5281/zenodo.24593180}.
+Version~5 of this paper belongs to release v1.9.
 The README file of that folder gives the command, the expected output and the run time of each check.
 The longest runs are the orbit search for the orders $40$ to $43$, about $95$ minutes with $8$ threads, and the search for Theorem~\ref{thm:thirteen}, about $65$ minutes with $14$ threads.
 Every other search takes at most eight minutes.

@@ -90,6 +90,7 @@ It replaces the vertex $v_i$ by
 u_i=v_{i-1}+a_{i+1}
 \]
 and keeps every other vertex.
+After an exchange at the position $0$ the vertex there is $u_0$ instead of $0$; this changes nothing below, because only differences of vertices matter.
 Exchanges at positions of pairwise distance at least two concern disjoint pairs of steps, so we can make them at the same time.
 Here the distance is measured on the cycle $\Z_N$.
 
@@ -111,6 +112,7 @@ The two \emph{options} at the position $i$ are $v_i$ and $u_i$.
 An option is a symbol with a position and a kind, and its value is an element of $G$.
 We write $\xi\doteq\eta$ if the options $\xi$ and $\eta$ have the same value, and $\bar\xi$ for the other option at the position of $\xi$.
 Since $a_i\ne a_{i+1}$, never $\xi\doteq\bar\xi$.
+To choose $u_i$ means to make the exchange at $i$, and to choose $v_i$ means not to make it.
 
 A set of simultaneous exchanges corresponds to a choice of one option at each position in which $u_i$ and $u_{i+1}$ are never both chosen.
 The new circle is simple if the chosen options have distinct values.
@@ -177,7 +179,7 @@ The two equations say that
 a_{c+1}+a_{c+2}+a_{c+3}=0,\qquad a_{c-1}+a_{c+1}=0.
 \]
 They are independent: the coefficients at $a_{c-1}$ and $a_{c+2}$ form a matrix of determinant $-1$.
-A random circle satisfies both of them with a probability of order $1/N^2$.
+In the random circles that we use below, both of them hold with a probability of at most a constant times $1/N^2$, because $a_{c+1}$ and $a_{c+3}$ determine $a_{c-1}$ and $a_{c+2}$.
 There are $N$ choices of $c$, so we do not expect such a position.
 \end{example}
 
@@ -257,8 +259,9 @@ then both forms have the value $0$, because $I_\beta$ and $I_1$ differ by $\Delt
 
 The next lemma says what happens if no set of exchanges repairs the circle.
 Either there is a long chain of switches at different places, or a shorter chain whose two ends come back to it.
-Each switch of a chain costs one equation.
+A chain of $m$ switches gives the $m-1$ equations $O_l\doteq I_{l+1}$.
 In the short case, the two ends give the two additional equations $\Lambda_1=0$ and $\Lambda_2=0$, and the lemma says that these are independent.
+The determinant $\pm1$ in the lemma means that, once the other steps are fixed, the two equations determine two steps in every abelian group, also if it has elements of order two.
 
 \begin{lemma}\label{lem:lg-routes}
 Let $b\ge4$ and $N\ge10b$, and suppose that the circle is not repairable.
@@ -455,6 +458,7 @@ We show that the sum of the probabilities over all vectors with $s_i\ge64t$ for 
 For $h=1$ there is one vector, and this is trivial, so let $h\ge2$.
 
 We replace the random ordering by independent choices, because the probability is then a product over the terms.
+The point $\omega$ below makes all vectors of gap lengths equally likely.
 Take a uniformly random point $\omega$ of the simplex $\{\omega_1+\dots+\omega_h=1,\ \omega_i\ge0\}$.
 Given $\omega$, put each term of $W$ independently into the gap $i$ with probability $\omega_i$.
 Let $s_i$ be the number of terms in the gap $i$.
@@ -757,6 +761,7 @@ We take $E_1=\{34\}$, because $34=-6$, and $A'=\{2,4,8\}$.
 The sequencing $(2,4,8)$ of $A'$ has the vertices $0,2,6,14$.
 We insert at the step $4$ from $2$ to $6$ and get $(2,1,34,4,5,8)$.
 Its vertices are $0,2,3,37,1,6,14$, and the new vertices $3,37,1$ are odd.
+This set is too small for the condition~\eqref{eq:lg-room}; the example only shows what one insertion does.
 \end{example}
 
 To use Lemma~\ref{lem:lg-insert}, we need the sets $E_i$.
@@ -764,7 +769,7 @@ If $A\cap H$ has more than half of the elements of $H$, then sums of three eleme
 Otherwise we use the growth lemma, and we need that no proper subgroup of $H$ contains nearly all of $A\cap H$.
 So we choose $H$ as a subgroup of $H_0$ whose index is as large as possible.
 In the proof, $w_Q$ is the number of elements that we allow for one target, and $f_Q$ bounds the number of elements of $A$ outside $H$ in units of $n/2048$.
-The numbers $f_Q$ grow so fast that a subgroup of larger index misses more elements than the construction for $H$ uses up.
+The numbers $f_Q$ grow so fast that a subgroup of larger index misses more elements than the construction for $H$ uses up, so elements outside such a subgroup remain available for every target.
 
 \begin{lemma}\label{lem:lg-return}
 Let $n\ge2^{30}$, and suppose that $A$ is not sequenceable.

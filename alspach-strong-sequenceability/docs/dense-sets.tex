@@ -38,6 +38,7 @@ Steps~3 and~4 need new vertices, and no vertex may be used twice.
 Here the main point is to make all these choices at the same time.
 We write the possible choices for each step into a table, and we show that two choices from different tables rarely conflict.
 Then random choices succeed (Lemma~\ref{lem:ds-choice}).
+The choices spend three kinds of objects, each of them at most once: colours, vertices, and the edges at which something is inserted.
 
 If $A$ is almost all of $G$, then the path has to visit almost all vertices, and the four steps leave too many of them unvisited.
 The proof of Lemma~\ref{lem:lg-dense} therefore has two additional constructions.
@@ -95,8 +96,8 @@ We call $b(\tau)$ the \emph{displacement} of $\tau$.
 The sum of $\tau^-$ is $-b(\tau)$.
 In the families of tokens below, all entries of all lists are different elements of $A$, and we call them the \emph{token steps}.
 
-The two lists of a token have the sum $0$ together.
-So a token that we do not need can be divided into zero blocks and inserted at edges of the path.
+The two lists of a token have the sum $0$ together, so we can use the forward list at once and account for the backward list later.
+A token that we do not need can be divided into zero blocks and inserted at edges of the path.
 A token that we need can serve two purposes.
 We can walk along $\tau^+$ from a vertex $u$ to $u+b(\tau)$, and then the entries of $\tau^-$ are still missing.
 Or we can use $\tau^+$ and $\tau^-$ to complete two different lists of missing colours to the sum $0$.
@@ -182,7 +183,7 @@ For \eqref{eq:ds-rare} we take $\eta=0.4$ and use $\mathrm e^{0.4}-1<0.492<0.4\c
 
 If the summands lie in an interval $[0,z_0]$, we apply the lemma to $Z/z_0$.
 We apply \eqref{eq:ds-conc} with an exponent of at least $100d$ everywhere, except in the proof of Lemma~\ref{lem:ds-pack}, and each time for at most $g^{50}$ events.
-Since $g^{50}=\mathrm e^{34.7d}$, all these events together have probability less than $\mathrm e^{-60d}$, and we do not mention this again.
+Since $g^{50}=2^{50d}<\mathrm e^{34.7d}$, all these events together have probability less than $\mathrm e^{-60d}$, and we do not mention this again.
 For \eqref{eq:ds-rare} we state $\phi$ and the number of events.
 
 The second tool chooses rows from tables without conflicts.
@@ -195,6 +196,7 @@ We consider a process that names tables one after another.
 When a table is named, we choose one of its rows, and this row must not conflict with a row that was chosen before.
 The next table may depend on the rows chosen so far, and a table may be named several times.
 At certain times the process may \emph{retire} a table, which is then never named again.
+A retired table no longer has to keep available rows.
 There is an upper bound for the number of steps.
 
 \begin{lemma}\label{lem:ds-choice}
@@ -317,7 +319,7 @@ Suppose that one of the following conditions holds.
 \item\label{it:ds-packa} $|\Omega|\ge M$, and $\delta=(g-M)/M$ is at most $0.18$.
 \item\label{it:ds-packb} $|G\setminus\Omega|\le0.0016M$, and $M\le\alpha g$ with $\alpha\le0.87$.
 \end{enumerate}
-Then there are at most $L$ disjoint paths in $\Omega$ with at least one edge each, such that each colour of $S$ occurs at most once and at most $L$ colours of $S$ do not occur.
+Then there are at most $L$ disjoint paths in $\Omega$ with at least one edge each, whose edges all have colours in $S$, such that each colour occurs at most once and at most $L$ colours of $S$ do not occur.
 
 In case \ref{it:ds-packb} there are numbers $\pi_x$ with $0.99M/g\le\pi_x\le1.007\alpha$ for $x\in\Omega$ and the following property.
 Choose a random subset of $\Omega$ that contains each $x$ independently with probability $\pi_x$.
@@ -422,7 +424,7 @@ In each round we choose each alive triple with probability equal to its weight d
 By \eqref{eq:ds-track} the sum of these probabilities is less than $1$.
 If a triple is chosen, we keep its edge and remove its three elements.
 If no triple is chosen, the round is \emph{idle}, and we also remove one element from each class.
-We do this because then each alive element can be removed with the same probability $1/r$.
+We do this because then each alive element can be removed with the same probability $1/r$, which keeps the mean of $\omega_e/\sigma^2$ nearly constant (Step~4).
 Let $p_e=\omega_e/(r\sigma^2(1+\frac54\varepsilon))$ be the probability that the chosen triple contains $e$, and let $p_0$ be the probability of an idle round.
 By \eqref{eq:ds-track},
 \[
@@ -456,7 +458,7 @@ With $\omega\le\frac{17}{16}\sigma^2$ and $r>100$ we get
 \operatorname{Var}Z'\le\frac{2B\,\mathbb EY}{\sigma'^4}\le\frac{5B}{r\sigma^2},\qquad
 |Z'-\mathbb EZ'|\le\frac{3B}{\sigma^2}.
 \end{equation}
-Without rounding, the constants are $2.17$, $4.43$ and $2.05$.
+Before rounding up, the constants are less than $2.17$, $4.43$ and $2.05$.
 
 Fix a time when $r_*$ elements are left, and put $\sigma_*=r_*/M$.
 Since $\sum_{r>r_*}^M M^2/r^3\le(\sigma_*^{-2}-1)/2$, the changes of the mean up to this time add up to at most
@@ -546,7 +548,7 @@ The number of conflicting pairs of a kept row of $\mathcal I(\mathbf x)$ and a k
 \end{lemma}
 
 If the two rows have no vertex in common, they need $j+k$ free vertices.
-The lemma says that common vertices save at most $k_*$ of them.
+The lemma says that common vertices save at most $k_*$ of them, except in a few special pairs of rows, which the last term of~\eqref{eq:ds-overlap} counts.
 
 \begin{proof}
 We consider a row of $\mathcal I(\mathbf x)$ for the edge $v\to w$ and a row of $\mathcal I(\mathbf y)$ for the edge $v'\to w'$.
@@ -885,7 +887,8 @@ Put
 J=4K+1,\qquad K_+=3K+1 .
 \]
 So $J\le45$ and $K_+\le34$.
-We ask for four properties of $V$.
+The set $V$ carries the paths, and it must also leave enough free vertices for every later choice.
+So we ask for four properties of $V$.
 \begin{enumerate}[label=(V\arabic*)]
 \item\label{it:ds-V1} For all different $u,v$, at least $0.8\,\rho_-^{K+1}|\mathcal C(u,v)|$ triples in $\mathcal C(u,v)$ have only free inner vertices.
 \item\label{it:ds-V2} For every zero block $\mathbf x$ of length $j\le J$, at least $0.75\,p\,\rho_-^j$ rows of $\mathcal I(\mathbf x)$ have only free new vertices.
@@ -1283,6 +1286,8 @@ Each table has at least $1.01\Theta(\mathcal T)g$ and at most $10^{-5}g$ rows.
 For the splitting tables this holds by Step~2.
 For the lower bound in the other cases, the mean numbers of rows are at least $0.20\beta^2\rho g$, $0.58\beta\gamma\rho^2(1-\rho)^2g$ and $0.80p\rho^k(1-\rho)^2$, and one vertex influences at most $9$ rows.
 We use \eqref{eq:ds-conc} with $\xi=0.02$.
+For the upper bound, a pair table has at most $1.1\beta^2g$ rows and $\mathcal F_1(a)$ has at most $1.1\beta\gamma g$.
+An insertion table has at most $\gamma\rho^2g<1.8\cdot10^{-6}g$ rows on average, and we use \eqref{eq:ds-conc} with $\mu_+=5\cdot10^{-6}g$ and $\xi=0.9$.
 The smallest number $\Theta(\mathcal T)$ is $0.70\gamma\rho^7>2^{-48}$.
 There are fewer than $g^8$ tables.
 
@@ -1411,7 +1416,7 @@ So we can place these paths first and choose $U$ last.
 \begin{proof}
 \emph{The switch.}
 Let $q_1$ and $q_2$ be different vertices.
-For a vertex $x$, consider the two paths
+For a vertex $x$, which we choose later such that all vertices and colours are admissible, consider the two paths
 \[
 x\to q_1\to q_1+q_2-x\qquad\text{and}\qquad x\to q_2\to q_1+q_2-x .
 \]
@@ -1425,6 +1430,7 @@ We write the vertices of each cell and then its tail in a line and place a switc
 This gives $|W|$ switches.
 We can choose any one vertex of the line and visit all others: the switches before it visit their left vertex, and the switches after it visit their right vertex.
 For example, in the line $w_1,w_2,w_3,q$ we omit $w_2$ if the three switches visit $w_1$, $w_3$ and $q$.
+So the rest of the path can take any one vertex of a cell, and the switches still visit all the others.
 
 Let $U$ be as in \ref{it:ds-filla}.
 In a cell that meets $U$ we omit the vertex of $U$, and in every other cell we omit the tail.
@@ -1528,6 +1534,7 @@ If $s=0$, let $c_0$ be an element of $A$ and $S=A\setminus\{c_0\}$.
 In both cases $c_0+\sum S=0$.
 Put $N=|S|+1$.
 We look for a closed path with $N$ edges that contains the edge $0\to c_0$ and uses each element of $S$ once as the colour of another edge.
+The edge $0\to c_0$ is extra: it does not count as a use of its colour, even if $c_0\in S$, which happens when $s\ne0$ and $-s\in A$.
 If we delete the edge $0\to c_0$ in the case $s\ne0$, we get a path from $c_0$ to $0$, and its colours form a sequencing of $A$.
 In the case $s=0$ the closed path itself gives a sequencing of $A$.
 
@@ -1566,7 +1573,7 @@ The lemma gives \emph{absorbing paths}, whose ends and colours are fixed.
 We join the edge $0\to c_0$, the edges of $E$, the home edges and, in the tight case, the absorbing paths in any order to one path $\Pi$.
 Between two consecutive pieces we use a connection with two edges, whose colours are unused elements of $S$ and no token steps.
 Let $N_\Pi$ be the number of edges of $\Pi$, and let $M=N-N_\Pi-h$.
-This is the number of the elements of $S$ that are neither colours of $\Pi$ nor token steps.
+This is the number of the elements of $S$ that are not token steps and are not used by an edge of $\Pi$ other than $0\to c_0$.
 There are at most $1+\gamma g+|X|$ single edges, so in the tight case Lemma~\ref{lem:ds-fill}\ref{it:ds-fillb} gives
 \[
 \begin{aligned}
@@ -1622,7 +1629,7 @@ So the assumptions of Lemma~\ref{lem:ds-reserve} hold.
 Finally we insert each token that is still unused at its home edge.
 
 \emph{Step 6: the result.}
-Every colour is now used once, and we have a closed walk that contains the edge $0\to c_0$.
+Every element of $S$ is now used once, and we have a closed walk that contains the edge $0\to c_0$.
 Its vertices outside $W\cup Z$ are distinct: they are the vertices of $\Pi$, the vertices of the $q$ paths and the filled vertices.
 Its vertices in $W\cup Z$ that are not on absorbing paths are distinct, and at most one of them lies in each cell.
 In the loose case we are done.
@@ -1651,6 +1658,6 @@ The sum of its last column is
 \[
 (q+1)+2q'+3k_0+\bigl(\kappa+h-2(q+1)-3q'-3k_0\bigr)=\kappa+h-(q+1)-q'=h .
 \]
-So Lemma~\ref{lem:ds-fill}\ref{it:ds-filla} applies to $U$, and the absorbing paths visit exactly the other vertices of $W\cup Z$.
+So $|U|=h$, which is what Lemma~\ref{lem:ds-fill}\ref{it:ds-filla} requires, and the absorbing paths visit exactly the other vertices of $W\cup Z$.
 We have a closed path that visits each vertex of $P$ once.
 \end{proof}

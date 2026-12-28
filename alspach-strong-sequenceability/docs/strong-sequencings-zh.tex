@@ -7,7 +7,7 @@
 
 设 $A$ 是由交换群中非零元素组成的有限集合，$A$ 的\emph{序列化排列}（sequencing）是 $A$ 的这样一个排列：除整个排列可能例外，任何一段连续项的和都不为 $0$。
 如果 $G\setminus\{0\}$ 的每个子集都有序列化排列，就称有限交换群 $G$ 是\emph{强可序列化的}（strongly sequenceable）。
-Alspach 和 Kalinowski 提出了确定哪些群是强可序列化的问题 \cite[研究问题~1.2]{AL20}，Ollis 记录了每个有限交换群都强可序列化的猜想 \cite[猜想~38]{Ollis25}。
+Alspach 和 Kalinowski 提出了确定哪些群是强可序列化的问题（见 \cite[研究问题~1.2]{AL20}），Ollis 记录了每个有限交换群都强可序列化的猜想 \cite[猜想~38]{Ollis25}。
 
 本文证明三个主要定理。
 \begin{itemize}
@@ -16,13 +16,15 @@ Alspach 和 Kalinowski 提出了确定哪些群是强可序列化的问题 \cite
 \item 定理~\ref{thm:large}：在交换群中，每个至少含 $2^{96}$ 个非零元素的有限集合都有序列化排列。
 \item 定理~\ref{thm:dissociated}：设一个集合由交换群中的 $n$ 个非零元素组成，如果它含有一个子集和两两不同的集合，并且后者至少有 $\max\{599,15\log_2n\}$ 个元素，那么它有序列化排列。
 \end{itemize}
-我们还对阶不超过 $43$ 的每个交换群证明了猜想（定理~\ref{thm:small}），并为交换群中每个至多含 $13$ 个非零元素的集合（定理~\ref{thm:thirteen}）和 $\F_3$ 上每个至多含 $22$ 个非零向量的集合（定理~\ref{thm:ternary}）找到序列化排列。
+我们还对阶不超过 $43$ 的每个交换群证明了猜想（定理~\ref{thm:small}）。
+我们为交换群中每个至多含 $13$ 个非零元素的集合、每个含 $14$ 个非零元素且和为 $0$ 的集合（定理~\ref{thm:thirteen}），以及 $\F_3$ 上每个至多含 $22$ 个非零向量的集合（定理~\ref{thm:ternary}）找到序列化排列。
 另有三个定理在特殊情形下构造序列化排列。
 没有序列化排列的极小集合生成一个群，这个群的阶有一个由集合大小决定的上界（命题~\ref{prop:order}）。
 结合定理~\ref{thm:large}，猜想就成为一个有显式界的有限问题（推论~\ref{cor:finite}），但这个界太大，远远超出搜索的能力。
 一般情形的猜想仍未解决。
 
-定理~\ref{thm:binary}、\ref{thm:small}、\ref{thm:thirteen} 和~\ref{thm:ternary} 依赖有限计算，第~\ref{sec:status}~节列出每个定理所用的程序。
+定理~\ref{thm:binary}、\ref{thm:small}、\ref{thm:thirteen} 和~\ref{thm:ternary} 依赖有限计算，定理~\ref{thm:coset} 的证明用到一份小的证书。
+第~\ref{sec:status}~节列出每个定理所用的程序。
 
 \section{定义与记号}\label{sec:defs}
 
@@ -126,7 +128,9 @@ Costa 等人对一般集合报告了 $|A|\le20$，对和为零的集合报告了
 所以 $V$ 有一个指数为 $8$、$16$ 或 $32$ 的子空间 $K$，$K$ 的每个陪集都含有 $A$ 的许多元素。
 在商空间 $V/K$ 中，我们把其元素的两个次序合并成一条途径，由它决定在哪一步使用哪个陪集。
 这条途径中代表 $A$ 的许多元素的边，再换成一条在 $K$ 的两个陪集之间来回交替的途径。
-新的想法是：合并后的途径让在同一个陪集相遇的两条边到达这个陪集中两个不同的点，用一个线性泛函把这两点分开，每条边就各得半个陪集，于是问题分成若干个互相独立的同类问题，它们都在更小的陪集中。
+新的想法如下。
+如果陪集足够大，合并后的途径让在同一个陪集相遇的两条边到达这个陪集中两个不同的点。
+用一个线性泛函把这两点分开，每条边就各得半个陪集，于是问题分成若干个互相独立的同类问题，它们都在更小的陪集中。
 归纳法把一切归结到至多含 $32$ 个点的陪集，在那里有限计算就足够了。
 
 \begin{theorem}\label{thm:large}
@@ -158,7 +162,6 @@ Costa 等人对一般集合报告了 $|A|\le20$，对和为零的集合报告了
 证明用两次计算机搜索（第~\ref{sec:small-groups}~节）。
 对阶不超过 $32$ 的 $55$ 个交换群 $G$ 中的每一个，一个程序为 $G\setminus\{0\}$ 的每个子集找到序列化排列。
 对阶 $33$ 到 $43$ 的 $16$ 个交换群，第二个程序限于两类集合，为自同构群作用下的每个轨道中的一个集合找到序列化排列，推论~\ref{cor:reduce} 处理其余集合。
-另一个校验函数按定义逐一检查这些排列。
 第~\ref{sec:certificate}~节对 $G=\F_2^5$ 给出第二个证明，由 Lean 检验。
 
 \begin{theorem}\label{thm:thirteen}
@@ -167,29 +170,20 @@ Costa 等人对一般集合报告了 $|A|\le20$，对和为零的集合报告了
 \end{theorem}
 
 这里的群也可以是无限群。
-证明分四步（第~\ref{sec:thirteen}~节）。
-\begin{enumerate}
-\item 极小反例 $A$ 的和不为零，并且可以给它的元素加上标签，使它们的少数几个整系数组合为零，而许多其他组合不为零（引理~\ref{lem:th-config}）。
-对 $k$ 个元素，按 $A$ 中形如 $\{x,-x\}$ 的对的个数，以及 $s$ 或 $-s$ 是否属于 $A$，共分 $3+\lfloor(k-1)/2\rfloor$ 种情形。
-\item 一棵由标签的排列组成的有限树说明某种情形不可能出现（引理~\ref{lem:th-descent} 和推论~\ref{cor:th-tree}）。
-每个结点带有元素之间整系数关系的一个格，结点上的排列是序列化排列，除非另外少数几个关系中有一个成立。
-如果其中有关系成立，第一个成立的关系给出一个子结点，它的格也含有这个关系。
-\item 至多含 $13$ 个元素、关系互不矛盾的情形共有 $68$ 种，计算机搜索为每种情形找到这样一棵树，另一个程序检验这些树（引理~\ref{lem:th-trees}）。
-剩下的一种情形有 $3$ 个元素，它的关系本身就互相矛盾。
-\item 对含 $14$ 个元素且和为 $0$ 的集合，结论由它的 $13$ 元子集推出（引理~\ref{lem:zero-sum}）。
-\end{enumerate}
+在极小反例中，元素的少数几个整系数组合为零，而许多其他组合不为零，由此得到有限种情形（第~\ref{sec:thirteen}~节）。
+至多含 $13$ 个元素、并且没有从一开始就自相矛盾的情形共有 $68$ 种，计算机搜索为每种情形找到一棵由排列组成的有限树，它说明这种情形不可能出现。
+另一个程序检验这些树。
+$14$ 个元素的结论由 $13$ 元子集推出（引理~\ref{lem:zero-sum}）。
 
 \begin{theorem}\label{thm:ternary}
 $\F_3$ 上的向量空间中，每个至多含 $22$ 个互异非零向量的集合都可序列化。
 \end{theorem}
 
-证明用到以一维子空间为核的商映射（第~\ref{sec:ternary}~节）。
-\begin{enumerate}
-\item 商映射把 $A$ 映为较低维空间中的一个多重集，这个多重集的序列化排列可以提升为 $A$ 的序列化排列（引理~\ref{lem:ter-multiset}）。
-\item 在维数至多为 $3$ 时，对 $\F_3^3$ 应用定理~\ref{thm:small} 即可。
-在维数为 $4$ 时，计算机搜索为 $\F_3^3$ 中多重集的 $13{,}622{,}716$ 个代表分别找到排列（第~\ref{sec:ter-four}~节）。
-\item 在维数至少为 $5$ 时，存在一个一维子空间，其对应的元素对至多有一对，引理~\ref{lem:ter-pair} 用商空间中的一个块替换这对元素。
-\end{enumerate}
+证明把 $A$ 映到对一个一维子空间的商空间，选取这个子空间时使像的和不为 $0$（第~\ref{sec:ternary}~节）。
+像是较低维空间中的一个多重集，这个多重集的序列化排列可以提升为 $A$ 的序列化排列。
+在维数至多为 $3$ 时，可以直接应用定理~\ref{thm:small}。
+在维数为 $4$ 时，计算机搜索为 $\F_3^3$ 中多重集的 $13{,}622{,}716$ 个代表分别找到排列。
+在维数至少为 $5$ 时，存在一个一维子空间，其对应的元素对至多有一对，商空间中的一个块替换这对元素。
 
 \subsection{构造与归约}
 
@@ -200,7 +194,8 @@ $\F_3$ 上的向量空间中，每个至多含 $22$ 个互异非零向量的集�
 并且，对 $Y$ 的任意给定次序 $(y_1,\dots,y_m)$，都有这样一个线性序列化排列按这个次序列出 $Y$。
 \end{theorem}
 
-商映射 $G\to G/H$ 把 $Y$ 的元素分隔开，$K$ 中元素组成的贪心段填进它们之间的空位（第~\ref{sec:coset}~节）。
+模 $H$ 看，部分和只在 $Y$ 的元素处改变，并且因为 $m<q$，不会回到以前的值。
+$K$ 中元素组成的贪心段填进 $Y$ 的元素之间的空位（第~\ref{sec:coset}~节）。
 
 \begin{theorem}\label{thm:delete}
 设 $(b_1,\dots,b_n)$ 是 $G$ 中元素组成的序列，其和为 $0$，并且部分和 $b_1,\ b_1+b_2,\ \dots,\ b_1+\dots+b_n$ 两两不同。
@@ -251,8 +246,6 @@ Hadamard 不等式给出这个行列式的上界。
 这 $n$ 个元素两两不同，所以这个序列是路序列。
 \end{proof}
 
-Lean 定理 \code{GroupSequencing.deleteAtCut} 对形如 $l\mathbin{+\!\!+}[x]\mathbin{+\!\!+}r$ 的序列证明了定理~\ref{thm:delete}。
-它断言 $r\mathbin{+\!\!+}l$ 的每个非空区间（包括整个序列）的和都不为零。
 对奇数阶的循环群 $\Z_n$，Hicks、Ollis 和 Schmitt 在旋转序列化排列上用过同样的删项方法，他们把这个结果归于 Bode 和 Harborth \cite[定理~4.3]{HOS19}。
 
 \begin{corollary}\label{cor:reduce}
@@ -356,8 +349,6 @@ $s\ne0$ 且 $-s\in A$ 这一类不能这样归约，因为加入 $-s$ 会使元�
 再用注~\ref{rem:hom}，就得到 $T$ 的序列化排列。
 \end{proof}
 
-Lean 定理 \code{BinaryFive.sequenceableByExtensions} 对任意具有可判定相等的交换群 $V$，一起陈述并证明了引理~\ref{lem:cover} 和引理~\ref{lem:complement}。
-
 \begin{example}[同一方法用于 $\F_2^3$]\label{ex:F23}
 取 $V=\F_2^3$、$U=V\setminus\{0\}$、$N=3$，于是 $|U|=7=2N+1$。
 记标准基为 $e_1,e_2,e_3$。
@@ -406,11 +397,7 @@ $\mathcal R_n$ 中没有重复的集合。
 性质 5 给出引理~\ref{lem:complement} 的条件。
 所以引理~\ref{lem:complement} 说明，$\F_2^5\setminus\{0\}$ 的每个子集都可序列化。
 
-Lean 定理 \code{BinaryFive.binaryFiveGroup} 在 Lean 内核中检验同一份证书，并对 $\F_2^5$ 证明定理~\ref{thm:small}。
-一个 Python 脚本把证书写成一个 Lean 模块。
-Lean 中的一个检查器写成布尔函数，它检验性质 2、3 和~5，并对每个对 $(B,b)$ 检验证书指定了一个扩展。
-Lean 内核在证书上计算这个函数，一个 Lean 证明说明被接受的证书满足引理~\ref{lem:cover} 和引理~\ref{lem:complement} 的条件。
-所以 Lean 证明不依赖 Python 检查器。
+Lean 在内核中检验同一份证书，所以 $\F_2^5$ 情形下定理~\ref{thm:small} 的这个证明不依赖 Python 检查器（第~\ref{sec:status}~节）。
 
 \subsection{商空间中同一点上的元素对}\label{sec:bin-pairs}
 
@@ -436,6 +423,8 @@ $0$ 上方的纤维是 $\{0,d\}$，所以没有一对元素位于 $0$ 上方。
 对 $u\in Q$ 和 $v\in T$，以 $u$ 为插入点、颜色为 $v$ 的\emph{边}是集合 $\{u,u+v\}$，称 $u+v$ 为它的\emph{目标}。
 这里的目标与第~\ref{sec:thirteen}~节的目标是不同的概念。
 对集合 $W\subseteq Q$，$(W,T)$ 的一个\emph{匹配}是一族插入点 $u_v\in W$，每个 $v\in T$ 对应一个插入点，且 $t$ 条边 $\{u_v,u_v+v\}$ 两两不交。
+匹配给每对元素各分配两条纤维，一条在插入点上方，一条在目标上方。
+这对元素填满插入点上方的纤维；唯一可能的重合在目标上方，由两个元素的次序避开。
 
 \begin{lemma}[插入成对元素]\label{lem:bin-pairs}
 设 $S$ 的这个排列是序列化排列，$W$ 是由其中一些部分和组成的集合。
@@ -481,7 +470,6 @@ $S$ 的序列化排列只经过 $q_j$ 一次，在情形~(a) 中是因为 $q_j$ 
 因此至多有一个 $P_j$ 位于 $w$ 上方，而对内的两种次序中至少有一种给出的中间部分和不同于这个 $P_j$。
 对每一对元素，我们都选取这样的次序。
 不同元素对的选择涉及不同的纤维，因而互不影响。
-Lean 定理 \code{GroupSequencing.BinaryLift.fiberPair} 证明了对一对元素可以这样选择次序。
 对其余每个点 $w$，其上方只有满足 $q_j=w$ 的部分和 $P_j$。
 在情形~(b) 中，这样的部分和至多有一个。
 在情形~(a) 中，这样的部分和也至多有一个，只有 $\pi(s)=0$ 时的 $w=0$ 例外，那里有 $P_0=0$ 和 $P_\ell$ 两个部分和。
@@ -519,8 +507,6 @@ $S$ 的排列 $(1,2,4)$ 的部分和依次为 $0,1,3,7$。
 因为 $4(i-1)+|Z|\le4(t-1)+|Z|<|W|$，所以还可选到一个插入点 $u\in W$。
 颜色 $v_i$ 非零，所以 $u\ne u+v_i$。
 \end{proof}
-
-Lean 定理 \code{GroupSequencing.BinaryLift.disjointEdges} 证明了引理~\ref{lem:bin-greedy}。
 
 下面的引理取全部内部部分和组成 $W$，所以无论 $\pi(s)=0$ 是否成立，都可以使用这个引理。
 
@@ -690,21 +676,7 @@ t=t_d\le\left\lfloor\frac{n(n-1)}{124}\right\rfloor.
 程序检验了 $12{,}359{,}582$ 个映射。
 它通过循环移位找到 $50{,}652$ 个排列，又通过搜索找到 $600{,}140$ 个排列。
 证明只需扩展性质，无需假设已存的集合分属不同的轨道。
-一个 Python 脚本根据 Burnside 引理对 $\GL(6,2)$ 的共轭类求和，数出 $\GL(6,2)$ 在 $U$ 的 $m$ 元子集上作用的轨道数。
-对每个 $m\le19$，所得计数都等于 $|\mathcal R_m|$，这些数如下。
-\[
-\begin{array}{r|rrrrrrrrrr}
-m&0&1&2&3&4&5&6&7&8&9\\\hline
-|\mathcal R_m|&1&1&1&2&3&5&10&19&35&72
-\end{array}
-\]
-\[
-\begin{array}{r|rrrrrrrrrr}
-m&10&11&12&13&14&15&16&17&18&19\\\hline
-|\mathcal R_m|&155&340&791&1907&4708&11780&29236&70729&164818&366180
-\end{array}
-\]
-它们的和就是存下的集合个数 $650{,}793$。
+一个 Python 脚本用 Burnside 引理数出 $\GL(6,2)$ 在 $U$ 的 $m$ 元子集上作用的轨道数，对每个 $m\le19$，所得计数都等于 $|\mathcal R_m|$。
 所以程序在每条轨道中恰好保留了一个缺失集。
 这就完成了命题~\ref{prop:bin-start} 第一个结论的证明。
 
@@ -883,15 +855,7 @@ t=t_d\le\left\lfloor\binom n2\Big/126\right\rfloor.
 在本文之前，Rao 检验了阶不超过 $31$ 的循环群 \cite{Rao26}，Simnitt 检验了阶不超过 $41$ 的循环群 \cite{Sim26}。
 我们不知道以往对阶 $22$ 到 $32$ 的 $12$ 个非循环群有完整的检验。
 
-表~\ref{tab:brute} 列出阶 $22$ 到 $32$ 的 $23$ 个群。
-群 $\Z_2^5=\F_2^5$ 需要的搜索步数远多于其他群。
-第~\ref{sec:cover}~节和第~\ref{sec:certificate}~节为这个群另给一个证明。
-
-\begin{table}[h]
-\centering\small
-\input{brute-force-table-zh}
-\caption{阶 $22$ 到 $32$ 的交换群的直接搜索。“重试”一列统计第一次搜索就达到上限的子集个数。“最多步数”一列给出单个子集用掉的最多搜索步数。时间按 $24$ 个硬件线程计。}\label{tab:brute}
-\end{table}
+群 $\Z_2^5=\F_2^5$ 需要的搜索步数远多于其他群，第~\ref{sec:cover}~节和第~\ref{sec:certificate}~节为它另给一个证明。
 
 一个 Python 脚本从两个方面检查这个程序。
 第一，它从初等因子出发，构造每个阶 $n\le32$ 的交换群。
@@ -1083,6 +1047,7 @@ $E$ 的和为 $0$，所以步骤~3 可以取 $z_*=(1,0)$。
 则存在一个非零有理向量与 $\mathcal R$ 正交，清除分母后就得到与 $\mathcal R$ 正交的非零向量 $w\in\Z^k$。
 令 $E=\{(a_i,w_i):1\le i\le k\}\subseteq G\times\Z$。
 $E$ 的元素都非零且两两不同，因为各个 $a_i$ 都非零且两两不同。
+因为 $w$ 与 $\mathcal R$ 正交，$\mathcal R$ 中的每个关系对 $E$ 的元素也成立，所以提升以后 $A$ 的零和真区间仍是零和区间。
 考虑 $E$ 的一个排列。
 第一坐标构成 $A$ 的一个排列，而 $A$ 没有序列化排列。
 所以有一个真区间，其标签集 $I$ 满足 $\sum_{i\in I}a_i=0$。
@@ -1268,18 +1233,15 @@ $L_0$ 的生成元属于关系格 $R$。
 \]
 除非 $L+\Z c_r$ 对某个 $q<r$ 含有 $c_q$；这时 $c_r$ 没有子结点。
 子结点的列表是 $E$ 后面接上所有排在前面的候选，包括没有子结点的候选。
-下面的引理~\ref{lem:th-descent} 说明了这样取的原因。
-设带标签元素的关系格是 $R$，$L\subseteq R$，结点的目标都不属于 $R$，并且结点上的排列不是序列化排列。
-这时引理走向第一个属于 $R$ 的候选的子结点，而排在前面的候选都不属于 $R$。
 
 设 $L_0$ 不含目标。
 构型的\emph{细化树}是一棵有限的有根树，它的每个结点都带有标签的一个排列；树根是 $(L_0,\varnothing)$，每个结点的子结点就是它的各候选关于它的排列的子结点。
 没有候选的结点称为\emph{叶子}。
 \end{definition}
 
-设序列 $(a_1,\dots,a_k)$ 具有这个构型，它的关系格 $R$ 包含 $L$ 且不含结点 $(L,E)$ 的任何目标。
-由下面的引理，如果结点上的排列不是序列化排列，那么某个候选属于 $R$。
-第一个这样的候选的子结点描述同一个序列。
+结点 $(L,E)$ 代表任意交换群中满足以下条件的所有序列 $(a_1,\dots,a_k)$：它具有这个构型，它的关系格 $R$ 包含 $L$ 且不含结点的任何目标。
+由下面的引理，如果结点上的排列不是这样一个序列的序列化排列，那么某个候选属于 $R$。
+第一个这样的候选的子结点仍代表这个序列，因为排在前面的候选成为子结点的目标，而它们都不属于 $R$。
 所以叶子上的排列对每个这样的序列都是序列化排列。
 
 \begin{lemma}[下降]\label{lem:th-descent}
@@ -1408,7 +1370,7 @@ $\Gamma$ 中元素 $y$ 的新坐标就是 $yC$ 的坐标：$D$ 的对角元为 $
 树根的同态也这样得到：从 $\Z^k$ 的恒等映射出发，逐个加入 $L_0$ 的生成元。
 所有运算都是精确的。
 求商群的步骤用 $64$ 位整数，每次运算都检查溢出；如果某个值超出 $64$ 位的范围，就用 $128$ 位整数重做这一步，检查方法相同。
-在其他地方，程序检查每个自由坐标的绝对值都小于 $2^{56}$，并用 $128$ 位整数计算乘积。
+在其他地方，程序检查每个自由坐标的绝对值都小于 $2^{56}\approx7.2\cdot10^{16}$，并用 $128$ 位整数计算乘积。
 如果求商群的步骤在 $128$ 位下也溢出，或者某个值超出这些界，程序就报错停止。
 \end{proof}
 
@@ -1634,7 +1596,7 @@ X^\kappa Y^{\binom\kappa2}\prod_{q\ne0}\Bigl(\sum_{j=0}^3X^jY^{\binom j2}e_{jq}\
 \section{\texorpdfstring{定理~\ref{thm:coset}}{落在两个陪集中的集合的定理}的证明}\label{sec:coset}
 
 本节证明定理~\ref{thm:coset}。
-商映射把 $Y$ 的元素分隔开，$K$ 中元素组成的段填进它们之间的空位。
+模 $H$ 看，部分和只在 $Y$ 的元素处改变，并且不会回到以前的值，所以只要每一段都是路序列，$K$ 中元素组成的段就能填进 $Y$ 的元素之间的空位。
 我们先说明只需很少几段：至多含 $14$ 个元素的集合用至多两段（推论~\ref{cor:two}），元素少于 $2^g$ 个的集合用至多 $g$ 段（引理~\ref{lem:greedy}）。
 
 \subsection{至多含七个元素的集合}\label{sec:small}
@@ -1690,11 +1652,7 @@ $k=1,\dots,7$ 的证书分别有 $1$、$1$、$2$、$4$、$12$、$229$ 和 $25{,}
 例如，$k=7$ 的一个结点用到标签集 $\{2,3\}$、$\{5,6\}$ 和 $\{2,3,5,6,7\}$。
 于是 $(e_2+e_3)+(e_5+e_6)-(e_2+e_3+e_5+e_6+e_7)=-e_7$，给出 $x_7=0$。
 
-Lean 定理 \code{GroupSequencing.smallSequenceable} 证明了引理~\ref{lem:small}。
-一个 Python 脚本把七份证书写成 Lean 模块，Lean 内核在这些模块上计算一个检查器。
-对结点给出的排列的每个区间，Lean 模块记下适用的是两种情形中的哪一种，所以内核不必搜索情形~1 中的已记录向量。
-检查器要求每个子结点比父结点多一个向量，Lean 证明对已记录向量的个数做归纳。
-对 $k=7$ 的 $25{,}961$ 个结点，内核约需 $13$ 分钟和 $8.5$~GB 内存。
+Lean 在内核中检验这七份证书，并证明引理~\ref{lem:small}（第~\ref{sec:status}~节）。
 
 \begin{corollary}\label{cor:two}
 设 $X\subseteq G\setminus\{0\}$ 且 $|X|\le14$。
@@ -1748,10 +1706,6 @@ $i=j$ 的情形不会出现，因为 $x\ne0$。
 把 $W$ 的线性序列化排列放在这些段的前面，就得到至多 $g$ 个路序列。
 \end{proof}
 
-Lean 引理 \code{GroupSequencing.kernelBlocksTwo} 用同样的对 $g$ 的归纳，证明了引理~\ref{lem:greedy} 第二个结论的一个变体：如果每个至多含 $b$ 个非零元素的集合都有一个排列，它是至多 $2$ 个路序列的串联，那么每个满足 $|X|<(b+1)2^g$ 的有限集合 $X\subseteq G\setminus\{0\}$ 都有一个排列，它是至多 $g+2$ 个路序列的串联。
-推论~\ref{cor:two} 对 $b=14$ 给出这个假设。
-Lean 的证明把元素加在段的前端而不是末端，这是同一个论证的倒序形式。
-
 \begin{lemma}[编织]\label{lem:weave}
 设 $\varphi\colon G\to Q$ 是交换群的同态。
 设 $B_0,\dots,B_m$ 是由 $\ker\varphi$ 中元素组成的序列，每个 $B_i$ 要么为空，要么是路序列。
@@ -1767,9 +1721,6 @@ Lean 的证明把元素加在段的前端而不是末端，这是同一个论证
 所以 $\varphi$ 把 $I$ 的和映到 $\varphi(y_a)+\dots+\varphi(y_b)$，这是 $Q$ 中一个不为零的区间和。
 因此 $I$ 的和不为零。
 \end{proof}
-
-Lean 定理 \code{GroupSequencing.weaveOpenPath} 证明了引理~\ref{lem:weave}。
-在 Lean 文件中，谓词 \code{OpenPath} 就是本文的路序列。
 
 \begin{proof}[定理~\ref{thm:coset} 的证明]
 设 $\varphi\colon G\to G/H$ 是商映射。
@@ -1792,10 +1743,6 @@ $(\varphi(y_1),\dots,\varphi(y_m))$ 中含 $j$ 项的区间，其和为 $j(c+H)$
 这个序列是 $A$ 的排列，所以它是 $A$ 的线性序列化排列。
 它按次序 $(y_1,\dots,y_m)$ 列出 $Y$。
 \end{proof}
-
-Lean 定理 \code{GroupSequencing.cosetSequencing} 证明了定理~\ref{thm:coset}，包括 $Y$ 的给定次序。
-它的证明用到引理~\ref{lem:small}、\ref{lem:greedy} 和~\ref{lem:weave} 以及推论~\ref{cor:two} 的 Lean 证明。
-在 Lean 陈述中，同态 $f\colon G\to Q$ 代替商映射：$f$ 在 $K$ 上取零，把每个 $y_i$ 都映到同一个元素 $c$，并且对 $1\le j\le m$ 有 $jc\ne0$。
 
 \begin{example}[在 $\Z_3\times\Z_7$ 中的构造]\label{ex:worked}
 设 $G=\Z_3\times\Z_7$、$H=\{0\}\times\Z_7$、$c=(1,0)$，于是 $q=3$。
@@ -1832,7 +1779,7 @@ Lean 定理 \code{GroupSequencing.cosetSequencing} 证明了定理~\ref{thm:cose
 \item 定理~\ref{thm:thirteen} 对 $|A|\le13$ 证明了引理~\ref{lem:small} 的结论。
 用这个定理，推论~\ref{cor:two} 的证明对 $|X|\le26$ 成立：把 $7$ 换成 $13$，$x$ 有 $14$ 个候选。
 于是定理~\ref{thm:coset} 的证明给出界 $t<27\cdot2^{m-1}$。
-对每个整数 $r\ge2$，Lean 定理 \code{GroupSequencing.cosetSequencingOfSmall} 假设至多含 $r$ 个非零元素的每个集合都可序列化，并在这个假设下证明界 $t<(2r+1)\cdot2^{m-1}$。
+同样，对每个整数 $r\ge2$，如果至多含 $r$ 个非零元素的每个集合都可序列化，那么界 $t<(2r+1)\cdot2^{m-1}$ 成立，Lean 也证明了这一点（第~\ref{sec:status}~节）。
 定理~\ref{thm:thirteen} 给出 $r=13$ 时的这个假设。
 \item 如果 $A$ 有序列化排列，那么对 $Y$ 的任意给定次序，$A$ 都有按这个次序列出 $Y$ 的线性序列化排列。
 事实上，在这个序列化排列中，把 $Y$ 的元素在它们所占的位置之间重新排列。
@@ -1909,7 +1856,6 @@ Blackburn 和 Etzion 研究设计（design）的点的排列，要求没有一�
 如果 $m\le q$，没有一个真区间的长度能被 $q$ 整除，每个排列都是序列化排列。
 如果 $q<m\le2q$，只需检查长度 $\ell=q$，并且 $2\le q<m$。
 取 $z=0$ 时，引理~\ref{lem:windows} 给出一个没有长为 $q$、和为零的窗口的排列，它是序列化排列。
-Lean 定理 \code{GroupSequencing.cosetShortCheck} 证明了：当 $m\le2q$ 时，只需检查长为 $q$ 的窗口。
 
 现在设 $m=2q+1$。
 真区间的长度可以是 $q$ 或 $2q$。
@@ -1940,7 +1886,7 @@ Costa、Della Fiore、Fontana 和 Vena 给出的上界比定理~\ref{thm:thirtee
 他们的证明是计算机搜索，代码作为单个 Python 文件公开（Zenodo 记录 18997905）。
 论文声称，跑完的搜索排除了所有反例 \cite[第~3~节“Correctness and completeness”]{CDFV26}。
 本节描述这个声称和代码之间的四处缺口，并为每处缺口给出一个见证。
-Erd\H{o}s 问题维基的一个页面也描述了这些缺口 \cite{EPW26}。
+本文第一版（2026 年 11 月 27 日）描述了这些缺口，Erd\H{o}s 问题维基的一个页面（2026 年 12 月 3 日首次发布）也描述了它们 \cite{EPW26}。
 这些见证不说明上界不成立：缺口~1 到~3 的每个见证集合都有序列化排列。
 
 \paragraph{算法}
@@ -1957,7 +1903,7 @@ Erd\H{o}s 问题维基的一个页面也描述了这些缺口 \cite{EPW26}。
 \emph{零和族}由 $(1,\dots,k)$ 中至少有两项、并且同时含有或同时不含标签 $k-1$ 和 $k$ 的真区间组成。
 它表示，把最后两项合并成一项后得到的序列是序列化排列。
 
-完备性论证要求每个未封闭的状态都有以下性质。
+在搜索树上做归纳，需要每个未封闭的状态都有以下性质。
 如果一个集合的元素满足这些行和初始约束，并且当前排列不是序列化排列，那么这些元素也满足某个子状态的新行。
 缺口~1 到~3 给出不具有这个性质的状态。
 
@@ -2005,7 +1951,6 @@ Erd\H{o}s 问题维基的一个页面也描述了这些缺口 \cite{EPW26}。
 
 \paragraph{结论}
 由于缺口~1 到~3，公开代码跑完一次本身并不能证明上界 $20$、$22$ 和 $23$。
-这些缺口涉及完备性论证，不涉及这些上界是否成立。
 对至多含 $10$ 个元素的零和集合，维基页面 \cite{EPW26} 给出一个避开这些缺口的搜索。
 
 \section{证明状态与复算}\label{sec:status}
@@ -2017,12 +1962,12 @@ Erd\H{o}s 问题维基的一个页面也描述了这些缺口 \cite{EPW26}。
 \item 定理~\ref{thm:large} 和~\ref{thm:dissociated}。手工证明。三个 Python 脚本用精确分数和有理数界检验其中的数值不等式。
 \item 阶不超过 $32$ 时的定理~\ref{thm:small}。第~\ref{sec:brute}~节的 C++ 搜索，以及在小群上检验它的 Python 脚本。
 \item 阶 $33$ 到 $43$ 时的定理~\ref{thm:small}。第~\ref{sec:orbits}~节的 C++ 轨道搜索和推论~\ref{cor:reduce}，以及检验其轨道计数的 Python 脚本。
-\item $\F_2^5$ 情形下定理~\ref{thm:small} 的第二个证明。Lean：\code{BinaryFive.sequenceableByExtensions} 一起证明引理~\ref{lem:cover} 和~\ref{lem:complement}，\code{BinaryFive.binaryFiveGroup} 证明结论。一个 Python 脚本也检验这份证书。
-\item 定理~\ref{thm:thirteen}。一个搜索程序写出引理~\ref{lem:th-trees} 中的树，另一个程序检验它们。对至多 $7$ 个元素的情形（引理~\ref{lem:small}），Lean：\code{GroupSequencing.smallSequenceable}。
+\item $\F_2^5$ 情形下定理~\ref{thm:small} 的第二个证明。Lean 在内核中检验证书：\code{BinaryFive.sequenceableByExtensions} 一起证明引理~\ref{lem:cover} 和~\ref{lem:complement}，\code{BinaryFive.binaryFiveGroup} 证明结论。一个 Python 脚本也检验这份证书。
+\item 定理~\ref{thm:thirteen}。一个搜索程序写出引理~\ref{lem:th-trees} 中的树，另一个程序检验它们。对至多 $7$ 个元素的情形（引理~\ref{lem:small}），Lean 在内核中检验一份证书：\code{GroupSequencing.smallSequenceable}。
 \item 定理~\ref{thm:ternary}。第~\ref{sec:ternary}~节的 C++ 程序。
-\item 定理~\ref{thm:coset}。Lean：\code{GroupSequencing.cosetSequencing}。注~\ref{rem:variants}(b) 的界 $t<27\cdot2^{m-1}$ 由 Lean 定理 \code{GroupSequencing.cosetSequencingOfSmall} 和定理~\ref{thm:thirteen} 推出。
-\item 定理~\ref{thm:delete}。Lean：\code{GroupSequencing.deleteAtCut}。
-\item 定理~\ref{thm:onecoset}。手工证明。当 $|A|\le2q$ 时，Lean 证明归结到长为 $q$ 的窗口这一步（\code{GroupSequencing.cosetShortCheck}）。
+\item 定理~\ref{thm:coset}。Lean：\code{GroupSequencing.cosetSequencing}，其中用一个同态代替商映射。注~\ref{rem:variants}(b) 的界由 Lean 定理 \code{GroupSequencing.cosetSequencingOfSmall} 推出，$13$ 个元素的情形还要用定理~\ref{thm:thirteen}。
+\item 定理~\ref{thm:delete}。Lean：\code{GroupSequencing.deleteAtCut}，它断言这个序列的每个非空区间（包括整个序列）的和都不为零。
+\item 定理~\ref{thm:onecoset}。手工证明。当 $|A|\le2q$ 时，Lean 证明只需检查长为 $q$ 的窗口（\code{GroupSequencing.cosetShortCheck}）。
 \item 命题~\ref{prop:order} 和推论~\ref{cor:finite}。手工证明。
 \item 第~\ref{sec:audit}~节。一个 Python 脚本检验这些见证。
 \end{itemize}
@@ -2031,6 +1976,7 @@ Erd\H{o}s 问题维基的一个页面也描述了这些缺口 \cite{EPW26}。
 
 这些文件放在文件夹 \code{alspach-strong-sequenceability} 中，它属于仓库 \url{https://github.com/oscar030406/math-conjecture-blitz}。
 Zenodo 为这个仓库的每个发行版存档，DOI 是 \url{https://doi.org/10.5281/zenodo.24593180}。
+本文第~5~版对应发行版 v1.9。
 该文件夹的 README 文件给出每项检验的命令、预期输出和运行时间。
 运行时间最长的是阶 $40$ 到 $43$ 的轨道搜索和定理~\ref{thm:thirteen} 的搜索，前者用 $8$ 个线程约需 $95$ 分钟，后者用 $14$ 个线程约需 $65$ 分钟。
 其他每个搜索至多需要八分钟。

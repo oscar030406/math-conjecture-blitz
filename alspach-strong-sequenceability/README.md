@@ -37,7 +37,7 @@ The script builds the library and replays the nine theorems named above. The bui
 
 ## Programs
 
-Start with this command. In about 10 seconds it checks the stored certificates for $\mathbb F_2^5$ and for sets of at most 7 elements, the witnesses for the four gaps, and the table that comes from a stored log. The last line is `PASS`.
+Start with this command. In about 10 seconds it checks the stored certificates for $\mathbb F_2^5$ and for sets of at most 7 elements, and the witnesses for the four gaps. The last line is `PASS`.
 
 ```sh
 python scripts/replay.py
@@ -68,7 +68,7 @@ done
 "$out/check_binary_sections" certificates/binary_five.json
 ```
 
-**Theorem D, orders at most 32.** All subsets of all 55 groups, about 5 minutes with 24 threads. The first line compares the program with a Python reference on small groups.
+**Theorem D, orders at most 32.** All subsets of all 55 groups, about 5 minutes with 24 threads. The first line compares the program with a Python reference on small groups. The log of a complete run is in `certificates/brute-force.txt`.
 
 ```sh
 python scripts/brute_force_reference.py "$out/brute_force_abelian"

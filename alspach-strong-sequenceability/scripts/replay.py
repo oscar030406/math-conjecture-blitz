@@ -1,4 +1,4 @@
-"""Check the stored certificates, the witnesses for the search gaps and the table of the direct search."""
+"""Check the stored certificates and the witnesses for the search gaps."""
 
 from pathlib import Path
 import subprocess
@@ -12,7 +12,6 @@ for script, arguments in [
     ("binary_five_verify", []),
     ("lean_certificates", ["--check"]),
     ("check_search_gaps", []),
-    ("brute_force_table", ["--check"]),
 ]:
     subprocess.run([sys.executable, "-B", str(ROOT / "scripts" / f"{script}.py"), *arguments], check=True)
 print("PASS")
