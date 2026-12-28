@@ -1,4 +1,4 @@
-// Direct check of Theorem A: every abelian group of order at most 32 is strongly sequenceable.
+// Direct check that every abelian group of order at most 32 is strongly sequenceable.
 // For each group G = Z/d1 x ... x Z/dr with d1 | d2 | ... | dr and order n <= 32, the program
 // searches every subset A of G \ {0} for a sequencing. A separate routine checks every
 // ordering it finds against the definition. The program uses no symmetry and no certificate.

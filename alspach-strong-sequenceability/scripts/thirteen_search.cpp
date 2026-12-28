@@ -1,4 +1,4 @@
-// Certificates for Theorem G: every set of at most 13 nonzero elements of an abelian group is
+// Certificates for the theorem that every set of at most 13 nonzero elements of an abelian group is
 // sequenceable. For one size k, this program builds the refinement tree of the section "Sets of at
 // most thirteen elements" of the paper for every configuration, and it writes the ordering that it
 // chose at every node.

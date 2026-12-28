@@ -1,4 +1,4 @@
-// Checks the certificates of Theorem G that thirteen_search.cpp writes.
+// Checks the certificates for sets of at most 13 elements that thirteen_search.cpp writes.
 //
 // Usage: check_thirteen DIR [THREADS] [KMAX]      (defaults: 6 threads, KMAX = 13)
 //
