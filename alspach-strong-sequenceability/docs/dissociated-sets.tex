@@ -1,0 +1,577 @@
+\section{Sets with a large dissociated subset}\label{sec:dissociated}
+
+A set is \emph{dissociated} if its subset sums are pairwise distinct.
+This section proves Theorem~\ref{thm:dissociated}: a set of $n$ nonzero elements is sequenceable if it contains a dissociated subset of size at least $\max\{599,15\log_2n\}$.
+In this section the abelian group $G$ may be infinite.
+
+Kuang and Wang prove that a dissociated subset suffices if its size is at least a certain absolute constant times $(\log n)^2/\log\log n$ \cite[Theorem~1.8]{KW26}.
+In the AI declaration of their paper they report an asymptotically sharp refinement of this theorem, which the paper does not present.
+They also note that every set of $n$ nonzero elements contains a dissociated subset with at least $\log_3(n+1)$ elements, with equality for the set of all nonzero vectors of a finite vector space over $\F_3$.
+So the term $15\log_2n$ is less than $24$ times the size that every set guarantees.
+Our contribution is a complete proof with explicit constants.
+The condition is most useful for sets that are too small for Theorem~\ref{thm:large}.
+
+As in the proof of Kuang and Wang, paths made of the other elements are inserted into a random ordering of the dissociated set.
+The proof has three steps.
+\begin{enumerate}
+\item A random procedure with a stack turns the elements outside the dissociated set into $41$ path lists, and at most one element is left over with probability more than $0.41$ (Section~\ref{sec:dis-walk}).
+\item The dissociated set is cut into $43$ parts, which we call links.
+A link that joins two of the path lists can be ordered so that it avoids the partial sums of both, except with small probability (Section~\ref{sec:dis-links}).
+\item The path lists and the links alternate around a cycle, and a union bound shows that some choice gives pairwise distinct partial sums around the whole cycle (Section~\ref{sec:dis-cycle}).
+\end{enumerate}
+A Python script in the repository evaluates the numerical inequalities of this section in exact arithmetic (Section~\ref{sec:status}).
+
+\subsection{A walk with a stack}\label{sec:dis-walk}
+
+Let $(y_1,\dots,y_t)$ be a list of distinct nonzero elements of $G$.
+The \emph{stack walk} reads this list and builds a path list.
+It keeps a current vertex $w$, which is $0$ at the start, and a stack, which is empty at the start.
+In round $i$ it reads $y_i$ and proposes one or two steps:
+\begin{itemize}
+\item if the stack is empty, it proposes the step $y_i$, which leads to $w+y_i$;
+\item if the stack has the top element $z$, it proposes the steps $y_i$ and $z$, which lead to $w+y_i$ and then to $w+y_i+z$.
+\end{itemize}
+If no proposed vertex was visited before, the walk takes the proposed steps, and it removes $z$ from the stack if it used $z$.
+We call this round a \emph{move}.
+Otherwise the walk takes no step and puts $y_i$ on top of the stack.
+We call this round a \emph{wait}.
+The \emph{output} is the list of the steps taken.
+The \emph{rest} is the set of elements on the stack after round $t$.
+So each $y_i$ belongs either to the output or to the rest.
+The two vertices proposed in one round are distinct because $z\ne0$.
+Hence the visited vertices are pairwise distinct, and the output is a path list.
+Round $1$ is always a move, because $y_1\ne0$.
+
+\begin{example}\label{ex:dis-walk}
+Take $G=\Z$ and the list $(1,-1,2,3)$.
+Round $1$ moves to $1$.
+Round $2$ proposes the vertex $0$, which was visited, so $-1$ goes on the stack.
+Round $3$ proposes the vertices $1+2=3$ and $3-1=2$, and it moves.
+Round $4$ moves to $5$.
+The output is $(1,2,-1,3)$, its partial sums are $0,1,3,2,5$, and the rest is empty.
+\end{example}
+
+For the rest of Section~\ref{sec:dis-walk}, let $t\ge1$, and let $R\subseteq G\setminus\{0\}$ have $41t$ elements.
+We order $R$ uniformly at random and cut the ordering into $41$ blocks of $t$ consecutive elements.
+We run one stack walk on each block, and each walk starts at the vertex $0$ with an empty stack.
+
+\begin{lemma}\label{lem:dis-rest}
+The probability that the $41$ rests have at least two elements in total is less than $0.585$.
+\end{lemma}
+
+\begin{proof}
+Consider one block, and condition on its first $i-1$ elements.
+Then $y_i$ is uniformly distributed on a set of at least $41t-(t-1)\ge40t$ elements.
+Every visited vertex except $0$ uses up one element that was read before.
+So at most $i\le t$ vertices were visited before round $i$.
+If the stack is empty, a wait needs $w+y_i$ to be one of these vertices, which has probability at most $t/(40t)=1/40$.
+If the stack is nonempty, a wait needs $w+y_i$ or $w+y_i+z$ to be one of them, which has probability at most $1/20$.
+
+Let $q_j$ be the probability that the stack has at least $j$ elements after a given round, and let $q_j'$ be this probability one round later.
+A wait raises the height of the stack by one, and a move lowers a positive height by one.
+After the next round the height is at least $1$ if it was at least $2$, or if it was $0$ or $1$ and the round is a wait.
+For $j\ge2$ it is at least $j$ if it was at least $j+1$, or if it was $j-1$ or $j$ and the round is a wait.
+So
+\begin{align*}
+q_1'&\le\tfrac1{40}(1-q_1)+\tfrac1{20}(q_1-q_2)+q_2=\tfrac1{40}+\tfrac1{40}q_1+\tfrac{19}{20}q_2,\\
+q_j'&\le\tfrac1{20}(q_{j-1}-q_{j+1})+q_{j+1}=\tfrac1{20}q_{j-1}+\tfrac{19}{20}q_{j+1}\qquad(j\ge2).
+\end{align*}
+The numbers $\frac1{37}\cdot19^{-(j-1)}$ satisfy both relations with equality.
+All coefficients are nonnegative, and all $q_j$ are $0$ at the start.
+By induction on the rounds, $q_j\le\frac1{37}\cdot19^{-(j-1)}$ after every round.
+Hence the expected size of the rest of one block is at most
+\[
+\sum_{j\ge1}\frac1{37}\cdot19^{-(j-1)}=\frac{19}{37\cdot18}.
+\]
+By Markov's inequality, the total size of the $41$ rests is at least $2$ with probability at most $\frac{41}2\cdot\frac{19}{37\cdot18}=\frac{779}{1332}<0.585$.
+\end{proof}
+
+The links will have to avoid the vertices of a walk, seen from its first vertex or from its last vertex.
+The next lemma bounds the probability that a walk visits $j$ prescribed points, in both views.
+Let $\mathrm{Cat}_m=\frac1{m+1}\binom{2m}m$ be the Catalan numbers, and put
+\[
+f_j=\frac{\mathrm{Cat}_{j+1}}{4^j},\qquad g_j=\frac{\mathrm{Cat}_{j+2}-\mathrm{Cat}_{j+1}}{4^j}\qquad(j\ge0).
+\]
+
+\begin{lemma}[Prescribed vertices]\label{lem:dis-hits}
+Fix two of the $41$ blocks, and condition on all elements of the second one.
+Let $V$ be the set of visited vertices of the first block, and let $v$ be its last vertex.
+Let $X\subseteq G\setminus\{0\}$ be a fixed set of $j\ge0$ elements.
+Then
+\begin{enumerate}[label=(\alph*)]
+\item $\Pr(X\subseteq V)\le f_j\,(4/39)^j$;
+\item $\Pr(v+X\subseteq V\text{ and the rest of the first block has at most one element})\le\frac{40}{39}\,g_j\,(4/39)^j$.
+\end{enumerate}
+\end{lemma}
+
+The proof encodes the visits by words.
+A \emph{word} is a string of the letters $1$, $2$, $($ and $)$ in which the brackets are balanced.
+Let $W(\zeta)$ be the generating function of the words by length.
+A nonempty word starts with $1$, with $2$, or with a bracket pair that encloses a word, so $W=1+2\zeta W+\zeta^2W^2=(1+\zeta W)^2$.
+The generating function $C=\sum_m\mathrm{Cat}_m\zeta^m$ satisfies $C=1+\zeta C^2$, so $W=C^2$, and there are $\mathrm{Cat}_{j+1}=4^jf_j$ words of length $j$.
+Among the words of length $j+1$, there are $\mathrm{Cat}_{j+1}$ with the last letter $1$ and as many with the last letter $2$.
+So the number of words of length $j+1$ whose last letter is $1$ or $)$ is
+\begin{equation}\label{eq:dis-words}
+\mathrm{Cat}_{j+1}+(\mathrm{Cat}_{j+2}-2\,\mathrm{Cat}_{j+1})=4^jg_j.
+\end{equation}
+Placing a letter $1$ in front of such a word shows that $4^jg_j$ is nondecreasing in $j$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:dis-hits}]
+In round $i$ of the first block, the $t$ elements of the second block and $i-1\le t-1$ elements of the first block are known.
+So $y_i$ takes each value with conditional probability at most $1/(41t-t-(t-1))\le1/(39t)$.
+
+\emph{Part (a).}
+Suppose that $X\subseteq V$.
+Each $x\in X$ is nonzero, so exactly one step leads to $x$.
+We mark $j$ rounds and give each marked round a letter.
+\begin{itemize}
+\item If exactly one step of a move leads to an element of $X$, we mark this round.
+Its letter is $1$ if this is the first step of the round, and $2$ if it is the second step.
+\item If both steps of a move lead to elements of $X$, we mark this round with the letter $)$.
+We also mark the earlier round in which the second step $z$ was put on the stack, with the letter $($.
+\end{itemize}
+A round with the letter $($ is a wait, and different elements enter the stack in different rounds.
+So the $j$ marked rounds are distinct.
+The element that enters the stack last leaves it first, so the marked rounds spell a word, in which the two rounds of each pair are matching brackets.
+
+Now fix the set of marked rounds, the word, and the bijection from $X$ to the steps that lead to $X$.
+The marked rounds and the word show which steps lead to $X$, so the bijection is one of the $j!$ orders of $X$, and there are at most $\binom tj\cdot4^jf_j\cdot j!$ choices.
+For each marked round, the inputs of the earlier rounds determine $y_i$.
+\begin{itemize}
+\item For the letter $1$, if the step leads to $x$, then $y_i=x-w$.
+\item For the letter $2$, if the step leads to $x$, then $y_i=x-w-z$, where $z$ is the top of the stack.
+\item For a bracket pair whose two steps lead to $x$ and then to $x'$, the second step is $x'-x$.
+So $y_i=x'-x$ in the round with the letter $($, and $y_i=x-w$ in the round with the letter $)$.
+\end{itemize}
+Here $w$ is the current vertex before the round.
+So each choice has probability at most $(39t)^{-j}$, and
+\[
+\Pr(X\subseteq V)\le\binom tj\,j!\;4^jf_j\,(39t)^{-j}\le f_j\,(4/39)^j.
+\]
+
+\emph{Part (b).}
+For $j=0$ the bound is $\frac{40}{39}$, so let $j\ge1$.
+Let $\ell$ be the last round that is a move.
+Every round after $\ell$ is a wait and puts one element on the stack.
+So if the rest has at most one element, then $\ell=t$, or $\ell=t-1$ and the stack is empty before round $t$.
+The second case needs $t\ge2$, because round~$1$ is a move.
+In this case round $t$ is a wait with an empty stack, and $w+y_t$ is one of at most $t$ visited vertices.
+Given the earlier rounds, this has probability at most $t/(39t)=1/39$.
+So it suffices to show for each fixed $\ell\le t$ that round $\ell$ is a move and that $v+X\subseteq V$ holds after round $\ell$ with probability at most $g_j(4/39)^j$.
+Here $v$ is the vertex reached in round $\ell$, and the two cases together give the factor $1+\frac1{39}$.
+
+The difficulty is that $v$ is unknown while the walk runs.
+The set $v+X$ is a translate of a known set, so one known vertex in it determines $v$.
+We mark rounds as in part~(a), now for the $j+1$ vertices of $v+(X\cup\{0\})$, except for the start vertex $0$ if it is among them.
+The vertex $v$ is reached by the last step of round $\ell$, so round $\ell$ is the last marked round.
+
+\emph{Case 1: $0\notin v+X$.}
+Then $j+1$ rounds are marked, and we write $1$ for the last letter if it is not a bracket.
+This loses no information, because the last step of round $\ell$ is the second step exactly when the stack is nonempty before the round.
+By~\eqref{eq:dis-words}, there are $4^jg_j$ possible words.
+There are $\binom{\ell-1}j$ choices for the other marked rounds and $j!$ choices for the order in which the vertices of $v+X$ are reached.
+Consider the first marked round that is a move.
+We leave its input $y_i$ free.
+This input determines the vertices reached in this round, and one of them is $v+x$ for a known $x\in X\cup\{0\}$, so it determines $v$.
+The marked rounds before it all have the letter $($, and their inputs must be differences $(v+x')-(v+x)=x'-x$, which do not involve $v$.
+Here $x$ and $x'$ are known, because we have fixed the order in which the vertices of $v+X$ are reached.
+In every later marked round $v$ is known, and the input is determined as in part~(a).
+So $j$ of the $j+1$ marked rounds have a determined input, and Case~1 has probability at most $\binom{\ell-1}j\,j!\;4^jg_j(39t)^{-j}$.
+
+\emph{Case 2: $0=v+x_0$ for some $x_0\in X$.}
+There are $j$ choices for $x_0$, and each gives $v=-x_0$ before the first round.
+The vertex $v$ is nonzero, because round $1$ is a move.
+The other $j$ vertices of $v+(X\cup\{0\})$ are reached by steps, so $j$ rounds are marked, and round $\ell$ is the last of them.
+All $j$ inputs are determined as in part~(a).
+There are $\binom{\ell-1}{j-1}$ choices for the marked rounds, $(j-1)!$ orders for the vertices other than $v$, and $4^{j-1}g_{j-1}\le4^jg_j$ words.
+So Case~2 has probability at most $\binom{\ell-1}{j-1}\,j!\;4^jg_j(39t)^{-j}$.
+
+The two cases add up to at most $\binom\ell j\,j!\;4^jg_j(39t)^{-j}\le g_j(4/39)^j$.
+\end{proof}
+
+\begin{example}\label{ex:dis-hits}
+We continue Example~\ref{ex:dis-walk}, with $V=\{0,1,3,2,5\}$ and $v=5$.
+Let $X=\{3,2\}$ in part~(a).
+Round $3$ reaches $3$ and then $2$, so round $3$ has the letter $)$, and round $2$ has the letter $($.
+The word is $()$.
+It forces $y_2=2-3=-1$ and $y_3=3-w=2$, because $w=1$ before round $3$.
+
+Let $X=\{-2\}$ in part~(b), so $v+X=\{3\}$.
+The marked rounds are $3$ and $4$, and the word is $11$.
+Round $3$ is the first marked move, and its input $y_3=2$ is free.
+The walk then reaches the vertex $3=v-2$, which gives $v=5$.
+This forces $y_4=v-w=5-2=3$.
+\end{example}
+
+\subsection{Orders that avoid blocked sets}\label{sec:dis-links}
+
+Let $E$ be a finite set.
+For an order $(e_1,\dots,e_d)$ of $E$, the sets $\{e_1,\dots,e_c\}$ with $1\le c<d$ are its \emph{prefix sets}.
+Suppose that some subsets of $E$ are \emph{blocked}.
+An order of $E$ is \emph{clear} if none of its prefix sets is blocked.
+Later, a set will be blocked if its use as a prefix set makes a link hit a neighbouring path list.
+
+We bound the probability that no order in a given collection is clear.
+Let $\mathcal R$ be a collection of orders of $E$.
+An \emph{obstruction list} for $\mathcal R$ is a finite list of nonempty families of prefix sets of orders in $\mathcal R$ with the following property.
+Whenever no order in $\mathcal R$ is clear, all sets of some family in the list are blocked.
+For $\theta\ge0$, the \emph{weight} of the list is $\sum\theta^{|\mathcal O|}$, summed over its families $\mathcal O$.
+If the sets of each family $\mathcal O$ are all blocked with probability at most $\theta^{|\mathcal O|}$, then the weight bounds the probability that no order in $\mathcal R$ is clear.
+We call an event a \emph{failure} if it depends only on which sets are blocked.
+An obstruction list for a failure is defined in the same way: whenever the failure occurs, all sets of some family in the list are blocked.
+Two rules build such lists.
+\begin{itemize}
+\item \emph{Sum rule.} If a failure implies one of several failures, we join their lists, and the weights add.
+\item \emph{Product rule.} If a failure implies two failures at the same time, and the lists of these two failures use no common set, we take all unions of a family from the first list and a family from the second list.
+The sizes of the families add, so the weights multiply.
+\end{itemize}
+
+\begin{lemma}[Orders of a segment]\label{lem:dis-segment}
+Let $U$ be a set of $d\ge1$ elements that are used consecutively, after the elements of a fixed set $F$ disjoint from $U$.
+Let $\mathcal R$ be the collection of the $d!$ orders of $U$, where only the sets $F\cup Y$ with $\varnothing\ne Y\subsetneq U$ count as prefix sets.
+\begin{enumerate}[label=(\alph*)]
+\item There is an obstruction list for $\mathcal R$ whose weight is at most $0.084$ for $\theta=8/39$.
+\item If $d=3$, there is an obstruction list for $\mathcal R$ of weight $2\theta^3+3\theta^4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $d=1$ no set counts, and the empty list has weight $0$.
+Let $d\ge2$, and fix $u\in U$.
+If no order is clear, then no order with $u$ in the first place is clear, and no order with $u$ in the last place is clear.
+The first failure means that $F\cup\{u\}$ is blocked or that no order of $U\setminus\{u\}$ after $F\cup\{u\}$ is clear.
+The second failure means that $F\cup(U\setminus\{u\})$ is blocked or that no order of $U\setminus\{u\}$ after $F$ is clear.
+The first failure involves only sets that contain $u$, and the second only sets that do not contain $u$.
+So if $\omega$ is a bound for the weight for $d-1$ elements, the two rules give a list of weight at most $(\theta+\omega)^2$ for $d$ elements.
+Since $(8/39+0.084)^2<0.0836$, induction on $d$ gives the bound $0.084$.
+
+(b) Consider the three sets $F\cup Y$ with $|Y|=1$ and the three with $|Y|=2$.
+An order is clear exactly when its set with $|Y|=1$ and its set with $|Y|=2$ are both not blocked.
+Suppose that no order is clear.
+If the three sets of one size are all blocked, this gives one of two families of three sets.
+Otherwise some $F\cup\{u\}$ is not blocked, and some set of the other size is not blocked.
+This second set cannot contain $u$, so it is $F\cup(U\setminus\{u\})$.
+The same argument shows that no further set is unblocked, so the other four sets are blocked.
+The three choices of $u$ give three families of four sets.
+\end{proof}
+
+Part~(b) is a sharper bound for triples.
+With the bound $0.084$ of part~(a) in its place, the $40$ links between two stack walks would already contribute more than $1$ to the final union bound.
+
+\begin{lemma}[Seven routes]\label{lem:dis-routes}
+Let $|E|\ge13$.
+There are seven collections $\mathcal R_1,\dots,\mathcal R_7$ of orders of $E$ such that
+\begin{enumerate}[label=(\alph*)]
+\item no order in $\mathcal R_i$ has a common prefix set with an order in $\mathcal R_{i'}$ if $i\ne i'$;
+\item each $\mathcal R_i$ has an obstruction list whose weight is at most $0.702$ for $\theta=8/39$ and at most $0.351$ for $\theta=4/39$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose a set $M\subseteq E$ of six elements and seven further elements $a_1,\dots,a_7\in E\setminus M$, and put $a_8=a_1$.
+There are ten ways to split $M$ into two triples.
+Choose seven of them, $M=T_i\cup T_i'$ with $1\le i\le7$.
+Let $\mathcal R_i$ consist of the orders that use the parts
+\[
+\{a_i\},\quad T_i,\quad E\setminus(M\cup\{a_i,a_{i+1}\}),\quad T_i',\quad\{a_{i+1}\}
+\]
+one after another, and of the orders in which $T_i$ and $T_i'$ trade places.
+We call these the two directions of route $i$.
+Inside each part the order is arbitrary.
+The middle part has at least five elements.
+
+(a) Let $S$ be a prefix set of an order in $\mathcal R_i$.
+If $|S|\le3$, then $a_i$ is the only element of $S$ outside $M$.
+If $|S|\ge|E|-3$, then $a_{i+1}$ is the only element outside $M$ that is missing from $S$.
+For every other size, $S\cap M$ is $T_i$ or $T_i'$.
+These data differ for different $i$, and sets of different sizes are different.
+
+(b) Every order in $\mathcal R_i$ has the prefix sets $\{a_i\}$ and $E\setminus\{a_{i+1}\}$.
+The two directions share no other prefix set.
+Indeed, before the middle part $S\cap M$ is a nonempty subset of $T_i$ in one direction and of $T_i'$ in the other.
+From the start to the end of the middle part it is $T_i$ in one direction and $T_i'$ in the other.
+After the middle part the missing elements of $M$ form a nonempty subset of $T_i'$ in one direction and of $T_i$ in the other.
+
+Suppose that no order in $\mathcal R_i$ is clear.
+We say that a direction fails if each of its orders has a blocked prefix set other than the two shared ones.
+So one of the two shared sets is blocked, or both directions fail.
+The set of elements used before a part does not depend on the orders inside the other parts.
+Hence a direction fails only if one of the two sets at the ends of the middle part is blocked, or if one of the parts $T_i$, $E\setminus(M\cup\{a_i,a_{i+1}\})$ and $T_i'$ has no clear order.
+Lemma~\ref{lem:dis-segment}(b) applies to the two triples and Lemma~\ref{lem:dis-segment}(a) to the middle part.
+By the sum rule and the product rule, for $\theta=8/39$ there is a list of weight at most
+\[
+2\theta+\bigl(2\theta+2(2\theta^3+3\theta^4)+0.084\bigr)^2<0.7013.
+\]
+Every family in the list is nonempty.
+So its contribution to the weight at least halves when $\theta$ is halved, which gives the bound $0.351$ for $\theta=4/39$.
+\end{proof}
+
+\begin{example}
+Let $E=M\cup\{a_1,\dots,a_7\}$ with $M=\{1,2,3,4,5,6\}$, $T_1=\{1,2,3\}$ and $T_1'=\{4,5,6\}$.
+One order in $\mathcal R_1$ is $(a_1,1,2,3,a_3,a_4,a_5,a_6,a_7,4,5,6,a_2)$.
+Its prefix set with four elements is $\{a_1,1,2,3\}$, and in the other direction it is $\{a_1,4,5,6\}$.
+\end{example}
+
+We now apply the seven routes to a link.
+Let $E\subseteq G$ be a dissociated set with $|E|\ge13$, let $V$ be the vertex set of one stack walk with the last vertex $v$, and let $V'$ be the vertex set of another stack walk.
+We place the link $E$ between the two walks: the first walk ends at $v$, then the elements of $E$ lead from $v$ to $v+\sum E$, and the second walk is translated so that it starts at $v+\sum E$.
+Let $\varnothing\ne S\subsetneq E$.
+After the elements of $S$, the link is at the vertex $v+\sum S$.
+We say that $S$ is \emph{left-blocked} if $v+\sum S\in V$, and \emph{right-blocked} if $v+\sum S\in v+\sum E+V'$, that is, if $-\sum(E\setminus S)\in V'$.
+
+\begin{lemma}\label{lem:dis-link}
+Let $R$ be ordered and cut into blocks as in Section~\ref{sec:dis-walk}, and fix two different blocks and dissociated sets $E$ and $E'$ with at least $13$ elements each, before the ordering of $R$ is drawn.
+The sets $E$ and $E'$ may be equal.
+\begin{enumerate}[label=(\alph*)]
+\item Let the first block give the walk on the left of $E$ and the second block the walk on the right.
+Call a set blocked if it is left-blocked or right-blocked.
+The probability that both rests have at most one element and no order of $E$ is clear is less than $0.007$.
+\item Let $\rho_{\mathrm{left}}$ be the probability that the rest of the first block has at most one element and there are no two orders of $E$ without a common prefix set that both avoid the left-blocked sets.
+Define $\rho_{\mathrm{right}}$ in the same way for the second block, the set $E'$ and the right-blocked sets.
+Then $\rho_{\mathrm{left}}+\rho_{\mathrm{right}}<0.005$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $S_1,\dots,S_j$ be distinct nonempty proper subsets of $E$.
+We first bound the probability that they are all blocked and that both rests have at most one element.
+In this event there is a set $I\subseteq\{1,\dots,j\}$ such that $S_c$ is left-blocked for $c\in I$ and right-blocked for $c\notin I$.
+Fix $I$, and let $\nu=|I|$.
+The left-blocked sets give $\nu$ prescribed points $\sum S_c$ for the set $V-v$.
+These points are distinct and nonzero, because $E$ is dissociated.
+By Lemma~\ref{lem:dis-hits}(b), the first block hits them, with a rest of at most one element, with probability at most $\frac{40}{39}g_\nu(4/39)^\nu$.
+This bound holds for every choice of the second block, so it also holds without conditioning on it.
+Now condition on all elements of the first block.
+The right-blocked sets give $j-\nu$ distinct nonzero points $-\sum(E\setminus S_c)$ for $V'$.
+By Lemma~\ref{lem:dis-hits}(a), the second block hits them with conditional probability at most $f_{j-\nu}(4/39)^{j-\nu}$.
+We multiply the two bounds and add over all $I$.
+So the probability in question is at most
+\begin{equation}\label{eq:dis-blocked}
+\frac{40}{39}\,h_j\Bigl(\frac8{39}\Bigr)^j,\qquad h_j=2^{-j}\sum_{\nu=0}^j\binom j\nu g_\nu f_{j-\nu}.
+\end{equation}
+With the left-blocked sets alone, Lemma~\ref{lem:dis-hits}(b) gives the bound $\frac{40}{39}g_j(4/39)^j$.
+With the right-blocked sets alone, Lemma~\ref{lem:dis-hits}(a) gives $f_j(4/39)^j$.
+
+The sequences $f_j$, $g_j$ and $h_j$ are nonincreasing.
+For $f_j$ this follows from $\mathrm{Cat}_{m+1}/\mathrm{Cat}_m=(4m+2)/(m+2)<4$.
+With $m=j+1$ we have $4^jg_j=\mathrm{Cat}_{m+1}-\mathrm{Cat}_m=\frac{3m}{m+2}\mathrm{Cat}_m$, so
+\[
+\frac{g_{j+1}}{g_j}=\frac{(4m+2)(m+1)}{4m(m+3)}\le1,
+\]
+because $4m^2+6m+2\le4m^2+12m$.
+The number $h_j$ is the expected value of $g_\nu f_{j-\nu}$, where $\nu$ is the number of heads in $j$ fair coin tosses.
+One more toss raises one of the two indices by one, so $h_{j+1}\le h_j$.
+We use the values
+\[
+h_7=\tfrac{84639}{1048576}<0.081,\qquad g_6=\tfrac{1001}{4096}<0.245,\qquad f_6=\tfrac{429}{4096}<0.105.
+\]
+
+(a) If no order of $E$ is clear, then all seven collections of Lemma~\ref{lem:dis-routes} fail.
+By part~(a) of that lemma, their obstruction lists use pairwise disjoint sets of prefix sets.
+So the product rule gives an obstruction list whose weight for $\theta=8/39$ is at most $0.702^7$.
+Each family $\mathcal O$ in it contains at least seven sets, so $h_{|\mathcal O|}\le h_7$.
+We add~\eqref{eq:dis-blocked} over all families and obtain at most
+\[
+\sum_{\mathcal O}\frac{40}{39}\,h_{|\mathcal O|}\Bigl(\frac8{39}\Bigr)^{|\mathcal O|}\le\frac{40}{39}\cdot0.081\cdot0.702^7<0.00699.
+\]
+
+(b) If two of the seven collections contain orders that avoid the left-blocked sets, these two orders have no common prefix set.
+Otherwise at least six collections fail.
+There are seven choices of six collections, and for each choice the product rule gives a list of families with at least six sets each and of weight at most $0.351^6$ for $\theta=4/39$.
+The same holds for $E'$ and the right-blocked sets, and neither bound depends on the chosen set.
+So
+\[
+\rho_{\mathrm{left}}+\rho_{\mathrm{right}}\le7\Bigl(\frac{40}{39}\cdot0.245+0.105\Bigr)0.351^6<0.0047.\qedhere
+\]
+\end{proof}
+
+\subsection{The cycle}\label{sec:dis-cycle}
+
+\begin{lemma}\label{lem:dis-cycle}
+Let $b\ge13$ be an integer, and let $A\subseteq G\setminus\{0\}$ have $n$ elements, with $1\le n\le2^{3b+4}$.
+If $A$ contains a dissociated set of at least $43b+40$ elements, then $A$ is sequenceable.
+\end{lemma}
+
+The proof builds a cyclic list from $A$ and, if the sum $s$ of $A$ is nonzero, one additional entry $-s$, which we call the \emph{marker}.
+A small case shows the arrangement.
+
+\begin{example}\label{ex:dis-cycle}
+Let $A=\{3,5,8,16,32,64\}\subseteq\Z$, so $s=128$, and use the dissociated set $\{8,16,32,64\}$.
+We alternate two path lists and two links:
+\[
+\underbrace{3,5}_{\text{path list}},\ \underbrace{8,16}_{\text{link}},\ \underbrace{-128}_{\text{marker}},\ \underbrace{32,64}_{\text{link}}.
+\]
+The sum is $0$, so the list closes to a cycle.
+Its vertices are $0,3,8,16,32,-96,-64$, and they are pairwise distinct.
+We remove the marker and start directly after it.
+This gives the ordering $(32,64,3,5,8,16)$ of $A$ with the partial sums $0,32,96,99,104,112,128$, and it is a linear sequencing.
+\end{example}
+
+\begin{proof}[Proof of Lemma~\ref{lem:dis-cycle}]
+\emph{Setup.}
+Among the $41$ integers from $43b$ to $43b+40$, let $r$ be the one with $n-r=41t$ for an integer $t$.
+The hypothesis gives $r\le n$, so $t\ge0$.
+Every subset of a dissociated set is dissociated, so $A$ contains a dissociated set $D$ with $r$ elements.
+A nonempty subset of $D$ has a nonzero sum, because the empty set has the sum $0$.
+If $t=0$, then $A=D$, and every ordering of $A$ is a linear sequencing.
+Let $t\ge1$ from now on, and put $R=A\setminus D$.
+
+We draw a uniformly random ordering of $R$ and, independently, a uniformly random ordering of $D$.
+We cut the ordering of $R$ into $41$ blocks of $t$ elements and run the stack walk of Section~\ref{sec:dis-walk} on each.
+Let $L_1,\dots,L_{41}$ be the outputs.
+If the $41$ rests have at most one element in total, let $L_{42}$ be the list of this element, or the empty list if there is none.
+Let $L_{43}=(-s)$ if $s\ne0$, and let $L_{43}$ be empty if $s=0$.
+All these lists are path lists.
+We cut the ordering of $D$ into $43$ consecutive links $E_1,\dots,E_{43}$, where the first $r-43b$ links have $b+1$ elements and the others have $b$ elements.
+Consider the cyclic list
+\[
+L_1,\ E_1,\ L_2,\ E_2,\ \dots,\ L_{43},\ E_{43}.
+\]
+Its sum is $0$, so its partial sums are the vertices of a closed walk.
+The indices of the $L_i$ and the $E_i$ are read modulo $43$.
+
+The order inside each link is chosen at the end.
+A different order inside a link changes only the \emph{inner vertices} of this link, that is, the vertices between two of its elements.
+Every other vertex belongs to exactly one list $L_i$, where the first vertex of $E_i$ is the last vertex of $L_i$ and the last vertex of $E_i$ is the first vertex of $L_{i+1}$.
+An empty $L_i$ has one vertex.
+So the closed walk has as many vertices as steps, if we count each inner vertex and each vertex of each $L_i$ once.
+
+\emph{Claim: with positive probability, the links can be ordered so that all these vertices are pairwise distinct.}
+The claim implies the lemma.
+If $s=0$, we start at any vertex, and the closed walk gives an ordering of $A$ whose partial sums are distinct except that the last one returns to $0$.
+If $s\ne0$, we start directly after the marker and stop directly before it.
+This gives an ordering of $A$ with $n+1$ distinct partial sums.
+In both cases the ordering is a sequencing by Remark~\ref{rem:partial}.
+
+\emph{The pairs of vertices.}
+Two vertices of the closed walk are in one of the following positions.
+\begin{enumerate}[label=(\roman*)]
+\item Both lie on the same $L_i$.
+They are distinct because $L_i$ is a path list.
+\item Both are inner vertices of the same link.
+They differ by the sum of a nonempty subset of $D$, so they are distinct.
+\item One is an inner vertex of $E_i$, and the other lies on one of the two neighbours $L_i$ and $L_{i+1}$ of $E_i$.
+\item They are inner vertices of two consecutive links $E_{i-1}$ and $E_i$.
+\item They lie on two different lists $L_i$ and $L_{i'}$, or one is an inner vertex of a link and the other lies on a list that is not its neighbour, or they are inner vertices of two different links that are not consecutive.
+\end{enumerate}
+We bound the probability of a coincidence in (iii), (iv) and (v).
+Lemma~\ref{lem:dis-rest} gives the probability of one further failure: the rests have at least two elements in total with probability less than $0.585$.
+In the following three parts we consider only the event that they have at most one element in total.
+
+\emph{Position (iii): a link and its neighbours.}
+Fix the ordering of $D$, and let the ordering of $R$ be random.
+Then each link is a fixed dissociated set with at least $13$ elements.
+Whether an inner vertex of $E_i$ lies on $L_i$ or $L_{i+1}$ depends only on differences along $L_i,E_i,L_{i+1}$, so the rest of the cycle does not matter.
+We say that $E_i$ fails if none of its orders avoids both neighbours.
+
+For $1\le i\le40$, both neighbours of $E_i$ come from stack walks.
+By Lemma~\ref{lem:dis-link}(a), one of these links fails with probability less than $40\cdot0.007=0.28$.
+
+The link $E_{41}$ has the stack walk of $L_{41}$ on its left, and $E_{43}$ has the stack walk of $L_1$ on its right.
+By Lemma~\ref{lem:dis-link}(b) with $E=E_{41}$ and $E'=E_{43}$, with probability more than $1-0.005$ each of these two links has two orders without a common prefix set that avoid this neighbour, or some rest has more than one element.
+The other neighbour, $L_{42}$ or $L_{43}$, has at most one step.
+One of its at most two vertices is an end of the link, and no inner vertex is equal to an end of the link, because nonempty subsets of $D$ have nonzero sums.
+The other vertex is reached after the elements of a set $S$ for at most one subset $S$ of the link, because $D$ is dissociated.
+At most one of the two orders has this prefix set $S$, so the other order avoids both neighbours.
+
+The link $E_{42}$ has the neighbours $L_{42}$ and $L_{43}$, so by the same argument at most two prefix sets are forbidden.
+Take one cyclic arrangement of the elements of $E_{42}$ and read it from each of its at least $13$ starting points.
+A prefix set of one of these orders is a proper arc of the cyclic arrangement, and the arc determines its first element.
+So different starting points give orders without a common prefix set, and at most two of these orders are excluded.
+Hence $E_{42}$ never fails.
+
+In total, a failure in position~(iii) has probability less than $0.285$, for every ordering of $D$.
+
+\emph{Position (iv): two consecutive links.}
+Now fix the ordering of $R$, and let the ordering of $D$ be random.
+Suppose that an inner vertex of $E_{i-1}$ is equal to an inner vertex of $E_i$.
+Between them, the closed walk uses a nonempty proper subset of $E_{i-1}$, then $L_i$, and then a nonempty proper subset of $E_i$.
+The union $Z$ of the two subsets satisfies $\sum Z=-\sum L_i$, where $\sum L_i$ is the sum of the entries of $L_i$.
+Since $D$ is dissociated, at most one subset $Z$ of $D$ has this sum, and it is fixed once the ordering of $R$ is fixed.
+We have $|Z|\ge2$, and $Z\subseteq E_{i-1}\cup E_i$.
+If $|Z|=2$, the two elements of $Z$ lie in different links, which has probability at most $\frac{2(b+1)^2}{r(r-1)}$.
+If $|Z|\ge3$, we fix three elements of $Z$.
+They all lie in $E_{i-1}\cup E_i$ with probability at most
+\[
+\frac{(2b+2)(2b+1)(2b)}{r(r-1)(r-2)}\le\frac{2(b+1)^2}{r(r-1)},
+\]
+because $2b(2b+1)\le(b+1)(r-2)$ for $r\ge43b$.
+We treat $|Z|=2$ separately because the bound for two elements that merely lie in $E_{i-1}\cup E_i$ is about twice as large, and the final sum would exceed $1$.
+We add over the $43$ values of $i$.
+A failure in position~(iv) has probability at most
+\[
+43\cdot\frac{2(b+1)^2}{43b(43b-1)}=\frac{2(b+1)^2}{b(43b-1)}\le\frac{392}{7254}<0.055.
+\]
+The middle expression decreases in $b$, because $(b+1)/b$ and $(b+1)/(43b-1)$ do, and $b=13$ gives $392/7254$.
+This bound covers all orders inside the links.
+
+\emph{Position (v): all other pairs.}
+Again fix the ordering of $R$, and let the ordering of $D$ be random.
+The ordering of $D$ has $r$ positions, and each link occupies a fixed interval of positions.
+We must allow for every later order inside the links.
+So for each link we consider every nonempty proper subset of its positions as the possible set of positions used before an inner vertex.
+This gives fewer than $2^{b+1}$ candidates for the inner vertices of one link.
+
+Take two vertices in position~(v), where an inner vertex is given by such a candidate.
+Going forward from one to the other, the closed walk uses entries of the lists $L_i$, which are fixed, and the elements of $D$ in a set $J$ of positions, which is also fixed.
+So the two vertices are equal exactly when the elements at the positions in $J$ have a certain fixed sum.
+At most one subset of $D$ with $|J|$ elements has this sum, and the elements at the positions in $J$ form a uniformly random subset of $D$ with $|J|$ elements.
+If the closed walk passes at least $\kappa$ whole links in each of the two directions between the vertices, then $\kappa b\le|J|\le r-\kappa b$.
+Since $\kappa b\le r/2$, the binomial coefficient $\binom r{|J|}$ is smallest at the ends of this range.
+So the vertices are equal with probability at most
+\[
+\binom r{|J|}^{-1}\le\binom r{\kappa b}^{-1}\le\binom{43b}{\kappa b}^{-1}.
+\]
+If the vertices lie on $L_i$ and $L_{i'}$, then $\kappa=1$ for the $43$ pairs of cyclically consecutive lists and $\kappa=2$ for the other $860$ pairs.
+In the other cases of~(v), at least one whole link lies between the vertices in each direction, so $\kappa=1$.
+There are $43\cdot41=1763$ pairs of a link and a list that is not its neighbour, and $860$ pairs of links that are not consecutive.
+Using $\kappa=1$ for all pairs of lists would give a bound larger than $1$, which is why we separate the consecutive pairs.
+
+Let $\lambda=2^{3b+4}$.
+Since $41t=n-r\le\lambda-43b\le\lambda-41$, every $L_i$ has at most $t+1\le\lambda/41$ vertices.
+This includes $L_{42}$ and $L_{43}$, which have at most two vertices.
+We use the bounds
+\begin{equation}\label{eq:dis-binomials}
+\binom{43b}b\ge2^{6b+7},\qquad\binom{43b}{2b}\ge20^b\binom{43b}b.
+\end{equation}
+With them, a failure in position~(v) has probability at most
+\begin{align*}
+&43\cdot\frac{(\lambda/41)^2}{\binom{43b}b}+860\cdot\frac{(\lambda/41)^2}{\binom{43b}{2b}}
++1763\cdot\frac{(\lambda/41)\,2^{b+1}}{\binom{43b}b}+860\cdot\frac{2^{2b+2}}{\binom{43b}b}\\
+&\qquad\le\frac{86}{1681}+\frac{1720}{1681}\cdot20^{-b}+43\cdot2^{-2b-2}+860\cdot2^{-4b-5}<0.052.
+\end{align*}
+The first term is less than $0.05117$, and the other three decrease in $b$ and add up to less than $10^{-6}$ for $b=13$.
+
+It remains to prove~\eqref{eq:dis-binomials}.
+For $b=13$, we have $\binom{559}{13}>7.2\cdot10^{25}>3.9\cdot10^{25}>2^{85}$.
+For the step from $b$ to $b+1$, split a set of $43b+43$ elements into $43b$ old and $43$ new elements, and count only the subsets with one or two new elements:
+\[
+\frac{\binom{43b+43}{b+1}}{\binom{43b}b}\ge43+\binom{43}2\,\frac{\binom{43b}{b-1}}{\binom{43b}b}=43+\frac{903\,b}{42b+1}\ge43+\frac{903\cdot13}{547}>64=2^6.
+\]
+For the second bound,
+\[
+\frac{\binom{43b}{2b}}{\binom{43b}b}=\prod_{i=1}^b\frac{42b+1-i}{b+i}\ge\Bigl(\frac{41b+1}{2b}\Bigr)^b>20^b.
+\]
+
+\emph{Conclusion.}
+The bounds for positions~(iii), (iv) and~(v) hold for every fixed value of the other random ordering, so they hold for the two independent orderings together.
+All failures together have probability less than
+\[
+0.585+0.285+0.055+0.052=0.977<1.
+\]
+So there are orderings of $R$ and $D$ for which the rests have at most one element in total and no failure occurs.
+By~(iii), each link has an order that avoids its two neighbours, and we choose such an order for each link.
+No coincidence in positions~(iv) and~(v) occurs for any order inside the links.
+So all vertices are pairwise distinct, and the claim holds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dissociated}]
+Let $D_0\subseteq A$ be a dissociated set with at least $\max\{599,15\log_2n\}$ elements, and put $b=\lfloor(|D_0|-40)/43\rfloor$.
+Since $599=43\cdot13+40$, we have $b\ge13$ and $43b+40\le|D_0|\le43b+82$.
+Moreover,
+\[
+\log_2n\le\frac{|D_0|}{15}\le\frac{43b+82}{15}\le3b+4,
+\]
+where the last inequality is equivalent to $b\ge11$.
+Lemma~\ref{lem:dis-cycle} applies.
+\end{proof}

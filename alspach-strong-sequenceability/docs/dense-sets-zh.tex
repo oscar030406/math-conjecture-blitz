@@ -1,0 +1,1656 @@
+\section{两个密度引理}\label{sec:dense}
+
+本附录证明第~\ref{sec:large}~节用到的关于稠密集合的两个引理。
+在本附录中，$G$ 是有限交换群，$g=|G|$，$d=\log_2g$，并且我们假设 $d\ge95$。
+集合 $A\subseteq G\setminus\{0\}$ 有 $n$ 个元素，它的和是 $s=\sum A$。
+我们用 $\log$ 表示自然对数，用 $\mathrm e$ 表示自然对数的底。
+
+\begin{lemma}\label{lem:lg-moderate}
+设 $G$ 是阶为 $g\ge2^{95}$ 的有限交换群，$A\subseteq G\setminus\{0\}$ 有 $n=\alpha g$ 个元素，其中 $0.24\le\alpha\le0.87$。
+如果对 $G$ 的每个真子群 $H$ 都有 $|A\setminus H|\ge n/2048$，那么 $A$ 可序列化。
+\end{lemma}
+
+\begin{lemma}\label{lem:lg-dense}
+设 $G$ 是阶为 $g\ge2^{95}$ 的有限交换群，$A\subseteq G\setminus\{0\}$。
+如果 $|A|\ge0.87g$，那么 $A$ 可序列化。
+\end{lemma}
+
+\subsection{证明梗概}
+
+我们使用图的语言。
+$G$ 的元素称为\emph{顶点}。
+对不同的顶点 $v$ 和 $w$，有一条\emph{边} $v\to w$，它的\emph{颜色}是 $w-v$。
+\emph{路}沿边的方向行进，经过的顶点两两不同。
+\emph{闭路}回到它的第一个顶点，其余顶点两两不同。
+由注~\ref{rem:partial}，$A$ 的序列化排列就是一条从 $0$ 到 $s$ 的路，$A$ 的每个元素恰好作为颜色出现一次。
+当 $s=0$ 时，它是一条闭路。
+
+两个证明的步骤相同。
+\begin{enumerate}
+\item 从 $A$ 中留出一小部分，把它分成许多小组，即第~\ref{sec:ds-tokens}~节的\emph{令牌}。
+\emph{基路}用掉 $A$ 的另一小部分，并提供一些边，以后可以在这些边处插入颜色。
+\item 一个随机过程用至多 $6d\sqrt{dg}$ 条不交的路覆盖其他颜色，至多漏掉其中的 $6d\sqrt{dg}$ 种（引理~\ref{lem:ds-pack}）。
+\item 用令牌把这些路和基路连成一条长路。
+\item 再用一些令牌把仍然缺少的颜色补成和为 $0$ 的短序列。
+每个这样的序列都插入到基路的一条边处。
+\end{enumerate}
+第~3~步和第~4~步需要新的顶点，而任何顶点都不能用两次。
+这里的关键是同时作出所有这些选择。
+我们把每一步可能的选择写成一张表，并证明来自不同表的两个选择很少冲突。
+这样，随机选取就能成功（引理~\ref{lem:ds-choice}）。
+
+如果 $A$ 几乎是整个 $G$，路就必须经过几乎所有的顶点，而上面四步会漏掉太多顶点。
+因此引理~\ref{lem:lg-dense} 的证明还有两个构造。
+第一个构造把指定的顶点插入路中。
+第二个构造准备一些路，它们能够经过一个预留的顶点集合中剩下的任何顶点（引理~\ref{lem:ds-fill}）。
+
+先随机覆盖几乎所有对象，再用事先留出的结构吸收剩余部分，这就是吸收法，我们采用的是 M\"uyesser 和 Pokrovskiy \cite{MP25} 以及 Bedert、Buci\'c、Kravitz、Montgomery 和 M\"uyesser \cite{BBKMM25} 的形式。
+在一条边处插入一小列和为 $0$ 的颜色，这个做法来自 \cite[第~6~节]{BBKMM25}；引理~\ref{lem:ds-fill} 的证明中的列表取法来自 Montgomery \cite{Mon19}。
+
+\paragraph{数值约定}
+令
+\[
+L=6d\sqrt{dg},\qquad \ell=L+1 .
+\]
+那么
+\begin{equation}\label{eq:ds-ell}
+\ell<2^{-35}g .
+\end{equation}
+当 $g=2^{95}$ 时，因为 $L<1.106\cdot10^{18}<2^{60}-1$，所以上式成立。
+比值 $L/g=6d^{3/2}2^{-d/2}$ 在 $d>3/\log2$ 时递减，所以~\eqref{eq:ds-ell} 对所有 $g\ge2^{95}$ 成立。
+
+阶 $g$ 以三种方式出现在本附录的其他条件中。
+有些条件含有 $\ell/g$ 或 $d/g$，这两个比值随 $g$ 递减。
+有些条件比较 $g$ 的一个倍数和 $d$ 的一个倍数，而 $g/d$ 递增。
+还有一些条件比较 $d$ 的两个倍数，这时我们写出系数。
+所以我们对每个条件都取 $g=2^{95}$ 计算，更大的群满足这些条件时余量更大。
+一个 Python 脚本用精确分数和有理数界检验这些不等式和第~\ref{sec:ds-tokens}~节的两个例子（第~\ref{sec:status}~节）。
+
+\subsection{零块和令牌}\label{sec:ds-tokens}
+
+\emph{零块}是由 $G$ 的 $j\ge2$ 个非零元素组成、和为 $0$ 的序列 $\mathbf x=(x_1,\dots,x_j)$，并且它的任何非空真部分的和都不为 $0$。
+这里的部分不必是区间。
+由非零元素组成、和为 $0$ 的每个非空有限序列都可以分成若干零块：反复分出和为 $0$ 的最小的非空部分即可。
+我们记 $\bar x_i=x_1+\dots+x_i$。
+
+设 $v\to w$ 是一条颜色为 $c$ 的边。
+在这条边处\emph{插入}零块 $\mathbf x$，是指把这条边换成各步 $x_1,c,x_2,\dots,x_j$。
+新的各步从 $v$ 走到 $w$，中间的 $j$ 个新顶点是
+\begin{equation}\label{eq:ds-new}
+v+x_1,\quad w+\bar x_1,\quad w+\bar x_2,\quad\dots,\quad w+\bar x_{j-1}.
+\end{equation}
+因为 $\mathbf x$ 没有和为 $0$ 的更短的部分，所以顶点 $w,w+\bar x_1,\dots,w+\bar x_{j-1}$ 两两不同。
+如果所有新顶点两两不同并且都没有用过，那么经过 $v\to w$ 的路在插入之后仍是路。
+
+\begin{example}
+在 $\Z_{31}$ 中，设 $\mathbf x=(3,10,18)$。
+我们在颜色为 $4$ 的边 $5\to9$ 处插入 $\mathbf x$。
+步 $3,4,10,18$ 从 $5$ 出发，经过 $8,12,22$ 到达 $9$。
+公式~\eqref{eq:ds-new} 给出同样的新顶点 $5+3$、$9+3$ 和 $9+13$。
+\end{example}
+
+一个\emph{令牌} $\tau$ 由两个序列 $\tau^+$ 和 $\tau^-$ 构成，它们的项都是 $A$ 的元素。
+序列 $\tau^+$ 是路序列，它的和 $b(\tau)$ 不为零。
+我们把 $b(\tau)$ 称为 $\tau$ 的\emph{位移}。
+$\tau^-$ 的和是 $-b(\tau)$。
+在下文的各个令牌族中，所有序列的所有项是 $A$ 的不同元素，我们把它们称为\emph{令牌步}。
+
+一个令牌的两个序列合起来，和为 $0$。
+所以用不到的令牌可以分成零块，插入到路的一些边处。
+要用的令牌有两种用途。
+第一种用途是沿 $\tau^+$ 从顶点 $u$ 走到 $u+b(\tau)$，这时还缺少 $\tau^-$ 的各项。
+第二种用途是把 $\tau^+$ 和 $\tau^-$ 分别加入两个由缺少的颜色组成的序列，使它们的和都变成 $0$。
+下一个引理说明第二种用途。
+
+\begin{lemma}\label{lem:ds-split}
+设 $(a_1,\dots,a_m)$ 是由非零元素组成、和为 $0$ 的序列，对 $0\le i\le m$ 令 $t_i=-(a_1+\dots+a_i)$。
+对每个满足 $t_i\ne0$ 的 $i$，设 $\tau_i$ 和 $\tau_i'$ 是满足 $b(\tau_i)+b(\tau_i')=t_i$ 的两个令牌。
+对 $1\le i\le m$，设序列 $\Lambda_i$ 由以下各项组成：$a_i$；当 $t_{i-1}\ne0$ 时，$\tau_{i-1}^-$ 和 $\tau_{i-1}'^-$ 的各项；当 $t_i\ne0$ 时，$\tau_i^+$ 和 $\tau_i'^+$ 的各项。
+那么每个 $\Lambda_i$ 的和都是 $0$。
+序列 $\Lambda_1,\dots,\Lambda_m$ 合起来，恰好含有每个 $a_i$ 一次，也恰好含有这些令牌的每一项一次。
+\end{lemma}
+
+\begin{proof}
+$\Lambda_i$ 的和是 $a_i-t_{i-1}+t_i=0$。
+因为 $t_0=t_m=0$，所以每个令牌的前向序列 $\tau^+$ 归入某个 $\Lambda_i$，后向序列 $\tau^-$ 归入下一个。
+\end{proof}
+
+\begin{example}
+在 $\Z_{101}$ 中，设缺少的颜色是 $(a_1,a_2,a_3)=(10,30,61)$。
+那么 $t_1=91$，$t_2=61$，$t_3=0$。
+我们用四个令牌：
+\[
+\begin{array}{c|cccc}
+&\tau_1&\tau_1'&\tau_2&\tau_2'\\\hline
+\text{前向序列}&(50)&(41)&(35)&(26)\\
+\text{后向序列}&(20,31)&(24,36)&(7,59)&(33,42)
+\end{array}
+\]
+例如，$\tau_1$ 的位移是 $50$，并且 $20+31=51=-50$。
+我们有 $50+41=91=t_1$ 和 $35+26=61=t_2$。
+引理~\ref{lem:ds-split} 的三个序列是
+\[
+(10,50,41),\qquad(30,20,31,24,36,35,26),\qquad(61,7,59,33,42),
+\]
+它们作为整数相加的和分别是 $101$、$202$ 和 $202$。
+\end{example}
+
+\subsection{随机选取的三个工具}
+
+第一个工具估计一个和偏离其期望的概率。
+各个加项可以依赖于一些共同的随机变量。
+这类上界源自 Janson \cite{Jan04}。
+
+\begin{lemma}\label{lem:ds-conc}
+设 $Z=\sum_iZ_i$ 是有限个在 $[0,1]$ 中取值的随机变量之和，并设 $\mu_-,\mu_+>0$，$\nu\ge1$。
+假设以下两个条件之一成立。
+\begin{enumerate}[label=(\roman*)]
+\item 存在一组独立的随机变量，每个 $Z_i$ 由其中一些决定，并且其中每个变量至多影响 $\nu$ 个 $Z_i$。
+此外 $\mu_-\le\mathbb E Z\le\mu_+$。
+\item 各个 $Z_i$ 依次揭示，$\nu=1$，并且条件期望 $\mathbb E(Z_i\mid\text{过去})$ 之和总是介于 $\mu_-$ 和 $\mu_+$ 之间。
+\end{enumerate}
+那么对 $0<\xi<1$ 和 $\phi>0$，
+\begin{gather}
+\Pr\bigl(Z\ge(1+\xi)\mu_+\bigr)\le \mathrm e^{-\xi^2\mu_+/(3\nu)},\qquad
+\Pr\bigl(Z\le(1-\xi)\mu_-\bigr)\le \mathrm e^{-\xi^2\mu_-/(3\nu)},\label{eq:ds-conc}\\
+\Pr\bigl(Z>1.25\,\mu_++\phi d\nu\bigr)\le \mathrm e^{-0.4\phi d}.\label{eq:ds-rare}
+\end{gather}
+上尾的估计只需要 $\mu_+$，下尾的估计只需要 $\mu_-$。
+\end{lemma}
+
+\begin{proof}
+对 $0\le z\le1$ 和实数 $\eta$，由凸性有 $\mathrm e^{\eta z}\le1+(\mathrm e^\eta-1)z$。
+
+设 (i) 成立。
+Finner 推广了 H\"older 不等式 \cite{Fin92}，由此可以估计独立变量的非负函数之积的期望：如果每个变量至多出现在 $\nu$ 个因子 $f_i$ 中，那么 $\mathbb E\prod f_i\le\prod(\mathbb E f_i^\nu)^{1/\nu}$。
+取 $f_i=\mathrm e^{\eta Z_i/\nu}$，得到
+\[
+\mathbb E\,\mathrm e^{\eta Z/\nu}\le\prod_i\bigl(1+(\mathrm e^\eta-1)\mathbb EZ_i\bigr)^{1/\nu}\le\exp\bigl((\mathrm e^\eta-1)\mathbb EZ/\nu\bigr).
+\]
+设 (ii) 成立，并设 $m_i$ 是 $Z_i$ 的条件期望。
+那么 $\mathbb E(\mathrm e^{\eta Z_i-(\mathrm e^\eta-1)m_i}\mid\text{过去})\le1$，所以这些因子之积的期望至多为 $1$。
+
+在两种情形，分别对 $\eta>0$ 和 $\eta<0$ 用 Markov 不等式，得到
+\[
+\Pr(Z\ge T)\le\exp\frac{(\mathrm e^\eta-1)\mu_+-\eta T}\nu,\qquad
+\Pr(Z\le T)\le\exp\frac{(\mathrm e^\eta-1)\mu_--\eta T}\nu .
+\]
+对 $T=(1+\xi)\mu_+$ 取 $\eta=\log(1+\xi)$，对 $T=(1-\xi)\mu_-$ 取 $\eta=\log(1-\xi)$。
+当 $0<\xi<1$ 时，$\xi-(1+\xi)\log(1+\xi)\le-\xi^2/3$，$-\xi-(1-\xi)\log(1-\xi)\le-\xi^2/2$，由此得到~\eqref{eq:ds-conc}。
+对~\eqref{eq:ds-rare}，取 $\eta=0.4$，并用 $\mathrm e^{0.4}-1<0.492<0.4\cdot1.25$。
+\end{proof}
+
+如果各个加项在区间 $[0,z_0]$ 中取值，就对 $Z/z_0$ 应用这个引理。
+每次应用~\eqref{eq:ds-conc} 时，指数的绝对值都至少为 $100d$（引理~\ref{lem:ds-pack} 的证明除外），并且每次至多用于 $g^{50}$ 个事件。
+因为 $g^{50}=\mathrm e^{34.7d}$，所有这些事件的总概率小于 $\mathrm e^{-60d}$，以后不再说明这一点。
+应用~\eqref{eq:ds-rare} 时，我们写出 $\phi$ 和事件的个数。
+
+第二个工具从各张表中选取互不冲突的行。
+\emph{表}是由若干\emph{行}组成的有限非空序列。
+每一行占用有限多个\emph{资源}。
+如果两行占用同一个资源，就称它们\emph{冲突}。
+对两张表 $\mathcal T$ 和 $\mathcal U$（可以相同），在由 $\mathcal T$ 的一行和 $\mathcal U$ 的一行组成的所有对中，设冲突的对所占的比例是 $c(\mathcal T,\mathcal U)$。
+
+我们考虑一个依次调用各张表的过程。
+每调用一张表，就选取它的一行，这一行不能与以前选取的行冲突。
+下一张表可以依赖于已经选取的行，一张表也可以调用多次。
+在某些时刻，过程可以\emph{停用}一张表，此后不再调用它。
+步数有一个上界。
+
+\begin{lemma}\label{lem:ds-choice}
+假设过程可能调用的所有表都属于一个固定的、至多有 $g^{50}$ 张表的族，并且对这个族中的表，以下两个条件成立。
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:ds-row} 对任意的表 $\mathcal T$ 和 $\mathcal U$，$\mathcal U$ 的每一行至多与 $\mathcal T$ 的 $|\mathcal T|/(4096d)$ 行冲突。
+\item\label{it:ds-sum} 对每张表 $\mathcal T$ 和过程的每种可能的进程，$\sum_{\mathcal U}c(\mathcal T,\mathcal U)\le0.19$，其中 $\mathcal U$ 取遍 $\mathcal T$ 停用之前调用的表，重复调用的按次数计。
+\end{enumerate}
+那么所有选取都可以完成。
+\end{lemma}
+
+条件~\ref{it:ds-sum} 只涉及冲突的平均个数。
+如果每张表始终至少有一半的行可用，那么对 $\mathcal T$ 的任一给定的行，随机选取的可用行与它冲突的概率，至多是从整张表中随机选取一行时的两倍。
+
+\begin{proof}
+如果一行不与任何已选取的行冲突，就称它是\emph{可用的}。
+每一步都从所调用的表中均匀随机地选取一个可用的行。
+如果某张没有停用的表的可用行少于一半，我们就中止。
+我们证明，从不中止的概率为正。
+
+固定一张表 $\mathcal T$，设 $Z_i$ 是 $\mathcal T$ 中与第 $i$ 步所选的行冲突的行所占的比例。
+在 $\mathcal T$ 停用或过程中止之后，令 $Z_i=0$。
+如果第 $i$ 步调用表 $\mathcal U$，那么它至少有一半的行可用，所以 $\mathbb E(Z_i\mid\text{过去})\le2c(\mathcal T,\mathcal U)$。
+由~\ref{it:ds-sum}，这些条件期望的和至多为 $0.38$。
+由~\ref{it:ds-row}，$0\le4096d\,Z_i\le1$。
+和引理~\ref{lem:ds-conc} 的证明一样，取 $\eta=0.3$，得到
+\[
+\Pr\Bigl(\sum_iZ_i\ge\frac12\Bigr)\le\exp\bigl(4096d\,(0.38(\mathrm e^{0.3}-1)-0.15)\bigr)<\mathrm e^{-69d}.
+\]
+表至多有 $g^{50}<\mathrm e^{35d}$ 张。
+因此以正概率，每张表在停用之前都有超过一半的行可用。
+\end{proof}
+
+第三个工具给一个序列排次序，使任何部分和都不会重复太多次。
+
+\begin{lemma}\label{lem:ds-order}
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:ds-ordera} 由 $G$ 的至多 $g$ 个不同元素组成的每个序列都有一个排列 $(a_1,\dots,a_m)$，使 $G$ 的每个元素在各个 $a_1+\dots+a_i$（$1\le i\le m$）中至多出现 $10d$ 次。
+\item\label{it:ds-orderb} 设 $u_0$ 和 $v_0$ 是顶点，并给定 $q\le g$ 条路，它们的第一个顶点两两不同。
+这些路有一个排列具有以下性质：把每条路的第一个顶点减去前一条路的最后一个顶点，在所得的 $q+1$ 个差中，$G$ 的每个元素至多出现 $10d+1$ 次。
+这里 $v_0$ 算作第一条路之前的最后一个顶点，$u_0$ 算作最后一条路之后的第一个顶点。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+把这个序列随机排列，并固定 $t\in G$。
+设某一时刻还剩 $i$ 个元素。
+因为元素两两不同，其中至多有一个使下一个部分和等于 $t$。
+所以这件事的条件概率至多为 $1/i$，这些上界的和至多为 $1+\log g$。
+和引理~\ref{lem:ds-conc} 的证明一样，取 $\eta=1$，可知值 $t$ 出现超过 $10d$ 次的概率至多为 $\exp\bigl((\mathrm e-1)(1+\log g)-10d\bigr)$。
+它小于 $1/g$：当 $d=95$ 时，指数小于 $-834$，而 $\log g<66$；又有 $\mathrm e\log2<10$。
+所以某个排列对所有 $t$ 都符合要求。
+这就证明了~\ref{it:ds-ordera}。
+同样的论证证明~\ref{it:ds-orderb}，因为在一条给定的路之后，剩下的第一个顶点中至多有一个给出差 $t$。
+最后一个差至多再增加 $1$。
+\end{proof}
+
+\subsection{用少数几条路覆盖几乎所有颜色}
+
+我们先给各条边分配权重，使每种颜色的权重相同，并且权重在每个顶点处的流入等于流出。
+
+\begin{lemma}\label{lem:ds-weights}
+设 $S\subseteq G\setminus\{0\}$ 有 $M$ 个元素，$F\subseteq G$，并假设 $\varepsilon_0=4|F|/M<1/2$。
+那么可以给每条满足 $a\in S$ 和 $x,x+a\notin F$ 的边 $x\to x+a$ 一个权重 $w(x,a)>0$，使得
+\begin{enumerate}[label=(\roman*)]
+\item 每种颜色 $a\in S$ 的边的总权重是 $1$；
+\item 在 $F$ 之外的每个顶点处，进入的边和离开的边的总权重相同；
+\item $|g\,w(x,a)-1|\le\varepsilon_0/(1-\varepsilon_0)$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+设 $E_0$ 是引理中的对 $(x,a)$ 的集合，并令 $\varepsilon'=\varepsilon_0/(1-\varepsilon_0)<1$。
+我们要找数 $w_1(x,a)\in[1-\varepsilon',1+\varepsilon']$，使每种颜色的和是 $g$，并且每个顶点处的两个和相等。
+这时 $w=w_1/g$ 就具有所需的性质。
+由这样的数产生的各种颜色的和与各个顶点处的差组成向量，所有这些向量构成一个紧凸集。
+如果所需的向量不在这个集合中，就有一个超平面把它们分开。
+所以只需证明，对所有实数 $z_a$（$a\in S$）和 $\psi(x)$（$x\notin F$），
+\begin{equation}\label{eq:ds-dual}
+g\sum_{a\in S}z_a\le\sum_{(x,a)\in E_0}\Delta_a(x)+\varepsilon'\sum_{(x,a)\in E_0}|\Delta_a(x)|,\qquad \Delta_a(x)=z_a+\psi(x)-\psi(x+a).
+\end{equation}
+右边是 $\sum\Delta_a(x)w_1(x,a)$ 在所有容许的 $w_1$ 上的最大值。
+
+$\psi$ 在 $F$ 上的值不出现在~\eqref{eq:ds-dual} 中，所以可以由我们选取。
+我们把 $\psi$ 延拓到 $F$ 上，使每个 $x\in F$ 都满足 $\sum_{c\in S}\Delta_c(x)=0$。
+这就是说，
+\[
+\psi(x)=\frac1M\sum_{c\in S}\bigl(\psi(x+c)-z_c\bigr)\qquad(x\in F).
+\]
+右边作为 $\psi$ 在 $F$ 上的未知值的映射，是压缩映射，压缩因子是 $|F|/M<1$，所以这样的延拓存在。
+现在 $\Delta_a(x)$ 对所有 $x\in G$ 和 $a\in S$ 都有定义。
+令 $\Sigma_0=\sum_{x\in G,\,a\in S}|\Delta_a(x)|$。
+由定义得
+\begin{equation}\label{eq:ds-square}
+\Delta_a(x)=\Delta_c(x)+\Delta_a(x+c)-\Delta_c(x+a)\qquad(a,c\in S).
+\end{equation}
+
+设 $x\in F$。
+把~\eqref{eq:ds-square} 对 $c\in S$ 取平均，右边第一项就消失了。
+因此
+\[
+\sum_{x\in F,\,a\in S}|\Delta_a(x)|\le\frac1M\sum_{x\in F}\sum_{a,c\in S}\bigl(|\Delta_a(x+c)|+|\Delta_c(x+a)|\bigr)\le\frac{2|F|}M\Sigma_0,
+\]
+因为对每个 $x\in F$，每一项 $|\Delta_a(y)|$ 在两个和的每一个中至多出现一次。
+如果 $x+a\in F$，那么~\eqref{eq:ds-square} 中最后一项的平均值是 $0$。
+对固定的 $y=x+a\in F$，不同的对 $(a,c)$ 给出不同的项 $\Delta_c(y-a)$，也给出不同的项 $\Delta_a(y-a+c)$。
+所以每一项至多出现 $|F|$ 次。
+因此满足 $x+a\in F$ 的对的贡献也至多为 $2|F|\Sigma_0/M$。
+合起来，$E_0$ 之外的对的贡献至多为 $\varepsilon_0\Sigma_0$，从而 $\varepsilon_0\Sigma_0\le\varepsilon'\sum_{E_0}|\Delta_a(x)|$。
+
+因为 $\psi$ 的值相互抵消，$\Delta_a(x)$ 对所有 $x\in G$ 和 $a\in S$ 的和是 $g\sum_az_a$。
+它与 $E_0$ 上的和至多相差 $\varepsilon_0\Sigma_0$。
+这就证明了~\eqref{eq:ds-dual}。
+\end{proof}
+
+\begin{lemma}\label{lem:ds-pack}
+设 $S\subseteq G\setminus\{0\}$ 有 $M\ge g/6$ 个元素，并设 $\Omega\subseteq G$。
+假设以下两个条件之一成立。
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:ds-packa} $|\Omega|\ge M$，并且 $\delta=(g-M)/M$ 至多为 $0.18$。
+\item\label{it:ds-packb} $|G\setminus\Omega|\le0.0016M$，并且 $M\le\alpha g$，其中 $\alpha\le0.87$。
+\end{enumerate}
+那么 $\Omega$ 中有至多 $L$ 条不交的路，每条至少有一条边，使 $S$ 的每种颜色至多出现一次，并且 $S$ 中至多有 $L$ 种颜色不出现。
+
+在情形~\ref{it:ds-packb}，对 $x\in\Omega$ 有数 $\pi_x$ 满足 $0.99M/g\le\pi_x\le1.007\alpha$，并且具有以下性质。
+取 $\Omega$ 的一个随机子集，它以概率 $\pi_x$ 独立地包含每个 $x$。
+如果关于这个子集的某个条件不成立的概率小于 $1/(8g^2)$，那么存在大小为 $M$ 的集合 $V\subseteq\Omega$，它满足这个条件，并且含有某一组如上所述的路的所有顶点。
+\end{lemma}
+
+这些路来自一个随机过程，它在每一轮中去掉一个起点、一个终点和一种颜色。
+用这样的过程寻找几乎完美的匹配是标准的方法 \cite{AKS97}。
+
+\begin{proof}
+设 $V\subseteq\Omega$ 有 $M$ 个元素。
+我们取 $V$ 的两个副本，分别称为\emph{起点}和\emph{终点}。
+设 $x\to y$ 是 $V$ 内颜色为 $a\in S$ 的边，它对应于\emph{三元组} $(x,y,a)$，其中三个元素依次是起点、终点和颜色。
+这样就有三类元素，每类 $M$ 个，并且不同类的任何两个元素至多同属一个三元组。
+我们给三元组非负的权重，一个元素的\emph{度}是含有它的三元组的总权重。
+令
+\[
+B=\frac{2g}{M^2},\qquad\lambda=5\sqrt{dB},\qquad\text{所以}\quad\lambda M=5\sqrt{2dg}.
+\]
+
+\emph{第 1 步：情形~\ref{it:ds-packa} 的权重。}
+我们证明，在两种情形都有集合 $V$ 和 $[0,B]$ 中的权重，使每个度与 $1$ 至多相差 $0.52\lambda$。
+在情形~\ref{it:ds-packa}，取 $\Omega$ 的任意一个 $M$ 元子集作为 $V$。
+我们从每个三元组的权重都是 $1/M$ 开始，逐轮修正这些权重。
+元素 $e$ 的\emph{亏量} $\operatorname{def}(e)$ 是 $1$ 减去它的度。
+因为每个三元组在每一类中各含一个元素，所以三类的平均亏量 $m_0$ 相同。
+在每一轮中，我们把
+\[
+\bigl(\operatorname{def}(x)+\operatorname{def}(y)+\operatorname{def}(a)-2m_0\bigr)/M
+\]
+加到每个三元组 $(x,y,a)$ 的权重上。
+
+设所有亏量都在一个含有 $0$ 的区间 $[l_0,l_1]$ 中。
+考虑一个元素，例如起点 $x$。
+如果 $x$ 的三元组恰好含有每个终点一次、每种颜色一次，那么这一轮给它的度增加的恰好是 $\operatorname{def}(x)$。
+因为 $|G\setminus V|=|G\setminus S|=\delta M$，所以这些三元组中至多缺 $\delta M$ 个终点，缺少的颜色也有同样多。
+我们把缺少的终点和缺少的颜色任意配对。
+$x$ 的新亏量是 $\operatorname{def}(x)$ 减去增加的权重，所以它就是完整的和中属于缺少的终点和颜色的那一部分。
+因此它是至多 $\delta M$ 个这样的增量之和，落在 $[\delta(3l_0-2m_0),\delta(3l_1-2m_0)]$ 中。
+因为 $l_0\le m_0\le l_1$ 且 $l_0\le0\le l_1$，这个区间含有 $0$，它的长度是 $[l_0,l_1]$ 的 $3\delta$ 倍。
+
+最初的亏量在 $[0,\delta]$ 中。
+所以亏量趋于 $0$，权重收敛到使每个度都为 $1$ 的权重。
+在第一轮中，每个权重的改变量至少为 $-2\delta/M$，至多为 $3\delta/M$。
+在以后的每一轮中，改变量的绝对值至多为 $3/M$ 乘以当时区间的长度，因为 $|\operatorname{def}(x)-m_0|$、$|\operatorname{def}(y)-m_0|$ 和 $|\operatorname{def}(a)|$ 都不超过这个长度。
+所以极限权重的下界和上界分别是
+\[
+\frac1M\Bigl(1-2\delta-\frac{9\delta^2}{1-3\delta}\Bigr)\qquad\text{和}\qquad\frac1M\cdot\frac1{1-3\delta}.
+\]
+当 $5\delta+3\delta^2\le1$ 时下界非负，当 $2(1+\delta)(1-3\delta)\ge1$ 时上界至多为 $B=2(1+\delta)/M$。
+对 $\delta=0.18$，这两个不等式的左边分别是 $0.9972$ 和 $1.0856$，并且 $\delta$ 更小时两个不等式都更宽松。
+
+\emph{第 2 步：情形~\ref{it:ds-packb} 的权重。}
+令 $F=G\setminus\Omega$。
+可以应用引理~\ref{lem:ds-weights}，其中 $\varepsilon_0\le0.0064$，$\varepsilon_0/(1-\varepsilon_0)<0.0065$。
+设 $\pi_x$ 是离开 $x$ 的边的总权重，它也是进入 $x$ 的边的总权重。
+所有 $\pi_x$ 的和是 $M$。
+离开 $x$ 的边至少有 $M-|F|$ 条，至多有 $M$ 条，所以
+\[
+0.99\,\frac Mg<\frac{0.9984M\cdot0.9935}g\le\pi_x\le\frac{1.0065M}g<1.007\alpha<1 .
+\]
+设 $V$ 是引理中的随机子集。
+$V$ 内颜色为 $a$ 的边 $x\to y$ 的权重取为 $w(x,a)/(\pi_x\pi_y)$，它至多为 $1.0065g/(0.99M)^2<B$。
+
+每种颜色的度的期望是 $1$。
+对 $x\in\Omega$，我们还考虑 $\sum_aw(x,a)/(\pi_x\pi_{x+a})$，其中 $a$ 取遍满足 $x+a\in V$ 的颜色，以及对进入 $x$ 的边的类似的和。
+这两个和不依赖于是否 $x\in V$，它们的期望是 $1$；当 $x\in V$ 时，它们就是 $x$ 的两个度。
+一个顶点的选取至多影响每个这样的和中的两项。
+把各项除以 $B$，取 $\xi=0.52\lambda$ 和 $\nu=2$ 应用~\eqref{eq:ds-conc}，可知某个度与 $1$ 相差超过 $0.52\lambda$ 的概率至多为
+\[
+6g\exp\Bigl(-\frac{(0.52\lambda)^2}{6B}\Bigr)<6g\,\mathrm e^{-1.126d},\qquad\text{因为}\ \frac{0.52^2\cdot25}6>1.126 .
+\]
+
+我们还需要 $|V|=M$。
+数 $|V|$ 是取值为 $0$ 和 $1$ 的独立随机变量之和，它的期望是整数 $M$，所以 $M$ 是它最可能取的值 \cite{Darroch64}。
+它的方差至多为 $g/4$，所以由 Chebyshev 不等式，$\bigl||V|-M\bigr|<\sqrt g$ 的概率至少为 $3/4$。
+满足这个不等式的值至多有 $2\sqrt g+1$ 个，因此
+\[
+\Pr(|V|=M)\ge\frac{3/4}{2\sqrt g+1}>\frac1{3\sqrt g}.
+\]
+它大于 $6g\,\mathrm e^{-1.126d}+1/(8g^2)$，因为 $1.126>1.5\log2$，并且当 $d=95$ 时两者之比小于 $0.01$。
+所以有某个 $M$ 元集合 $V$ 满足附加的条件，并且所有度与 $1$ 的差都不超过 $0.52\lambda$。
+
+\emph{第 3 步：随机过程。}
+从这里起，两种情形的论证相同。
+我们逐轮去掉元素，每一轮在每一类中去掉一个。
+没有去掉的元素称为\emph{存活的}；如果一个三元组的三个元素都存活，就说这个三元组存活。
+设每一类有 $r$ 个存活元素，并令
+\[
+\sigma=r/M,\qquad\varepsilon=\lambda/\sigma .
+\]
+对元素 $e$，考虑 $e$ 的三元组，设 $\omega_e$ 是其中\emph{另外}两个元素都存活的三元组的总权重。
+我们预期 $\omega_e$ 接近 $\sigma^2$。
+如果某个存活的 $e$ 使下式不成立，我们就提前停止：
+\begin{equation}\label{eq:ds-track}
+|\omega_e/\sigma^2-1|\le\varepsilon .
+\end{equation}
+否则，过程在 $r=r_0=\lceil16\lambda M\rceil$ 时结束。
+这里 $100<r_0<M$，并且在过程中 $\varepsilon\le1/16$。
+
+在每一轮中，我们选取每个存活三元组的概率等于它的权重除以 $r\sigma^2(1+\frac54\varepsilon)$，并且至多选取一个。
+由~\eqref{eq:ds-track}，这些概率的和小于 $1$。
+如果选取了一个三元组，就保留它的边，并去掉它的三个元素。
+如果没有选取三元组，就称这一轮是\emph{空轮}，这时也在每一类中去掉一个元素。
+这样做是为了使每个存活元素被去掉的概率都等于 $1/r$。
+设 $p_e=\omega_e/(r\sigma^2(1+\frac54\varepsilon))$ 是选取的三元组含有 $e$ 的概率，$p_0$ 是空轮的概率。
+由~\eqref{eq:ds-track}，
+\[
+\frac{\varepsilon/4}{r(1+\frac54\varepsilon)}\le\frac1r-p_e\le\frac{9\varepsilon/4}{r(1+\frac54\varepsilon)},
+\]
+并且在每一类中这些差的和是 $p_0$。
+在空轮中，我们以概率 $(1/r-p_e)/p_0$ 去掉 $e$，三类的选取相互独立。
+所以每个存活元素被去掉的概率恰好是 $1/r$，并且 $p_0\le9\varepsilon/4$。
+
+不同类的两个给定的存活元素都被去掉的概率至多为
+\begin{equation}\label{eq:ds-both}
+\frac B{r\sigma^2}+\frac{81\varepsilon}{4r^2}\le\frac{2B}{r\sigma^2}.
+\end{equation}
+第一项对应于同属一个三元组的情形。
+对第二项，空轮的概率是 $p_0\ge(\varepsilon/4)/(1+\frac54\varepsilon)$，我们把 $1/r-p_e$ 的两个上界相乘，再除以 $p_0$。
+最后一个不等式成立，因为 $81\lambda/4\le2\le BM$。
+
+\emph{第 4 步：过程不提前停止。}
+固定一个元素 $e$，令 $\omega=\omega_e$，$Z=\omega/\sigma^2$。
+我们跟踪 $Z$，直到 $e$ 被去掉或过程停止，此后让 $Z$ 保持不变。
+在去掉 $e$ 的那一轮，$\omega$ 的值仍然只依赖于另外两类，所以下面的估计在这一轮也成立。
+
+设 $\omega'$、$\sigma'=\sigma(1-1/r)$ 和 $Z'$ 是这一轮之后的值，并令 $Y=\omega-\omega'$。
+另外两类中各自至多去掉一个元素，所以 $0\le Y\le2B$。
+只要 $e$ 的一个三元组的另外两个元素中至少有一个被去掉，这个三元组就消失。
+由~\eqref{eq:ds-both}，这件事的概率介于 $2/r-2B/(r\sigma^2)$ 和 $2/r$ 之间。
+因此 $\mathbb EY\le2\omega/r$，并且 $|\mathbb E\omega'-(1-1/r)^2\omega|\le2B\omega/(r\sigma^2)$，这里用到 $1/r^2\le2B/(r\sigma^2)$。
+由 $\omega\le\frac{17}{16}\sigma^2$ 和 $r>100$ 得到
+\begin{equation}\label{eq:ds-moments}
+|\mathbb EZ'-Z|\le\frac{3B}{r\sigma^2},\qquad
+\operatorname{Var}Z'\le\frac{2B\,\mathbb EY}{\sigma'^4}\le\frac{5B}{r\sigma^2},\qquad
+|Z'-\mathbb EZ'|\le\frac{3B}{\sigma^2}.
+\end{equation}
+这些常数在取整之前是 $2.17$、$4.43$ 和 $2.05$。
+
+固定还剩 $r_*$ 个元素的时刻，并令 $\sigma_*=r_*/M$。
+因为 $\sum_{r>r_*}^M M^2/r^3\le(\sigma_*^{-2}-1)/2$，所以到这一时刻为止，期望的改变量之和至多为
+\[
+\tfrac32B(\sigma_*^{-2}-1)\le2B/\sigma_*^2\le0.01\lambda/\sigma_* .
+\]
+第二个不等式用到 $\sigma_*\ge16\lambda$ 和 $\lambda^2=25dB$。
+设 $D_i$ 是 $Z$ 在第 $i$ 轮中的改变量减去它的条件期望。
+由~\eqref{eq:ds-moments}，
+\[
+|D_i|\le\frac{3B}{\sigma_*^2},\qquad
+\sum_i\mathbb E(D_i^2\mid\text{过去})\le\frac{5B}2(\sigma_*^{-2}-1)\le \mathcal V:=\frac{3B}{\sigma_*^2}(1-0.9\sigma_*^2).
+\]
+令 $\xi_*=(0.99-0.52\sigma_*)\lambda/\sigma_*$，$\eta=\xi_*/(1.4\mathcal V)$。
+那么 $|\eta D_i|\le1/(16\cdot1.4\cdot0.1)<0.45$，并且当 $|z|\le0.45$ 时 $\mathrm e^z\le1+z+0.7z^2$。
+所以 $\exp(\eta\sum D_i-0.7\eta^2\sum\mathbb E(D_i^2\mid\text{过去}))$ 的期望至多为 $1$，对 $-\eta$ 同样成立。
+因此
+\[
+\Pr\Bigl(\Bigl|\sum_iD_i\Bigr|\ge\xi_*\Bigr)\le2\exp\Bigl(-\frac{\xi_*^2}{2.8\mathcal V}\Bigr)
+=2\exp\Bigl(-\frac{25d}{8.4}\cdot\frac{(0.99-0.52\sigma_*)^2}{1-0.9\sigma_*^2}\Bigr)<2\mathrm e^{-2.02d}.
+\]
+最后一步用到 $25(0.99^2-0.52^2/0.9)/8.4>2.022$ 和不等式 $(0.99-0.52\sigma)^2\ge(0.99^2-0.52^2/0.9)(1-0.9\sigma^2)$，后者两边的差是 $0.99\sqrt{0.9}\,\sigma-0.52/\sqrt{0.9}$ 的平方。
+
+如果 $|\sum D_i|<\xi_*$，那么在时刻 $r_*$，$|Z-1|$ 小于
+\[
+0.52\lambda+0.01\lambda/\sigma_*+\xi_*=\lambda/\sigma_* .
+\]
+所以在这一时刻~\eqref{eq:ds-track} 成立。
+元素至多有 $3g$ 个，时刻至多有 $g$ 个。
+因为 $2.02>2\log2$，过程提前停止的概率至多为 $6g^2\mathrm e^{-2.02d}<0.01$。
+
+\emph{第 5 步：各条路。}
+在保留的边中，每个顶点至多一次作为起点，至多一次作为终点。
+所以这些边组成不交的路和闭路，并且颜色两两不同。
+考虑每一类有 $r$ 个存活元素的一轮。
+只有当选取的边从一条保留的路的最后一个顶点指向第一个顶点时，这条路才会闭合，这样的边至多有 $r$ 条。
+每条这样的边被选取的概率至多为 $B/(r\sigma^2)$。
+所以闭路条数的期望至多为 $\sum_{r>r_0}BM^2/r^2\le BM^2/r_0$。
+空轮个数的期望至多为 $\sum_{r>r_0}^M\frac94\lambda M/r\le\frac94\lambda M\log(M/r_0)$。
+
+设 $\kappa$ 是 $r_0$、空轮个数与闭路条数之和，其中各轮计到过程结束或提前停止为止。
+现在设过程没有提前停止。
+我们从每条闭路中删去一条边。
+这样有 $\kappa$ 种颜色不出现在这些路上。
+至少有一条边的路的条数至多为 $M$ 减去这些路的边数，这个差也是 $\kappa$。
+因为 $M/r_0\le\sqrt g/(80\sqrt{2d})$ 且 $80\sqrt{190}>\mathrm e^7$，所以 $\kappa$ 的期望除以 $\lambda M$ 至多为
+\[
+16+\frac94\Bigl(\frac{d\log2}2-7\Bigr)+0.01<0.81d .
+\]
+其中 $0.01$ 是 $r_0$ 的取整和闭路的贡献。
+当 $d=95$ 时，左边小于 $74.35$，右边是 $76.95$；又因为 $\frac98\log2<0.78$，左边增长得更慢。
+所以 $\kappa$ 的期望至多为 $0.81\cdot\frac{5\sqrt2}6L<0.96L$，因为 $\lambda M=5\sqrt{2dg}$。
+由 Markov 不等式，$\kappa\le L$ 的概率大于 $0.04$。
+因此以正概率，过程不提前停止，并且 $\kappa\le L$。
+\end{proof}
+
+\subsection{插入之间的冲突}\label{sec:ds-overlap}
+
+在两个证明中，我们都在边集 $E$ 的边处插入零块。
+本小节考虑两个零块在 $E$ 的两条边处的插入，计算它们有多少次需要同一个顶点或同一条边。
+
+设 $E$ 是由 $p$ 条边组成的集合，它们的 $2p$ 个端点两两不同，颜色也两两不同。
+我们使用关于 $E$ 的两个条件，其中 $\theta>0$ 是常数：
+\begin{enumerate}[label=(E\arabic*)]
+\item\label{it:ds-E1} 取起点或终点作为第一条边的端点，再独立地取起点或终点作为第二条边的端点。
+对每个 $z\in G\setminus\{0\}$，在由 $E$ 的两条不同的边组成的有序对中，至多有 $\theta p$ 对使第二个端点减去第一个端点等于 $z$。
+\item\label{it:ds-E2} 对所有 $a,b\in G$，在由 $E$ 的两条不同的边 $v\to w$ 和 $v'\to w'$ 组成的有序对中，至多有 $32d$ 对满足 $(v',w')=(v+a,w+b)$，也至多有 $32d$ 对满足 $(v',w')=(w+a,v+b)$。
+\end{enumerate}
+对零块 $\mathbf x$，考虑 $E$ 的每一条边 $v\to w$，如果新顶点~\eqref{eq:ds-new} 两两不同，并且都不同于 $v$ 和 $w$，\emph{插入表} $\mathcal I(\mathbf x)$ 就有对应于这条边的一行。
+这一行占用这条边和 $j$ 个新顶点。
+因为各条边的端点两两不同，每个顶点至多在 $j$ 行中是新顶点，\eqref{eq:ds-new} 中的每个表达式至多给出一行。
+
+设 $\mathbf x=(x_1,\dots,x_j)$ 和 $\mathbf y=(y_1,\dots,y_k)$ 是零块。
+如果任何 $y_i$ 都不等于 $x_1$，也不等于差 $\bar x_i-\bar x_{i'}$（$1\le i\ne i'<j$）中的任何一个，就说 $\mathbf y$ 与 $\mathbf x$ \emph{相容}。
+这样排除的值至多有 $1+(j-1)(j-2)$ 个。
+
+\begin{lemma}\label{lem:ds-overlap}
+设 $E$ 满足~\ref{it:ds-E1} 和~\ref{it:ds-E2}。
+独立地随机选取一些顶点，称为\emph{空闲的}，每个顶点空闲的概率至多为 $\rho$。
+在每张插入表中，只保留新顶点都空闲的行。
+那么以大于 $1-1/(32g^2)$ 的概率，对所有长度满足 $j,k\le45$、并且 $\mathbf y$ 与 $\mathbf x$ 相容的零块 $\mathbf x$ 和 $\mathbf y$，以下结论成立。
+令 $k_*=\lfloor k/2\rfloor$。
+由 $\mathcal I(\mathbf x)$ 的一个保留的行和 $\mathcal I(\mathbf y)$ 的一个保留的行组成的冲突的对，其个数至多为
+\begin{equation}\label{eq:ds-overlap}
+1.25\,p\,\rho^{\,j+k-k_*}\Bigl(1+\theta jk\max\{\rho^{\,k_*-1},1/k_*\}\Bigr)+d\bigl(33j^2k^2+200(j+k)(1+jk)\bigr).
+\end{equation}
+\end{lemma}
+
+如果两行没有公共顶点，它们就需要 $j+k$ 个空闲顶点。
+这个引理说，公共顶点至多省去其中的 $k_*$ 个。
+
+\begin{proof}
+考虑 $\mathcal I(\mathbf x)$ 中边 $v\to w$ 的一行和 $\mathcal I(\mathbf y)$ 中边 $v'\to w'$ 的一行。
+\emph{重合}是指第一行的一个新顶点与第二行的一个新顶点相等的等式。
+因为同一行的新顶点两两不同，所以每个顶点至多参与一个重合。
+\eqref{eq:ds-new} 的第一个表达式含有起点 $v$，我们把它称为\emph{起点表达式}。
+其余 $j-1$ 个表达式是\emph{终点表达式}。
+
+\emph{特殊的对。}
+设至少有两个重合，并且其中一个用到起点表达式。
+我们取这个重合和另一个重合，并记录其中出现的表达式。
+可能的记录至多有 $j^2k^2$ 种。
+表~\ref{tab:ds-special} 说明，每种记录至多属于 $32d+1\le33d$ 对行。
+这里用到，$E$ 的一条边由它的颜色决定，也由它的任一端点决定。
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+$\mathcal I(\mathbf x)$ 和 $\mathcal I(\mathbf y)$ 中的表达式 & 推论 & 行对个数\\
+\midrule
+起点和终点；两个终点 & $v\to w$ 的颜色确定 & $\le1$\\
+两个终点；起点和终点 & $v'\to w'$ 的颜色确定 & $\le1$\\
+起点 $=$ 起点，终点 $=$ 终点 & $(v',w')=(v+a,w+b)$，其中 $a,b$ 固定 & $\le32d$\\
+起点 $=$ 终点，终点 $=$ 起点 & $(v',w')=(w+a,v+b)$，其中 $a,b$ 固定 & $\le32d+1$\\
+\bottomrule
+\end{tabular}
+\caption{两个重合，其中一个用到起点表达式。
+在第三行，两条边不同，否则 $x_1=y_1$。
+在第四行，如果两条边相同，它的颜色就确定了。}
+\label{tab:ds-special}
+\end{table}
+
+\emph{其他的对。}
+在其他每个至少有两个重合的对中，所有重合都在终点表达式之间。
+两个相继的终点表达式 $w'+\bar y_i$ 和 $w'+\bar y_{i+1}$ 不能都参与重合，否则 $y_{i+1}$ 就是某个差 $\bar x_l-\bar x_{l'}$。
+所以不特殊的一对行至多有 $\lceil(k-1)/2\rceil=k_*$ 个重合。
+
+先设两行用同一条边。
+这样的对至多有 $p$ 个。
+它们至少有 $j+k-k_*$ 个不同的新顶点，所以每一对保留的概率至多为 $\rho^{j+k-k_*}$。
+
+再设两条边不同。
+这时冲突至少需要一个重合。
+因为不同的边的端点不同，由~\ref{it:ds-E1}，固定的一对表达式至多对 $\theta p$ 对边给出重合。
+所以，如果 $i$ 是一对行的重合个数，那么 $i$ 对所有这样的对求和，至多为 $\theta jkp$。
+有 $i$ 个重合的对保留的概率至多为
+\[
+\rho^{\,j+k-i}=\rho^{\,j+k-k_*}\cdot i\cdot\frac{\rho^{\,k_*-i}}i .
+\]
+序列 $\rho^{k_*-i}/i$ 的后项与前项之比随 $i$ 递增。
+因此它在 $1\le i\le k_*$ 上的最大值在端点处取到，等于 $\max\{\rho^{k_*-1},1/k_*\}$。
+
+所以对保留下来的、不特殊的冲突的对，其个数的期望至多为~\eqref{eq:ds-overlap} 的第一项去掉因子 $1.25$。
+一个顶点至多在第一张表的 $j$ 行和第二张表的 $k$ 行中是新顶点，而每一行至多与另一张表的 $1+jk$ 行冲突。
+所以一个顶点是否空闲，至多影响 $(j+k)(1+jk)$ 个对。
+我们取 $\phi=200$ 应用~\eqref{eq:ds-rare}，再加上特殊的对。
+长为 $j$ 的零块由它的 $j-1$ 项决定，所以零块对 $(\mathbf x,\mathbf y)$ 至多有 $(2g^{44})^2$ 个。
+因为 $90\log2<63$，失败的概率至多为 $4g^{88}\mathrm e^{-80d}<1/(32g^2)$。
+如果保留的行更少，这个上界仍然成立。
+\end{proof}
+
+\subsection{中等密度}
+
+本小节证明引理~\ref{lem:lg-moderate}。
+我们先证明，只需少数几步就能到达每个顶点。
+对 $0.24\le\alpha\le1$，令
+\[
+K(\alpha)=\begin{cases}
+\lfloor3.2/\alpha-2\rfloor&\text{如果}\ \alpha\le0.522,\\
+3&\text{如果}\ 0.522<\alpha\le0.76,\\
+2&\text{如果}\ \alpha>0.76 .
+\end{cases}
+\]
+所以 $2\le K(\alpha)\le11$。
+
+\begin{lemma}\label{lem:ds-short}
+设 $0.24\le\alpha\le1$，$n=\alpha g$。
+设 $S\subseteq G\setminus\{0\}$ 和 $F\subseteq G$ 满足 $|S|\ge0.999n$ 和 $|F|\le0.001n$，并假设对 $G$ 的每个真子群 $H$ 都有 $|S\setminus H|\ge2^{28}$。
+那么对任意两个不同的顶点 $u$ 和 $v$，存在一条从 $u$ 到 $v$ 的路，它至多有 $K(\alpha)$ 条边，各边的颜色是 $S$ 的不同元素，内部顶点都在 $F$ 之外。
+\end{lemma}
+
+\begin{proof}
+考虑从 $u$ 出发、至多有 $i$ 条边的路，它们的颜色是 $S$ 的不同元素，$u$ 以后的顶点都在 $F$ 之外；设 $\Gamma_i$ 是这些路能到达的顶点的集合。
+那么 $|\Gamma_1|\ge0.998n$。
+
+\emph{增长。}
+设 $1\le i\le11$，并假设 $g-|\Gamma_i|\ge0.92n$。
+我们证明
+\begin{equation}\label{eq:ds-growth}
+|\Gamma_{i+1}|\ge|\Gamma_i|+0.315n .
+\end{equation}
+对每个 $z\in\Gamma_i$，我们固定一条到 $z$ 的路。
+设 $Y$ 是 $S$ 中在这些路的不到 $0.001n$ 条上出现的颜色的集合。
+$S$ 中至多有 $ig/(0.001n)=1000i/\alpha<2^{16}$ 种颜色不在 $Y$ 中。
+所以 $|Y|\ge0.998n$，并且 $Y$ 不包含在 $G$ 的任何真子群中。
+
+令 $U=\Gamma_{i+1}\cup F$，并设 $z\in\Gamma_i$ 和 $y\in Y$ 满足 $z+y\notin U$。
+那么 $y$ 出现在到 $z$ 的固定的路上，否则边 $z\to z+y$ 就能延长这条路。
+所以对每个 $z\in\Gamma_i$ 有 $|(z+Y)\setminus U|\le i$，对每个 $y\in Y$ 有 $|(\Gamma_i+y)\setminus U|\le0.001n$。
+
+假设 $|U\setminus\Gamma_i|<0.316n$。
+我们对 $Y$ 和 $P=\Gamma_i$ 应用引理~\ref{lem:lg-growth}。
+其中的数 $e$ 小于 $0.317n$，数 $q$ 至少为 $|Y|-0.316n-i>|Y|-0.3161n>0.68n>2e$。
+因此
+\[
+g-|\Gamma_i|\le\frac{0.317n\,|Y|}{|Y|-0.6331n}\le\frac{0.317\cdot0.998}{0.998-0.6331}\,n<0.868n,
+\]
+因为第一个分式随 $|Y|$ 递减。
+这与关于 $\Gamma_i$ 的假设矛盾。
+所以 $|U\setminus\Gamma_i|\ge0.316n$，再减去 $|F|$ 即可。
+
+\emph{最后两步。}
+设 $1\le i\le11$，并且 $g-|\Gamma_i|\le0.92n$。
+对每个 $b\in S$，至少有 $|S|-0.92n$ 个元素 $a\in S$ 满足 $v-b-a\in\Gamma_i$，所以这样的对 $(a,b)$ 至少有 $0.079n|S|$ 个。
+我们去掉 $a=b$ 的对、$v-b\in F$ 的对，以及 $a$ 或 $b$ 出现在到 $v-b-a$ 的固定的路上的对。
+它们至多有 $|S|+0.001n|S|+2ig<0.002n|S|$ 个。
+所以还剩下一对，到 $v-b-a$ 的固定的路再接上步 $a$ 和 $b$，就是一条从 $u$ 到 $v$ 的途径，它的颜色两两不同。
+如果这条途径两次经过同一个顶点，就删去两次之间的部分。
+经过有限次删除，得到一条从 $u$ 到 $v$、至多有 $i+2$ 条边的路。
+
+\emph{边数。}
+设 $\alpha>0.522$。
+那么 $g-|\Gamma_1|\le(1/0.522-0.998)n<0.918n$，三条边就够了。
+设 $\alpha\le0.522$。
+只要 $g-|\Gamma_i|>0.92n$，由~\eqref{eq:ds-growth}，每一步至少增加 $0.315n$ 个顶点。
+所以，当 $1/\alpha>1.918$ 时，最后两步对某个 $i\le1+\lceil(1/\alpha-1.918)/0.315\rceil$ 可行，否则对 $i=1$ 可行。
+在第一种情形，边数至多为
+\[
+3+\Bigl\lceil\frac{1/\alpha-1.918}{0.315}\Bigr\rceil<4+\frac{1/\alpha-1.918}{0.315}<\frac{3.2}\alpha-2 .
+\]
+在第二种情形，边数是 $3$，而 $3<K(\alpha)$。
+
+设 $\alpha>0.76$，$t=v-u$。
+至少有 $2|S|-g$ 个元素 $a\in S$ 满足 $t-a\in S$。
+其中至多有 $g/2$ 个满足 $2a=t$：如果对所有 $a\in G$ 都有 $2a=0$，这样的元素不存在；否则 $a\mapsto2a$ 的核至多有 $g/2$ 个元素。
+其中至多有 $|F|$ 个满足 $u+a\in F$。
+因为 $2\cdot0.999\alpha-1-0.5-0.001>0$，还剩下某个 $a$，而 $u\to u+a\to v$ 就是所求的路。
+\end{proof}
+
+从现在起，设 $A$ 和 $\alpha$ 如引理~\ref{lem:lg-moderate} 所述，并令
+\[
+K=K(\alpha),\qquad\beta=\frac\alpha{5000(4K+2)},\qquad\zeta=\frac\alpha{60000K}.
+\]
+我们有 $\beta>10^{-6}$ 和 $\zeta>3\cdot10^{-7}$；两者都在 $\alpha=0.24$、$K=11$ 时最小。
+在下一个引理中，$\mathcal B_1$ 和 $\mathcal B_3$ 的位移是 $A$ 的元素，$\mathcal B_2$ 和 $\mathcal B_4$ 的位移是 $G$ 的随机元素。
+我们用三个令牌作连接，因为当 $\alpha$ 小时，给定的差不一定是 $A$ 的两个元素之和。
+
+\begin{lemma}\label{lem:ds-tokens}
+存在四个令牌族 $\mathcal B_1,\dots,\mathcal B_4$，它们的所有序列的所有项是 $A$ 的不同元素，每个序列至多有 $K$ 项，令牌步的总数 $h$ 至多为 $0.000257n$，并且以下结论成立。
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:ds-connect} 对不同的顶点 $u$ 和 $v$，考虑三元组 $(\tau_1,\tau_2,\tau_3)\in\mathcal B_1\times\mathcal B_2\times\mathcal B_3$，如果 $\tau_1^+$、$\tau_2^+$ 和 $\tau_3^+$ 的各步依次组成一条从 $u$ 到 $v$ 的路，就把它放进集合 $\mathcal C(u,v)$。
+那么 $|\mathcal C(u,v)|\ge0.85\beta^3g^2$。
+每条这样的路至多有 $K+1$ 个内部顶点。
+$\mathcal B_1$ 和 $\mathcal B_3$ 的每个令牌至多出现在 $\mathcal C(u,v)$ 的 $2\beta^2g$ 个三元组中，$\mathcal B_2$ 的每个令牌至多出现在 $2\beta^2g/\alpha$ 个三元组中。
+每个顶点至多是其中 $6\beta^2g$ 个三元组的路的内部顶点。
+\item\label{it:ds-splits} 对 $t\ne0$，设 $\mathcal S(t)$ 是由 $\mathcal B_4$ 中满足 $b(\tau)+b(\tau')=t$ 的不同令牌组成的对 $(\tau,\tau')$ 的集合。
+那么 $|\mathcal S(t)|\ge0.48\zeta^2g$。
+对不同的 $t,t'\ne0$，从 $\mathcal S(t)$ 和 $\mathcal S(t')$ 中各取一个元素组成对，其中有公共令牌的对至多有 $5.2\zeta^3g$ 个。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+我们先选取 $\mathcal B_2$，再同时选取 $\mathcal B_1$ 和 $\mathcal B_3$，最后选取 $\mathcal B_4$。
+族 $\mathcal B_1$、$\mathcal B_2$ 和 $\mathcal B_3$ 各自至多有 $1.1\beta g$ 个令牌，$\mathcal B_4$ 至多有 $1.1\zeta g$ 个。
+$\mathcal B_1$ 和 $\mathcal B_3$ 中的前向序列只有一项。
+所以令牌步的个数至多为
+\[
+1.1\bigl(2K+2(K+1)\bigr)\beta g+1.1\cdot2K\zeta g=1.1\Bigl(\frac1{5000}+\frac1{30000}\Bigr)n<0.000257n .
+\]
+在任何时刻，$A$ 至少有 $0.999n$ 个元素没有用过，其中在每个真子群之外的至少有 $n/2048-0.000257n>2^{28}$ 个。
+所以我们可以对没有用过的元素应用引理~\ref{lem:ds-short}，并至多禁用 $0.001n$ 个顶点。
+下面每次应用~\eqref{eq:ds-conc} 时，指数的绝对值都至少为 $100d$；最小的指数出现在 $\mathcal B_4$ 的选取中，它们至少为 $0.01\zeta^3g>10^7$。
+
+\emph{族 $\mathcal B_2$。}
+设 $X_2$ 是一个随机集合，它以概率 $\beta$ 独立地包含 $G$ 的每个非零元素。
+我们可以假设 $|X_2|\le1.1\beta g$，并且
+\begin{equation}\label{eq:ds-meet}
+0.95\,\alpha\beta g\le|X_2\cap(y-A)|\le1.05\,\alpha\beta g\qquad(y\in G).
+\end{equation}
+依次对每个 $b\in X_2$，我们用没有用过的颜色选取两条路，一条从 $0$ 到 $b$，一条从 $0$ 到 $-b$，每条至多有 $K$ 条边。
+第一条路的颜色组成一个位移为 $b$ 的令牌的前向序列，第二条路的颜色组成它的后向序列。
+
+我们选取前向序列时，使 $\mathcal B_2$ 的所有令牌的前向序列的非空前缀和全部两两不同，非空后缀和也全部两两不同。
+为此，设 $F_1$ 由 $X_2$ 和先前各前向序列的前缀和组成，$F_2$ 由 $X_2$ 和它们的后缀和组成。
+从 $0$ 到 $b$ 的路的内部顶点 $z$ 是一个前缀和，$b-z$ 是一个后缀和。
+所以只需使内部顶点避开 $F_1\cup(b-F_2)$。
+这个集合至多有 $2K|X_2|\le2.2K\beta g<0.001n$ 个元素。
+
+\emph{族 $\mathcal B_1$ 和 $\mathcal B_3$。}
+设 $A'$ 是 $A$ 中没有用于 $\mathcal B_2$ 的元素的集合。
+我们把 $A'$ 的每个元素以概率 $\beta/\alpha$ 放入集合 $X_1$，以概率 $\beta/\alpha$ 放入集合 $X_3$，否则两个集合都不放入。
+不同元素的选取相互独立，并且 $X_1$ 和 $X_3$ 各自至多有 $1.1\beta g$ 个元素。
+
+设 $t\ne0$，考虑由 $A'$ 的不同元素组成、满足 $t-a-c\in X_2$ 的对 $(a,c)$。
+如果 $a$ 和 $c$ 可以是 $A$ 的任意元素，那么由~\eqref{eq:ds-meet}，至少有 $0.95\alpha^2\beta g^2$ 个对。
+其中至多有 $g$ 个满足 $a=c$，至多有 $2\cdot0.000257n\cdot1.1\beta g$ 个含有 $A'$ 之外的元素。
+所以至少剩下 $0.94\alpha^2\beta g^2$ 个对。
+每个对以概率 $(\beta/\alpha)^2$ 满足 $a\in X_1$ 和 $c\in X_3$，而 $A'$ 的每个元素至多出现在 $2|X_2|$ 个对中。
+所以取 $\xi=0.08$ 应用~\eqref{eq:ds-conc}，可知对每个 $t\ne0$，至少有 $0.92\cdot0.94\beta^3g^2>0.864\beta^3g^2$ 个对满足这一点。
+
+如果固定 $a$，那么由~\eqref{eq:ds-meet}，可能的元素 $c$ 至多有 $1.05\alpha\beta g$ 个。
+所以 $a$ 至多出现在 $2\beta^2g$ 个选出的对中，$c$ 也是如此。
+如果固定 $X_2$ 的元素 $b=t-a-c$，那么可能的对至多有 $\alpha g$ 个，其中至多有 $2\beta^2g/\alpha$ 个被选出。
+
+对每个 $a\in X_1\cup X_3$，我们选取一个前向序列为 $(a)$ 的令牌。
+从现在起，$X_1\cup X_3$ 的所有元素都算作用过的。
+引理~\ref{lem:ds-short} 给出从 $0$ 到 $-a$ 的路，它的颜色组成后向序列。
+这样，上面的对就对应于位移之和为 $t=v-u$ 的令牌三元组。
+
+设 $y$ 是一个顶点。
+我们来数有多少个三元组，使从 $u$ 到 $v$ 的途径在 $u$ 和 $v$ 之间经过 $y$。
+如果 $y=u+a$，那么 $a$ 固定，这样的三元组至多有 $2\beta^2g$ 个。
+如果 $y=v-c$，同样的上界成立。
+否则 $y=u+a+z$，其中 $z$ 是和为 $b$ 的前向序列的一个前缀和，并且 $z\ne b$。
+这时
+\[
+a=y-u-z,\qquad c=v-y-(b-z).
+\]
+这样的对 $(b,z)$ 至多有 $K|X_2|$ 个。
+由前向序列的取法，不同的对给出不同的 $a$ 和不同的 $c$。
+所以 $A'$ 的每个元素至多涉及两个对 $(b,z)$，选出的这类三元组个数的期望至多为 $1.1K\beta g(\beta/\alpha)^2<\beta^2g$。
+我们可以使这个个数对所有的 $y-u$ 和 $v-y$ 都至多为 $2\beta^2g$。
+合起来就得到关于顶点 $y$ 的上界 $6\beta^2g$。
+
+因为中间一段是路，所以只有当一个三元组的途径在两端之间经过 $u$ 或 $v$ 时，它才会重复经过某个顶点。
+所以至多有 $12\beta^2g$ 个三元组不给出路，而 $0.864\beta^3g^2-12\beta^2g>0.85\beta^3g^2$。
+这就证明了~\ref{it:ds-connect}。
+
+\emph{族 $\mathcal B_4$。}
+设 $X_4$ 是一个随机集合，它以概率 $\zeta$ 独立地包含 $G$ 的每个非零元素。
+它至多有 $1.1\zeta g$ 个元素。
+设 $t\ne0$。
+和引理~\ref{lem:ds-short} 的证明一样，至多有 $g/2$ 个元素 $x$ 满足 $2x=t$。
+所以由不同的非零元素组成的对 $(x,t-x)$ 至少有 $g/2-2$ 个，其中至少有 $0.48\zeta^2g$ 个在 $X_4$ 中。
+再设 $t'\ne0$ 不同于 $t$。
+如果 $t$ 的一个对和 $t'$ 的一个对有公共元素 $x$，那么三个不同的元素 $x$、$t-x$ 和 $t'-x$ 都在 $X_4$ 中。
+这样的 $x$ 的个数的期望至多为 $\zeta^3g$，所以它们至多有 $1.3\zeta^3g$ 个。
+每个 $x$ 在每个对中可以是第一个或第二个元素，这给出因子 $4$。
+最后，对每个 $b\in X_4$，我们用引理~\ref{lem:ds-short} 选取至多有 $K$ 项的前向序列和后向序列。
+\end{proof}
+
+下一个引理给出基路。
+它有两部分。
+第一部分为用不到的令牌所需的每个零块提供一条\emph{专用边}。
+第二部分含有第~\ref{sec:ds-overlap}~节的插入表所用的边集 $E$。
+
+\begin{lemma}\label{lem:ds-base}
+设 $p=\lfloor0.0005n\rfloor$，并把引理~\ref{lem:ds-tokens} 的每个令牌的各项分成零块。
+存在一条从 $0$ 出发、颜色是 $A$ 的不同元素并且都不是令牌步的路 $\Pi$，由 $\Pi$ 的 $p$ 条边组成的集合 $E$，以及一个顶点集合 $F$，它们具有以下性质。
+\begin{enumerate}[label=(\alph*)]
+\item 集合 $F$ 含有 $s$ 和 $\Pi$ 的所有顶点，并且 $|F|\le0.00152n$。
+如果 $s\ne0$，那么 $\Pi$ 不经过 $s$。
+$A$ 中至少有 $0.9984n$ 个元素既不是令牌步，也不是 $\Pi$ 的颜色。
+\item\label{it:ds-home} 每个零块在 $\Pi$ 上都有自己的一条不属于 $E$ 的专用边。
+如果把所有这些零块都插入到各自的专用边处，那么所有新顶点两两不同，都在 $F\setminus\{s\}$ 中，并且都不在 $\Pi$ 上。
+\item\label{it:ds-keep} 对所有不同的顶点 $u$ 和 $v$，$\mathcal C(u,v)$ 中至少有 $0.9\,|\mathcal C(u,v)|$ 个三元组的内部顶点都在 $F$ 之外。
+\item\label{it:ds-shift} 对每个 $z\ne0$，$E$ 中至多有 $0.004p$ 条边 $v\to w$ 满足 $v+z\in F$，也至多有 $0.004p$ 条满足 $w+z\in F$。
+\item\label{it:ds-E} $E$ 的各条边的端点两两不同，并且 $E$ 满足~\ref{it:ds-E1}（其中 $\theta=0.004$）和~\ref{it:ds-E2}。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+我们逐条边地构造 $\Pi$，同时积累集合 $F$，它开始时含有 $0$ 和 $s$。
+对令牌的每个零块 $\mathbf x=(x_1,\dots,x_j)$，我们走两步，先走到顶点 $v$，再走到顶点 $w$，$v\to w$ 就是专用边。
+放入 $v$ 时，我们也把 $v+x_1$ 放入 $F$；放入 $w$ 时，我们也把顶点 $w+\bar x_1,\dots,w+\bar x_{j-1}$ 放入 $F$。
+取完所有专用边之后，我们再走 $2p$ 步，每隔一步取一条边，组成 $E$。
+在这些步中，我们只把 $\Pi$ 的顶点放入 $F$。
+
+在每一步，我们从\emph{容许的}颜色中均匀随机地选取一种。
+容许的颜色是 $A$ 中满足以下条件的元素：它不是令牌步，没有用过，并且这一步要放入的顶点都还不在 $F$ 中。
+
+长为 $j$ 的零块给 $F$ 增加 $j+2\le2j$ 个顶点，所以
+\[
+|F|\le2h+2p+2<0.00152n .
+\]
+令牌步和 $\Pi$ 的颜色至多是 $A$ 的 $2h+2p\le0.001514n$ 个元素。
+一步至多增加 $2K\le22$ 个顶点，其中每个至多排除 $|F|$ 种颜色。
+所以容许的颜色始终至少有 $(1-23\cdot0.00152)n>0.96n$ 种，在最后 $2p$ 步中至少有 $(1-2\cdot0.00152)n>0.99n$ 种。
+这就证明了 (a) 和~\ref{it:ds-home}。
+
+对其他性质，我们在引理~\ref{lem:ds-conc} 的情形 (ii) 应用~\eqref{eq:ds-rare}。
+要求的条数少于 $10g^2$，每一条不成立的概率至多为 $\mathrm e^{-5.6d}$。
+因为 $2\log2<1.4$，所以它们以正概率全部成立。
+
+\emph{性质~\ref{it:ds-keep}。}
+固定 $u$ 和 $v$。
+一步所增加的每个顶点都是 $\Pi$ 的新顶点的一个固定的平移。
+所以它等于某个给定顶点的概率至多为 $1/(0.96n)$。
+$\mathcal C(u,v)$ 的三元组合起来至多有 $(K+1)|\mathcal C(u,v)|$ 个内部顶点。
+所以新顶点碰到的三元组个数的条件期望之和至多为
+\[
+\frac{|F|(K+1)|\mathcal C(u,v)|}{0.96n}\le\frac{0.00152\cdot12}{0.96}|\mathcal C(u,v)|<0.02\,|\mathcal C(u,v)| .
+\]
+一步至多碰到 $2K\cdot6\beta^2g$ 个三元组。
+把这些个数除以这个上界，取 $\phi=40$ 应用~\eqref{eq:ds-rare}，可知所有各步合起来至多碰到 $0.025|\mathcal C(u,v)|+480Kd\beta^2g$ 个三元组。
+顶点 $0$ 和 $s$ 至多再碰到 $12\beta^2g$ 个三元组。
+因为 $|\mathcal C(u,v)|\ge0.85\beta^3g^2$ 且 $\beta g>10^{22}$，合起来少于 $0.1|\mathcal C(u,v)|$ 个。
+
+\emph{性质~\ref{it:ds-shift}。}
+固定 $z\ne0$ 和两类端点之一。
+设 $x$ 是 $E$ 的一条边的这一类端点。
+在选取 $x$ 时，顶点 $x+z$ 已经在 $F$ 中的条件概率至多为 $0.00152/0.99$。
+在以后的一步中，新顶点是至多 $p$ 个顶点 $x+z$ 之一的条件概率至多为 $p/(0.99n)$，而这样的步至多有 $2p$ 步。
+对这两类事件的每一类，每一步至多贡献一个事件。
+所有这些条件概率的和至多为 $(0.00152+2\cdot0.0005)p/0.99<0.0026p$。
+对事件个数的一半取 $\phi=40$ 应用~\eqref{eq:ds-rare}，可知至多有 $0.00325p+80d<0.004p$ 个端点 $x$ 满足 $x+z\in F$。
+
+\emph{性质~\ref{it:ds-E}。}
+集合 $E$ 由一条路上每隔一条取出的边组成，所以它们的端点两两不同。
+这些端点都在 $F$ 中，所以~\ref{it:ds-shift} 蕴含~\ref{it:ds-E1}。
+对~\ref{it:ds-E2}，我们固定 $a$、$b$ 和两个等式之一。
+考虑 $E$ 的一条边和 $E$ 中先于它的一条边。
+如果它们按两种次序之一满足这个等式，那么先取的边和这个次序就决定了后取的边的两个端点。
+所以后取的边与某条先取的边满足这个等式的条件概率至多为 $2p/(0.99n)^2$。
+这些概率的和小于 $1$。
+$E$ 的每条边与先取的边至多产生两个这样的有序对。
+对有序对个数的一半取 $\phi=14$ 应用~\eqref{eq:ds-rare}，可知至多有 $2(1.25+14d)<32d$ 个对。
+\end{proof}
+
+\begin{proof}[引理~\ref{lem:lg-moderate} 的证明]
+我们使用引理~\ref{lem:ds-tokens} 和~\ref{lem:ds-base} 中的令牌、路 $\Pi$ 以及集合 $E$ 和 $F$。
+设 $S$ 是 $A$ 中既不是令牌步也不是 $\Pi$ 的颜色的元素的集合，并设 $M=|S|\ge0.9984n$。
+
+\emph{第 1 步：各条路。}
+我们对 $S$ 和 $\Omega=G\setminus F$ 应用引理~\ref{lem:ds-pack}\ref{it:ds-packb}。
+因为 $M>g/6$ 且 $|F|\le0.00152n<0.0016M$，所以可以这样做。
+这个引理给出大小为 $M$ 的集合 $V\subseteq G\setminus F$，它含有各条路的所有顶点。
+如果一个顶点在 $F\cup V$ 之外，就称它是\emph{空闲的}。
+对引理~\ref{lem:ds-pack} 的随机子集，$F$ 之外的每个顶点 $x$ 以概率 $1-\pi_x$ 空闲，与其他顶点独立，这个概率的下界和上界分别是
+\[
+\rho_-=1-1.007\alpha\qquad\text{和}\qquad\rho_+=1-0.987\alpha,
+\]
+因为 $\pi_x\ge0.99\cdot0.9984\alpha>0.987\alpha$。
+令
+\[
+J=4K+1,\qquad K_+=3K+1 .
+\]
+所以 $J\le45$，$K_+\le34$。
+我们要求 $V$ 具有四条性质。
+\begin{enumerate}[label=(V\arabic*)]
+\item\label{it:ds-V1} 对所有不同的 $u,v$，$\mathcal C(u,v)$ 中至少有 $0.8\,\rho_-^{K+1}|\mathcal C(u,v)|$ 个三元组的内部顶点都空闲。
+\item\label{it:ds-V2} 对每个长为 $j\le J$ 的零块 $\mathbf x$，$\mathcal I(\mathbf x)$ 中至少有 $0.75\,p\,\rho_-^j$ 行的新顶点都空闲。
+\item\label{it:ds-V3} 对所有长度至多为 $J$、并且 $\mathbf y$ 与 $\mathbf x$ 相容的零块 $\mathbf x,\mathbf y$，$\mathcal I(\mathbf x)$ 和 $\mathcal I(\mathbf y)$ 中新顶点都空闲的行满足上界~\eqref{eq:ds-overlap}，其中 $\rho=\rho_+$，$\theta=0.004$。
+\item\label{it:ds-V4} 对所有不同的 $u,v$ 和每个长为 $j\le J$ 的零块 $\mathbf x$，考虑由 $\mathcal C(u,v)$ 的一个三元组和 $\mathcal I(\mathbf x)$ 中新顶点都空闲的一行组成的对；其中使这一行的某个新顶点是这个三元组的内部顶点的对，至多有 $1.3(K+1)j\rho_+^j|\mathcal C(u,v)|$ 个。
+\end{enumerate}
+我们证明，对这个随机集合，这些性质不全成立的概率小于 $1/(8g^2)$。
+
+对~\ref{it:ds-V1}，由引理~\ref{lem:ds-base}\ref{it:ds-keep}，至少有 $0.9|\mathcal C(u,v)|$ 个三元组的内部顶点都在 $F$ 之外。
+每个这样的三元组至多有 $K+1$ 个内部顶点，每个顶点至多属于其中 $6\beta^2g$ 个。
+我们取 $\nu=6\beta^2g$ 和 $\xi=1/9$ 应用~\eqref{eq:ds-conc}。
+
+对~\ref{it:ds-V2}，每个新顶点都是一个端点平移一个非零元素的结果，所以由引理~\ref{lem:ds-base}\ref{it:ds-shift}，$E$ 中至多有 $0.004jp$ 条边有新顶点在 $F$ 中。
+等式 $v+x_1=w+\bar x_i$ 决定这条边的颜色，所以至多有 $j$ 条边有两个相同的新顶点。
+因为 $v,w\in F$，$F$ 之外的新顶点不同于 $v$ 和 $w$。
+所以至少有 $0.81p$ 行的新顶点都在 $F$ 之外，我们取 $\nu=j$ 和 $\xi=0.074$ 应用~\eqref{eq:ds-conc}。
+
+因为 $F$ 中的顶点从不空闲，所以性质~\ref{it:ds-V3} 不成立的概率小于 $1/(32g^2)$，这由引理~\ref{lem:ds-overlap} 得出。
+
+对~\ref{it:ds-V4}，设 $o(y)$ 是 $\mathcal C(u,v)$ 中以 $y$ 为内部顶点的三元组的个数。
+那么 $o(y)\le6\beta^2g$，并且 $\sum_yo(y)\le(K+1)|\mathcal C(u,v)|$。
+\ref{it:ds-V4} 中的对的个数至多为
+\[
+Z=\sum_{\text{行}}\ \Bigl(\sum_{y}o(y)\Bigr)\cdot[\text{这一行的新顶点都空闲}],
+\]
+其中内层的和取遍这一行的 $j$ 个新顶点 $y$，方括号的值是 $1$ 或 $0$。
+这里也计入了其他内部顶点不空闲的三元组。
+每个顶点至多在 $j$ 行中是新顶点，所以各个内层的和加起来至多为 $j(K+1)|\mathcal C(u,v)|$，每一个至多为 $6j\beta^2g$。
+因此 $\mathbb EZ\le j(K+1)\rho_+^j|\mathcal C(u,v)|$。
+把各个加项除以 $6j\beta^2g$，取 $\phi=200$ 和 $\nu=j$ 应用~\eqref{eq:ds-rare}，得到
+\[
+Z\le1.25j(K+1)\rho_+^j|\mathcal C(u,v)|+1200dj^2\beta^2g .
+\]
+$u$、$v$ 和 $\mathbf x$ 至多有 $2g^{46}$ 种取法，对每一种取法，上式不成立的概率至多为 $\mathrm e^{-80d}$。
+最后一项小于 $0.05j(K+1)\rho_+^j|\mathcal C(u,v)|$，两者相差超过 $10^8$ 倍。
+
+所以失败的概率足够小，引理~\ref{lem:ds-pack} 给出一个满足~\ref{it:ds-V1}--\ref{it:ds-V4} 的集合 $V$，以及 $V$ 中至多 $L$ 条不交的路，它们至多漏掉 $S$ 的 $L$ 种颜色。
+
+\emph{第 2 步：各张表和它们的次序。}
+我们使用三类表。
+\begin{itemize}
+\item 对 $u\ne v$，\emph{连接表}的各行对应于 $\mathcal C(u,v)$ 中内部顶点都空闲的三元组。
+每一行占用三个令牌和各个内部顶点。
+\item 对 $t\ne0$，\emph{拆分表}的各行对应于 $\mathcal S(t)$ 中的对。
+每一行占用两个令牌。
+\item 对长度至多为 $J$ 的零块 $\mathbf x$，\emph{插入表}由 $\mathcal I(\mathbf x)$ 中新顶点都空闲的行组成。
+\end{itemize}
+这些表至多有 $g^2+g+2g^{44}<g^{50}$ 张。
+我们按下面的次序调用它们。
+
+先把 $\Pi$ 的最后一个顶点连到 $V$ 中第一条路的第一个顶点，再把 $V$ 中每条路的最后一个顶点连到下一条路的第一个顶点，最后把末一条路的最后一个顶点连到 $s$。
+这样至多有 $\ell=L+1$ 次连接，每次连接的两个顶点都不同。
+然后停用各张连接表。
+
+设 $a_1,\dots,a_m$ 是这些路漏掉的 $S$ 的颜色，以及连接所用的令牌的后向序列的所有项。
+它们是 $A$ 的不同元素，并且
+\[
+m\le L+3K\ell\le K_+\ell .
+\]
+它们的和是 $0$：已经构造的途径从 $0$ 走到 $s=\sum A$，而每个没有用过的令牌的和是 $0$。
+由引理~\ref{lem:ds-order}\ref{it:ds-ordera}，可以给它们排一个次序，使 $G$ 的每个元素在各个 $t_i=-(a_1+\dots+a_i)$ 中至多出现 $10d$ 次。
+对每个 $t_i\ne0$，我们从它的拆分表中选取一行。
+然后停用各张拆分表。
+
+引理~\ref{lem:ds-split} 给出和为 $0$ 的序列 $\Lambda_1,\dots,\Lambda_m$。
+每个这样的序列至多有 $1+2K+2K=J$ 项。
+我们把它们分成长为 $k_1,k_2,\dots$ 的零块，并为每个零块从它的插入表中选取一行。
+这里
+\begin{equation}\label{eq:ds-total}
+\sum_\nu k_\nu\le J m\le JK_+\ell .
+\end{equation}
+
+\emph{第 3 步：没有冲突的选取给出序列化排列。}
+设选取的行两两不冲突。
+我们在选取的 $E$ 的边处插入各个零块，并把每个仍未使用的令牌插入到它的专用边处。
+现在 $A$ 的每个元素都恰好用了一次。
+由引理~\ref{lem:ds-base}\ref{it:ds-home}，$\Pi$ 的顶点和专用边处的新顶点都在 $F$ 中，并且两两不同。
+其他各条路的顶点都在 $V$ 中。
+其余的顶点都空闲；因为选取的行互不冲突，它们两两不同。
+所以我们得到一条从 $0$ 到 $s$ 的路，当 $s=0$ 时得到一条闭路，$A$ 可序列化。
+
+\emph{第 4 步：单独一行的冲突。}
+还要验证引理~\ref{lem:ds-choice} 的两个条件。
+对 $K$ 的一个固定的值，设 $\alpha$ 的范围是 $[\alpha_0,\alpha_1]$（表~\ref{tab:ds-moderate}），我们在 $\alpha_0$ 处取 $\beta$、$\zeta$ 和 $p/g\ge0.000499\alpha$ 的下界。
+当 $\alpha$ 增大时，$\rho_-$ 递减，$\rho_+/\rho_-$ 递增，所以我们在 $\alpha_1$ 处估计它们。
+由此得到
+\begin{equation}\label{eq:ds-rows}
+\rho_-^J>2^{-28},\qquad\beta\rho_-^{K+1}>2^{-26},\qquad0.75\,(p/g)\rho_-^J>2^{-40}.
+\end{equation}
+三个不等式都在 $K=3$ 时最紧，这时这些下界以二为底的对数是 $-27.19$、$-25.40$ 和 $-39.51$。
+
+一行至多占用 $J+1\le46$ 个资源。
+对连接表和拆分表，我们用引理~\ref{lem:ds-tokens}。
+一个令牌或顶点至多出现在一张连接表的 $(6+2/\alpha)\beta^2g$ 行中，一个令牌至多出现在一张拆分表的两行中，一条边或一个顶点至多出现在一张插入表的 $J$ 行中。
+由~\ref{it:ds-V1}、\ref{it:ds-V2} 和~\eqref{eq:ds-rows}，一张连接表至少有 $0.68\beta^3\rho_-^{K+1}g^2$ 行，一张拆分表至少有 $0.48\zeta^2g$ 行，一张插入表至少有 $2^{-40}g$ 行。
+所以在任何一张表中，与给定的一行冲突的行所占的比例至多为 $10^{-7}/(4096d)$。
+这就是条件~\ref{it:ds-row}。
+
+\emph{第 5 步：冲突比例的和。}
+对条件~\ref{it:ds-sum}，我们固定一张表 $\mathcal T$。
+
+设 $\mathcal T$ 是连接表。
+在它停用之前只调用连接表，并且至多调用 $\ell<2^{-35}g$ 次。
+连接表的一行占用 $\mathcal B_1,\mathcal B_2,\mathcal B_3$ 的令牌各一个，以及至多 $K+1$ 个顶点，所以它至多与 $\mathcal T$ 的 $(4+2/\alpha+6(K+1))\beta^2g$ 行冲突。
+\ref{it:ds-sum} 中的和至多为
+\begin{equation}\label{eq:ds-sumC}
+\frac{2^{-35}\,(4+2/\alpha+6(K+1))}{0.68\,\beta\rho_-^{K+1}} .
+\end{equation}
+
+设 $\mathcal T$ 是 $t$ 的拆分表。
+连接表使用别的令牌，与 $\mathcal T$ 不冲突。
+对其他元素 $t'$ 的拆分表至多调用 $K_+\ell$ 次，由引理~\ref{lem:ds-tokens}\ref{it:ds-splits}，每次都有 $c(\mathcal T,\mathcal U)\le5.2\zeta^3g/(0.48\zeta^2g)^2<24/(\zeta g)$。
+$t$ 自己的表至多调用 $10d$ 次，每一行至多与 $\mathcal T$ 的四行冲突。
+所以这个和至多为
+\begin{equation}\label{eq:ds-sumS}
+\frac{24K_+2^{-35}}\zeta+\frac{40d}{0.48\zeta^2g}.
+\end{equation}
+
+设 $\mathcal T$ 是长为 $j$ 的零块 $\mathbf x$ 的插入表。
+拆分表与它不冲突。
+由~\ref{it:ds-V1}、\ref{it:ds-V2} 和~\ref{it:ds-V4}，连接表的贡献至多为
+\begin{equation}\label{eq:ds-sumB}
+2^{-35}g\cdot\frac{1.3(K+1)j\rho_+^j}{0.8\rho_-^{K+1}\cdot0.75p\rho_-^j}\le\frac{1.3(K+1)J\,2^{-35}(\rho_+/\rho_-)^J}{0.6\,(p/g)\rho_-^{K+1}} .
+\end{equation}
+我们插入的零块 $\mathbf y$ 没有公共的项，所以其中至多有 $1+(J-1)(J-2)$ 个与 $\mathbf x$ 不相容。
+它们的每一行至多与 $\mathcal T$ 的 $1+J^2$ 行冲突，由~\eqref{eq:ds-rows}，所有这些零块的贡献小于 $10^{-6}$。
+
+对长为 $k$ 的相容零块，我们用~\ref{it:ds-V3}。
+我们把~\eqref{eq:ds-overlap} 的两项都除以两张表的行数。
+设 $f_0(k)$ 是~\eqref{eq:ds-overlap} 的第一项除以 $0.75^2p^2\rho_-^{j+k}$。
+那么
+\[
+\sum_\nu f_0(k_\nu)\le\Bigl(\sum_\nu k_\nu\Bigr)\max_{2\le k\le J}\frac{f_0(k)}k .
+\]
+由~\eqref{eq:ds-total} 和 $\rho_+\ge\rho_-$，第一项的贡献至多为
+\begin{equation}\label{eq:ds-sumE}
+\frac{1.25JK_+2^{-35}}{0.75^2\,(p/g)}\max_{2\le k\le J}\frac{(\rho_+/\rho_-)^{J+k}}{k\,\rho_+^{k_*}}\Bigl(1+0.004Jk\max\{\rho_+^{k_*-1},1/k_*\}\Bigr),\qquad k_*=\lfloor k/2\rfloor .
+\end{equation}
+在~\eqref{eq:ds-overlap} 的第二项中，我们把 $j$ 和 $k$ 换成 $J$。
+零块至多有 $JK_+\ell/2$ 个，每张表至少有 $2^{-40}g$ 行。
+所以第二项的贡献至多为
+\[
+\frac{JK_+2^{-35}d}{2g}\,2^{80}\bigl(33J^4+400J(1+J^2)\bigr)<0.012 ,
+\]
+极端情形是 $J=45$、$K_+=34$ 和 $d=95$。
+
+表~\ref{tab:ds-moderate} 列出其他四个式子的上界。
+所以 \ref{it:ds-sum} 中的和，对连接表至多为 $0.106$，对拆分表至多为 $0.066$，对插入表至多为 $0.012+0.059+0.012+10^{-6}<0.09$。
+由引理~\ref{lem:ds-choice}，所有选取都可以没有冲突地完成。
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{clcccc}
+\toprule
+$K$&$\alpha$ 的范围&\eqref{eq:ds-sumC}&\eqref{eq:ds-sumS}&\eqref{eq:ds-sumB}&\eqref{eq:ds-sumE}\\
+\midrule
+$2$&$(0.76,\,0.87]$&$0.0365$&$0.0008$&$0.0077$&$0.0345$\\
+$3$&$(0.522,\,0.76]$&$0.0603$&$0.0025$&$0.0094$&$0.0586$\\
+$4$&$(3.2/7,\,0.522]$&$0.0135$&$0.0048$&$0.0015$&$0.0030$\\
+$5$&$(3.2/8,\,3.2/7]$&$0.0215$&$0.0084$&$0.0023$&$0.0052$\\
+$6$&$(3.2/9,\,3.2/8]$&$0.0299$&$0.0135$&$0.0033$&$0.0069$\\
+$7$&$(3.2/10,\,3.2/9]$&$0.0406$&$0.0202$&$0.0044$&$0.0091$\\
+$8$&$(3.2/11,\,3.2/10]$&$0.0538$&$0.0289$&$0.0059$&$0.0117$\\
+$9$&$(3.2/12,\,3.2/11]$&$0.0699$&$0.0397$&$0.0077$&$0.0146$\\
+$10$&$(3.2/13,\,3.2/12]$&$0.0890$&$0.0528$&$0.0098$&$0.0181$\\
+$11$&$[0.24,\,3.2/13]$&$0.1056$&$0.0654$&$0.0117$&$0.0209$\\
+\bottomrule
+\end{tabular}
+\caption{四个式子的上界，对范围内的所有 $\alpha$ 和所有 $g\ge2^{95}$ 成立。
+$\beta$、$\zeta$、$1/\alpha$、$p/g$ 和 $\rho_+^{k_*-1}$ 在范围的下端取值，$1/\rho_-$、$1/\rho_+$ 和 $\rho_+/\rho_-$ 在上端取值。}
+\label{tab:ds-moderate}
+\end{table}
+
+\subsection{密度至少为 0.87}
+
+本小节证明引理~\ref{lem:lg-dense}。
+这里一个令牌的前向序列只有一项 $x$，后向序列有两项 $y_x$ 和 $z_x$。
+所以用两个令牌连接两个顶点时，中间只有一个新顶点。
+在作任何连接之前，我们先选取一个由\emph{备用顶点}组成的集合 $W$，所有新顶点都必须在 $W$ 中。
+我们把 $W$ 分成许多\emph{小格}，每个小格至多用一个顶点。
+然后，由引理~\ref{lem:ds-fill} 准备的路经过每个小格中没有用过的顶点。
+
+\begin{lemma}\label{lem:ds-cells}
+设 $W\subseteq G$ 满足 $0.020g\le|W|\le0.0211g$。
+给定至多 $g^8$ 张表，每张至多有 $10^{-5}g$ 行。
+在每张表中，各行列出的 $W$ 的不同顶点的个数相同，至多为 $7$，并且没有顶点在同一列中出现两次。
+那么可以把 $W$ 分成 $\lceil|W|/1024\rceil$ 个非空的、至多含 $1024$ 个顶点的小格，使以下结论成立。
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:ds-cella} 在每张表中，至多有 $21\cdot1024\cdot30d$ 行含有同一个小格的两个顶点。
+\item\label{it:ds-cellb} 设两张表分别有 $N_1$ 和 $N_2$ 行，每行分别有 $j$ 和 $k$ 个顶点。
+在由第一张表的一行和第二张表的一行组成的对中，至多有
+\[
+1024\,jk\,\bigl(14N_1N_2/|W|+30d\bigr)
+\]
+对满足：第一行的某个顶点与第二行的某个不同的顶点在同一个小格中。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+令 $f=\lceil|W|/1024\rceil$。
+我们给 $W$ 添加 $1024f-|W|<1024$ 个虚点，并把所有的点随机放到位置 $(i,\epsilon)$ 上，其中 $1\le i\le f$，$\epsilon\in\F_2^{10}$。
+第 $i$ 个小格由放在各个位置 $(i,\epsilon)$ 上的 $W$ 的点组成。
+因为虚点少于 $1024$ 个，所以它非空。
+
+对 $1023$ 个非零向量 $\epsilon'\in\F_2^{10}$ 中的每一个，位置对 $(i,\epsilon)$ 和 $(i,\epsilon+\epsilon')$ 给出所有点的一个随机完美匹配。
+两个不同的点在同一个小格中，当且仅当这些匹配之一把它们连起来。
+
+固定其中一个匹配。
+对~\ref{it:ds-cellb}，我们再在两张表中各固定一列。
+每一对行给出这两列中的一对顶点，不同的行对给出不同的有序对。
+设 $N\le N_1N_2$ 是其中由不同顶点组成的有序对的个数。
+对~\ref{it:ds-cella}，我们在一张表中固定两列，$N$ 是它的行数。
+令 $i=\lceil7N/|W|+14d\rceil$。
+如果这个匹配连接了 $N$ 个有序对中的至少 $2i$ 个，那么它至少含有其中 $i$ 条不同的边。
+数 $2i$ 小于 $0.01|W|$。
+所以 $i$ 个给定的不交的对都属于这个随机匹配的概率至多为 $(1.02/|W|)^i$。
+因此这个匹配至少连接 $2i$ 个对的概率至多为
+\[
+\binom Ni\Bigl(\frac{1.02}{|W|}\Bigr)^i\le\Bigl(\frac{1.02\,\mathrm eN}{i|W|}\Bigr)^i\le\Bigl(\frac{1.02\,\mathrm e}7\Bigr)^i<0.4^{14d}.
+\]
+匹配、一张或两张表以及各列的取法至多有 $1023\cdot100\,g^{16}$ 种。
+因为 $16\log2<11.1$ 且 $14\log(1/0.4)>12.6$，所有这些概率的和小于 $1$。
+所以有某种放法，使每个匹配在每种情形至多连接 $2i\le14N/|W|+28d+2$ 个对。
+在~\ref{it:ds-cella} 中有 $N\le10^{-5}g$，所以这个数至多为 $30d$。
+我们对 $1023$ 个匹配求和，再对至多 $21$ 个列对或 $jk$ 个列对求和。
+\end{proof}
+
+现在叙述稠密情形中的各种选取。
+字母 $\beta$ 和 $\rho$ 在这里取新的值，上一小节的值不再使用。
+令
+\[
+\beta=\frac1{90000},\qquad\gamma=0.004,\qquad\rho=0.021 .
+\]
+设 $S$ 是颜色的集合，$E$ 是边的集合，$X\subseteq S$ 是一个集合，并且对每个 $x\in X$ 有两个元素 $y_x,z_x\in S$ 满足 $x+y_x+z_x=0$。
+我们也用 $x$ 表示前向序列为 $(x)$、后向序列为 $(y_x,z_x)$ 的令牌。
+设 $W$ 是备用顶点的集合，它分成若干小格。
+\emph{任务}有四类。
+\begin{itemize}
+\item 把 $u$ \emph{连接}到 $v$，其中 $u\ne v$。
+选取不同的 $x,x'\in X$，使 $x+x'=v-u$ 且 $u+x\in W$。
+这个任务占用令牌 $x$ 和 $x'$ 以及备用顶点 $u+x$，并给出路 $u\to u+x\to v$。
+\item \emph{拆分} $t\ne0$。
+选取不同的 $x,x'\in X$，使 $x+x'=t$。
+这个任务占用这两个令牌。
+\item \emph{填充}顶点 $a\notin W$。
+选取令牌 $x\in X$ 和 $E$ 中满足 $v+x=a$ 的边 $v\to w$，使两个顶点 $w+x$ 和 $w+x+y_x$ 都在 $W$ 中。
+这个任务占用这个令牌、这条边和这两个备用顶点。
+在 $v\to w$ 处插入 $(x,y_x,z_x)$ 时，新顶点是 $a$、$w+x$ 和 $w+x+y_x$。
+\item \emph{插入}长度至多为 $7$ 的零块。
+选取 $E$ 的一条边，使所有新顶点~\eqref{eq:ds-new} 两两不同并且都在 $W$ 中。
+这个任务占用这条边和各个新顶点。
+\end{itemize}
+
+\begin{lemma}\label{lem:ds-reserve}
+设 $S\subseteq G\setminus\{0\}$ 和 $F\subseteq G$ 满足 $|S|\ge0.869g$ 和 $|F|\le0.022g$。
+存在
+\begin{itemize}
+\item 由至多 $\gamma g$ 条边组成的集合 $E$，各边的颜色是 $S$ 的不同元素，端点两两不同并且都在 $F$ 之外；
+\item 满足 $0.8\beta g\le|X|\le1.01\beta g$ 的集合 $X\subseteq S$，以及对每个 $x\in X$ 满足 $x+y_x+z_x=0$ 的元素 $y_x,z_x\in S$，这 $3|X|$ 个元素两两不同，并且都不是 $E$ 的颜色；
+\item 满足 $0.020g\le|W|\le0.0211g$ 的集合 $W\subseteq G\setminus F$，它不含 $E$ 中任何边的端点，并分成 $\lceil|W|/1024\rceil$ 个非空的、至多含 $1024$ 个顶点的小格，
+\end{itemize}
+它们具有以下性质。
+设各个任务依次给出，并且一个任务可以依赖于以前的选取。
+假设在每种可能的进程中，
+\begin{enumerate}[label=(\roman*)]
+\item 连接任务至多有 $\ell$ 个，拆分任务至多有 $5\ell$ 个，并且对每个 $t\ne0$，其中满足 $v-u=t$ 的连接任务和拆分 $t$ 的任务合起来至多有 $21d$ 个；
+\item 填充任务至多有 $\ell$ 个，它们填充不同的顶点 $a\notin F\cup W$；
+\item 插入的零块的总长度至多为 $35\ell$，并且没有元素在两个零块中出现，也没有元素在一个零块中出现两次。
+\end{enumerate}
+那么所有任务都可以完成，并且每个令牌、$E$ 的每条边和 $W$ 的每个小格都至多用一次，同一个任务的两个顶点也不在同一个小格中。
+\end{lemma}
+
+\begin{proof}
+我们依次选取 $E$、$X$、各个元素 $y_x$、集合 $W$ 和它的小格。
+每一步之后，我们估计各张表的行数和表之间的冲突数。
+每次应用~\eqref{eq:ds-conc} 时，指数的绝对值都至少为 $100d$。
+最紧的一次是第~2~步中的 $0.1^2\beta^4g/12>5\cdot10^5$。
+
+\emph{第 1 步：各条边。}
+令 $p=\lfloor\gamma g\rfloor$。
+我们依次选取 $p$ 条边 $v\to w$。
+先从既不在 $F$ 中、也不是已选边的端点的顶点中均匀随机地选取 $v$。
+这样的顶点至少有 $(1-0.022-0.008)g=0.97g$ 个。
+再均匀随机地选取 $S$ 中一种没有用过的颜色 $c$，要求 $w=v+c$ 既不在 $F$ 中，也不是已选边的端点。
+这样的颜色至少有 $(0.869-0.004-0.022-0.008)g>0.83g$ 种。
+可以选取这些边，使以下四条陈述都成立。
+
+(1) 集合 $E$ 满足~\ref{it:ds-E1}，其中 $\theta=0.05$。
+按两种次序中的每一种，一条新边与某条已选边组成~\ref{it:ds-E1} 中的对的条件概率至多为 $p/(0.83g)$。
+所以条件期望的和至多为 $2\gamma p/0.83<0.01p$，取 $\phi=40$ 应用~\eqref{eq:ds-rare} 就得到所需的上界。
+
+(2) 集合 $E$ 满足~\ref{it:ds-E2}，证明与引理~\ref{lem:ds-base} 的证明相同，因为 $2p^2/(0.83g)^2<1$。
+
+(3) 对每个长为 $j\le7$ 的零块 $\mathbf x$，$E$ 中至少有 $0.80p$ 条边的新顶点~\eqref{eq:ds-new} 两两不同，不同于 $v$ 和 $w$，并且都在 $F$ 之外。
+对一条新边，$v+x_1$ 在 $F$ 中的概率至多为 $0.022/0.97$，至多六个顶点 $w+\bar x_i$ 中每一个在 $F$ 中的概率至多为 $0.022/0.83$。
+至多有 $12$ 种颜色 $c$ 使其中两个顶点相等。
+所以这条边符合要求的条件概率至少为 $0.81$，再用~\eqref{eq:ds-conc} 的下尾估计。
+
+(4) 对每个 $a\in G\setminus F$，$E$ 中至少有 $0.79p$ 条边 $v\to w$ \emph{适合} $a$。
+这是指，$x=a-v$ 属于 $S$ 并且不是 $E$ 中任何边的颜色，而 $w+x=a+c$ 在 $F$ 之外并且不同于 $v$。
+至多有 $0.131g$ 个顶点 $v$ 满足 $a-v\notin S$。
+所以除去关于 $E$ 的颜色的那一条，其余条件都成立的条件概率至少为
+\[
+1-\frac{0.131}{0.97}-\frac{0.022+1/g}{0.83}>0.83,
+\]
+因此至少有 $0.82p$ 条边满足这些条件。
+元素 $a-v$ 是某条已选边的颜色的条件概率至多为 $p/(0.97g)$。
+新的颜色等于某个 $a-v'$ 的条件概率至多为 $p/(0.83g)$，其中 $v'\to w'$ 是新边或一条已选边。
+取 $\phi=40$ 应用~\eqref{eq:ds-rare}，可知这样至多排除 $0.02p$ 条边。
+
+\emph{第 2 步：集合 $X$。}
+设 $S'$ 是 $S$ 中不是 $E$ 的颜色的元素的集合，所以 $|S'|\ge0.865g$。
+集合 $X$ 以概率 $\beta$ 独立地包含 $S'$ 的每个元素。
+这时 $0.8\beta g\le|X|\le1.01\beta g$。
+
+设 $u\in G$，$t\ne0$。
+至少有 $2|S'|-g$ 个元素 $x\in S'$ 满足 $t-x\in S'$，其中至多有 $g/2$ 个满足 $2x=t$，至多有 $|F|$ 个满足 $u+x\in F$。
+所以由 $S'$ 的不同元素组成、满足 $x+x'=t$ 和 $u+x\notin F$ 的对 $(x,x')$ 至少有 $0.207g$ 个。
+因此对所有 $u$ 和 $t$，满足这些条件并且 $x,x'\in X$ 的对的个数介于 $0.20\beta^2g$ 和 $1.1\beta^2g$ 之间；去掉关于 $u$ 的条件，结论也成立。
+我们把这组对称为 $(u,t)$ 或 $t$ 的\emph{配对表}。
+
+对 $a\notin F$，设 $\mathcal F_0(a)$ 是适合 $a$ 并且满足 $x=a-v\in X$ 的边的集合。
+它的大小介于 $0.75\beta\gamma g$ 和 $1.1\beta\gamma g$ 之间。
+$\mathcal F_0(a)$ 的不同的边对应于不同的 $x$。
+
+我们来数有公共资源的行对。
+在下面每种情形，一个行对由 $G$ 的一个元素或 $E$ 的一条边决定，它要求 $S'$ 中给定个数的不同元素属于 $X$，并且 $S'$ 的一个元素至多影响四个行对。
+所以取 $\xi=0.1$ 应用~\eqref{eq:ds-conc}，就得到所述的上界。
+\begin{itemize}
+\item 设两张配对表的和 $t\ne t'$。
+如果两行有公共令牌 $x$，那么 $x$、$t-x$ 和 $t'-x$ 都在 $X$ 中。
+$x$ 有四种可能的位置，每种至多有 $1.1\beta^3g$ 个行对。
+如果两行有四个不同的令牌，但是顶点 $u+x$ 和 $u'+x''$ 相同，那么 $x$ 决定其他三个令牌，这样的行对至多有 $1.1\beta^4g$ 个。
+\item 考虑一张配对表和 $\mathcal F_0(a)$。
+除令牌的位置外，边决定这两行，所以有公共令牌的行对至多有 $2\cdot1.1\beta^2\gamma g$ 个。
+如果令牌都不同，但是配对表的顶点 $u+x''$ 等于 $w+x=a+c$，那么边决定所有三个令牌，这样的行对至多有 $1.1\beta^3\gamma g$ 个。
+\item 考虑 $\mathcal F_0(a)$ 和 $\mathcal F_0(a')$ 中令牌不同的行，其中 $a\ne a'$。
+有公共边的行对至多有 $1.1\beta^2\gamma g$ 个。
+如果两条边的颜色满足 $a+c=a'+c'$，那么一条边决定另一条，这样的行对也至多有 $1.1\beta^2\gamma g$ 个。
+\end{itemize}
+
+\emph{第 3 步：元素 $y_x$ 和 $z_x$。}
+我们按固定的次序逐个处理元素 $x\in X$。
+每次均匀随机地选取一个对 $(y_x,z_x)$，它由 $S'\setminus X$ 的两个没有用过的不同元素组成，和为 $-x$。
+可用的元素至少有 $(0.865-3\cdot1.01\beta)g>0.864g$ 个，所以这样的对至少有 $(2\cdot0.864-1.5)g>0.22g$ 个。
+因此 $y_x$ 取每个值的条件概率至多为 $1/(0.22g)$。
+
+设 $v\to w$ 是 $\mathcal F_0(a)$ 中令牌为 $x$ 的边；如果顶点 $w+x+y_x$ 不在 $F$ 中，不等于 $v$、$w$ 或 $a$，不同于 $\mathcal F_0(a)$ 的所有顶点 $w'+x'$，也不同于 $\mathcal F_1(a)$ 中先前各边的顶点 $w'+x'+y_{x'}$，就把这条边放入 $\mathcal F_1(a)$。
+失去一条边的条件概率至多为 $(0.022+2.2\beta\gamma+3/g)/0.22<0.11$。
+所以 $\mathcal F_1(a)$ 至少有 $0.75\cdot0.89\cdot0.99\,\beta\gamma g>0.58\beta\gamma g$ 行。
+同一张表中的所有备用顶点 $w+x$ 和 $w+x+y_x$ 两两不同，因为各个顶点 $w+x=a+c$ 对应于不同的颜色 $c$。
+
+新顶点 $w+x+y_x$ 产生新的冲突。
+我们取 $\phi=40$ 应用~\eqref{eq:ds-rare}，对下面的最后一条取 $\phi=14$。
+\begin{itemize}
+\item 一张配对表中至多有 $1.1\beta^2g$ 个顶点，所以 $w+x+y_x$ 是其中之一的条件概率至多为 $5\beta^2$。
+这样，配对表与 $\mathcal F_1(a)$ 之间冲突的行对至多增加 $7\beta^3\gamma g$ 个。
+\item 设 $a\ne a'$，考虑令牌 $x$ 和 $x'$ 不同的行。
+可能 $w+x+y_x$ 等于 $w'+x'$，或者 $w'+x'+y_{x'}$ 等于 $w+x$，或者两行的第二个备用顶点相等，这时后选取的是 $y_x$ 或 $y_{x'}$。
+在这四种情形的每一种，至多有 $7\beta^2\gamma^2g$ 个行对。
+\item 设 $a\ne a'$，考虑令牌 $x$ 相同的行。
+这样的行对至多有 $1.1\beta\gamma g$ 个。
+这时 $v\ne v'$，所以两条边不同，并且只有当 $y_x=\pm(w-w')$ 时，四个备用顶点中才可能有重合。
+对每个 $x$，这件事的条件概率至多为 $2/(0.22g)$。
+所以有重合的行对至多有 $32d$ 个。
+\end{itemize}
+连同第~2~步，我们得到冲突的行对个数的以下上界，其中最后一行只涉及令牌不同的行：
+\begin{equation}\label{eq:ds-table}
+\begin{array}{ll}
+\text{两张配对表，}\ t\ne t'\text{：}&6\beta^3g,\\
+\text{一张配对表和}\ \mathcal F_1(a)\text{：}&4\beta^2\gamma g,\\
+\mathcal F_1(a)\ \text{和}\ \mathcal F_1(a')\text{，}\ a\ne a'\text{：}&3\beta^2\gamma g .
+\end{array}
+\end{equation}
+
+\emph{第 4 步：备用顶点。}
+集合 $W$ 以概率 $\rho$ 独立地包含 $F$ 之外的每个顶点。
+它的大小的期望介于 $0.978\rho g$ 和 $\rho g$ 之间，所以我们可以假设 $0.020g\le|W|\le0.0211g$。
+$t$ 的配对表的各行是拆分 $t$ 的任务的可能选取。
+对把 $u$ 连接到 $u+t$ 的任务，我们保留 $(u,t)$ 的配对表中满足 $u+x\in W$ 的行。
+对填充 $a$ 的任务，我们保留 $\mathcal F_1(a)$ 中满足 $w+x,w+x+y_x\in W$ 和 $v,w\notin W$ 的行。
+对插入 $\mathbf x$ 的任务，我们保留第~1~步的陈述 (3) 中所有新顶点都在 $W$ 中、并且 $v,w\notin W$ 的边。
+以后我们从 $E$ 中删去所有有端点在 $W$ 中的边。
+
+设 $j(\mathcal T)$ 是表 $\mathcal T$ 每一行中备用顶点的个数，并设 $\Theta(\mathcal T)$ 由下表给出：
+\[
+\begin{array}{l|cccc}
+\mathcal T&\text{拆分}&\text{连接}&\text{填充}&\text{插入，长度}\ k\\\hline
+j(\mathcal T)&0&1&2&k\\
+\Theta(\mathcal T)&0.18\beta^2&0.18\beta^2\rho&0.44\beta\gamma\rho^2&0.70\gamma\rho^k
+\end{array}
+\]
+每张表至少有 $1.01\Theta(\mathcal T)g$ 行，至多有 $10^{-5}g$ 行。
+对拆分表，这由第~2~步得到。
+对其他情形的下界，行数的期望分别至少为 $0.20\beta^2\rho g$、$0.58\beta\gamma\rho^2(1-\rho)^2g$ 和 $0.80p\rho^k(1-\rho)^2$，并且一个顶点至多影响 $9$ 行。
+我们取 $\xi=0.02$ 应用~\eqref{eq:ds-conc}。
+最小的 $\Theta(\mathcal T)$ 是 $0.70\gamma\rho^7>2^{-48}$。
+表的张数少于 $g^8$。
+
+我们对剩下的行，再次计算两张表 $\mathcal T$ 和 $\mathcal U$ 之间冲突的行对的个数。
+我们先不考虑以下\emph{例外的}情形：两个任务都是连接或拆分，并且差 $t$ 相同；两个任务填充同一个顶点；两个任务都是插入，并且 $\mathcal U$ 的零块与 $\mathcal T$ 的零块不相容。
+在其他所有情形，冲突的行对的个数至多为
+\begin{equation}\label{eq:ds-before}
+\Phi(\mathcal T,\mathcal U)\,g+220000\,d
+\end{equation}
+其中函数 $\Phi$ 由表~\ref{tab:ds-phi} 给出。
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{ll}
+\toprule
+$\mathcal T$ 和 $\mathcal U$ 的任务，次序任意&$\Phi(\mathcal T,\mathcal U)$\\
+\midrule
+连接或拆分；连接或拆分&$7.5\beta^3\rho^{\max\{j,k\}}$\\
+连接或拆分；填充&$5\beta^2\gamma\rho^2$\\
+填充；填充&$1.4\beta\gamma\rho^4+3.8\beta^2\gamma\rho^2$\\
+连接或拆分；插入&$1.4\,jk\beta^2\rho^k$\\
+填充；插入&$1.4(1+2k)\beta\gamma\rho^k$\\
+插入；插入&$1.25\gamma\rho^{j+k-k_*}\bigl(1+0.05jk\max\{\rho^{k_*-1},1/k_*\}\bigr)$，$k_*=\lfloor k/2\rfloor$\\
+\bottomrule
+\end{tabular}
+\caption{不属于例外情形的表的函数 $\Phi$。
+对左边一栏列出的两个任务，$j$ 和 $k$ 依次是相应的任务表的一行中备用顶点的个数。
+在最后一行，$j$ 属于 $\mathcal T$，$k$ 属于 $\mathcal U$。}
+\label{tab:ds-phi}
+\end{table}
+
+因为 $33\cdot7^4+200\cdot14\cdot50<220000$，对两个插入任务，这个上界就是取 $j,k\le7$ 的~\eqref{eq:ds-overlap}。
+在其他情形，表~\ref{tab:ds-phi} 中的数至少是行对个数的期望除以 $g$ 所得的数的 $1.25$ 倍：
+\begin{itemize}
+\item 在~\eqref{eq:ds-table} 的各种情形，一个冲突的行对至少有 $\max\{j(\mathcal T),j(\mathcal U)\}$ 个备用顶点。
+\item 用同一个令牌填充不同顶点的两行有四个不同的备用顶点，例外的行对至多有 $32d$ 个，我们把它们另外加上。
+\item 连接任务的一行有一个备用顶点，它至多出现在长为 $k$ 的零块的插入表的 $k$ 行中。
+填充任务的一行有一条边和两个备用顶点，至多与插入表的 $1+2k$ 行冲突。
+在选取 $W$ 之前，这两类行分别至多有 $1.1\beta^2g$ 和 $1.1\beta\gamma g$ 行，而插入需要 $k$ 个备用顶点。
+\end{itemize}
+因为一行至多有两个令牌、一条边和七个备用顶点，所以它至多与另一张表的 $4+1+49=54$ 行冲突。
+一个顶点至多出现在两张表的 $14$ 行中，所以它至多影响 $14\cdot54=756$ 个行对。
+这里我们没有计入条件 $v,w\notin W$，它只会使行对更少。
+我们取 $\phi=200$，对至多 $g^{16}$ 对表应用~\eqref{eq:ds-rare}，并且 $200\cdot756+32<220000$。
+
+\emph{第 5 步：小格。}
+我们对第~4~步的各张表和它们的备用顶点应用引理~\ref{lem:ds-cells}。
+每个备用顶点在每一列中至多出现一次。
+对填充任务，这由第~3~步得到；对插入任务，这是因为 $E$ 的各条边的端点两两不同。
+我们删去所有有两个备用顶点在同一个小格中的行。
+它们不到总行数的千分之一，所以每张表至少保留 $\Theta(\mathcal T)g$ 行。
+
+从现在起，一行的资源是它的令牌、它的边和它的备用顶点所在的\emph{小格}。
+令 $j=j(\mathcal T)$，$k=j(\mathcal U)$。
+我们把~\eqref{eq:ds-before} 与引理~\ref{lem:ds-cells}\ref{it:ds-cellb} 的上界相加，再除以两张表的行数。
+删去的行使这两个行数之积改变的倍数小于 $1.01$，并且 $14\cdot1.01/0.020<750$。
+下面的常数是 $30720=1024\cdot30$ 和 $768000=1024\cdot750$。
+所以在所有不属于例外的情形，
+\[
+c(\mathcal T,\mathcal U)\le\frac{\Psi(\mathcal T,\mathcal U)}g,\qquad
+\Psi(\mathcal T,\mathcal U)=\frac{\Phi(\mathcal T,\mathcal U)+(220000+30720jk)\,d/g}{\Theta(\mathcal T)\Theta(\mathcal U)}+768000jk .
+\]
+
+\emph{第 6 步：选取。}
+我们验证引理~\ref{lem:ds-choice} 的条件，这里从不停用任何表。
+一个小格至多有 $1024$ 个顶点，每个顶点至多出现在一张表的 $7$ 行中。
+一行至多有两个令牌，每个令牌至多出现在另一张表的两行中；它的边至多出现在另一张表的一行中。
+所以一行至多与另一张表的 $5+7\cdot7\cdot1024=50181$ 行冲突。
+这就是条件~\ref{it:ds-row}，因为对 $g=2^{95}$，每张表至少有 $2^{-48}g=2^{47}$ 行，并且 $50181\cdot4096d<2^{47}$。
+
+对条件~\ref{it:ds-sum}，我们固定 $\mathcal T$。
+由 (i)--(iii)，与 $\mathcal T$ 构成例外情形的任务至多有 $21d+1+31$ 个：在相容零块的定义中，长度至多为 $7$ 的零块至多排除 $1+6\cdot5=31$ 个值。
+它们的贡献合起来小于 $0.001$。
+因为 $\ell<2^{-35}g$，其他任务的贡献至多为
+\begin{equation}\label{eq:ds-final}
+2^{-35}\Bigl(5\Psi(\mathcal T,\text{拆分})+\Psi(\mathcal T,\text{连接})+\Psi(\mathcal T,\text{填充})+35\max_{2\le k\le7}\frac{\Psi(\mathcal T,\text{插入}\ k)}k\Bigr).
+\end{equation}
+对插入任务，我们再次用到 $\sum_\nu f_0(k_\nu)\le(\sum_\nu k_\nu)\max_kf_0(k)/k$。
+表~\ref{tab:ds-psi} 列出这四项的上界。
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+$\mathcal T$&拆分&连接&填充&插入\\
+\midrule
+拆分&$0.0031$&$0.0007$&$0.0002$&$0.0001$\\
+连接&$0.0031$&$0.0290$&$0.0080$&$0.0010$\\
+填充&$0.0009$&$0.0080$&$0.0052$&$0.0082$\\
+插入，长度 $2,\dots,7$&$0.0001$&$0.0002$&$0.0015$&$0.0474$\\
+\bottomrule
+\end{tabular}
+\caption{\eqref{eq:ds-final} 中四项的上界，包括因子 $2^{-35}$，对所有 $g\ge2^{95}$ 成立。}
+\label{tab:ds-psi}
+\end{table}
+
+例如，如果 $\mathcal T$ 和 $\mathcal U$ 都是连接任务的表，那么
+\[
+2^{-35}\,\Psi(\mathcal T,\mathcal U)\approx2^{-35}\Bigl(\frac{7.5\beta^3\rho}{(0.18\beta^2\rho)^2}+768000\Bigr)
+=2^{-35}\Bigl(\frac{7.5\cdot90000}{0.18^2\cdot0.021}+768000\Bigr)<0.0290 .
+\]
+表~\ref{tab:ds-psi} 每一行的和都小于 $0.06$，因而小于 $0.19$。
+所以由引理~\ref{lem:ds-choice}，所有任务都可以完成。
+\end{proof}
+
+如果 $A$ 几乎是整个 $G$，路还必须经过各个任务没有用到的备用顶点。
+下一个引理为此准备一些路。
+在应用中，$Z$ 是令牌的专用边处的新顶点的集合，$U$ 是路的其余部分在 $W\cup Z$ 中经过的顶点的集合。
+
+\begin{lemma}\label{lem:ds-fill}
+设 $W,Z\subseteq G$ 是不交的非空集合，$|W|\le0.0211g$，并且 $W$ 分成 $f$ 个非空的小格。
+设 $h=|Z|$，$m=f+h$，并假设 $m\le0.0000544g$ 和 $f\le0.45m$。
+设 $F_1\subseteq G\setminus(W\cup Z)$ 是禁用顶点的集合，$|F_1|\le0.030g$；设 $C_0$ 是禁用颜色的集合，$|C_0|\le0.026g$。
+
+那么存在集合 $O\subseteq G\setminus(W\cup Z\cup F_1)$ 和有限多个三元组 $(o_i,o_i',C_i)$，其中各个 $o_i,o_i'$ 是 $O$ 的不同顶点，各个 $C_i$ 是由 $C_0$ 之外的非零颜色组成的不交集合，并且以下结论成立。
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:ds-filla} 设 $U\subseteq W\cup Z$ 含有 $h$ 个顶点，并且在每个小格中至多有一个顶点。
+那么存在从 $o_i$ 到 $o_i'$ 的不交的路，其中第 $i$ 条路恰好使用 $C_i$ 的每种颜色一次，并且所有这些路合起来恰好经过 $O\cup\bigl((W\cup Z)\setminus U\bigr)$ 的顶点。
+\item\label{it:ds-fillb} $\sum_i(|C_i|+2)\le4|W|+576m$。
+\end{enumerate}
+\end{lemma}
+
+这些路的端点和颜色不依赖于 $U$。
+所以可以先放置这些路，最后再选取 $U$。
+
+\begin{proof}
+\emph{开关。}
+设 $q_1$ 和 $q_2$ 是不同的顶点。
+对顶点 $x$，考虑两条路
+\[
+x\to q_1\to q_1+q_2-x\qquad\text{和}\qquad x\to q_2\to q_1+q_2-x .
+\]
+两条路都使用颜色 $q_1-x$ 和 $q_2-x$，次序不同。
+所以 $q_1$ 和 $q_2$ 的一个\emph{开关}有固定的端点和固定的颜色，并且恰好经过 $q_1$ 和 $q_2$ 之一，经过哪一个可以任意选择。
+
+\emph{小格。}
+我们在每个小格的末尾添加一个新顶点，称为\emph{尾点}。
+设 $Q$ 是 $f$ 个尾点的集合。
+我们把每个小格的顶点和它的尾点依次排成一行，并在任何两个相邻的顶点之间放一个开关。
+这样有 $|W|$ 个开关。
+我们可以略去这一行中的任意一个顶点，并经过其他所有顶点：它前面的开关经过各自左边的顶点，它后面的开关经过各自右边的顶点。
+例如，在 $w_1,w_2,w_3,q$ 这一行中，如果三个开关分别经过 $w_1$、$w_3$ 和 $q$，就略去了 $w_2$。
+
+设 $U$ 如~\ref{it:ds-filla} 所述。
+在与 $U$ 相交的小格中，我们略去 $U$ 的那个顶点；在其他每个小格中，我们略去尾点。
+这时 $Q\cup Z$ 中仍须经过的顶点，是与 $U$ 不相交的小格的尾点和 $Z\setminus U$ 的顶点。
+它们的个数是
+\[
+\bigl(f-|U\cap W|\bigr)+\bigl(h-|U\cap Z|\bigr)=f .
+\]
+所以还需要准备一些路，它们能够经过 $Q\cup Z$ 的 $m$ 个顶点中的任意 $f$ 个。
+
+\emph{列表。}
+我们取由 $m$ 个新顶点组成的集合 $R$。
+我们断言，存在由 $R\cup Q\cup Z$ 的顶点组成的 $m+f$ 个列表，它们的总长度至多为 $32m$，每个至少有 $8$ 项，并且具有以下性质。
+对每个由 $f$ 个顶点组成的集合 $U'\subseteq Q\cup Z$，在各个列表和 $R\cup U'$ 的顶点之间有一个双射，它给每个列表指定它的一项。
+列表中的项可以重复。
+这样的列表来自 Montgomery 的工作 \cite{Mon19}。
+
+给每个列表加入 $8$ 个取自 $R$ 的随机项，再把 $R\cup Q\cup Z$ 的每个顶点加入 $10$ 个随机的列表。
+所有选取都是均匀的，并且相互独立。
+总长度是 $8(m+f)+20m\le31.6m$。
+由 Hall 定理 \cite{Hall35}，如果任意 $j$ 个列表合起来至少含有 $R\cup U'$ 的 $j$ 个顶点，那么对每个 $U'$ 都有这样的双射。
+
+假设对某 $j\le m/2$ 个列表，这个条件不成立。
+那么这些列表的 $8j$ 个随机项都在 $R$ 的某个 $j$ 元子集中。
+因为 $m+f\le1.45m<2m$，存在这样的 $j$ 个列表的概率至多为
+\[
+\binom{m+f}j\binom mj\Bigl(\frac jm\Bigr)^{8j}\le\Bigl(2\mathrm e^2\Bigl(\frac jm\Bigr)^6\Bigr)^j\le\Bigl(\frac{2\mathrm e^2}{64}\Bigr)^j .
+\]
+假设对某 $j>m/2$ 个列表，这个条件不成立，并设 $i=m+f-j$ 是其他列表的个数。
+那么 $R\cup U'$ 的 $m+f$ 个顶点中至少有 $i+1$ 个只出现在其他 $i$ 个列表中。
+当 $i=0$ 时，这不可能。
+当 $i\ge1$ 时，它的概率至多为
+\[
+\binom{m+f}i\binom{2m}{i+1}\Bigl(\frac i{m+f}\Bigr)^{10(i+1)}\le\Bigl(2\mathrm e^2\Bigl(\frac i{m+f}\Bigr)^8\Bigr)^{i+1},\qquad\frac i{m+f}\le1-\frac{0.5}{1.45}.
+\]
+第一个上界对 $j\ge1$ 求和，第二个上界对 $i\ge1$ 求和，两者之和小于 $0.31+0.51<1$。
+所以存在合适的列表。
+
+\emph{从列表到三个顶点之间的选择。}
+考虑一个有 $r\ge8$ 项的列表。
+我们取 $r-2$ 个\emph{选择器}排成一行，并在任何两个相继的选择器之间放一个新顶点，称为\emph{连接点}。
+每个选择器有三个选项。
+第一个选择器的选项是列表的两项和第一个连接点，最后一个选择器的选项是最后一个连接点和列表的两项，其他每个选择器的选项是它前面的连接点、列表的一项和它后面的连接点。
+这样，列表的每一项都恰好作为选项出现一次。
+假设每个选择器恰好经过它的一个选项。
+我们可以经过任意给定的一项和所有连接点：以这一项为选项的选择器经过这一项，它前面的选择器经过各自后面的连接点，它后面的选择器经过各自前面的连接点。
+我们对每个列表和它在双射中对应的顶点都这样做。
+于是我们经过所有连接点、$R$ 的所有顶点，以及 $Q\cup Z$ 中恰好属于 $U'$ 的顶点。
+选择器至多有 $32m$ 个，连接点也至多有 $32m$ 个。
+
+\emph{一个选择器。}
+设 $q_1,q_2,q_3$ 是它的选项。
+我们取一条有四条边的路，它从顶点 $x$ 出发，按以下三种次序之一使用颜色 $c_1$、$c_2$、$c_1+c_2$ 和 $c_3$：
+\[
+\begin{array}{l|lllll}
+\text{颜色的次序}&\multicolumn5{l}{\text{顶点减去}\ x}\\\hline
+c_1,\ c_2,\ c_3,\ c_1+c_2&0&\underline{c_1}&c_1+c_2&c_1+c_2+c_3&2c_1+2c_2+c_3\\
+c_1+c_2,\ c_3,\ c_1,\ c_2&0&c_1+c_2&c_1+c_2+c_3&\underline{2c_1+c_2+c_3}&2c_1+2c_2+c_3\\
+c_1+c_2,\ c_3,\ c_2,\ c_1&0&c_1+c_2&c_1+c_2+c_3&\underline{c_1+2c_2+c_3}&2c_1+2c_2+c_3
+\end{array}
+\]
+这三条路的端点相同，颜色也相同。
+它们有四个公共顶点，每条路还有一个带下划线的顶点，其他两条不经过它。
+对 $i=1,2,3$，我们添加第 $i$ 个带下划线的顶点和选项 $q_i$ 的一个开关。
+如果长路采用第 $i$ 种次序，那么第 $i$ 个开关必须经过 $q_i$，另外两个开关经过各自的带下划线的顶点。
+所以选择器经过长路的 $4+3$ 个顶点、三个开关的 $6$ 个端点，以及恰好一个选项。
+它由 $4$ 条路组成，共有 $4+3\cdot2=10$ 种颜色。
+
+\emph{顶点和颜色的选取。}
+我们依次选取所有新顶点：先选 $Q$、$R$ 和连接点，再选各个选择器，最后选小格中的开关。
+它们必须两两不同，并且避开 $F_1\cup W\cup Z$；颜色必须两两不同，不为零，并且在 $C_0$ 之外。
+在选取选择器时，需要避开至多
+\[
+0.030g+|W|+(34+13\cdot32)m<0.076g\text{ 个顶点}\qquad\text{和}\qquad0.026g+1+320m<0.044g\text{ 种颜色。}
+\]
+对选择器的长路，我们均匀随机地选取 $x,c_1,c_2,c_3\in G$。
+它的 $7$ 个顶点和 $4$ 种颜色各自服从均匀分布。
+任何两个顶点的差和任何两种颜色的差都含有 $c_1,c_2,c_3$ 之一，系数为 $\pm1$，所以它等于 $0$ 的概率是 $1/g$。
+因此选取失败的概率至多为 $7\cdot0.076+4\cdot0.044+27/g<1$。
+
+对一个开关，我们均匀随机地选取 $x$。
+两个端点和两种颜色各自服从均匀分布，并且因为 $q_1\ne q_2$，两种颜色不同。
+当 $2x=q_1+q_2$ 时，两个端点相同。
+如果 $2G=\{0\}$，这不可能，因为这时 $q_1+q_2=q_1-q_2\ne0$。
+否则，它的概率至多为 $1/2$。
+小格中的开关至多还需要 $2|W|$ 个顶点和 $2|W|$ 种颜色。
+所以每次选取开关失败的概率至多为
+\[
+2\,(0.076+0.044+4\cdot0.0211)+\tfrac12<0.91 .
+\]
+
+设 $O$ 是所有新顶点的集合。
+那么~\ref{it:ds-filla} 成立。
+小格中的每个开关对~\ref{it:ds-fillb} 中的和贡献 $2+2$，每个选择器贡献 $10+4\cdot2=18$。
+这个和至多为 $4|W|+18\cdot32m$。
+\end{proof}
+
+\begin{proof}[引理~\ref{lem:lg-dense} 的证明]
+如果 $s\ne0$，令 $c_0=-s$，$S=A$。
+如果 $s=0$，设 $c_0$ 是 $A$ 的一个元素，$S=A\setminus\{c_0\}$。
+两种情形都有 $c_0+\sum S=0$。
+令 $N=|S|+1$。
+我们要找一条有 $N$ 条边的闭路，它含有边 $0\to c_0$，并且 $S$ 的每个元素恰好作为其他某条边的颜色出现一次。
+当 $s\ne0$ 时，删去边 $0\to c_0$ 就得到一条从 $c_0$ 到 $0$ 的路，它的颜色组成 $A$ 的序列化排列。
+当 $s=0$ 时，这条闭路本身给出 $A$ 的序列化排列。
+
+因为 $0.87g\le|A|\le g-1$，所以 $N\le g$，$g-N\le0.13g$，$|S|\ge0.869g$。
+我们分两种情形。
+\begin{itemize}
+\item 在\emph{紧情形}，$g-N<0.0211g$。
+设 $P$ 是任意一个由 $N$ 个顶点组成、含有 $0$ 和 $c_0$ 的集合。
+我们在 $P$ 内构造一条有 $N$ 条边的闭路。
+它有 $N$ 个顶点，所以经过 $P$ 的每个顶点。
+\item 在\emph{松情形}，$g-N\ge0.0211g$，我们令 $P=G$。
+\end{itemize}
+令 $F=(G\setminus P)\cup\{0,c_0\}$。
+那么 $|F|<0.0212g$。
+
+\emph{第 1 步：储备。}
+引理~\ref{lem:ds-reserve} 给出 $E$、$X$、$y_x$、$z_x$ 以及 $W$ 和它的小格。
+设 $h=3|X|$ 是令牌步的个数。
+我们给每个令牌 $x$ 一条颜色属于 $S$ 的专用边 $v\to w$，并预留在这条边处插入 $(x,y_x,z_x)$ 时的三个新顶点 $v+x$、$w+x$ 和 $w+x+y_x$。
+所有这些顶点必须两两不同，并且避开 $F$、$W$ 和 $E$ 的端点；专用边的颜色必须两两不同，并且不同于 $E$ 的颜色和令牌步。
+这可以做到：需要避开的顶点至多有 $(0.0212+0.0211+0.008+5\cdot1.01\beta)g<0.051g$ 个。
+我们先选取 $v$，使 $v$ 和 $v+x$ 都符合要求。
+这时 $v\to w$ 至少有 $(0.869-0.004-4\cdot1.01\beta)g>0.864g$ 种可用的颜色，我们从中选取一种，使 $w$、$w+x$ 和 $w+x+y_x$ 都符合要求。
+因为 $(x,y_x,z_x)$ 是零块，顶点 $w$、$w+x$ 和 $w+x+y_x$ 两两不同；至多有四种颜色使其中之一等于 $v$ 或 $v+x$。
+设 $Z$ 是这 $h$ 个预留顶点的集合。
+
+\emph{第 2 步：经过剩余备用顶点的路。}
+只在紧情形，我们对 $W$ 和 $Z$ 使用引理~\ref{lem:ds-fill}。
+令 $f=\lceil|W|/1024\rceil$，$m=f+h$。
+由 $0.8\beta g\le|X|\le1.01\beta g$ 得到 $m\le0.0000543g$ 和 $f/m\le0.436$。
+集合 $F_1$ 由 $F$、$E$ 的端点和专用边的端点组成，它至多有 $(0.0212+0.008+2.02\beta)g<0.030g$ 个元素。
+集合 $C_0$ 由 $G\setminus S$、$E$ 的颜色、专用边的颜色和令牌步组成，它至多有 $(0.0212+0.004+4.04\beta)g<0.026g$ 个元素。
+这个引理给出一些\emph{吸收路}，它们的端点和颜色是固定的。
+
+\emph{第 3 步：基路。}
+我们把边 $0\to c_0$、$E$ 的边、专用边，以及紧情形中的吸收路，按任意次序连成一条路 $\Pi$。
+在相继的两段之间，我们用一个有两条边的连接，它的颜色是 $S$ 中没有用过的元素，并且不是令牌步。
+设 $N_\Pi$ 是 $\Pi$ 的边数，并令 $M=N-N_\Pi-h$。
+这就是 $S$ 中既不是 $\Pi$ 的颜色也不是令牌步的元素的个数。
+单独的边至多有 $1+\gamma g+|X|$ 条，所以在紧情形，引理~\ref{lem:ds-fill}\ref{it:ds-fillb} 给出
+\[
+\begin{aligned}
+g-M&=(g-N)+N_\Pi+h\\
+&\le0.0211g+\bigl(1+3\gamma g+3|X|\bigr)+4|W|+576m+3|X|\\
+&\le(0.0211+0.012+6.06\beta+0.0844+0.0314)g+1<0.149g .
+\end{aligned}
+\]
+在松情形，$g-M\le(0.13+0.012+6.06\beta)g+1<0.143g$。
+所以每次连接都至少有 $M>0.851g$ 种可用的颜色。
+和引理~\ref{lem:ds-short} 的证明一样，对给定的非零的和，由不同的可用颜色组成的对至少有 $2M-1.5g>0.202g$ 个。
+每个对给出不同的中间顶点。
+中间顶点必须避开 $G\setminus P$、各段、先前的连接、$W$ 和 $Z$，它们合起来至多有
+\[
+(g-N)+(N_\Pi+1)+|W|+h=g-M+1+|W|<0.171g
+\]
+个顶点。
+所以这些连接都存在。
+设 $u_0$ 是 $\Pi$ 的第一个顶点，$v_0$ 是它的最后一个顶点。
+
+\emph{第 4 步：其他颜色。}
+设 $\Omega$ 是 $P$ 中既不属于 $W\cup Z$、也不在 $\Pi$ 上的顶点的集合。
+在紧情形，无论怎样选取 $U$，吸收路都恰好经过 $W\cup Z$ 的 $|W|$ 个顶点。
+所以
+\[
+|\Omega|=N-(|W|+h)-(N_\Pi+1-|W|)=M-1 .
+\]
+在松情形，因为 $|W|\le g-N$，所以 $|\Omega|=g-(|W|+h)-(N_\Pi+1)\ge M-1$。
+
+我们从剩下的 $M$ 种颜色中留出一种，并对其余 $M-1$ 种颜色和 $\Omega$ 应用引理~\ref{lem:ds-pack}\ref{it:ds-packa}。
+因为 $(g-M+1)/(M-1)<0.1751+10^{-6}<0.18$，所以可以这样做。
+设 $q$ 是得到的路的条数，$\kappa$ 是剩下的颜色中不出现在这些路上的颜色的个数，留出的那一种也计入。
+那么 $q+1\le\ell$，$\kappa\le\ell$。
+
+\emph{第 5 步：各个任务。}
+我们用引理~\ref{lem:ds-reserve} 完成以下任务。
+\begin{enumerate}[label=(\arabic*)]
+\item 我们按引理~\ref{lem:ds-order}\ref{it:ds-orderb} 给 $q$ 条路排次序。
+我们把 $v_0$ 连接到第一条路，把每条路连接到下一条路，再把最后一条路连接到 $u_0$。
+这是 $q+1$ 个连接任务，每个差至多出现 $10d+1$ 次。
+\item 在紧情形，我们填充 $\Omega$ 中不在这 $q$ 条路上的每个顶点。
+这些路有 $M-\kappa$ 条边和 $M-\kappa+q$ 个顶点，所以有 $q'=\kappa-q-1$ 个填充任务。
+\item 连接任务用到 $2(q+1)$ 个令牌，它们的后向序列的 $4(q+1)$ 项还没有用。
+连同 $\kappa$ 种缺少的颜色，它们是 $\kappa+4(q+1)\le5\ell$ 个不同的元素。
+它们的和是 $0$：我们已经构造了一条闭路，而用于填充顶点的令牌和仍未使用的令牌，每个的和都是 $0$。
+我们按引理~\ref{lem:ds-order}\ref{it:ds-ordera} 给它们排次序，并拆分引理~\ref{lem:ds-split} 中的每个部分和 $t_i\ne0$。
+每个 $t$ 至多出现 $10d$ 次。
+\item 引理~\ref{lem:ds-split} 中的序列 $\Lambda_i$ 至多有 $1+4+2=7$ 项。
+我们把它们分成零块，并插入这些零块。
+它们的总长度至多为 $35\ell$，并且没有公共的项。
+\end{enumerate}
+所以引理~\ref{lem:ds-reserve} 的假设成立。
+最后，我们把每个仍未使用的令牌插入到它的专用边处。
+
+\emph{第 6 步：结果。}
+现在每种颜色都恰好用了一次，我们得到一条含有边 $0\to c_0$ 的闭途径。
+它在 $W\cup Z$ 之外的顶点两两不同：它们是 $\Pi$ 的顶点、$q$ 条路的顶点和填充的顶点。
+它在 $W\cup Z$ 中而不在吸收路上的顶点两两不同，并且每个小格中至多有其中一个。
+在松情形，证明完成。
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcc}
+\toprule
+&插入的颜色数&新顶点数\\
+\midrule
+$q+1$ 个连接任务&$0$&$q+1$\\
+$q'=\kappa-q-1$ 个填充任务&$3q'$&$2q'$\\
+$k_0$ 个未使用的令牌&$3k_0$&$3k_0$\\
+插入的零块&$\kappa+h-2(q+1)-3q'-3k_0$&$\kappa+h-2(q+1)-3q'-3k_0$\\
+\bottomrule
+\end{tabular}
+\caption{紧情形中 $W\cup Z$ 内的新顶点。
+零块含有 $\kappa$ 种缺少的颜色和全部 $h$ 个令牌步，但不含连接所用的 $2(q+1)$ 步和表中它上面两行所插入的步。
+每种插入的颜色需要一个新顶点，而在每个填充任务中，三个新顶点之一是 $\Omega$ 中被填充的顶点。}
+\label{tab:ds-count}
+\end{table}
+
+在紧情形，设 $U$ 是由 $W\cup Z$ 中的这些顶点组成的集合。
+表~\ref{tab:ds-count} 计算它们的个数，其中 $k_0$ 是插入到专用边处的令牌的个数，$q'=\kappa-q-1$。
+最后一列的和是
+\[
+(q+1)+2q'+3k_0+\bigl(\kappa+h-2(q+1)-3q'-3k_0\bigr)=\kappa+h-(q+1)-q'=h .
+\]
+所以可以对 $U$ 应用引理~\ref{lem:ds-fill}\ref{it:ds-filla}，吸收路恰好经过 $W\cup Z$ 的其他顶点。
+于是我们得到一条闭路，它经过 $P$ 的每个顶点恰好一次。
+\end{proof}

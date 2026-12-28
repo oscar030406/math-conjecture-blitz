@@ -1,0 +1,892 @@
+\section{至少含~\texorpdfstring{$2^{96}$}{2\textasciicircum 96} 个元素的集合}\label{sec:large}
+
+本节证明定理~\ref{thm:large}：在交换群中，每个至少含 $2^{96}$ 个非零元素的有限集合都可序列化。
+Nguyen、Tran 和 Vu \cite{NTV26} 以及 Kuang 和 Wang \cite{KW26} 证明，有限交换群中由非零元素组成的集合，只要大小至少为某个绝对常数，就有有效排列；他们没有算出这个常数。
+和 \cite{NTV26} 一样，如果没有小的子群几乎含有整个集合，就在随机排列中交换相邻的项；在所在群中稠密的集合需要第二种构造，由附录~\ref{sec:dense} 给出。
+
+在本节中，$A$ 是由交换群 $G$ 的非零元素组成的有限集合，$n=|A|$。
+如果 $G$ 有限，就令 $g=|G|$，$A$ 在 $G$ 中的\emph{密度}是 $n/g$。
+
+\subsection{证明梗概}\label{sec:lg-outline}
+
+设 $A$ 不可序列化，并且 $n\ge2^{96}$。
+证明分三步。
+\begin{enumerate}
+\item 把 $A$ 按随机次序排成圆排列，并交换一些相邻的项。
+这样就得到序列化排列，除非有一个阶小于 $4.1n$ 的子群 $H_0$，它在 $A$ 中漏掉的元素少于 $n/2048$ 个（引理~\ref{lem:lg-first}）。
+\item 如果 $H_0$ 漏掉了 $A$ 的少数元素，就把它们插入 $A\cap H_0$ 的一个大子集 $A'$ 的序列化排列。
+所以如果 $A$ 不可序列化，$A'$ 也不可序列化（引理~\ref{lem:lg-return}）。
+\item 这样就得到一个不可序列化的集合，它在所在群中的密度大于 $0.24$。
+附录~\ref{sec:dense} 对阶至少为 $2^{95}$ 的有限群证明两个引理。
+密度至少为 $0.87$ 的集合可序列化（引理~\ref{lem:lg-dense}）。
+密度在 $0.24$ 和 $0.87$ 之间的集合也可序列化，除非有一个真子群，集合中不属于它的元素不到 $2048$ 分之一（引理~\ref{lem:lg-moderate}）。
+在这种例外情形，我们在这个真子群内再用一次第~2~步。
+密度至少变为原来的 $1.84$ 倍。
+这至多发生两次，因为 $0.24\cdot1.84^3>1$。
+\end{enumerate}
+
+每个数值不等式都连同它的极端情形一起写出。
+一个 Python 脚本用精确分数和有理数界检验这些不等式和各个例子（第~\ref{sec:status}~节）。
+
+下一个引理使我们可以假设 $G$ 是有限群。
+
+\begin{lemma}\label{lem:lg-finite}
+存在从子群 $\langle A\rangle$ 到某个有限交换群的同态，它在 $A\cup\{0\}$ 上是单射。
+\end{lemma}
+
+\begin{proof}
+群 $\langle A\rangle$ 是有限生成的，所以它同构于 $\Z^k\times L$，其中 $L$ 是有限群。
+设整数 $\mu$ 大于 $A$ 的每个元素在 $\Z^k$ 中每个坐标的绝对值的两倍。
+那么约化映射 $\Z^k\times L\to\Z_\mu^k\times L$ 在 $A\cup\{0\}$ 上是单射。
+\end{proof}
+
+由注~\ref{rem:hom}，$A$ 的像的序列化排列给出 $A$ 的序列化排列。
+
+\subsection{增长引理}
+
+下一个引理说，如果用生成集 $Y$ 中的元素平移时，只有少数元素移出集合 $P$，那么 $P$ 几乎是整个群。
+引理~\ref{lem:lg-return} 和附录~\ref{sec:dense} 要用到它。
+
+\begin{lemma}\label{lem:lg-growth}
+设集合 $Y$ 生成有限交换群 $H$，并设 $P\subseteq H$ 非空。
+令
+\[
+e=\max_{y\in Y}|(P+y)\setminus P|,\qquad q=\min_{z\in P}|(z+Y)\cap P|.
+\]
+如果 $q>2e$，那么 $|H\setminus P|\le e|Y|/(q-e)$。
+\end{lemma}
+
+\begin{proof}
+对 $z\in H$，令 $\varphi(z)=|(z+Y)\cap P|$。
+设 $z\in H$，$y\in Y$。
+那么 $\varphi(z+y)=|(z+Y)\cap(P-y)|$。
+集合 $P\setminus(P-y)$ 和 $(P-y)\setminus P$ 都有 $|(P+y)\setminus P|\le e$ 个元素，所以 $|\varphi(z+y)-\varphi(z)|\le e$。
+
+设 $\varphi(z)>0$。
+那么有某个 $y_0\in Y$ 使 $z+y_0\in P$，所以 $\varphi(z+y_0)\ge q$，从而 $\varphi(z)\ge q-e>e$。
+因此对每个 $y\in Y$ 都有 $\varphi(z+y)>0$。
+所以集合 $\{z:\varphi(z)>0\}$ 对用 $Y$ 的元素作的平移封闭。
+因为 $q>0$，它包含 $P$。
+由于 $H$ 有限且 $Y$ 生成 $H$，这个集合就是 $H$，并且对每个 $z\in H$ 都有 $\varphi(z)\ge q-e$。
+
+现在数满足 $z\notin P$、$y\in Y$ 和 $z+y\in P$ 的对 $(z,y)$。
+对每个 $z\notin P$，这样的对至少有 $q-e$ 个；对每个 $y$，这样的对有 $|(P-y)\setminus P|\le e$ 个。
+所以 $(q-e)|H\setminus P|\le e|Y|$。
+\end{proof}
+
+\subsection{圆排列上的交换}\label{sec:lg-circle}
+
+\emph{圆排列}是由 $G$ 的 $N$ 个非零元素组成、和为 $0$ 的循环序列 $(a_i)_{i\in\Z_N}$。
+我们把各个 $a_i$ 称为它的\emph{步}。
+它的\emph{顶点}是 $v_0=0$ 和 $v_i=v_{i-1}+a_i$。
+因为和为 $0$，绕一圈后这个定义仍然一致。
+如果圆排列的 $N$ 个顶点两两不同，就称它是\emph{简单的}。
+从简单的圆排列中删去一步，再从删去的位置开始读其余各步，由定理~\ref{thm:delete} 就得到一个路序列。
+
+设 $i\in\Z_N$ 是一个\emph{位置}。
+位置 $i$ 处的\emph{交换}把步 $a_i$ 和 $a_{i+1}$ 对调。
+它把顶点 $v_i$ 换成
+\[
+u_i=v_{i-1}+a_{i+1}
+\]
+并保持其他顶点不变。
+如果若干个位置两两的距离至少为二，那么这些位置处的交换涉及互不相交的步对，所以可以同时进行。
+这里的距离在圈 $\Z_N$ 上度量。
+
+\begin{example}\label{ex:lg-circle}
+在 $\Z_{11}$ 中取 $A=\{1,2,3,5,9\}$。
+它的和是 $9$，所以我们添加一步 $-9=2$，它与 $A$ 的一个元素重复。
+圆排列 $(1,2,3,5,9,2)$ 的顶点是 $v_1,\dots,v_6=1,3,6,0,9,0$，其中 $v_4=v_6$。
+位置 $4$ 处的交换把 $v_4=0$ 换成 $u_4=6+9=4$。
+新的圆排列 $(1,2,3,9,5,2)$ 的顶点是 $1,3,6,4,9,0$，所以它是简单的。
+删去末尾添加的那一步，$(1,2,3,9,5)$ 就是 $A$ 的序列化排列。
+\end{example}
+
+我们要问，什么时候没有一组同时进行的交换能使圆排列变成简单的。
+答案是顶点之间有一串等式，而随机的圆排列满足这样一串等式的概率很小。
+
+\paragraph{选项与冲突}
+从现在起，我们假设对每个 $i\in\Z_N$ 都有 $a_i\ne a_{i+1}$。
+位置 $i$ 处的两个\emph{选项}是 $v_i$ 和 $u_i$。
+选项是一个带有位置和种类的符号，它的值是 $G$ 的一个元素。
+如果选项 $\xi$ 和 $\eta$ 的值相同，就记作 $\xi\doteq\eta$；$\bar\xi$ 表示 $\xi$ 所在位置处的另一个选项。
+因为 $a_i\ne a_{i+1}$，所以 $\xi\doteq\bar\xi$ 从不成立。
+
+一组同时进行的交换，对应于在每个位置取一个选项，并且 $u_i$ 和 $u_{i+1}$ 从不同时被选取。
+如果选取的各个选项的值两两不同，新的圆排列就是简单的。
+对相邻的位置，这一点自动成立，因为
+\[
+v_{i+1}-v_i=a_{i+1},\qquad v_{i+1}-u_i=a_i,\qquad u_{i+1}-v_i=a_{i+2}
+\]
+都不为零。
+所以我们在以下两种情形说两个选项构成\emph{冲突}：
+\begin{enumerate}[label=(\alph*)]
+\item 它们是某个 $i$ 的 $u_i$ 和 $u_{i+1}$；
+\item 它们的位置的距离至少为二，并且它们的值相同。
+\end{enumerate}
+如果能在每个位置取一个选项，而不同时取到任何冲突的两个选项，就称这个圆排列是\emph{可修复的}。
+这时，相应的交换使它变成简单的。
+
+为了判断这一点，我们在 $2N$ 个选项上画一个有向图。
+对每个冲突 $\{\xi,\eta\}$，它有有向边 $\xi\to\bar\eta$ 和 $\eta\to\bar\xi$：没有冲突的取法如果含有 $\xi$，就必须含有 $\bar\eta$。
+这就是 Aspvall、Plass 和 Tarjan 的蕴含图 \cite{APT79}。
+
+\begin{lemma}\label{lem:lg-walk}
+如果圆排列不可修复，那么这个图有一条闭途径，它经过某个位置处的两个选项。
+\end{lemma}
+
+\begin{proof}
+假设没有这样的途径。
+那么同一位置处的两个选项总是属于不同的强连通分支。
+给各个分支排一个次序，使不同分支之间的每条有向边都指向后面的分支，并在每个位置取位于较后分支的那个选项。
+假设取到的 $\xi$ 和 $\eta$ 构成冲突。
+有向边 $\xi\to\bar\eta$ 说明，$\xi$ 的分支不在 $\bar\eta$ 的分支之后，而后者严格在 $\eta$ 的分支之前。
+同理，$\eta$ 的分支严格在 $\xi$ 的分支之前，矛盾。
+\end{proof}
+
+\paragraph{开关}
+我们把这样一条闭途径读成一串相等的值。
+来自 (a) 型冲突的有向边从 $u_i$ 指向 $v_{i+1}$ 或 $v_{i-1}$。
+这样的边起于某个 $u$，止于某个 $v$，所以两条 (a) 型边从不相继出现。
+特别地，这条途径有一条 (b) 型边。
+这样的边形如 $\xi\to\bar I$，其中 $\xi\doteq I$。
+如果下一条边仍是 (b) 型，就令 $O=\bar I$。
+如果下一条边是 (a) 型，那么对某个位置 $c$ 有 $\bar I=u_c$ 和 $I=v_c$，途径接着走到 $v_{c+1}$ 或 $v_{c-1}$。
+我们令 $O$ 为这个选项。
+在这两种情形，下一条 (b) 型边都从 $O$ 出发。
+
+我们把对 $(I,O)$ 称为一个\emph{开关}，$I$ 的位置 $c$ 是它的\emph{中心}。
+开关有四种类型，即 $(v_c,u_c)$、$(u_c,v_c)$、$(v_c,v_{c+1})$ 和 $(v_c,v_{c-1})$。
+它们的差 $\Delta=O-I$ 依次是
+\begin{equation}\label{eq:lg-delta}
+a_{c+1}-a_c,\qquad a_c-a_{c+1},\qquad a_{c+1},\qquad -a_c.
+\end{equation}
+如果反复走这条闭途径，(b) 型边就给出一个无穷的周期开关序列 $(I_l,O_l)$，$l\in\Z$，使得对每个 $l$
+\begin{equation}\label{eq:lg-chain}
+O_l\doteq I_{l+1}\text{，并且 $O_l$ 和 $I_{l+1}$ 的位置的距离至少为二。}
+\end{equation}
+在开关 $(I_l,O_l)$ 期间，途径只经过 $\bar I_l$ 和 $O_l$。
+所以每个开关在每个位置至多增加一个经过的选项，并且只在与其中心距离至多为一的位置增加。
+
+\begin{example}\label{ex:lg-two}
+设对某个位置 $c$ 有 $v_c=v_{c+3}$ 和 $u_c=v_{c-2}$。
+那么 $c$ 处的两个选项都与别处的一个顶点冲突，所以除非这两个顶点中有一个也改变，$c$ 处的交换没有用。
+这里 $I=v_c$ 和 $O=u_c$ 组成一个开关，它从 $B=v_{c+3}\doteq I$ 通到 $C=v_{c-2}\doteq O$。
+这两个等式说的是
+\[
+a_{c+1}+a_{c+2}+a_{c+3}=0,\qquad a_{c-1}+a_{c+1}=0.
+\]
+它们互相独立：$a_{c-1}$ 和 $a_{c+2}$ 处的系数组成一个行列式为 $-1$ 的矩阵。
+随机的圆排列同时满足这两个等式的概率是 $1/N^2$ 量级。
+$c$ 有 $N$ 种取法，所以这样的位置预计不会出现。
+\end{example}
+
+\paragraph{指标集}
+我们需要一套记号来表示这样的等式。
+设 $c$ 是一个位置，$N\ge40$，$\xi$ 是位置 $p$ 处的一个选项，这个位置与 $c$ 的距离至多为六。
+它相对于 $c$ 的\emph{指标集}是
+\[
+J(v_p)=\{c-8,\dots,p\},\qquad J(u_p)=\{c-8,\dots,p-1\}\cup\{p+1\}.
+\]
+所以 $\xi$ 的值是 $v_{c-9}+\sum_{i\in J(\xi)}a_i$。
+对两个这样的选项，我们用 $\xi-\eta$ 表示线性型
+\[
+\sum_{i\in J(\xi)\setminus J(\eta)}a_i-\sum_{i\in J(\eta)\setminus J(\xi)}a_i
+\]
+其中各步是变量。
+它的系数是 $0$、$1$ 和 $-1$，并且如果让指标集从更左边的另一个指标开始，它不变。
+线性型的\emph{支集}是系数不为零的指标组成的集合。
+所以 $\xi-\eta$ 的支集是 $J(\xi)$ 和 $J(\eta)$ 的对称差。
+
+$J(v_p)$ 和 $J(u_p)$ 都有 $p-c+9$ 个元素。
+所以对位置 $p$ 和 $p'$ 处的选项，它们的差的支集至少有 $|p-p'|$ 个元素，并且对任何两个不同的选项，这个支集非空。
+表~\ref{tab:lg-index} 列出四个指标 $c-1,c,c+1,c+2$ 中哪些属于指标集。
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+位置 $p$ & $J(v_p)$ & $J(u_p)$\\
+\midrule
+$p\le c-2$ & 无 & 无；当 $p=c-2$ 时为 $c-1$\\
+$p=c-1$ & $c-1$ & $c$\\
+$p=c$ & $c-1,\ c$ & $c-1,\ c+1$\\
+$p=c+1$ & $c-1,\ c,\ c+1$ & $c-1,\ c,\ c+2$\\
+$p\ge c+2$ & 全部四个 & 全部四个；当 $p=c+2$ 时为 $c-1,\ c,\ c+1$\\
+\bottomrule
+\end{tabular}
+\caption{指标集在 $\{c-1,c,c+1,c+2\}$ 中的部分。}
+\label{tab:lg-index}
+\end{table}
+
+由此读出关于指标集的两个事实。
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:lg-centre} 只有位置 $c$ 处的两个选项恰好含有这四个指标中的两个，并且这两对指标不同。
+\item\label{it:lg-sides} 在两个指标 $c$ 和 $c+1$ 中，$p\le c-2$ 处的选项一个也不含，$p\ge c+2$ 处的选项两个都含，$p=c$ 处的选项恰好含一个。
+\end{enumerate}
+
+\paragraph{线段}
+考虑 $m$ 个开关 $(I_1,O_1),\dots,(I_m,O_m)$，它们的中心 $c_1,\dots,c_m$ 两两的距离至少为五，再考虑另外两个选项 $B$ 和 $C$。
+设 $B$ 的位置到最近的中心的距离至多为五，$C$ 的位置到最近的中心的距离至多为四。
+我们把 $B$ 归给离它最近的中心 $c_\beta$，把 $C$ 归给离它最近的中心 $c_\gamma$。
+如果有两个中心离一个位置最近，就取沿指标增大的方向位于这个位置之前的那个中心。
+对每个 $l$，设\emph{线段} $F_l$ 由指标 $p$ 和 $p+1$ 组成，其中 $p=c_l$，或者 $p$ 是从 $c_l$ 到归给 $c_l$ 的某个选项的短弧上的任一位置。
+所以 $F_l$ 是一个含有 $c_l$ 和 $c_l+1$ 的区间。
+这些线段有以下性质。
+\begin{equation}\label{eq:lg-sep}
+\text{如果~}l\ne l'\text{，那么~}F_{l'}\text{~不含~}c_l-1,\ c_l,\ c_l+1,\ c_l+2\text{~中的任何一个。}
+\end{equation}
+事实上，设 $p$ 是从 $c_{l'}$ 到归给 $c_{l'}$ 的某个选项的短弧上的一个位置。
+因为 $c_{l'}$ 离这段弧的端点最近，它离 $p$ 也最近。
+$c_l$ 和 $c_{l'}$ 的距离至少为五，所以 $p$ 和 $c_l$ 的距离至少为三。
+因此 $p$ 和 $p+1$ 都不是这四个指标之一。
+
+由~\eqref{eq:lg-delta} 和~\eqref{eq:lg-sep}，$\Delta_1,\dots,\Delta_m$ 的支集两两不交，$\Delta_l$ 的支集是 $\{c_l,c_l+1\}$ 的一个非空子集。
+$B-I_\beta$ 的支集含于 $F_\beta$，$O_\gamma-C$ 的支集含于 $F_\gamma$。
+所以线性型
+\begin{equation}\label{eq:lg-forms}
+\Lambda_1=(B-I_\beta)+\sum_{l<\beta}\Delta_l,\qquad
+\Lambda_2=(O_\gamma-C)+\sum_{l>\gamma}\Delta_l
+\end{equation}
+是支集互不相交的线性型之和，它们的系数是 $0$、$1$ 和 $-1$。
+如果
+\begin{equation}\label{eq:lg-ends}
+B\doteq I_1,\qquad O_l\doteq I_{l+1}\ (1\le l<m),\qquad O_m\doteq C,
+\end{equation}
+那么这两个线性型的值都是 $0$，因为 $I_\beta$ 和 $I_1$ 的值相差 $\Delta_1+\dots+\Delta_{\beta-1}$，$C$ 和 $O_\gamma$ 的值相差 $\Delta_{\gamma+1}+\dots+\Delta_m$。
+
+下一个引理说明，如果没有一组交换能修复圆排列，会发生什么。
+要么有一条由不同地方的开关组成的长链，要么有一条较短的链，它的两端都回到链本身。
+链上的每个开关用去一个等式。
+在较短的情形，两端给出另外两个等式 $\Lambda_1=0$ 和 $\Lambda_2=0$，引理说这两个等式互相独立。
+
+\begin{lemma}\label{lem:lg-routes}
+设 $b\ge4$，$N\ge10b$，并设圆排列不可修复。
+那么以下两条中至少有一条成立。
+\begin{enumerate}[label=(\roman*)]
+\item 有 $b$ 个开关，它们的中心两两的距离至少为五，并且对 $1\le l<b$ 有 $O_l\doteq I_{l+1}$。
+\item 对某个满足 $1\le m<b$ 的 $m$，有 $m$ 个中心两两距离至少为五的开关，以及选项 $B$ 和 $C$，它们到最近的中心的距离分别至多为五和至多为四，使得~\eqref{eq:lg-ends} 成立，并且 $(\Lambda_1,\Lambda_2)$ 的系数矩阵有某两列的行列式为 $1$ 或 $-1$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+取引理~\ref{lem:lg-walk} 的闭途径和它的周期开关序列。
+\emph{连段}是指一段连续的开关，它们的中心两两的距离至少为五。
+因为 $N\ge10b\ge40$，一个中心附近的指标集不会绕过整个圆周。
+如果某个连段有 $b$ 个开关，那么~(i) 成立。
+否则，设 $m<b$ 是连段的最大长度，并把一个这样长的连段编号为 $(I_1,O_1),\dots,(I_m,O_m)$。
+令 $B=O_0$，$C=I_{m+1}$。
+那么~\eqref{eq:lg-ends} 成立，依据是~\eqref{eq:lg-chain}。
+因为这个连段不能延长，$c_0$ 和 $c_{m+1}$ 到连段的某个中心的距离都至多为四。
+$O_0$ 的位置与 $c_0$ 的距离至多为一。
+所以 $B$ 和 $C$ 满足~(ii) 中的距离条件。
+
+设 $\Sigma_1$ 和 $\Sigma_2$ 是 $\Lambda_1$ 和 $\Lambda_2$ 的支集。
+如果它们非空且不同，那么有某个指标恰好属于其中一个。
+这个指标和另一个支集中的任一指标给出行列式为 $\pm1$ 的两列。
+所以我们证明 $\Sigma_1$ 和 $\Sigma_2$ 非空，并且至少对一个长为 $m$ 的连段，它们不同。
+
+\emph{支集非空。}
+如果 $\beta>1$，那么 $\Sigma_1$ 包含 $\Delta_1$ 的支集。
+如果 $\beta=1$，那么 $\Sigma_1$ 是 $B-I_1$ 的支集，并且 $B\ne I_1$，因为它们的位置的距离至少为二。
+对 $\Sigma_2$ 的论证相同，只需改用 $\Delta_m$ 和 $O_m-C$。
+
+\emph{情形 $m\ge2$。}
+我们先证明，除非 $\beta=m$ 且 $\gamma=1$，这两个支集不同。
+设 $\beta<m$。
+由~\eqref{eq:lg-sep}，$\Sigma_1$ 既不含 $c_m$，也不含 $c_m+1$。
+如果 $\gamma<m$，那么 $\Sigma_2$ 包含 $\Delta_m$ 的支集，所以 $\Sigma_1\ne\Sigma_2$。
+如果 $\gamma=m$，那么 $\Sigma_2\subseteq F_m$ 既不含 $c_1$，也不含 $c_1+1$，而 $\Sigma_1$ 含有其中一个：当 $\beta>1$ 时，它来自 $\Delta_1$ 的支集；当 $\beta=1$ 时，由事实~\ref{it:lg-sides} 得到，因为 $B$ 与 $c_1$ 的距离至少为二。
+再设 $\beta=m$ 且 $\gamma>1$。
+那么 $\Sigma_1$ 包含 $\Delta_1$ 的支集，而 $\Sigma_2$ 既不含 $c_1$，也不含 $c_1+1$。
+所以在所有这些情形都有 $\Sigma_1\ne\Sigma_2$。
+
+还剩下 $\beta=m$ 且 $\gamma=1$ 的情形。
+设 $\Sigma_1=\Sigma_2$。
+考虑四个指标 $c_1-1,\dots,c_1+2$，以及相对于 $c_1$ 的指标集。
+由~\eqref{eq:lg-sep}，在这四个指标上，$\Sigma_1$ 与 $\Delta_1=O_1-I_1$ 的支集一致，$\Sigma_2$ 与 $O_1-C$ 的支集一致。
+所以在这四个指标上，$J(I_1)$ 和 $J(C)$ 与 $J(O_1)$ 的对称差相同，因此它们在那里一致。
+由事实~\ref{it:lg-centre}，$C$ 和 $I_1$ 是同一个选项。
+于是 $\Sigma_2$ 是 $\Delta_1,\dots,\Delta_m$ 的支集的并，$\Sigma_1$ 是 $\Delta_1,\dots,\Delta_{m-1}$ 的支集和 $B-I_m$ 的支集的并。
+所以 $B-I_m$ 和 $\Delta_m=O_m-I_m$ 的支集相同，$B$ 和 $O_m$ 相对于 $c_m$ 的指标集也相同。
+因此 $B$ 和 $O_m$ 是同一个选项。
+
+我们已经证明，$\Sigma_1=\Sigma_2$ 蕴含作为选项的等式 $I_{m+1}=I_1$ 和 $O_m=O_0$。
+这时 $(I_2,O_2),\dots,(I_{m+1},O_{m+1})$ 又是一个长为 $m$ 的连段，因为它的中心是同样的那些。
+假设 $\Sigma_1=\Sigma_2$ 对每个长为 $m$ 的连段都成立。
+那么我们对这个连段和后面的所有连段重复这个论证。
+对上面这个连段，$B$ 和 $C$ 的角色由 $O_1$ 和 $I_{m+2}$ 担任，所以论证给出 $I_{m+2}=I_2$ 和 $O_{m+1}=O_1$。
+这样继续下去，对所有 $l\ge1$ 得到 $I_{l+m}=I_l$ 和 $O_{l+m}=O_l$。
+所以途径只用到开关 $(I_1,O_1),\dots,(I_m,O_m)$。
+它们的中心两两的距离至少为五，所以没有位置同时与其中两个中心的距离至多为一。
+因此途径在每个位置至多经过一个选项，这与途径的取法矛盾。
+
+\emph{情形 $m=1$。}
+记 $c=c_1$。
+那么 $\Sigma_1$ 是 $B-I_1$ 的支集，$\Sigma_2$ 是 $O_1-C$ 的支集。
+假设它们相等。
+那么 $B-C$ 的支集等于 $I_1-O_1$ 的支集，我们把它记作 $\Sigma$。
+设 $p$ 和 $p'$ 是 $B$ 和 $C$ 的位置。
+由~\eqref{eq:lg-chain}，$p$ 与 $c$ 的距离至少为二，$p'$ 与 $O_1$ 的位置的距离至少为二。
+\begin{itemize}
+\item 如果 $O_1$ 的位置是 $c$，那么 $\Sigma=\{c,c+1\}$。
+$p$ 和 $p'$ 都或者至多为 $c-2$，或者至少为 $c+2$。
+如果它们在 $c$ 的同一侧，那么由事实~\ref{it:lg-sides}，$J(B)$ 和 $J(C)$ 在 $c$ 和 $c+1$ 上一致。
+所以它们在不同侧，$|p-p'|\ge4>|\Sigma|$。
+\item 如果 $O_1=v_{c+1}$，那么 $\Sigma=\{c+1\}$。
+这里 $p\le c-2$ 或 $p\ge c+2$，并且 $p'\le c-1$ 或 $p'\ge c+3$。
+由表~\ref{tab:lg-index}，位置至多为 $c-1$ 的选项不含指标 $c+1$，位置至少为 $c+2$ 的选项含有它。
+所以 $p$ 和 $p'$ 在不同侧，$|p-p'|\ge3>|\Sigma|$。
+\item 如果 $O_1=v_{c-1}$，那么 $\Sigma=\{c\}$。
+这里 $p\le c-2$ 或 $p\ge c+2$，并且 $p'\le c-3$ 或 $p'\ge c+1$。
+位置至多为 $c-2$ 的选项不含指标 $c$，位置至少为 $c+1$ 的选项含有它。
+所以仍有 $|p-p'|\ge3>|\Sigma|$。
+\end{itemize}
+但 $B-C$ 的支集至少有 $|p-p'|$ 个元素，每种情形都得到矛盾。
+\end{proof}
+
+\subsection{和给定的间隙}\label{sec:lg-gaps}
+
+在引理~\ref{lem:lg-routes} 中，线段内的项和等式~\eqref{eq:lg-ends} 决定了相邻两个线段之间各步的和。
+本小节估计随机的圆排列具有这些和的概率的上界。
+
+\paragraph{设定}
+从这里到第~\ref{sec:lg-first}~节末尾，$G$ 是有限群，并且 $n\ge2^{96}$。
+引理~\ref{lem:lg-ball}、\ref{lem:lg-gaps} 和~\ref{lem:lg-place} 还假设
+\begin{equation}\label{eq:lg-spread}
+|A\setminus H|\ge n/2048\quad\text{对 $G$ 的每个阶小于 $4.1n$ 的子群 $H$ 成立。}
+\end{equation}
+$H=G$ 的情形说明 $g\ge4.1n$。
+设 $X$ 是由 $A$ 的元素组成的序列，当 $\sum A\ne0$ 时末尾再加一项 $-\sum A$。
+所以 $X$ 有 $N\in\{n,n+1\}$ 个非零的项，和为 $0$，并且至多有一个值出现两次。
+我们把这 $N$ 项看作可区分的，即使其中有两项的值相同。
+令
+\[
+t=\lceil\log_2N\rceil,\qquad b=40t,\qquad \rho=0.244.
+\]
+那么 $t\ge96$，并且 $t\le1+\log_2N$。
+当 $j\le3$ 时，函数 $(1+\log_2N)^j/N$ 在 $N\ge2^{96}$ 上递减。
+所以
+\begin{equation}\label{eq:lg-num}
+\frac{t^3}N\le\frac{97^3}{2^{96}}<2\cdot10^{-23},\qquad (64t+2)b+10=2560t^2+80t+10\le2600t^2\le10^{-20}n.
+\end{equation}
+
+\begin{lemma}\label{lem:lg-ball}
+从 $X$ 中去掉至多 $2600t^2$ 项得到 $W$，并设 $M=|W|$。
+设 $\chi$ 是 $G$ 的均匀随机的特征标，令
+\[
+\|\chi\|=\Bigl(\frac1M\sum_{a\in W}|1-\chi(a)|^2\Bigr)^{1/2}.
+\]
+那么对每个 $\lambda>0$，
+\[
+\mathbb E\exp(-\lambda\|\chi\|^2)\le\frac1{4.1n}+\frac{164}{M\sqrt\lambda}+\exp(-\lambda/4).
+\]
+\end{lemma}
+
+\begin{proof}
+我们先证明
+\begin{equation}\label{eq:lg-ball}
+\Pr(\|\chi\|\le\theta)\le\frac1{4.1n}+\frac{184\,\theta}M\qquad(0<\theta\le1/2).
+\end{equation}
+如果 $a$ 和 $a'$ 的值相同，$\chi(a)\overline{\chi(a')}$ 对所有特征标的平均值是 $1$，否则是 $0$。
+在 $W$ 的项组成的有序对中，至多有 $M+2$ 对的两项值相同。
+所以 $|M^{-1}\sum_{a\in W}\chi(a)|^2$ 的平均值至多为 $(M+2)/M^2$。
+如果 $\|\chi\|\le1/2$，那么 $M^{-1}\sum_{a\in W}\chi(a)$ 的实部是 $1-\|\chi\|^2/2\ge7/8$。
+因此
+\begin{equation}\label{eq:lg-half}
+\Pr(\|\chi\|\le1/2)\le\frac{64}{49}\cdot\frac{M+2}{M^2}\le\frac4{3M}.
+\end{equation}
+令 $\delta=1/46$。
+当 $\theta\ge\delta$ 时，界~\eqref{eq:lg-half} 蕴含~\eqref{eq:lg-ball}，因为 $184\,\delta=4$。
+
+设 $\theta<\delta$，设 $D$ 是满足 $\|\chi\|\le\theta$ 的特征标的集合，并设 $|D|>g/(4.1n)$。
+设 $\langle D\rangle$ 是 $D$ 生成的特征标群，$K$ 是所有这些特征标在 $G$ 中的核的交。
+那么 $|K|=g/|\langle D\rangle|<4.1n$。
+由~\eqref{eq:lg-spread} 和~\eqref{eq:lg-num}，$W$ 至少有 $n/2048-2600t^2\ge n/4096$ 项不属于 $K$。
+对 $a\notin K$，$|1-\chi(a)|^2$ 对 $\chi\in\langle D\rangle$ 的平均值是 $2$。
+所以 $\|\chi\|^2$ 在 $\langle D\rangle$ 上的平均值至少为 $2n/(4096M)\ge\delta^2$，因为 $M\le n+1$。
+因此有某个 $\chi\in\langle D\rangle$ 满足 $\|\chi\|\ge\delta$。
+
+三角不等式给出 $\|\chi\psi\|\le\|\chi\|+\|\psi\|$，并且 $D=D^{-1}$。
+因为 $D$ 生成 $\langle D\rangle$，所以有一个序列 $1=\chi_0,\chi_1,\dots,\chi_\ell$，其中 $\|\chi_\ell\|\ge\delta$，并且每个特征标都是前一个乘以 $D$ 的一个元素。
+取一个最短的这样的序列。
+那么 $\ell\theta\ge\delta$，并且当 $j<\ell$ 时 $\|\chi_j\|<\delta$。
+满足 $0\le3j<\ell$ 的各个集合 $\chi_{3j}D$ 两两不交，因为如果有两个相交，从 $\chi_{3j}$ 到后面的 $\chi_{3j'}$ 就只需两步，而最短序列至少要用三步。
+这样的集合至少有 $\ell/3\ge\delta/(3\theta)$ 个。
+它们的元素都满足 $\|\cdot\|<\delta+\theta<1/2$。
+所以~\eqref{eq:lg-half} 给出
+\[
+\Pr(\chi\in D)\le\frac{3\theta}\delta\cdot\frac4{3M}=\frac{184\,\theta}M,
+\]
+于是~\eqref{eq:lg-ball} 成立。
+
+最后，$\mathbb E\exp(-\lambda\|\chi\|^2)=\int_0^\infty2\lambda\theta \exp(-\lambda\theta^2)\Pr(\|\chi\|\le\theta)\,d\theta$。
+当 $\theta\le1/2$ 时用~\eqref{eq:lg-ball}，当 $\theta>1/2$ 时用平凡的上界 $1$。
+由此得到的三个积分分别至多为 $1/(4.1n)$、$\frac{184}M\cdot\frac{\sqrt\pi}{2\sqrt\lambda}\le\frac{164}{M\sqrt\lambda}$ 和 $\exp(-\lambda/4)$。
+\end{proof}
+
+\begin{lemma}\label{lem:lg-gaps}
+设 $1\le h\le b$。
+从 $X$ 中去掉固定的一组项，其项数至少为 $h$、至多为 $2b+10$，并把其余的项均匀随机地排列。
+设 $z_1,\dots,z_h\in G$。
+对每个由正整数组成、和等于其余项数的向量 $(s_1,\dots,s_h)$，把这个排列依次切成 $h$ 个长度为这些数的相连的\emph{间隙}，并考虑对每个 $i$ 第 $i$ 个间隙的和都是 $z_i$ 的概率。
+这些概率对所有向量 $(s_1,\dots,s_h)$ 的和至多为
+\[
+\frac{2\rho^{h-1}}{(h-1)!}.
+\]
+\end{lemma}
+
+这个上界的大小符合预期。
+长度向量约有 $N^{h-1}/(h-1)!$ 个。
+前 $h-1$ 个间隙的和在 $G$ 中应当接近均匀，所以每个向量的贡献应当约为 $g^{-(h-1)}$。
+由~\eqref{eq:lg-spread}，$N/g$ 至多约为 $1/4.1<0.244$。
+
+\begin{proof}
+我们先只计入每个间隙都长的向量，再加上短间隙。
+
+\emph{长间隙。}
+设 $W$ 有 $M$ 项，它由 $X$ 去掉至少 $h$ 项、至多 $2600t^2$ 项得到。
+那么 $M\ge(1-10^{-20})N$，并且 $M+h-1\le N$。
+把 $W$ 均匀随机地排列。
+我们证明，对每个 $i$ 都满足 $s_i\ge64t$ 的所有向量，概率之和至多为
+\begin{equation}\label{eq:lg-long}
+\frac{2\rho_0^{h-1}}{(h-1)!},\qquad\rho_0=0.24391.
+\end{equation}
+当 $h=1$ 时只有一个向量，结论平凡，所以设 $h\ge2$。
+
+我们用独立的选取代替随机排列，因为这样概率就是对各项的乘积。
+在单形 $\{\omega_1+\dots+\omega_h=1,\ \omega_i\ge0\}$ 中取一个均匀随机的点 $\omega$。
+给定 $\omega$，把 $W$ 的每一项独立地以概率 $\omega_i$ 放入间隙 $i$。
+设 $s_i$ 是间隙 $i$ 中的项数。
+对实数 $x_i>-1$，我们有
+\begin{equation}\label{eq:lg-dirichlet}
+\mathbb E\prod_{i=1}^h\omega_i^{x_i}=\frac{\Gamma(h)\prod_i\Gamma(1+x_i)}{\Gamma(h+\sum_ix_i)}.
+\end{equation}
+为了看出这一点，设 $\varepsilon_1,\dots,\varepsilon_h$ 是均值为 $1$ 的独立指数随机变量，$\varepsilon$ 是它们的和。
+点 $(\varepsilon_i/\varepsilon)_i$ 在单形上均匀分布，并且与 $\varepsilon$ 独立，所以 $\mathbb E\prod\varepsilon_i^{x_i}$ 等于~\eqref{eq:lg-dirichlet} 的左边与 $\mathbb E\,\varepsilon^{\sum x_i}$ 的乘积。
+由~\eqref{eq:lg-dirichlet}，每个由非负整数组成、和为 $M$ 的向量 $(s_1,\dots,s_h)$ 的概率是
+\[
+\frac{M!}{\prod_is_i!}\,\mathbb E\prod_i\omega_i^{s_i}=\binom{M+h-1}{h-1}^{-1}.
+\]
+给定这个向量，把 $W$ 的项分配到这些大小的间隙的所有方式是等可能的，这与切开随机排列的情形相同。
+设 $\mathcal E$ 是对每个 $i$ 间隙 $i$ 的和都是 $z_i$ 的事件。
+那么所求的和是
+\[
+\binom{M+h-1}{h-1}\Pr\bigl(\mathcal E\text{，并且对每个~}i\text{~有~}s_i\ge64t\bigr).
+\]
+
+固定各项的一种分配方式，使每个 $i$ 都满足 $s_i\ge64t$。
+给定这种分配，$\omega$ 的密度与 $\prod_i\omega_i^{s_i}$ 成正比。
+所以 $\omega_i$ 的密度与 $x^{s_i}(1-x)^{M+h-2-s_i}$ 成正比。
+这是 $[0,1]$ 中 $M+h-1$ 个独立均匀点里第 $(s_i+1)$ 小的点的密度。
+因此 $\Pr(\omega_i<32t/M)=\Pr(Z\ge s_i+1)$，其中 $Z$ 服从二项分布，试验次数为 $M+h-1$，成功概率为 $32t/M$。
+$Z$ 的均值至多为 $33t$，所以 $\mathbb E\,2^Z\le \exp(33t)$，并且
+\[
+\Pr(Z\ge64t)\le2^{-64t}\exp(33t)<2^{-16t}.
+\]
+对 $h\le40t$ 个指标 $i$ 求和，结果小于 $1/2$。
+所以，给定各项的分配，所有 $\omega_i\ge32t/M$ 同时成立的概率至少为 $1/2$。
+事件 $\mathcal E$ 和长度 $s_i$ 只取决于这种分配，所以对 $\omega$ 附加的条件至多损失因子 $2$。
+因此所求的和至多为
+\begin{equation}\label{eq:lg-twice}
+2\binom{M+h-1}{h-1}\Pr\bigl(\mathcal E\text{，并且对每个~}i\text{~有~}\omega_i\ge32t/M\bigr).
+\end{equation}
+
+现在固定 $\omega$，使每个 $i$ 都满足 $\omega_i\ge32t/M$。
+设 $\chi_1,\dots,\chi_h$ 是 $G$ 的独立的均匀随机特征标。
+由 $G^h$ 上的 Fourier 反演和各项的独立性，得到
+\[
+\Pr(\mathcal E\mid\omega)=\mathbb E\,\prod_i\overline{\chi_i(z_i)}\prod_{a\in W}\sum_i\omega_i\chi_i(a)
+\le\mathbb E\prod_{a\in W}\Bigl|\sum_i\omega_i\chi_i(a)\Bigr|.
+\]
+对绝对值为 $1$ 的复数 $\zeta_i$，
+\[
+\Bigl|\sum_i\omega_i\zeta_i\Bigr|^2=1-\frac12\sum_{i,j}\omega_i\omega_j|\zeta_i-\zeta_j|^2
+\le\exp\Bigl(-\frac12\sum_{i,j}\omega_i\omega_j|\zeta_i-\zeta_j|^2\Bigr).
+\]
+我们取平方根，对 $a\in W$ 相乘，并利用指数函数的凸性。
+所以这个乘积至多为
+\[
+\exp\Bigl(-\frac M4\sum_i\omega_i\sum_j\omega_j\|\overline{\chi_i}\chi_j\|^2\Bigr)
+\le\sum_i\omega_i\exp\Bigl(-\frac M4\sum_{j\ne i}\omega_j\|\overline{\chi_i}\chi_j\|^2\Bigr).
+\]
+固定 $i$ 和 $\chi_i$。
+满足 $j\ne i$ 的 $h-1$ 个特征标 $\overline{\chi_i}\chi_j$ 是独立且均匀的。
+我们对其中每一个应用引理~\ref{lem:lg-ball}，取 $\lambda=M\omega_j/4\ge8t$。
+那么 $\exp(-\lambda/4)\le \exp(-2t)\le N^{-2}$，并且
+\[
+\Pr(\mathcal E\mid\omega)\le\sum_i\omega_i\prod_{j\ne i}\bigl(\kappa_1+\kappa_2\,\omega_j^{-1/2}\bigr),
+\qquad\kappa_1=\frac1{4.1n}+\frac1{N^2},\quad\kappa_2=\frac{328}{M^{3/2}}.
+\]
+右边对每个 $\omega$ 都为正，所以它在整个单形上的期望是~\eqref{eq:lg-twice} 中概率的上界。
+设 $U$ 是由 $\tau$ 个不同于 $i$ 的指标组成的集合。
+由~\eqref{eq:lg-dirichlet}，
+\[
+\mathbb E\,\omega_i\prod_{j\in U}\omega_j^{-1/2}
+=\frac{\pi^{\tau/2}\,\Gamma(h)}{\Gamma(h+1-\tau/2)}
+\le\frac1h\bigl(\sqrt{\pi(h+1)}\bigr)^\tau.
+\]
+最后一步把 $\Gamma(x+\frac12)\le\sqrt x\,\Gamma(x)$ 用了 $\tau$ 次，这个不等式由 Cauchy--Schwarz 不等式推出。
+我们展开乘积，并对 $U$ 和 $i$ 求和。
+这个期望至多为 $\bigl(\kappa_1+\kappa_2\sqrt{\pi(h+1)}\bigr)^{h-1}$。
+
+因为 $M+h-1\le N$，\eqref{eq:lg-twice} 中的二项式系数至多为 $N^{h-1}/(h-1)!$。
+我们有 $N\kappa_1\le(1+\frac1n)/4.1+\frac1N$。
+因为 $328(N/M)^{3/2}\le329$ 且 $\pi(40t+1)\le144t$，还有
+\[
+N\kappa_2\sqrt{\pi(h+1)}\le329\cdot12\sqrt{t/N}<10^{-9}.
+\]
+两者之和小于 $\rho_0$，因为 $1/4.1<0.243903$。
+这就证明了~\eqref{eq:lg-long}。
+
+\emph{短间隙。}
+我们回到引理的设定。
+如果一个间隙的长度小于 $64t$，就称它是\emph{短的}。
+不会所有间隙都短，因为 $64tb$ 小于项数。
+固定 $j<h$ 个间隙作为短间隙，并固定它们的长度。
+我们先逐个间隙地放置短间隙中的项。
+当一个短间隙中除最后一项外的各项都已放好时，至多有两项能给出规定的和。
+这时至少还剩 $0.999N$ 项，所以各个短间隙都有规定的和的概率至多为 $(2/(0.999N))^j$。
+连同一开始去掉的项，我们至多去掉了 $2b+10+64tb\le2600t^2$ 项。
+给定短间隙中的项，其余的项的次序是均匀随机的，我们对 $h-j$ 个长间隙应用~\eqref{eq:lg-long}。
+短间隙的长度至多有 $(64t)^j$ 种取法。
+所以对所有向量的和至多为
+\[
+\sum_{j=0}^{h-1}\binom hj\Bigl(\frac{128t}{0.999N}\Bigr)^j\frac{2\rho_0^{h-j-1}}{(h-j-1)!}.
+\]
+这里
+\[
+\binom hj\frac1{(h-j-1)!}=\frac{h!}{(h-j)!}\cdot\binom{h-1}j\frac1{(h-1)!}\le b^j\binom{h-1}j\frac1{(h-1)!}.
+\]
+由二项式定理，这个和至多为 $\frac2{(h-1)!}\bigl(\rho_0+\frac{128tb}{0.999N}\bigr)^{h-1}$。
+由~\eqref{eq:lg-num}，$128tb/(0.999N)<10^{-19}$，所以括号中的数小于 $\rho$。
+\end{proof}
+
+\subsection{几乎含有全部元素的小子群}\label{sec:lg-first}
+
+\begin{lemma}\label{lem:lg-first}
+设 $G$ 是有限群，$n\ge2^{96}$。
+如果 $A$ 不可序列化，那么 $G$ 有一个子群 $H_0$，满足
+\[
+|H_0|<4.1n\qquad\text{且}\qquad|A\setminus H_0|<n/2048.
+\]
+\end{lemma}
+
+证明把 $X$ 的各项随机地排成圆排列，并估计引理~\ref{lem:lg-routes} 中每种情形的概率的上界。
+我们来数一串开关的各个线段在圆周上有多少种摆放方式。
+
+一个\emph{图样}由 $h$ 个有编号、长度给定的块和一组等式组成，这些等式是属于这些块的选项之间的等式。
+各块的总长度至少为 $h$，至多为 $2b+10$。
+一个\emph{放置}把这些块作为互不相交的区间放在 $\Z_N$ 上，使任何两个相继的块之间至少有一个指标。
+如果一个块的第一个指标是 $i$，它的\emph{起点}就是顶点 $v_{i-1}$。
+如果一个选项的值等于某个块的起点加上这个块内若干步的和，就说这个选项属于这个块。
+我们要求，这些等式和块内的项决定任何两个块的起点之差。
+
+\begin{lemma}\label{lem:lg-place}
+假设~\eqref{eq:lg-spread}，并把 $X$ 的各项均匀随机地放在 $\Z_N$ 上。
+给定一个有 $h\le b$ 个块的图样，并设 $\mathcal L$ 是关于块内各项的一个条件，对每个固定的放置，它成立的概率至多为 $\alpha$。
+那么存在某个放置使这些等式和 $\mathcal L$ 都成立的概率至多为
+\[
+2\alpha N\rho^{h-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+一个放置由第一个块的第一个指标、各块的循环次序，以及由相继两块之间的 $h$ 个正的指标个数组成的向量给出。
+第一个指标有 $N$ 种取法，循环次序有 $(h-1)!$ 种。
+对每个放置，把各块内的项逐块读出，得到的序列有相同的分布，并且给定这个序列，其余的项的次序是均匀随机的。
+所以我们可以对所有长度向量一次性地固定这个序列。
+固定上面的前两项数据，以及一个使 $\mathcal L$ 成立的块内各项的序列。
+因为各块的起点有给定的差，相继两块之间各步的和是给定的，它与这些步的个数无关。
+如果这些要求互相矛盾，就没有这一类放置满足这些等式。
+对所有长度向量，给定的和都相同。
+所以引理~\ref{lem:lg-gaps} 适用，不同向量的概率之和至多为 $2\rho^{h-1}/(h-1)!$。
+对块内的项取平均，得到因子 $\alpha$，再对 $N(h-1)!$ 种取法求和。
+\end{proof}
+
+\begin{proof}[引理~\ref{lem:lg-first} 的证明]
+假设没有这样的子群。
+那么~\eqref{eq:lg-spread} 成立。
+把 $X$ 的各项均匀随机地放在 $\Z_N$ 上。
+如果得到的圆排列没有两个相等的相邻步，并且可修复，那么一组同时进行的交换使它变成简单的。
+如果 $\sum A=0$，我们从任一顶点开始读这个简单的圆排列。
+除最后一个部分和等于 $p_0=0$ 外，它的部分和两两不同，所以这是 $A$ 的序列化排列。
+如果 $\sum A\ne0$，我们删去添加的项，由定理~\ref{thm:delete} 得到 $A$ 的序列化排列。
+所以只需证明失败的概率小于 $1$。
+
+有两个相等的项相邻的概率至多为 $2/(N-1)$。
+除此以外，失败导致引理~\ref{lem:lg-routes} 的~(i) 或~(ii)，而由~\eqref{eq:lg-num} 有 $N\ge10b$。
+
+\emph{情形~(i)。}
+$b$ 个开关的类型有 $4^b$ 种选法。
+对其中每一种，线段 $\{c_l,c_l+1\}$ 和等式 $O_l\doteq I_{l+1}$ 组成一个有 $b$ 个块的图样。
+各中心两两的距离至少为五，所以相继的块之间至少有三个指标。
+由引理~\ref{lem:lg-place}，取 $\alpha=1$，(i) 的概率至多为
+\begin{equation}\label{eq:lg-long-route}
+4^b\cdot2N\rho^{b-1}=8N(4\rho)^{b-1}\le\frac8{0.976}\,(2\cdot0.976^{40})^t\le8.2\cdot0.76^{96}<10^{-10}.
+\end{equation}
+这里需要 $4\rho<1$，这就是~\eqref{eq:lg-spread} 中取常数 $4.1$ 的原因。
+
+\emph{情形~(ii)。}
+固定满足 $1\le m<b$ 的 $m$。
+我们选取 $m$ 个开关的类型、下标 $\beta$、$B$ 的种类和相对于 $c_\beta$ 的位置，以及 $C$ 的同样数据。
+至多有
+\[
+4^m\cdot(m\cdot11\cdot2)\cdot(m\cdot9\cdot2)=396\,m^24^m
+\]
+种取法。
+它们决定线段 $F_1,\dots,F_m$ 的形状，这些线段合起来至多有 $2m+5+4\le2b+10$ 个指标。
+如果 $m=1$，就只有一个块，它至多占 $N$ 个指标中的 $11$ 个。
+设 $m\ge2$，考虑沿指标增大的方向相继的两个中心 $c<c'$。
+如果它们的线段中至多有一个伸进它们之间的弧，那么~\eqref{eq:lg-sep} 说明，$c+2$ 或 $c'-1$ 不属于任何线段。
+所以两个线段之间至少有一个指标。
+假设两个线段都伸进这段弧。
+那么 $B$ 和 $C$ 中有一个位于弧上的位置 $p$ 并归给 $c$，另一个位于弧上的位置 $p'$ 并归给 $c'$。
+由取最近中心的规则，$p<p'$。
+$c$ 的线段以指标 $p+1$ 结束，$c'$ 的线段从指标 $p'$ 开始。
+如果 $p'-p\ge3$，它们之间至少有一个指标。
+如果 $p'-p\in\{1,2\}$，我们把两个线段合并成一个块，如例~\ref{ex:lg-joined} 所示。
+这时 $p'-p$ 的值固定了 $c$ 和 $c'$ 的距离。
+这种情况至多对一对相继的中心发生。
+所以每种取法至多给出一个有 $m$ 个块的图样，并且当 $m\ge2$ 时，再给出两个有 $m-1$ 个块的图样。
+两个线段的选项都属于合并后的块，$\Lambda_1$ 和 $\Lambda_2$ 仍只涉及块内的步。
+在每个图样中，等式 $O_l\doteq I_{l+1}$ 连接所有的块，所以它们决定起点之间的差。
+
+设 $\mathcal L$ 是 $\Lambda_1$ 和 $\Lambda_2$ 的值都为 $0$ 的条件。
+图样决定这两个线性型的系数。
+由引理~\ref{lem:lg-routes}，我们只需要其中有某两列的行列式为 $\pm1$ 的图样。
+固定两个这样的指标，并固定块中所有其他指标上的项。
+行列式为 $\pm1$ 的 $2\times2$ 整数矩阵的逆也是整数矩阵，所以这两个等式决定缺少的两项的值。
+至多有两个由项组成的有序对取到这些值，因为至多有一个值出现两次。
+至少还剩 $0.999N$ 项，所以 $\mathcal L$ 成立的概率至多为
+\[
+\alpha=\frac2{0.999N(0.999N-1)}\le\frac{2.01}{N^2}.
+\]
+由引理~\ref{lem:lg-place}，(ii) 的概率至多为
+\begin{align*}
+&\sum_{m=1}^{b-1}396\,m^24^m\cdot\frac{4.02}N\,\rho^{m-1}+\sum_{m=2}^{b-1}396\,m^24^m\cdot\frac{4.02}N\cdot2\rho^{m-2}\\
+&\qquad\le\sum_{m=1}^{b-1}\frac{396\cdot4.02\,(4+32)\,m^2}N\le\frac{20\,000\,b^3}N<10^{-13}.
+\end{align*}
+这里用到 $4\rho<1$ 和 $\sum_{m<b}m^2\le b^3/3$，最后一步由~\eqref{eq:lg-num} 推出。
+所以失败的概率小于 $1$。
+\end{proof}
+
+\begin{example}\label{ex:lg-joined}
+设中心 $c=10$ 和 $c'=17$ 相继，$B$ 的位置是 $13$，$C$ 的位置是 $14$。
+那么 $B$ 归给 $10$，$C$ 归给 $17$。
+两个线段是 $\{10,\dots,14\}$ 和 $\{14,\dots,18\}$，它们有公共的指标 $14$。
+我们把它们合并成块 $\{10,\dots,18\}$。
+\end{example}
+
+\subsection{子群之外的元素}\label{sec:lg-return}
+
+设子群 $H$ 含有 $A$ 的除少数元素外的全部元素。
+我们先为 $A\cap H$ 的大部分元素找到序列化排列，再把 $A\setminus H$ 的元素分块插入。
+每一块短暂离开 $H$，然后回来。
+例~\ref{ex:lg-insert} 给出一次插入。
+
+\begin{lemma}[插入]\label{lem:lg-insert}
+设 $H$ 是 $G$ 的子群，非空集合 $A\setminus H$ 是集合 $T_0,T_1,\dots,T_\nu$ 的不交并，这些集合在 $G/H$ 中有以下性质。
+$T_0$ 没有像的和为 $0$ 的非空子集。
+对 $i\ge1$，集合 $T_i$ 非空，它的像的和为 $0$，但 $T_i$ 的非空真子集都没有这个性质。
+设 $E_1,\dots,E_\nu$ 是 $A\cap H$ 的两两不交的子集，满足 $\sum E_i=-\sum T_i$ 和 $|E_i|\le w$，并且 $E_i$ 没有和为 $0$ 的非空子集。
+令 $A'=(A\cap H)\setminus(E_1\cup\dots\cup E_\nu)$，并设 $|A'|\ge2$，且
+\begin{equation}\label{eq:lg-room}
+|A'|-\nu>w+(w+2)\Bigl(|A\setminus H|+\sum_i|E_i|+1\Bigr).
+\end{equation}
+如果 $A'$ 可序列化，那么 $A$ 可序列化。
+\end{lemma}
+
+\begin{proof}
+我们把一个排列的部分和称为它的顶点，并说步 $a$ 从 $a$ 之前的顶点走到 $a$ 之后的顶点。
+
+\emph{第一个排列。}
+取 $A'$ 的一个序列化排列，后面以任意次序接上 $T_0$ 的元素。
+如果 $\sum A'=0$ 且 $T_0\ne\varnothing$，就把 $A'$ 的最后一个元素移到末尾。
+我们断言，结果是 $A'\cup T_0$ 的序列化排列。
+$T_0$ 的部分和在 $G/H$ 中的像两两不同且都不为零，因为 $T_0$ 没有像的和为 $0$ 的非空子集。
+所以 $T_0$ 的各步之后的顶点都在 $H$ 之外，并且两两不同。
+$H$ 中的顶点就是 $A'$ 的序列化排列的顶点；如果我们把 $A'$ 的一个元素 $a$ 移到了末尾，就要去掉其中最后的顶点 $0$。
+这时最后一个顶点是 $a$ 与它前面的顶点之和。
+所以它与那个顶点在同一个陪集中，并且不同于那个顶点，而没有其他顶点在这个陪集中。
+
+在这个排列中，至多有 $|T_0|+1$ 个顶点在 $H$ 之外。
+$A'$ 中至少有 $|A'|-1$ 个元素是 $H$ 中两个顶点之间的步。
+我们把这些步称为\emph{自由的}。
+
+\emph{一次插入。}
+对 $i=1,\dots,\nu$，我们在一个自由步处插入 $T_i$ 和 $E_i$。
+设 $T_i=\{x_1,\dots,x_r\}$，$E_i=\{y_1,\dots,y_d\}$，次序任意。
+那么 $r\ge2$，因为 $T_i$ 的元素的像不为零。
+取一个自由步 $a$，它从顶点 $v$ 走到 $v+a$，并把它换成以下各步：
+\[
+x_1,\ y_1,\dots,y_d,\ a,\ x_2,\dots,x_r.
+\]
+它们的和是 $a$，所以排列的其余部分保持原来的顶点，而 $a$ 不再是自由的。
+新的顶点是
+\begin{align}
+&v+x_1+y_1+\dots+y_j&&(0\le j\le d),\label{eq:lg-before}\\
+&v+a+\textstyle\sum E_i+x_1+\dots+x_j&&(1\le j<r).\label{eq:lg-after}
+\end{align}
+由 $T_i$ 的极小性，对 $1\le j<r$，$x_1+\dots+x_j$ 的像都不为零且两两不同。
+所以所有新顶点都在 $H$ 之外，并且落在同一个陪集中的新顶点只有~\eqref{eq:lg-before} 中的那些和~\eqref{eq:lg-after} 中 $j=1$ 的那一个。
+\eqref{eq:lg-before} 中的 $d+1$ 个顶点两两不同，因为 $E_i$ 没有和为 $0$ 的非空子集。
+\eqref{eq:lg-after} 中 $j=1$ 的顶点等于~\eqref{eq:lg-before} 中的第 $j$ 个顶点，只在 $a=y_1+\dots+y_j-\sum E_i$ 时发生。
+当 $j=d$ 时这不可能，因为 $a\ne0$。
+所以这至多排除 $d\le w$ 个自由步 $a$。
+
+还需要避开旧的顶点。
+$H$ 中的旧顶点没有影响。
+设 $z$ 是 $H$ 之外的一个旧顶点。
+至多有 $d+2$ 个新顶点在陪集 $z+H$ 中。
+每个新顶点等于 $v$ 或 $v+a$ 加上一个与自由步无关的元素。
+不同的自由步从不同的顶点出发，到达不同的顶点。
+即使第一个顶点和最后一个顶点相等，这也成立，因为没有步到达第一个顶点，也没有步从最后一个顶点出发。
+所以这些新顶点中的每一个至多对一个自由步等于 $z$，从而 $z$ 至多排除 $d+2\le w+2$ 个自由步。
+
+在第 $i$ 次插入之前，$H$ 之外至多有 $|T_0|+1+\sum_{l<i}(|T_l|+|E_l|)$ 个旧顶点，这至多为 $|A\setminus H|+\sum_l|E_l|+1$。
+至少有 $|A'|-1-(i-1)\ge|A'|-\nu$ 个步是自由的。
+由~\eqref{eq:lg-room}，还剩下一个没有被排除的自由步。
+经过 $\nu$ 次插入，我们得到 $A$ 的序列化排列。
+\end{proof}
+
+\begin{example}\label{ex:lg-insert}
+在 $\Z_{40}$ 中取 $A=\{1,2,4,5,8,34\}$，设 $H$ 是偶数元素组成的子群。
+那么 $A\setminus H=\{1,5\}=T_1$，$\sum T_1=6$。
+因为 $34=-6$，我们取 $E_1=\{34\}$，并得到 $A'=\{2,4,8\}$。
+$A'$ 的序列化排列 $(2,4,8)$ 的顶点是 $0,2,6,14$。
+我们在从 $2$ 到 $6$ 的步 $4$ 处插入，得到 $(2,1,34,4,5,8)$。
+它的顶点是 $0,2,3,37,1,6,14$，新顶点 $3,37,1$ 都是奇数。
+\end{example}
+
+为了使用引理~\ref{lem:lg-insert}，我们需要集合 $E_i$。
+如果 $A\cap H$ 含有 $H$ 的一半以上的元素，那么三个元素的和就能取到每个目标。
+否则我们使用增长引理，并且需要 $H$ 没有几乎含有整个 $A\cap H$ 的真子群。
+所以我们取 $H$ 为 $H_0$ 的一个子群，使它的指数尽可能大。
+在证明中，$w_Q$ 是我们允许一个目标使用的元素个数，$f_Q$ 以 $n/2048$ 为单位给出 $A$ 中不属于 $H$ 的元素个数的上界。
+$f_Q$ 增长得足够快，使得指数更大的子群所漏掉的元素多于为 $H$ 作构造时用去的元素。
+
+\begin{lemma}\label{lem:lg-return}
+设 $n\ge2^{30}$，并设 $A$ 不可序列化。
+设 $H_0$ 是 $G$ 的有限子群，满足 $|H_0|\le4.1n$ 和 $1\le|A\setminus H_0|\le n/2048$。
+那么有子群 $H\le H_0$ 和不可序列化的集合 $A'\subseteq A\cap H$，满足 $|A'|\ge0.92n$。
+如果 $H=H_0$，那么 $|A'|\ge0.996n$。
+\end{lemma}
+
+\begin{proof}
+令 $R=n/2048$，并由下表给出 $f_Q$ 和 $w_Q$。
+\[
+\begin{array}{c|rrrr}
+Q&1&2&3&4\\\hline
+f_Q&1&8&8&64\\
+w_Q&12&12&3&3
+\end{array}
+\]
+在指数 $Q=[H_0:H]$ 至多为 $4$、并且满足 $|A\setminus H|\le f_QR$ 的子群 $H\le H_0$ 中，取指数最大的一个。
+群 $H_0$ 本身符合条件，所以这样的子群存在。
+记 $w=w_Q$。
+令 $T=A\setminus H$，它非空。
+从 $T$ 中逐个取走在 $G/H$ 中像的和为 $0$ 的极小非空子集，直到没有这样的子集为止。
+这就给出引理~\ref{lem:lg-insert} 中的集合 $T_1,\dots,T_\nu$ 和剩下的 $T_0$。
+当 $i\ge1$ 时，每个 $T_i$ 至少有两个元素，所以 $\nu\le|T|/2$。
+
+我们在下面证明，可以逐个取出两两不交的集合 $E_1,\dots,E_\nu\subseteq A\cap H$，满足 $\sum E_i=-\sum T_i$ 和 $|E_i|\le w$。
+如果 $E_i$ 有和为 $0$ 的非空子集，我们就删去这个子集，并重复这样做，直到没有这样的子集。
+在这个过程中，设 $S$ 是 $A\cap H$ 中尚未使用的元素的集合。
+在每个时刻都有
+\begin{equation}\label{eq:lg-kept}
+|S|\ge n-|T|-\nu w\ge n-\Bigl(1+\frac w2\Bigr)f_QR.
+\end{equation}
+对 $Q=1,2,3,4$，右边分别至少为 $0.996n$、$0.97n$、$0.99n$ 和 $0.92n$。
+最后，$S$ 就是引理~\ref{lem:lg-insert} 中的集合 $A'$。
+因为 $\nu\le|T|/2$ 且 $\sum|E_i|\le w|T|/2$，条件~\eqref{eq:lg-room} 由下式推出：
+\[
+n>2w+2+\Bigl((w+3)\Bigl(1+\frac w2\Bigr)+\frac12\Bigr)f_QR.
+\]
+$R$ 的系数是 $105.5$、$844$、$124$ 和 $992$，所以右边至多为 $26+992n/2048<n$。
+因为 $A$ 不可序列化，引理~\ref{lem:lg-insert} 说明 $A'$ 不可序列化，本引理得证。
+
+还需要找出集合 $E_i$。
+设 $z\in H$ 是一个目标，$S$ 如上。
+
+\emph{指数为 $3$ 或 $4$。}
+这里 $|H|/2\le4.1n/6<0.69n$，并且 $|S|\ge0.92n$。
+我们把 $z$ 写成 $S$ 中至多三个不同元素的和。
+如果 $|H|$ 是奇数，那么 $|S\cap(z-S)|\ge2|S|-|H|>1$，并且 $2x=z$ 只有一个解 $x\in H$。
+所以有某个 $x\in S$ 满足 $z-x\in S$ 和 $z-x\ne x$。
+如果 $|H|$ 是偶数，那么子群 $2H=\{2x:x\in H\}$ 至多有 $|H|/2$ 个元素，所以有某个 $x\in S$ 满足 $z-x\notin2H$。
+集合 $S\setminus\{x\}$ 有多于 $|H|/2$ 个元素，所以 $z-x=y+y'$，其中 $y,y'\in S\setminus\{x\}$。
+因为 $z-x\notin2H$，所以 $y\ne y'$。
+
+\emph{指数为 $1$ 或 $2$。}
+这里 $|S|\ge0.97n$。
+我们先证明，对 $H$ 的每个真子群 $K$ 都有 $|S\setminus K|>R$。
+如果 $[H_0:K]\ge5$，那么 $|K|\le0.82n$，$|S\setminus K|\ge0.15n$。
+否则 $[H_0:K]=Q'$，其中 $Q<Q'\le4$，$H$ 的取法给出 $|A\setminus K|>f_{Q'}R$。
+由~\eqref{eq:lg-kept}，$A$ 至多有 $(1+w/2)f_QR=7f_QR$ 个元素在 $S$ 之外。
+当 $Q=1$ 时，这给出 $|S\setminus K|>8R-7R=R$。
+当 $Q=2$ 时，指数 $Q'$ 是 $2$ 的倍数，所以 $Q'=4$，$|S\setminus K|>64R-56R=8R$。
+
+对 $i\ge1$，设 $P_i\subseteq H$ 是 $S$ 中至多 $i$ 个不同元素的所有和组成的集合，其中包括空和 $0$。
+我们断言，对 $1\le i\le9$，
+\begin{equation}\label{eq:lg-step}
+|H\setminus P_i|\ge0.75n\quad\Longrightarrow\quad|P_{i+1}\setminus P_i|\ge0.27n.
+\end{equation}
+假设 $|P_{i+1}\setminus P_i|<0.27n$，并记 $P=P_i$。
+对每个 $p\in P$，固定 $S$ 中一个至多有 $i$ 个元素、和为 $p$ 的集合。
+设 $Y$ 是 $S$ 中属于这些集合中少于 $0.01n$ 个的元素组成的集合。
+$S$ 中至多有 $i|H|/(0.01n)\le3690$ 个元素不属于 $Y$。
+这个数小于 $R$，所以 $Y$ 不含于 $H$ 的任何真子群，从而 $Y$ 生成 $H$。
+并且 $|Y|\ge0.96n$。
+我们对 $P$ 和 $Y$ 估计引理~\ref{lem:lg-growth} 中的数 $e$ 和 $q$。
+如果 $p\in P$，而 $y\in Y$ 不属于为 $p$ 固定的集合，那么 $p+y\in P_{i+1}$。
+所以对每个 $y\in Y$，满足 $p+y\notin P$ 的元素 $p\in P$ 少于 $0.01n+0.27n$ 个，$e<0.28n$。
+对每个 $p\in P$，满足 $p+y\in P$ 的元素 $y\in Y$ 多于 $|Y|-i-0.27n$ 个，$q>|Y|-0.28n\ge0.68n>2e$。
+引理~\ref{lem:lg-growth} 给出
+\[
+|H\setminus P|\le\frac{e|Y|}{q-e}\le\frac{0.28n\,|Y|}{|Y|-0.56n}\le\frac{0.28\cdot0.96}{0.40}\,n<0.68n,
+\]
+因为 $x/(x-0.56n)$ 关于 $x$ 递减。
+所以 $|H\setminus P_i|<0.75n$，这就证明了~\eqref{eq:lg-step}。
+
+我们有 $|P_1|\ge|S|\ge0.97n$ 和 $|H|\le4.1n$。
+如果对所有 $i\le10$ 都有 $|H\setminus P_i|\ge0.75n$，那么~\eqref{eq:lg-step} 将给出 $|P_{10}|\ge(0.97+9\cdot0.27)n=3.4n$ 和 $|H\setminus P_{10}|\le0.7n$。
+所以有某个 $i\le10$ 满足 $|H\setminus P_i|<0.75n$。
+对每个 $a\in S$，满足 $z-a-a'\in P_i$ 的元素 $a'\in S$ 多于 $|S|-0.75n$ 个。
+所以有多于 $0.97\cdot0.22\,n^2>0.21n^2$ 个有序对 $(a,a')\in S^2$ 具有这个性质。
+其中至多有 $n$ 个满足 $a=a'$。
+和前面一样，为每个 $p\in P_i$ 固定一个和为 $p$ 的集合。
+对每个 $p$，满足 $a+a'=z-p$、并且 $a$ 或 $a'$ 属于为 $p$ 固定的集合的对至多有 $2i$ 个，所以这样的对总共至多有 $20\cdot4.1n=82n$ 个。
+因为 $83n<0.21n^2$，还剩下某个对。
+于是 $z=p+a+a'$ 是 $S$ 中至多 $i+2\le12$ 个不同元素的和。
+\end{proof}
+
+\subsection{证明的完成}\label{sec:lg-end}
+
+\begin{proof}[定理~\ref{thm:large} 的证明]
+由引理~\ref{lem:lg-finite} 和注~\ref{rem:hom}，可以假设 $G$ 是有限群。
+设 $n\ge2^{96}$，并设 $A$ 不可序列化。
+我们构造有限群 $G_0>G_1>G_2>G_3$ 和不可序列化的集合 $A_j\subseteq G_j\setminus\{0\}$，使得
+\begin{equation}\label{eq:lg-density}
+|A_j|\ge0.92^{j+1}n\qquad\text{且}\qquad\frac{|A_j|}{|G_j|}>0.24\cdot1.84^j.
+\end{equation}
+当 $j=3$ 时，第二个不等式给出大于 $1.49$ 的密度，矛盾。
+
+\emph{第一对。}
+引理~\ref{lem:lg-first} 给出子群 $H_0$，满足 $|H_0|<4.1n$ 和 $|A\setminus H_0|<n/2048$。
+如果 $A\subseteq H_0$，我们取 $G_0=H_0$ 和 $A_0=A$，密度大于 $1/4.1>0.243$。
+否则我们由引理~\ref{lem:lg-return} 取 $G_0=H$ 和 $A_0=A'$。
+如果 $H=H_0$，密度大于 $0.996/4.1>0.242$。
+如果 $H\ne H_0$，那么 $|H|\le|H_0|/2<2.05n$，密度大于 $0.92/2.05>0.44$。
+
+\emph{下一对。}
+设 $j\le2$，并设已经给出 $G_j$ 和 $A_j$。
+令 $n_j=|A_j|$。
+那么 $|G_j|>n_j\ge0.92^3n>2^{95}$。
+由引理~\ref{lem:lg-dense}，$A_j$ 的密度小于 $0.87$。
+由引理~\ref{lem:lg-moderate}，$G_j$ 有某个真子群 $H_0$ 满足 $|A_j\setminus H_0|<n_j/2048$。
+这里 $|H_0|\le|G_j|/2<n_j/0.48<4.1n_j$。
+如果 $A_j\subseteq H_0$，我们取 $G_{j+1}=H_0$ 和 $A_{j+1}=A_j$。
+否则我们对 $A_j$ 和 $H_0$ 应用引理~\ref{lem:lg-return}，取 $G_{j+1}=H$ 和 $A_{j+1}=A'$。
+在这两种情形都有 $|A_{j+1}|\ge0.92n_j$ 和 $|G_{j+1}|\le|G_j|/2$，所以密度至少变为原来的 $1.84$ 倍。
+\end{proof}

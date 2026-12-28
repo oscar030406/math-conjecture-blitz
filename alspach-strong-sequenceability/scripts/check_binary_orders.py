@@ -274,7 +274,7 @@ def check_inequalities():
     line("d = 9, n = 172, 16 points", weight(9, 172, 16), "<", F(1, 16))
     line("d = 12, n = 1367, 64 points", weight(12, 1367, 64), "<", F(1, 1024))
     line("d = 12, fibre of 0 after the last step", F(61 * 11 + 1367 - 64, 62), ">", F(31))
-    line("f(128)", F(128, 3) - C * 8 * ROOT2[1], ">", F(15))
+    line("f(128)", F(128, 3) - C * 8 * ROOT2[1], ">", F(1506, 100))
     line("d = 10, n = 343: 343/8 - 16", F(343, 8) - 16, ">", F(26))
     line("d = 11, n = 684: 684/16 - sqrt(2048)/2", F(684, 16) - 16 * ROOT2[1], ">", F(20))
     line("(C - 2) sqrt(128)", (C - 2) * 8 * ROOT2[0], ">=", F(2))
@@ -284,18 +284,18 @@ def check_inequalities():
     grid = [-2 * ROOT2[1] + F(i, 200) for i in range(1600)]
     worst = min((F(3, 100) + F(2, 100) * min(abs(a), abs(b))**2 * (a * b > 0)) * 8 * (beta + a / 2)**2
                 for a, b in zip(grid, grid[1:]))
-    line("halving, right side over left side on [-2.83, 5.16]", worst, ">", F(1))
-    line("halving, failure probability", (16 * F(3, 100) + 8 * F(2, 100)) * F(2048, 2047), "<", F(1))
+    line("halving, right side over left side on [-2.83, 5.16]", worst, ">", F(125, 100))
+    line("halving, failure probability", (16 * F(3, 100) + 8 * F(2, 100)) * F(2048, 2047), "<", F(65, 100))
     # Splitting into eight parts, M >= 1024.
     base = C * (ROOT2[0] / 4 - F(1, 8)) - F(2, 32)
     line("splitting, n <= M/3, margin", base, ">", F(495, 1000))
     low = ROOT2[1] * ROOT3[1] / 4            # sqrt(3/8)
     line("splitting, n <= M/3, sum of two squares below -0.36", 4 * F(36, 100)**2, ">", F(1, 2))
     p = (1 / (base - low / 2)**2 + 3 / (base - F(18, 100))**2) / 64 * F(256, 255)
-    line("splitting, n <= M/3, failure probability", p, "<", F(1))
+    line("splitting, n <= M/3, failure probability", p, "<", F(92, 100))
     base = C * ROOT2[0] / 4 - F(2, 32)
     p = 4 / (base - F(3, 8))**2 / 64 * F(256, 255)
-    line("splitting, n > M/3, failure probability", p, "<", F(1))
+    line("splitting, n > M/3, failure probability", p, "<", F(35, 100))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,892 @@
+\section{Sets of at least \texorpdfstring{$2^{96}$}{2\textasciicircum 96} elements}\label{sec:large}
+
+This section proves Theorem~\ref{thm:large}: every finite set of at least $2^{96}$ nonzero elements of an abelian group is sequenceable.
+Nguyen, Tran and Vu \cite{NTV26} and Kuang and Wang \cite{KW26} proved that every set of nonzero elements of a finite abelian group has a valid ordering if its size is at least an absolute constant, and they do not compute this constant.
+As in \cite{NTV26}, exchanges of neighbours in a random ordering treat a set that no small subgroup nearly contains, and sets that are dense in their group need a second construction, which Appendix~\ref{sec:dense} gives.
+
+In this section, $A$ is a finite set of nonzero elements of an abelian group $G$, and $n=|A|$.
+If $G$ is finite, then $g=|G|$, and the \emph{density} of $A$ in $G$ is $n/g$.
+
+\subsection{Outline}\label{sec:lg-outline}
+
+Suppose that $A$ is not sequenceable and that $n\ge2^{96}$.
+The proof has three steps.
+\begin{enumerate}
+\item We place $A$ on a circle in random order and exchange some pairs of neighbours.
+This gives a sequencing unless some subgroup $H_0$ of order less than $4.1n$ contains all but fewer than $n/2048$ elements of $A$ (Lemma~\ref{lem:lg-first}).
+\item If $H_0$ misses a few elements of $A$, we insert them into a sequencing of a large subset $A'$ of $A\cap H_0$.
+So if $A$ is not sequenceable, then neither is $A'$ (Lemma~\ref{lem:lg-return}).
+\item We now have a set that is not sequenceable and has density more than $0.24$ in its group.
+Appendix~\ref{sec:dense} proves two lemmas about a finite group of order at least $2^{95}$.
+A set of density at least $0.87$ is sequenceable (Lemma~\ref{lem:lg-dense}).
+A set of density between $0.24$ and $0.87$ is sequenceable unless a proper subgroup contains all but fewer than one element in $2048$ (Lemma~\ref{lem:lg-moderate}).
+In the exceptional case we use Step~2 again, inside that proper subgroup.
+The density grows by the factor $1.84$ at least.
+This happens at most twice, because $0.24\cdot1.84^3>1$.
+\end{enumerate}
+
+We write each numerical inequality with its extreme case.
+A Python script checks these inequalities and the examples with exact fractions and rational bounds (Section~\ref{sec:status}).
+
+The next lemma lets us assume that $G$ is finite.
+
+\begin{lemma}\label{lem:lg-finite}
+There is a homomorphism from the subgroup $\langle A\rangle$ to a finite abelian group that is injective on $A\cup\{0\}$.
+\end{lemma}
+
+\begin{proof}
+The group $\langle A\rangle$ is finitely generated, so it is isomorphic to $\Z^k\times L$ with a finite group $L$.
+Let $\mu$ be an integer larger than twice the absolute value of every coordinate in $\Z^k$ of every element of $A$.
+Then the reduction $\Z^k\times L\to\Z_\mu^k\times L$ is injective on $A\cup\{0\}$.
+\end{proof}
+
+By Remark~\ref{rem:hom}, a sequencing of the image of $A$ gives a sequencing of $A$.
+
+\subsection{A growth lemma}
+
+The next lemma says that a set $P$ is nearly the whole group if translations by a generating set $Y$ move few elements out of $P$.
+We use it in Lemma~\ref{lem:lg-return} and in Appendix~\ref{sec:dense}.
+
+\begin{lemma}\label{lem:lg-growth}
+Let $Y$ be a set that generates a finite abelian group $H$, and let $P\subseteq H$ be nonempty.
+Put
+\[
+e=\max_{y\in Y}|(P+y)\setminus P|,\qquad q=\min_{z\in P}|(z+Y)\cap P|.
+\]
+If $q>2e$, then $|H\setminus P|\le e|Y|/(q-e)$.
+\end{lemma}
+
+\begin{proof}
+For $z\in H$, let $\varphi(z)=|(z+Y)\cap P|$.
+Let $z\in H$ and $y\in Y$.
+Then $\varphi(z+y)=|(z+Y)\cap(P-y)|$.
+Each of the sets $P\setminus(P-y)$ and $(P-y)\setminus P$ has $|(P+y)\setminus P|\le e$ elements, so $|\varphi(z+y)-\varphi(z)|\le e$.
+
+Suppose that $\varphi(z)>0$.
+Then $z+y_0\in P$ for some $y_0\in Y$, so $\varphi(z+y_0)\ge q$ and $\varphi(z)\ge q-e>e$.
+Hence $\varphi(z+y)>0$ for every $y\in Y$.
+So the set $\{z:\varphi(z)>0\}$ is closed under translation by the elements of $Y$.
+It contains $P$, because $q>0$.
+Since $H$ is finite and $Y$ generates $H$, this set is $H$, and $\varphi(z)\ge q-e$ for every $z\in H$.
+
+We count the pairs $(z,y)$ with $z\notin P$, $y\in Y$ and $z+y\in P$.
+For each $z\notin P$ there are at least $q-e$ of them, and for each $y$ there are $|(P-y)\setminus P|\le e$.
+So $(q-e)|H\setminus P|\le e|Y|$.
+\end{proof}
+
+\subsection{Exchanges on a circle}\label{sec:lg-circle}
+
+A \emph{circle} is a cyclic list $(a_i)_{i\in\Z_N}$ of $N$ nonzero elements of $G$ with sum $0$.
+We call the $a_i$ its \emph{steps}.
+Its \emph{vertices} are $v_0=0$ and $v_i=v_{i-1}+a_i$.
+This is consistent around the circle because the sum is $0$.
+The circle is \emph{simple} if its $N$ vertices are pairwise distinct.
+If we delete one step of a simple circle, then the other steps, read from the place of the deleted one, form a path list by Theorem~\ref{thm:delete}.
+
+Let $i\in\Z_N$ be a \emph{position}.
+The \emph{exchange} at $i$ swaps the steps $a_i$ and $a_{i+1}$.
+It replaces the vertex $v_i$ by
+\[
+u_i=v_{i-1}+a_{i+1}
+\]
+and keeps every other vertex.
+Exchanges at positions of pairwise distance at least two concern disjoint pairs of steps, so we can make them at the same time.
+Here the distance is measured on the cycle $\Z_N$.
+
+\begin{example}\label{ex:lg-circle}
+In $\Z_{11}$, let $A=\{1,2,3,5,9\}$.
+Its sum is $9$, so we add the step $-9=2$, which repeats an element of $A$.
+The circle $(1,2,3,5,9,2)$ has the vertices $v_1,\dots,v_6=1,3,6,0,9,0$, and $v_4=v_6$.
+The exchange at position $4$ replaces $v_4=0$ by $u_4=6+9=4$.
+The new circle $(1,2,3,9,5,2)$ has the vertices $1,3,6,4,9,0$, so it is simple.
+We delete the added step at the end, and $(1,2,3,9,5)$ is a sequencing of $A$.
+\end{example}
+
+We ask when no set of simultaneous exchanges makes the circle simple.
+The answer is a chain of equations between vertices, and a random circle satisfies such a chain with small probability.
+
+\paragraph{Options and conflicts.}
+From now on we assume that $a_i\ne a_{i+1}$ for every $i\in\Z_N$.
+The two \emph{options} at the position $i$ are $v_i$ and $u_i$.
+An option is a symbol with a position and a kind, and its value is an element of $G$.
+We write $\xi\doteq\eta$ if the options $\xi$ and $\eta$ have the same value, and $\bar\xi$ for the other option at the position of $\xi$.
+Since $a_i\ne a_{i+1}$, never $\xi\doteq\bar\xi$.
+
+A set of simultaneous exchanges corresponds to a choice of one option at each position in which $u_i$ and $u_{i+1}$ are never both chosen.
+The new circle is simple if the chosen options have distinct values.
+For neighbouring positions this is automatic, because
+\[
+v_{i+1}-v_i=a_{i+1},\qquad v_{i+1}-u_i=a_i,\qquad u_{i+1}-v_i=a_{i+2}
+\]
+are nonzero.
+So we call two options a \emph{conflict} in the following two cases:
+\begin{enumerate}[label=(\alph*)]
+\item they are $u_i$ and $u_{i+1}$ for some $i$;
+\item their positions have distance at least two, and they have the same value.
+\end{enumerate}
+We call the circle \emph{repairable} if we can choose one option at each position without choosing both options of a conflict.
+Then the corresponding exchanges make it simple.
+
+To decide this, we draw a directed graph on the $2N$ options.
+For each conflict $\{\xi,\eta\}$ it has the arcs $\xi\to\bar\eta$ and $\eta\to\bar\xi$: a choice without conflicts that contains $\xi$ must contain $\bar\eta$.
+This is the implication graph of Aspvall, Plass and Tarjan \cite{APT79}.
+
+\begin{lemma}\label{lem:lg-walk}
+If the circle is not repairable, then the graph has a closed walk that visits both options of some position.
+\end{lemma}
+
+\begin{proof}
+Suppose that there is no such walk.
+Then the two options of a position always lie in different strongly connected components.
+Order the components so that every arc between different components goes to a later one, and choose at each position the option in the later component.
+Suppose that $\xi$ and $\eta$ are chosen and form a conflict.
+The arc $\xi\to\bar\eta$ shows that the component of $\xi$ is not later than that of $\bar\eta$, which is strictly earlier than that of $\eta$.
+In the same way, the component of $\eta$ is strictly earlier than that of $\xi$, a contradiction.
+\end{proof}
+
+\paragraph{Switches.}
+We read such a closed walk as a sequence of equal values.
+An arc from a conflict of type~(a) goes from $u_i$ to $v_{i+1}$ or $v_{i-1}$.
+Such an arc starts at a $u$ and ends at a $v$, so two arcs of type~(a) never follow each other.
+In particular, the walk has an arc of type~(b).
+Such an arc has the form $\xi\to\bar I$ with $\xi\doteq I$.
+If the next arc is again of type~(b), put $O=\bar I$.
+If the next arc is of type~(a), then $\bar I=u_c$ and $I=v_c$ for a position $c$, and the walk goes on to $v_{c+1}$ or $v_{c-1}$.
+We let $O$ be this option.
+In both cases the next arc of type~(b) starts at $O$.
+
+We call the pair $(I,O)$ a \emph{switch}, and the position $c$ of $I$ is its \emph{centre}.
+There are four types of switches, namely $(v_c,u_c)$, $(u_c,v_c)$, $(v_c,v_{c+1})$ and $(v_c,v_{c-1})$.
+Their differences $\Delta=O-I$ are
+\begin{equation}\label{eq:lg-delta}
+a_{c+1}-a_c,\qquad a_c-a_{c+1},\qquad a_{c+1},\qquad -a_c.
+\end{equation}
+If we run through the closed walk again and again, the arcs of type~(b) give an infinite periodic sequence of switches $(I_l,O_l)$, $l\in\Z$, such that for every $l$
+\begin{equation}\label{eq:lg-chain}
+O_l\doteq I_{l+1},\text{ and the positions of $O_l$ and $I_{l+1}$ have distance at least two.}
+\end{equation}
+During the switch $(I_l,O_l)$ the walk visits only $\bar I_l$ and $O_l$.
+So each switch adds at most one visited option at each position, and only at positions of distance at most one from its centre.
+
+\begin{example}\label{ex:lg-two}
+Suppose that $v_c=v_{c+3}$ and $u_c=v_{c-2}$ for some position $c$.
+Then each of the two options at $c$ conflicts with a vertex elsewhere, so no exchange at $c$ helps unless one of these vertices also changes.
+Here $I=v_c$ and $O=u_c$ form a switch that leads from $B=v_{c+3}\doteq I$ to $C=v_{c-2}\doteq O$.
+The two equations say that
+\[
+a_{c+1}+a_{c+2}+a_{c+3}=0,\qquad a_{c-1}+a_{c+1}=0.
+\]
+They are independent: the coefficients at $a_{c-1}$ and $a_{c+2}$ form a matrix of determinant $-1$.
+A random circle satisfies both of them with a probability of order $1/N^2$.
+There are $N$ choices of $c$, so we do not expect such a position.
+\end{example}
+
+\paragraph{Index sets.}
+We need notation for such equations.
+Let $c$ be a position, let $N\ge40$, and let $\xi$ be an option at a position $p$ of distance at most six from $c$.
+Its \emph{index set} relative to $c$ is
+\[
+J(v_p)=\{c-8,\dots,p\},\qquad J(u_p)=\{c-8,\dots,p-1\}\cup\{p+1\}.
+\]
+So the value of $\xi$ is $v_{c-9}+\sum_{i\in J(\xi)}a_i$.
+For two such options we write $\xi-\eta$ for the linear form
+\[
+\sum_{i\in J(\xi)\setminus J(\eta)}a_i-\sum_{i\in J(\eta)\setminus J(\xi)}a_i
+\]
+in the steps.
+Its coefficients are $0$, $1$ and $-1$, and it does not change if we start the index sets at another index further left.
+The \emph{support} of a linear form is the set of the indices with a nonzero coefficient.
+So the support of $\xi-\eta$ is the symmetric difference of $J(\xi)$ and $J(\eta)$.
+
+Both $J(v_p)$ and $J(u_p)$ have $p-c+9$ elements.
+So for options at the positions $p$ and $p'$, the support of their difference has at least $|p-p'|$ elements, and it is nonempty for any two different options.
+Table~\ref{tab:lg-index} shows which of the four indices $c-1,c,c+1,c+2$ belong to an index set.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+position $p$ & $J(v_p)$ & $J(u_p)$\\
+\midrule
+$p\le c-2$ & none & none, or $c-1$ if $p=c-2$\\
+$p=c-1$ & $c-1$ & $c$\\
+$p=c$ & $c-1,\ c$ & $c-1,\ c+1$\\
+$p=c+1$ & $c-1,\ c,\ c+1$ & $c-1,\ c,\ c+2$\\
+$p\ge c+2$ & all four & all four, or $c-1,\ c,\ c+1$ if $p=c+2$\\
+\bottomrule
+\end{tabular}
+\caption{The part of an index set in $\{c-1,c,c+1,c+2\}$.}
+\label{tab:lg-index}
+\end{table}
+
+We read off two facts about index sets.
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:lg-centre} Only the two options at the position $c$ have exactly two of the four indices, and these two pairs are different.
+\item\label{it:lg-sides} Of the two indices $c$ and $c+1$, an option at $p\le c-2$ has none, an option at $p\ge c+2$ has both, and an option at $p=c$ has exactly one.
+\end{enumerate}
+
+\paragraph{Segments.}
+Consider $m$ switches $(I_1,O_1),\dots,(I_m,O_m)$ whose centres $c_1,\dots,c_m$ have pairwise distance at least five, and two more options $B$ and $C$.
+Suppose that the distance from the position of $B$ to the nearest centre is at most five, and that the distance for $C$ is at most four.
+We assign $B$ to its nearest centre $c_\beta$, and $C$ to its nearest centre $c_\gamma$.
+If two centres are nearest to a position, we take the centre that comes before the position in the direction of increasing indices.
+For each $l$, let the \emph{segment} $F_l$ consist of the indices $p$ and $p+1$ for $p=c_l$ and for every position $p$ on the short arc from $c_l$ to an option assigned to $c_l$.
+So $F_l$ is an interval that contains $c_l$ and $c_l+1$.
+The segments have the following property.
+\begin{equation}\label{eq:lg-sep}
+\text{If }l\ne l'\text{, then }F_{l'}\text{ contains none of }c_l-1,\ c_l,\ c_l+1,\ c_l+2.
+\end{equation}
+Indeed, let $p$ be a position on the short arc from $c_{l'}$ to an option assigned to $c_{l'}$.
+Since $c_{l'}$ is nearest to the end of this arc, it is also nearest to $p$.
+The distance of $c_l$ and $c_{l'}$ is at least five, so the distance of $p$ and $c_l$ is at least three.
+Hence $p$ and $p+1$ are none of the four indices.
+
+By~\eqref{eq:lg-delta} and~\eqref{eq:lg-sep}, the supports of $\Delta_1,\dots,\Delta_m$ are pairwise disjoint, and the support of $\Delta_l$ is a nonempty subset of $\{c_l,c_l+1\}$.
+The support of $B-I_\beta$ lies in $F_\beta$, and the support of $O_\gamma-C$ lies in $F_\gamma$.
+So the linear forms
+\begin{equation}\label{eq:lg-forms}
+\Lambda_1=(B-I_\beta)+\sum_{l<\beta}\Delta_l,\qquad
+\Lambda_2=(O_\gamma-C)+\sum_{l>\gamma}\Delta_l
+\end{equation}
+are sums of forms with disjoint supports, and their coefficients are $0$, $1$ and $-1$.
+If
+\begin{equation}\label{eq:lg-ends}
+B\doteq I_1,\qquad O_l\doteq I_{l+1}\ (1\le l<m),\qquad O_m\doteq C,
+\end{equation}
+then both forms have the value $0$, because $I_\beta$ and $I_1$ differ by $\Delta_1+\dots+\Delta_{\beta-1}$ in value, and $C$ and $O_\gamma$ differ by $\Delta_{\gamma+1}+\dots+\Delta_m$.
+
+The next lemma says what happens if no set of exchanges repairs the circle.
+Either there is a long chain of switches at different places, or a shorter chain whose two ends come back to it.
+Each switch of a chain costs one equation.
+In the short case, the two ends give the two additional equations $\Lambda_1=0$ and $\Lambda_2=0$, and the lemma says that these are independent.
+
+\begin{lemma}\label{lem:lg-routes}
+Let $b\ge4$ and $N\ge10b$, and suppose that the circle is not repairable.
+Then at least one of the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item There are $b$ switches whose centres have pairwise distance at least five, with $O_l\doteq I_{l+1}$ for $1\le l<b$.
+\item For some $m$ with $1\le m<b$, there are $m$ switches whose centres have pairwise distance at least five, and options $B$ and $C$ at distance at most five and at most four from the nearest centre, such that~\eqref{eq:lg-ends} holds and some two columns of the coefficient matrix of $(\Lambda_1,\Lambda_2)$ have the determinant $1$ or $-1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Take the closed walk of Lemma~\ref{lem:lg-walk} and its periodic sequence of switches.
+A \emph{run} is a block of consecutive switches whose centres have pairwise distance at least five.
+Since $N\ge10b\ge40$, the index sets near a centre do not wrap around the circle.
+If some run has $b$ switches, then~(i) holds.
+Otherwise let $m<b$ be the largest length of a run, and number a run of this length as $(I_1,O_1),\dots,(I_m,O_m)$.
+Put $B=O_0$ and $C=I_{m+1}$.
+Then~\eqref{eq:lg-ends} holds by~\eqref{eq:lg-chain}.
+Since the run cannot be extended, $c_0$ and $c_{m+1}$ have distance at most four from some centre of the run.
+The position of $O_0$ has distance at most one from $c_0$.
+So $B$ and $C$ satisfy the distance conditions of~(ii).
+
+Let $\Sigma_1$ and $\Sigma_2$ be the supports of $\Lambda_1$ and $\Lambda_2$.
+If they are nonempty and different, then some index lies in exactly one of them.
+This index and any index of the other support give two columns of determinant $\pm1$.
+So we show that $\Sigma_1$ and $\Sigma_2$ are nonempty, and that they differ for at least one run of length $m$.
+
+\emph{The supports are nonempty.}
+If $\beta>1$, then $\Sigma_1$ contains the support of $\Delta_1$.
+If $\beta=1$, then $\Sigma_1$ is the support of $B-I_1$, and $B\ne I_1$ because their positions have distance at least two.
+The argument for $\Sigma_2$ is the same, with $\Delta_m$ and with $O_m-C$.
+
+\emph{The case $m\ge2$.}
+We first show that the supports are different unless $\beta=m$ and $\gamma=1$.
+Suppose that $\beta<m$.
+By~\eqref{eq:lg-sep}, $\Sigma_1$ contains neither $c_m$ nor $c_m+1$.
+If $\gamma<m$, then $\Sigma_2$ contains the support of $\Delta_m$, so $\Sigma_1\ne\Sigma_2$.
+If $\gamma=m$, then $\Sigma_2\subseteq F_m$ contains neither $c_1$ nor $c_1+1$, and $\Sigma_1$ contains one of them: for $\beta>1$ from the support of $\Delta_1$, and for $\beta=1$ by fact~\ref{it:lg-sides}, because $B$ has distance at least two from $c_1$.
+Suppose next that $\beta=m$ and $\gamma>1$.
+Then $\Sigma_1$ contains the support of $\Delta_1$, and $\Sigma_2$ contains neither $c_1$ nor $c_1+1$.
+So $\Sigma_1\ne\Sigma_2$ in all these cases.
+
+There remains the case $\beta=m$ and $\gamma=1$.
+Suppose that $\Sigma_1=\Sigma_2$.
+Consider the four indices $c_1-1,\dots,c_1+2$ and index sets relative to $c_1$.
+By~\eqref{eq:lg-sep}, $\Sigma_1$ agrees on them with the support of $\Delta_1=O_1-I_1$, and $\Sigma_2$ agrees on them with the support of $O_1-C$.
+So $J(I_1)$ and $J(C)$ have the same symmetric difference with $J(O_1)$ on these four indices, and hence they agree there.
+By fact~\ref{it:lg-centre}, $C$ and $I_1$ are the same option.
+Now $\Sigma_2$ is the union of the supports of $\Delta_1,\dots,\Delta_m$, and $\Sigma_1$ is the union of the supports of $\Delta_1,\dots,\Delta_{m-1}$ and of $B-I_m$.
+So $B-I_m$ and $\Delta_m=O_m-I_m$ have the same support, and $B$ and $O_m$ have the same index set relative to $c_m$.
+Hence $B$ and $O_m$ are the same option.
+
+We have shown that $\Sigma_1=\Sigma_2$ implies $I_{m+1}=I_1$ and $O_m=O_0$ as options.
+Then $(I_2,O_2),\dots,(I_{m+1},O_{m+1})$ is again a run of length $m$, because its centres are the same.
+Suppose that $\Sigma_1=\Sigma_2$ holds for every run of length $m$.
+Then we repeat the argument with this run and all later ones.
+For the run above, the options in the roles of $B$ and $C$ are $O_1$ and $I_{m+2}$, so the argument gives $I_{m+2}=I_2$ and $O_{m+1}=O_1$.
+In this way we get $I_{l+m}=I_l$ and $O_{l+m}=O_l$ for all $l\ge1$.
+So the walk uses only the switches $(I_1,O_1),\dots,(I_m,O_m)$.
+Their centres have pairwise distance at least five, so no position has distance at most one from two of them.
+Hence the walk visits at most one option at each position, which contradicts the choice of the walk.
+
+\emph{The case $m=1$.}
+Write $c=c_1$.
+Then $\Sigma_1$ is the support of $B-I_1$, and $\Sigma_2$ is the support of $O_1-C$.
+Suppose that they are equal.
+Then the support of $B-C$ is equal to the support of $I_1-O_1$, which we call $\Sigma$.
+Let $p$ and $p'$ be the positions of $B$ and $C$.
+By~\eqref{eq:lg-chain}, $p$ has distance at least two from $c$, and $p'$ has distance at least two from the position of $O_1$.
+\begin{itemize}
+\item If $O_1$ has the position $c$, then $\Sigma=\{c,c+1\}$.
+Each of $p$ and $p'$ is at most $c-2$ or at least $c+2$.
+If they were on the same side of $c$, then $J(B)$ and $J(C)$ would agree on $c$ and $c+1$ by fact~\ref{it:lg-sides}.
+So they are on different sides, and $|p-p'|\ge4>|\Sigma|$.
+\item If $O_1=v_{c+1}$, then $\Sigma=\{c+1\}$.
+Here $p\le c-2$ or $p\ge c+2$, and $p'\le c-1$ or $p'\ge c+3$.
+By Table~\ref{tab:lg-index}, an option at a position at most $c-1$ does not have the index $c+1$, and an option at a position at least $c+2$ has it.
+So $p$ and $p'$ lie on different sides, and $|p-p'|\ge3>|\Sigma|$.
+\item If $O_1=v_{c-1}$, then $\Sigma=\{c\}$.
+Here $p\le c-2$ or $p\ge c+2$, and $p'\le c-3$ or $p'\ge c+1$.
+An option at a position at most $c-2$ does not have the index $c$, and an option at a position at least $c+1$ has it.
+So again $|p-p'|\ge3>|\Sigma|$.
+\end{itemize}
+The support of $B-C$ has at least $|p-p'|$ elements, a contradiction in each case.
+\end{proof}
+
+\subsection{Gaps with prescribed sums}\label{sec:lg-gaps}
+
+In Lemma~\ref{lem:lg-routes}, the terms inside the segments and the equations~\eqref{eq:lg-ends} determine the sum of the steps between two consecutive segments.
+This subsection bounds the probability that a random circle has such sums.
+
+\paragraph{Setting.}
+From here to the end of Section~\ref{sec:lg-first}, $G$ is finite and $n\ge2^{96}$.
+Lemmas~\ref{lem:lg-ball}, \ref{lem:lg-gaps} and~\ref{lem:lg-place} also assume that
+\begin{equation}\label{eq:lg-spread}
+|A\setminus H|\ge n/2048\quad\text{for every subgroup $H$ of $G$ of order less than $4.1n$.}
+\end{equation}
+The case $H=G$ shows that $g\ge4.1n$.
+Let $X$ be the list of the elements of $A$, followed by the term $-\sum A$ if $\sum A\ne0$.
+So $X$ has $N\in\{n,n+1\}$ nonzero terms with sum $0$, and at most one value occurs twice.
+We treat the $N$ terms as distinguishable, also when two of them have the same value.
+Put
+\[
+t=\lceil\log_2N\rceil,\qquad b=40t,\qquad \rho=0.244.
+\]
+Then $t\ge96$ and $t\le1+\log_2N$.
+For $j\le3$ the function $(1+\log_2N)^j/N$ is decreasing for $N\ge2^{96}$.
+So
+\begin{equation}\label{eq:lg-num}
+\frac{t^3}N\le\frac{97^3}{2^{96}}<2\cdot10^{-23},\qquad (64t+2)b+10=2560t^2+80t+10\le2600t^2\le10^{-20}n.
+\end{equation}
+
+\begin{lemma}\label{lem:lg-ball}
+Let $W$ arise from $X$ by the removal of at most $2600t^2$ terms, and let $M=|W|$.
+Let $\chi$ be a uniformly random character of $G$, and put
+\[
+\|\chi\|=\Bigl(\frac1M\sum_{a\in W}|1-\chi(a)|^2\Bigr)^{1/2}.
+\]
+Then, for every $\lambda>0$,
+\[
+\mathbb E\exp(-\lambda\|\chi\|^2)\le\frac1{4.1n}+\frac{164}{M\sqrt\lambda}+\exp(-\lambda/4).
+\]
+\end{lemma}
+
+\begin{proof}
+We first prove that
+\begin{equation}\label{eq:lg-ball}
+\Pr(\|\chi\|\le\theta)\le\frac1{4.1n}+\frac{184\,\theta}M\qquad(0<\theta\le1/2).
+\end{equation}
+The average of $\chi(a)\overline{\chi(a')}$ over all characters is $1$ if $a$ and $a'$ have the same value, and $0$ otherwise.
+At most $M+2$ ordered pairs of terms of $W$ have the same value.
+So the average of $|M^{-1}\sum_{a\in W}\chi(a)|^2$ is at most $(M+2)/M^2$.
+If $\|\chi\|\le1/2$, then the real part of $M^{-1}\sum_{a\in W}\chi(a)$ is $1-\|\chi\|^2/2\ge7/8$.
+Hence
+\begin{equation}\label{eq:lg-half}
+\Pr(\|\chi\|\le1/2)\le\frac{64}{49}\cdot\frac{M+2}{M^2}\le\frac4{3M}.
+\end{equation}
+Let $\delta=1/46$.
+For $\theta\ge\delta$, the bound~\eqref{eq:lg-half} implies~\eqref{eq:lg-ball}, because $184\,\delta=4$.
+
+Let $\theta<\delta$, let $D$ be the set of the characters with $\|\chi\|\le\theta$, and suppose that $|D|>g/(4.1n)$.
+Let $\langle D\rangle$ be the group of characters that $D$ generates, and let $K$ be the subgroup of $G$ on which all these characters are trivial.
+Then $|K|=g/|\langle D\rangle|<4.1n$.
+By~\eqref{eq:lg-spread} and~\eqref{eq:lg-num}, at least $n/2048-2600t^2\ge n/4096$ terms of $W$ lie outside $K$.
+For $a\notin K$, the average of $|1-\chi(a)|^2$ over $\chi\in\langle D\rangle$ is $2$.
+So the average of $\|\chi\|^2$ over $\langle D\rangle$ is at least $2n/(4096M)\ge\delta^2$, because $M\le n+1$.
+Hence some $\chi\in\langle D\rangle$ has $\|\chi\|\ge\delta$.
+
+The triangle inequality gives $\|\chi\psi\|\le\|\chi\|+\|\psi\|$, and $D=D^{-1}$.
+Since $D$ generates $\langle D\rangle$, there is a sequence $1=\chi_0,\chi_1,\dots,\chi_\ell$ in which $\|\chi_\ell\|\ge\delta$ and each character is the previous one times an element of $D$.
+Take a shortest one.
+Then $\ell\theta\ge\delta$, and $\|\chi_j\|<\delta$ for $j<\ell$.
+The sets $\chi_{3j}D$ with $0\le3j<\ell$ are pairwise disjoint, because two sets that meet would lead from $\chi_{3j}$ to a later $\chi_{3j'}$ in two steps instead of at least three.
+There are at least $\ell/3\ge\delta/(3\theta)$ of them.
+Their elements have $\|\cdot\|<\delta+\theta<1/2$.
+So~\eqref{eq:lg-half} gives
+\[
+\Pr(\chi\in D)\le\frac{3\theta}\delta\cdot\frac4{3M}=\frac{184\,\theta}M,
+\]
+and~\eqref{eq:lg-ball} holds.
+
+Finally, $\mathbb E\exp(-\lambda\|\chi\|^2)=\int_0^\infty2\lambda\theta \exp(-\lambda\theta^2)\Pr(\|\chi\|\le\theta)\,d\theta$.
+We use~\eqref{eq:lg-ball} for $\theta\le1/2$ and the trivial bound $1$ for $\theta>1/2$.
+The three resulting integrals are at most $1/(4.1n)$, $\frac{184}M\cdot\frac{\sqrt\pi}{2\sqrt\lambda}\le\frac{164}{M\sqrt\lambda}$ and $\exp(-\lambda/4)$.
+\end{proof}
+
+\begin{lemma}\label{lem:lg-gaps}
+Let $1\le h\le b$.
+Remove a fixed set of at least $h$ and at most $2b+10$ terms from $X$, and order the remaining terms uniformly at random.
+Let $z_1,\dots,z_h\in G$.
+For each vector $(s_1,\dots,s_h)$ of positive integers whose sum is the number of remaining terms, cut the ordering into $h$ consecutive \emph{gaps} of these lengths, and consider the probability that the $i$-th gap has the sum $z_i$ for every $i$.
+The sum of these probabilities over all vectors $(s_1,\dots,s_h)$ is at most
+\[
+\frac{2\rho^{h-1}}{(h-1)!}.
+\]
+\end{lemma}
+
+The bound has the expected size.
+There are about $N^{h-1}/(h-1)!$ vectors of lengths.
+The sums of the first $h-1$ gaps should be nearly uniform in $G$, so each vector should contribute about $g^{-(h-1)}$.
+By~\eqref{eq:lg-spread}, $N/g$ is at most about $1/4.1<0.244$.
+
+\begin{proof}
+We first count only the vectors in which every gap is long, and then we add the short gaps.
+
+\emph{Long gaps.}
+Let $W$ have $M$ terms and arise from $X$ by the removal of at least $h$ and at most $2600t^2$ terms.
+Then $M\ge(1-10^{-20})N$ and $M+h-1\le N$.
+Order $W$ uniformly at random.
+We show that the sum of the probabilities over all vectors with $s_i\ge64t$ for every $i$ is at most
+\begin{equation}\label{eq:lg-long}
+\frac{2\rho_0^{h-1}}{(h-1)!},\qquad\rho_0=0.24391.
+\end{equation}
+For $h=1$ there is one vector, and this is trivial, so let $h\ge2$.
+
+We replace the random ordering by independent choices, because the probability is then a product over the terms.
+Take a uniformly random point $\omega$ of the simplex $\{\omega_1+\dots+\omega_h=1,\ \omega_i\ge0\}$.
+Given $\omega$, put each term of $W$ independently into the gap $i$ with probability $\omega_i$.
+Let $s_i$ be the number of terms in the gap $i$.
+For real $x_i>-1$ we have
+\begin{equation}\label{eq:lg-dirichlet}
+\mathbb E\prod_{i=1}^h\omega_i^{x_i}=\frac{\Gamma(h)\prod_i\Gamma(1+x_i)}{\Gamma(h+\sum_ix_i)}.
+\end{equation}
+To see this, let $\varepsilon_1,\dots,\varepsilon_h$ be independent exponential variables of mean $1$, with the sum $\varepsilon$.
+The point $(\varepsilon_i/\varepsilon)_i$ is uniform on the simplex and independent of $\varepsilon$, so $\mathbb E\prod\varepsilon_i^{x_i}$ is the product of the left side of~\eqref{eq:lg-dirichlet} and $\mathbb E\,\varepsilon^{\sum x_i}$.
+By~\eqref{eq:lg-dirichlet}, each vector $(s_1,\dots,s_h)$ of nonnegative integers with sum $M$ has the probability
+\[
+\frac{M!}{\prod_is_i!}\,\mathbb E\prod_i\omega_i^{s_i}=\binom{M+h-1}{h-1}^{-1}.
+\]
+Given this vector, all distributions of the terms of $W$ to gaps of these sizes are equally likely, as for the cut random ordering.
+Let $\mathcal E$ be the event that the gap $i$ has the sum $z_i$ for every $i$.
+Then the sum in question is
+\[
+\binom{M+h-1}{h-1}\Pr\bigl(\mathcal E\text{ and }s_i\ge64t\text{ for every }i\bigr).
+\]
+
+Fix a distribution of the terms with $s_i\ge64t$ for every $i$.
+Given this distribution, $\omega$ has a density proportional to $\prod_i\omega_i^{s_i}$.
+So $\omega_i$ has a density proportional to $x^{s_i}(1-x)^{M+h-2-s_i}$.
+This is the density of the $(s_i+1)$-st smallest of $M+h-1$ independent uniform points of $[0,1]$.
+Hence $\Pr(\omega_i<32t/M)=\Pr(Z\ge s_i+1)$, where $Z$ is binomial with $M+h-1$ trials and success probability $32t/M$.
+The mean of $Z$ is at most $33t$, so $\mathbb E\,2^Z\le \exp(33t)$ and
+\[
+\Pr(Z\ge64t)\le2^{-64t}\exp(33t)<2^{-16t}.
+\]
+The sum over the $h\le40t$ indices $i$ is less than $1/2$.
+So, given the distribution of the terms, all $\omega_i\ge32t/M$ with probability at least $1/2$.
+The event $\mathcal E$ and the lengths $s_i$ depend only on this distribution, so the additional condition on $\omega$ costs at most a factor of $2$.
+The sum in question is therefore at most
+\begin{equation}\label{eq:lg-twice}
+2\binom{M+h-1}{h-1}\Pr\bigl(\mathcal E\text{ and }\omega_i\ge32t/M\text{ for every }i\bigr).
+\end{equation}
+
+Now fix $\omega$ with $\omega_i\ge32t/M$ for every $i$.
+Let $\chi_1,\dots,\chi_h$ be independent uniformly random characters of $G$.
+Fourier inversion on $G^h$ and the independence of the terms give
+\[
+\Pr(\mathcal E\mid\omega)=\mathbb E\,\prod_i\overline{\chi_i(z_i)}\prod_{a\in W}\sum_i\omega_i\chi_i(a)
+\le\mathbb E\prod_{a\in W}\Bigl|\sum_i\omega_i\chi_i(a)\Bigr|.
+\]
+For complex numbers $\zeta_i$ of absolute value $1$,
+\[
+\Bigl|\sum_i\omega_i\zeta_i\Bigr|^2=1-\frac12\sum_{i,j}\omega_i\omega_j|\zeta_i-\zeta_j|^2
+\le\exp\Bigl(-\frac12\sum_{i,j}\omega_i\omega_j|\zeta_i-\zeta_j|^2\Bigr).
+\]
+We take square roots, multiply over $a\in W$, and use the convexity of the exponential function.
+So the product is at most
+\[
+\exp\Bigl(-\frac M4\sum_i\omega_i\sum_j\omega_j\|\overline{\chi_i}\chi_j\|^2\Bigr)
+\le\sum_i\omega_i\exp\Bigl(-\frac M4\sum_{j\ne i}\omega_j\|\overline{\chi_i}\chi_j\|^2\Bigr).
+\]
+Fix $i$ and $\chi_i$.
+The $h-1$ characters $\overline{\chi_i}\chi_j$ with $j\ne i$ are independent and uniform.
+We apply Lemma~\ref{lem:lg-ball} to each of them with $\lambda=M\omega_j/4\ge8t$.
+Then $\exp(-\lambda/4)\le \exp(-2t)\le N^{-2}$, and
+\[
+\Pr(\mathcal E\mid\omega)\le\sum_i\omega_i\prod_{j\ne i}\bigl(\kappa_1+\kappa_2\,\omega_j^{-1/2}\bigr),
+\qquad\kappa_1=\frac1{4.1n}+\frac1{N^2},\quad\kappa_2=\frac{328}{M^{3/2}}.
+\]
+The right side is positive for every $\omega$, so its expectation over the whole simplex bounds the probability in~\eqref{eq:lg-twice}.
+Let $U$ be a set of $\tau$ indices different from $i$.
+By~\eqref{eq:lg-dirichlet},
+\[
+\mathbb E\,\omega_i\prod_{j\in U}\omega_j^{-1/2}
+=\frac{\pi^{\tau/2}\,\Gamma(h)}{\Gamma(h+1-\tau/2)}
+\le\frac1h\bigl(\sqrt{\pi(h+1)}\bigr)^\tau.
+\]
+The last step uses $\Gamma(x+\frac12)\le\sqrt x\,\Gamma(x)$, which follows from the Cauchy--Schwarz inequality, $\tau$ times.
+We expand the product and sum over $U$ and $i$.
+The expectation is at most $\bigl(\kappa_1+\kappa_2\sqrt{\pi(h+1)}\bigr)^{h-1}$.
+
+Since $M+h-1\le N$, the binomial coefficient in~\eqref{eq:lg-twice} is at most $N^{h-1}/(h-1)!$.
+We have $N\kappa_1\le(1+\frac1n)/4.1+\frac1N$.
+Since $328(N/M)^{3/2}\le329$ and $\pi(40t+1)\le144t$, also
+\[
+N\kappa_2\sqrt{\pi(h+1)}\le329\cdot12\sqrt{t/N}<10^{-9}.
+\]
+The sum of the two is less than $\rho_0$, because $1/4.1<0.243903$.
+This proves~\eqref{eq:lg-long}.
+
+\emph{Short gaps.}
+We return to the setting of the lemma.
+Call a gap \emph{short} if its length is less than $64t$.
+Not all gaps are short, because $64tb$ is less than the number of terms.
+Fix a set of $j<h$ gaps, which are to be the short ones, and their lengths.
+We first place the terms in the short gaps, one gap after the other.
+When all terms of a short gap but the last are placed, at most two terms give the prescribed sum.
+At least $0.999N$ terms are left at that time, so the short gaps have the prescribed sums with probability at most $(2/(0.999N))^j$.
+Together with the terms removed at the beginning, we have removed at most $2b+10+64tb\le2600t^2$ terms.
+Given the terms in the short gaps, the remaining terms are in uniformly random order, and we apply~\eqref{eq:lg-long} to the $h-j$ long gaps.
+There are at most $(64t)^j$ choices of the short lengths.
+So the sum over all vectors is at most
+\[
+\sum_{j=0}^{h-1}\binom hj\Bigl(\frac{128t}{0.999N}\Bigr)^j\frac{2\rho_0^{h-j-1}}{(h-j-1)!}.
+\]
+Here
+\[
+\binom hj\frac1{(h-j-1)!}=\frac{h!}{(h-j)!}\cdot\binom{h-1}j\frac1{(h-1)!}\le b^j\binom{h-1}j\frac1{(h-1)!}.
+\]
+By the binomial theorem, the sum is at most $\frac2{(h-1)!}\bigl(\rho_0+\frac{128tb}{0.999N}\bigr)^{h-1}$.
+By~\eqref{eq:lg-num}, $128tb/(0.999N)<10^{-19}$, so the bracket is less than $\rho$.
+\end{proof}
+
+\subsection{A small subgroup that contains almost all elements}\label{sec:lg-first}
+
+\begin{lemma}\label{lem:lg-first}
+Let $G$ be finite, and let $n\ge2^{96}$.
+If $A$ is not sequenceable, then $G$ has a subgroup $H_0$ with
+\[
+|H_0|<4.1n\qquad\text{and}\qquad|A\setminus H_0|<n/2048.
+\]
+\end{lemma}
+
+The proof places the terms of $X$ on a circle at random and bounds the probability of each alternative in Lemma~\ref{lem:lg-routes}.
+We count the ways in which the segments of a chain of switches can lie on the circle.
+
+A \emph{pattern} consists of $h$ numbered blocks of prescribed lengths and of a set of equations between options that belong to the blocks.
+The total length of the blocks is at least $h$ and at most $2b+10$.
+A \emph{placement} puts the blocks on $\Z_N$ as disjoint intervals such that at least one index lies between any two consecutive blocks.
+The \emph{start} of a block with the first index $i$ is the vertex $v_{i-1}$.
+An option belongs to a block if its value is the start of the block plus a sum of steps inside the block.
+We require that the equations and the terms inside the blocks determine the difference between the starts of any two blocks.
+
+\begin{lemma}\label{lem:lg-place}
+Assume~\eqref{eq:lg-spread}, and place the terms of $X$ on $\Z_N$ uniformly at random.
+Let a pattern with $h\le b$ blocks be given, and let $\mathcal L$ be a condition on the terms inside the blocks that holds with probability at most $\alpha$ for each fixed placement.
+Then the probability that some placement satisfies the equations and $\mathcal L$ is at most
+\[
+2\alpha N\rho^{h-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+A placement is given by the first index of the first block, by the cyclic order of the blocks, and by the vector of the $h$ positive numbers of indices between consecutive blocks.
+There are $N$ choices for the first index and $(h-1)!$ cyclic orders.
+For every placement, the list of the terms in the blocks, read block by block, has the same distribution, and given this list the other terms are in uniformly random order.
+So we can fix this list once for all vectors of lengths.
+Fix the two data above and a list of terms inside the blocks for which $\mathcal L$ holds.
+Since the starts of the blocks have prescribed differences, the sum of the steps between two consecutive blocks is prescribed, and it does not depend on the number of these steps.
+If these requirements contradict each other, no placement of this kind satisfies the equations.
+The prescribed sums are the same for all vectors of lengths.
+So Lemma~\ref{lem:lg-gaps} applies, and the probabilities for the different vectors have a sum of at most $2\rho^{h-1}/(h-1)!$.
+We take the average over the terms inside the blocks, which gives the factor $\alpha$, and we sum over the $N(h-1)!$ choices.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:lg-first}]
+Suppose that no such subgroup exists.
+Then~\eqref{eq:lg-spread} holds.
+Place the terms of $X$ on $\Z_N$ uniformly at random.
+If the resulting circle has no two equal neighbouring steps and is repairable, then simultaneous exchanges make it simple.
+If $\sum A=0$, we read the simple circle from any vertex.
+Its partial sums are pairwise distinct except that the last is equal to $p_0=0$, so this is a sequencing of $A$.
+If $\sum A\ne0$, we delete the added term, and Theorem~\ref{thm:delete} gives a sequencing of $A$.
+So it is enough to show that the probability of a failure is less than $1$.
+
+Two equal terms are neighbours with probability at most $2/(N-1)$.
+Otherwise a failure leads to~(i) or~(ii) of Lemma~\ref{lem:lg-routes}, and $N\ge10b$ by~\eqref{eq:lg-num}.
+
+\emph{Alternative~(i).}
+There are $4^b$ ways to choose the types of the $b$ switches.
+For each of them, the segments $\{c_l,c_l+1\}$ and the equations $O_l\doteq I_{l+1}$ form a pattern with $b$ blocks.
+The centres have pairwise distance at least five, so at least three indices lie between consecutive blocks.
+By Lemma~\ref{lem:lg-place} with $\alpha=1$, the probability of~(i) is at most
+\begin{equation}\label{eq:lg-long-route}
+4^b\cdot2N\rho^{b-1}=8N(4\rho)^{b-1}\le\frac8{0.976}\,(2\cdot0.976^{40})^t\le8.2\cdot0.76^{96}<10^{-10}.
+\end{equation}
+This is the place where we need $4\rho<1$, and it is the reason for the constant $4.1$ in~\eqref{eq:lg-spread}.
+
+\emph{Alternative~(ii).}
+Fix $m$ with $1\le m<b$.
+We choose the types of the $m$ switches, the index $\beta$, the position of $B$ relative to $c_\beta$ and its kind, and the same data for $C$.
+There are at most
+\[
+4^m\cdot(m\cdot11\cdot2)\cdot(m\cdot9\cdot2)=396\,m^24^m
+\]
+choices.
+They determine the shapes of the segments $F_1,\dots,F_m$, which have at most $2m+5+4\le2b+10$ indices together.
+If $m=1$, there is one block, and it has at most $11$ of the $N$ indices.
+Let $m\ge2$, and consider consecutive centres $c<c'$ in the direction of increasing indices.
+If at most one of their segments extends into the arc between them, then~\eqref{eq:lg-sep} shows that $c+2$ or $c'-1$ lies in no segment.
+So at least one index lies between the segments.
+Suppose that both extend into this arc.
+Then one of $B$ and $C$ has a position $p$ in the arc and is assigned to $c$, and the other has a position $p'$ in the arc and is assigned to $c'$.
+By the rule for the nearest centre, $p<p'$.
+The segment of $c$ ends with the index $p+1$, and the segment of $c'$ begins with the index $p'$.
+If $p'-p\ge3$, at least one index lies between them.
+If $p'-p\in\{1,2\}$, we join the two segments into one block, as in Example~\ref{ex:lg-joined}.
+The value of $p'-p$ then fixes the distance of $c$ and $c'$.
+This can happen for at most one pair of consecutive centres.
+So each choice gives at most one pattern with $m$ blocks and, for $m\ge2$, two patterns with $m-1$ blocks.
+The options of both segments belong to the joined block, and $\Lambda_1$ and $\Lambda_2$ still involve only steps inside the blocks.
+In each pattern the equations $O_l\doteq I_{l+1}$ connect all blocks, so they determine the differences between the starts.
+
+Let $\mathcal L$ be the condition that $\Lambda_1$ and $\Lambda_2$ have the value $0$.
+The pattern determines the coefficients of these forms.
+By Lemma~\ref{lem:lg-routes}, we only need the patterns for which two columns have determinant $\pm1$.
+Fix two such indices, and fix the terms at all other indices of the blocks.
+A $2\times2$ integer matrix of determinant $\pm1$ has an integer inverse, so the two equations determine the values of the two missing terms.
+At most two ordered pairs of terms have these values, because at most one value occurs twice.
+At least $0.999N$ terms are left, so $\mathcal L$ holds with probability at most
+\[
+\alpha=\frac2{0.999N(0.999N-1)}\le\frac{2.01}{N^2}.
+\]
+By Lemma~\ref{lem:lg-place}, the probability of~(ii) is at most
+\begin{align*}
+&\sum_{m=1}^{b-1}396\,m^24^m\cdot\frac{4.02}N\,\rho^{m-1}+\sum_{m=2}^{b-1}396\,m^24^m\cdot\frac{4.02}N\cdot2\rho^{m-2}\\
+&\qquad\le\sum_{m=1}^{b-1}\frac{396\cdot4.02\,(4+32)\,m^2}N\le\frac{20\,000\,b^3}N<10^{-13}.
+\end{align*}
+Here we used $4\rho<1$ and $\sum_{m<b}m^2\le b^3/3$, and the last step follows from~\eqref{eq:lg-num}.
+So the probability of a failure is less than $1$.
+\end{proof}
+
+\begin{example}\label{ex:lg-joined}
+Let the centres $c=10$ and $c'=17$ be consecutive, let $B$ have the position $13$, and let $C$ have the position $14$.
+Then $B$ is assigned to $10$ and $C$ to $17$.
+The segments are $\{10,\dots,14\}$ and $\{14,\dots,18\}$, and they share the index $14$.
+We join them into the block $\{10,\dots,18\}$.
+\end{example}
+
+\subsection{Elements outside a subgroup}\label{sec:lg-return}
+
+Suppose that a subgroup $H$ contains all but a few elements of $A$.
+We sequence most of $A\cap H$ and then insert the elements of $A\setminus H$ in blocks.
+Each block leaves $H$ for a short time and comes back.
+Example~\ref{ex:lg-insert} shows one insertion.
+
+\begin{lemma}[Insertion]\label{lem:lg-insert}
+Let $H$ be a subgroup of $G$, and let the nonempty set $A\setminus H$ be the disjoint union of sets $T_0,T_1,\dots,T_\nu$ with the following properties in $G/H$.
+No nonempty subset of $T_0$ has the image sum $0$.
+For $i\ge1$, the set $T_i$ is nonempty and has the image sum $0$, but no nonempty proper subset of $T_i$ has.
+Let $E_1,\dots,E_\nu$ be pairwise disjoint subsets of $A\cap H$ with $\sum E_i=-\sum T_i$ and $|E_i|\le w$, such that no nonempty subset of $E_i$ has the sum $0$.
+Let $A'=(A\cap H)\setminus(E_1\cup\dots\cup E_\nu)$, and suppose that $|A'|\ge2$ and
+\begin{equation}\label{eq:lg-room}
+|A'|-\nu>w+(w+2)\Bigl(|A\setminus H|+\sum_i|E_i|+1\Bigr).
+\end{equation}
+If $A'$ is sequenceable, then $A$ is sequenceable.
+\end{lemma}
+
+\begin{proof}
+We call the partial sums of an ordering its vertices, and we say that the step $a$ goes from the vertex before $a$ to the vertex after $a$.
+
+\emph{The first ordering.}
+Take a sequencing of $A'$ followed by the elements of $T_0$ in any order.
+If $\sum A'=0$ and $T_0\ne\varnothing$, move the last element of $A'$ to the end.
+We claim that the result is a sequencing of $A'\cup T_0$.
+The images of the partial sums of $T_0$ in $G/H$ are pairwise distinct and nonzero, because no nonempty subset of $T_0$ has the image sum $0$.
+So the vertices after the steps from $T_0$ lie outside $H$ and are pairwise distinct.
+The vertices in $H$ are those of the sequencing of $A'$, without its last vertex $0$ if we moved an element $a$ of $A'$ to the end.
+In that case the last vertex is the sum of $a$ and the vertex before it.
+So it lies in the same coset as that vertex and differs from it, and no other vertex lies in this coset.
+
+In this ordering, at most $|T_0|+1$ vertices lie outside $H$.
+At least $|A'|-1$ elements of $A'$ are steps between two vertices in $H$.
+We call these steps \emph{free}.
+
+\emph{One insertion.}
+For $i=1,\dots,\nu$, we insert $T_i$ and $E_i$ at a free step.
+Let $T_i=\{x_1,\dots,x_r\}$ and $E_i=\{y_1,\dots,y_d\}$, in any order.
+Then $r\ge2$, because the elements of $T_i$ have nonzero images.
+Choose a free step $a$, which goes from a vertex $v$ to $v+a$, and replace it by the steps
+\[
+x_1,\ y_1,\dots,y_d,\ a,\ x_2,\dots,x_r.
+\]
+Their sum is $a$, so the rest of the ordering keeps its vertices, and $a$ is no longer free.
+The new vertices are
+\begin{align}
+&v+x_1+y_1+\dots+y_j&&(0\le j\le d),\label{eq:lg-before}\\
+&v+a+\textstyle\sum E_i+x_1+\dots+x_j&&(1\le j<r).\label{eq:lg-after}
+\end{align}
+By the minimality of $T_i$, the images of $x_1+\dots+x_j$ for $1\le j<r$ are nonzero and pairwise distinct.
+So all new vertices lie outside $H$, and the only new vertices in a common coset are those of~\eqref{eq:lg-before} together with the one for $j=1$ in~\eqref{eq:lg-after}.
+The $d+1$ vertices~\eqref{eq:lg-before} are pairwise distinct, because no nonempty subset of $E_i$ has the sum $0$.
+The vertex for $j=1$ in~\eqref{eq:lg-after} is equal to the $j$-th vertex of~\eqref{eq:lg-before} only if $a=y_1+\dots+y_j-\sum E_i$.
+For $j=d$ this is impossible, because $a\ne0$.
+So this excludes at most $d\le w$ free steps $a$.
+
+It remains to avoid the old vertices.
+An old vertex in $H$ causes no problem.
+Let $z$ be an old vertex outside $H$.
+At most $d+2$ new vertices lie in the coset $z+H$.
+Each new vertex is $v$ or $v+a$ plus an element that does not depend on the free step.
+Different free steps start at different vertices and end at different vertices.
+This holds also if the first and the last vertex are equal, because no step ends at the first vertex and no step starts at the last one.
+So each of these new vertices is equal to $z$ for at most one free step, and $z$ excludes at most $d+2\le w+2$ free steps.
+
+Before the $i$-th insertion, at most $|T_0|+1+\sum_{l<i}(|T_l|+|E_l|)$ old vertices lie outside $H$, which is at most $|A\setminus H|+\sum_l|E_l|+1$.
+At least $|A'|-1-(i-1)\ge|A'|-\nu$ steps are free.
+By~\eqref{eq:lg-room}, a free step remains that is not excluded.
+After $\nu$ insertions we have a sequencing of $A$.
+\end{proof}
+
+\begin{example}\label{ex:lg-insert}
+In $\Z_{40}$, let $A=\{1,2,4,5,8,34\}$, and let $H$ be the subgroup of the even elements.
+Then $A\setminus H=\{1,5\}=T_1$ and $\sum T_1=6$.
+We take $E_1=\{34\}$, because $34=-6$, and $A'=\{2,4,8\}$.
+The sequencing $(2,4,8)$ of $A'$ has the vertices $0,2,6,14$.
+We insert at the step $4$ from $2$ to $6$ and get $(2,1,34,4,5,8)$.
+Its vertices are $0,2,3,37,1,6,14$, and the new vertices $3,37,1$ are odd.
+\end{example}
+
+To use Lemma~\ref{lem:lg-insert}, we need the sets $E_i$.
+If $A\cap H$ has more than half of the elements of $H$, then sums of three elements reach every target.
+Otherwise we use the growth lemma, and we need that no proper subgroup of $H$ contains nearly all of $A\cap H$.
+So we choose $H$ as a subgroup of $H_0$ whose index is as large as possible.
+In the proof, $w_Q$ is the number of elements that we allow for one target, and $f_Q$ bounds the number of elements of $A$ outside $H$ in units of $n/2048$.
+The numbers $f_Q$ grow so fast that a subgroup of larger index misses more elements than the construction for $H$ uses up.
+
+\begin{lemma}\label{lem:lg-return}
+Let $n\ge2^{30}$, and suppose that $A$ is not sequenceable.
+Let $H_0$ be a finite subgroup of $G$ with $|H_0|\le4.1n$ and $1\le|A\setminus H_0|\le n/2048$.
+Then there are a subgroup $H\le H_0$ and a set $A'\subseteq A\cap H$ that is not sequenceable, with $|A'|\ge0.92n$.
+If $H=H_0$, then $|A'|\ge0.996n$.
+\end{lemma}
+
+\begin{proof}
+Let $R=n/2048$, and let $f_Q$ and $w_Q$ be given by the following table.
+\[
+\begin{array}{c|rrrr}
+Q&1&2&3&4\\\hline
+f_Q&1&8&8&64\\
+w_Q&12&12&3&3
+\end{array}
+\]
+Among the subgroups $H\le H_0$ whose index $Q=[H_0:H]$ is at most $4$ and which satisfy $|A\setminus H|\le f_QR$, take one of the largest index.
+The group $H_0$ itself qualifies, so there is one.
+Write $w=w_Q$.
+Put $T=A\setminus H$, which is nonempty.
+Take away minimal nonempty subsets of $T$ whose image sum in $G/H$ is $0$, one after the other, until no such subset is left.
+This gives sets $T_1,\dots,T_\nu$ and a rest $T_0$ as in Lemma~\ref{lem:lg-insert}.
+Each $T_i$ with $i\ge1$ has at least two elements, so $\nu\le|T|/2$.
+
+We show below that we can choose pairwise disjoint sets $E_1,\dots,E_\nu\subseteq A\cap H$ with $\sum E_i=-\sum T_i$ and $|E_i|\le w$, one after the other.
+If $E_i$ has a nonempty subset with sum $0$, we delete this subset, and we repeat this until there is none.
+During this process, let $S$ be the set of the elements of $A\cap H$ that we have not used.
+At every time
+\begin{equation}\label{eq:lg-kept}
+|S|\ge n-|T|-\nu w\ge n-\Bigl(1+\frac w2\Bigr)f_QR.
+\end{equation}
+For $Q=1,2,3,4$ the right side is at least $0.996n$, $0.97n$, $0.99n$ and $0.92n$.
+At the end, $S$ is the set $A'$ of Lemma~\ref{lem:lg-insert}.
+Since $\nu\le|T|/2$ and $\sum|E_i|\le w|T|/2$, the condition~\eqref{eq:lg-room} follows from
+\[
+n>2w+2+\Bigl((w+3)\Bigl(1+\frac w2\Bigr)+\frac12\Bigr)f_QR.
+\]
+The coefficients of $R$ are $105.5$, $844$, $124$ and $992$, so the right side is at most $26+992n/2048<n$.
+Since $A$ is not sequenceable, Lemma~\ref{lem:lg-insert} shows that $A'$ is not sequenceable, and the lemma follows.
+
+It remains to find the sets $E_i$.
+Let $z\in H$ be a target, and let $S$ be as above.
+
+\emph{Index $3$ or $4$.}
+Here $|H|/2\le4.1n/6<0.69n$ and $|S|\ge0.92n$.
+We write $z$ as a sum of at most three distinct elements of $S$.
+If $|H|$ is odd, then $|S\cap(z-S)|\ge2|S|-|H|>1$, and $2x=z$ has only one solution $x\in H$.
+So some $x\in S$ has $z-x\in S$ and $z-x\ne x$.
+If $|H|$ is even, then the subgroup $2H=\{2x:x\in H\}$ has at most $|H|/2$ elements, so some $x\in S$ has $z-x\notin2H$.
+The set $S\setminus\{x\}$ has more than $|H|/2$ elements, so $z-x=y+y'$ with $y,y'\in S\setminus\{x\}$.
+Then $y\ne y'$, because $z-x\notin2H$.
+
+\emph{Index $1$ or $2$.}
+Here $|S|\ge0.97n$.
+We first show that $|S\setminus K|>R$ for every proper subgroup $K$ of $H$.
+If $[H_0:K]\ge5$, then $|K|\le0.82n$, and $|S\setminus K|\ge0.15n$.
+Otherwise $[H_0:K]=Q'$ with $Q<Q'\le4$, and the choice of $H$ gives $|A\setminus K|>f_{Q'}R$.
+By~\eqref{eq:lg-kept}, at most $(1+w/2)f_QR=7f_QR$ elements of $A$ lie outside $S$.
+For $Q=1$ this gives $|S\setminus K|>8R-7R=R$.
+For $Q=2$ the index $Q'$ is a multiple of $2$, so $Q'=4$ and $|S\setminus K|>64R-56R=8R$.
+
+For $i\ge1$, let $P_i\subseteq H$ be the set of all sums of at most $i$ distinct elements of $S$, including the empty sum $0$.
+We claim that for $1\le i\le9$
+\begin{equation}\label{eq:lg-step}
+|H\setminus P_i|\ge0.75n\quad\Longrightarrow\quad|P_{i+1}\setminus P_i|\ge0.27n.
+\end{equation}
+Suppose that $|P_{i+1}\setminus P_i|<0.27n$, and write $P=P_i$.
+For each $p\in P$, fix one set of at most $i$ elements of $S$ with the sum $p$.
+Let $Y$ be the set of the elements of $S$ that lie in fewer than $0.01n$ of these sets.
+At most $i|H|/(0.01n)\le3690$ elements of $S$ are not in $Y$.
+This number is less than $R$, so $Y$ lies in no proper subgroup of $H$, and $Y$ generates $H$.
+Also $|Y|\ge0.96n$.
+We bound the numbers $e$ and $q$ of Lemma~\ref{lem:lg-growth} for $P$ and $Y$.
+If $p\in P$ and $y\in Y$ is not in the fixed set of $p$, then $p+y\in P_{i+1}$.
+So, for each $y\in Y$, fewer than $0.01n+0.27n$ elements $p\in P$ have $p+y\notin P$, and $e<0.28n$.
+For each $p\in P$, more than $|Y|-i-0.27n$ elements $y\in Y$ have $p+y\in P$, and $q>|Y|-0.28n\ge0.68n>2e$.
+Lemma~\ref{lem:lg-growth} gives
+\[
+|H\setminus P|\le\frac{e|Y|}{q-e}\le\frac{0.28n\,|Y|}{|Y|-0.56n}\le\frac{0.28\cdot0.96}{0.40}\,n<0.68n,
+\]
+because $x/(x-0.56n)$ is decreasing in $x$.
+So $|H\setminus P_i|<0.75n$, and this proves~\eqref{eq:lg-step}.
+
+We have $|P_1|\ge|S|\ge0.97n$ and $|H|\le4.1n$.
+If $|H\setminus P_i|\ge0.75n$ held for all $i\le10$, then~\eqref{eq:lg-step} would give $|P_{10}|\ge(0.97+9\cdot0.27)n=3.4n$ and $|H\setminus P_{10}|\le0.7n$.
+So $|H\setminus P_i|<0.75n$ for some $i\le10$.
+For each $a\in S$, more than $|S|-0.75n$ elements $a'\in S$ satisfy $z-a-a'\in P_i$.
+So more than $0.97\cdot0.22\,n^2>0.21n^2$ ordered pairs $(a,a')\in S^2$ have this property.
+At most $n$ of them have $a=a'$.
+Fix a set with the sum $p$ for each $p\in P_i$ as before.
+For each $p$ there are at most $2i$ pairs with $a+a'=z-p$ in which $a$ or $a'$ belongs to the fixed set of $p$, so there are at most $20\cdot4.1n=82n$ such pairs in total.
+Since $83n<0.21n^2$, some pair remains.
+Then $z=p+a+a'$ is a sum of at most $i+2\le12$ distinct elements of $S$.
+\end{proof}
+
+\subsection{End of the proof}\label{sec:lg-end}
+
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+By Lemma~\ref{lem:lg-finite} and Remark~\ref{rem:hom}, we may assume that $G$ is finite.
+Suppose that $n\ge2^{96}$ and that $A$ is not sequenceable.
+We construct finite groups $G_0>G_1>G_2>G_3$ and sets $A_j\subseteq G_j\setminus\{0\}$ that are not sequenceable, such that
+\begin{equation}\label{eq:lg-density}
+|A_j|\ge0.92^{j+1}n\qquad\text{and}\qquad\frac{|A_j|}{|G_j|}>0.24\cdot1.84^j.
+\end{equation}
+For $j=3$ the second inequality gives a density of more than $1.49$, a contradiction.
+
+\emph{The first pair.}
+Lemma~\ref{lem:lg-first} gives a subgroup $H_0$ with $|H_0|<4.1n$ and $|A\setminus H_0|<n/2048$.
+If $A\subseteq H_0$, we take $G_0=H_0$ and $A_0=A$, and the density is more than $1/4.1>0.243$.
+Otherwise we take $G_0=H$ and $A_0=A'$ from Lemma~\ref{lem:lg-return}.
+If $H=H_0$, the density is more than $0.996/4.1>0.242$.
+If $H\ne H_0$, then $|H|\le|H_0|/2<2.05n$, and the density is more than $0.92/2.05>0.44$.
+
+\emph{The next pair.}
+Let $j\le2$, and suppose that $G_j$ and $A_j$ are given.
+Put $n_j=|A_j|$.
+Then $|G_j|>n_j\ge0.92^3n>2^{95}$.
+By Lemma~\ref{lem:lg-dense}, the density of $A_j$ is less than $0.87$.
+By Lemma~\ref{lem:lg-moderate}, some proper subgroup $H_0$ of $G_j$ satisfies $|A_j\setminus H_0|<n_j/2048$.
+Here $|H_0|\le|G_j|/2<n_j/0.48<4.1n_j$.
+If $A_j\subseteq H_0$, we take $G_{j+1}=H_0$ and $A_{j+1}=A_j$.
+Otherwise we take $G_{j+1}=H$ and $A_{j+1}=A'$ from Lemma~\ref{lem:lg-return}, applied to $A_j$ and $H_0$.
+In both cases $|A_{j+1}|\ge0.92n_j$ and $|G_{j+1}|\le|G_j|/2$, so the density grows at least by the factor $1.84$.
+\end{proof}

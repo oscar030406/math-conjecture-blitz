@@ -1,0 +1,1008 @@
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:binary}}{the binary theorem}}\label{sec:binary-all}
+
+This section proves Theorem~\ref{thm:binary}: every set of nonzero vectors in a finite vector space over $\F_2$ is sequenceable.
+
+Suppose that the theorem is false.
+Let $n$ be the least size of a set of nonzero binary vectors that is not sequenceable.
+Among these sets with $n$ elements, let $A$ be one whose span $V$ is smallest.
+Put $N=|V|=2^d$ and $s=\sum A$.
+Proposition~\ref{prop:bin-start} gives $n\ge54$ and $d\ge7$.
+Every set of at most $n$ nonzero vectors that is not sequenceable has exactly $n$ elements, so Lemma~\ref{lem:bin-order} applies to $A$ with $k=n$.
+It gives
+\begin{equation}\label{eq:ba-density}
+N<3n-2,\qquad\text{in particular}\quad n>N/3 .
+\end{equation}
+We keep $A$, $V$, $n$, $N$, $d$ and $s$ in this section, and we construct a sequencing of $A$.
+This contradiction proves the theorem.
+
+\paragraph{Idea.}
+Because $A$ is dense in $V$, there is a subspace $K$ such that every coset of $K$ contains many elements of $A$.
+We write $V=Q\oplus K$, where $Q$ has $8$, $16$ or $32$ points, and call the cosets of $K$ \emph{rows}.
+An element of $A$ is a step that changes the row by its component in $Q$.
+In $Q$ we take a cycle $P$ that visits every nonzero point once and uses every nonzero step once.
+An edge of $P$ then stands for an odd number of elements of $A$ with the same component in $Q$, and we replace it by a walk that uses all of them and alternates between two rows.
+If the number of elements is even, one element is left over.
+The elements left over form a second path $J$ in $Q$.
+We merge $P$ and $J$ into one walk that visits every nonzero point of $J$ twice and uses exactly one edge of $P$ at each of these visits.
+In a row that the walk visits only once, an element of $A\cap K$ can serve as an extra step inside the row.
+In this way the two edges of $P$ that meet in a row get different endpoints there, at least if the rows are large.
+A linear functional that separates these two endpoints divides the row into two halves, one for each of the two edges.
+After this the edges can be treated separately, inside rows of a quarter or an eighth of the size.
+An induction leads to rows with $32$ points, where a finite computation suffices.
+
+Section~\ref{sec:ba-segments} fixes the language and gives a small example.
+Sections~\ref{sec:ba-32}, \ref{sec:ba-128} and~\ref{sec:ba-more} treat rows with at most $32$ points, with $128$ points and with more points.
+Section~\ref{sec:ba-cross} merges $P$ and $J$, Section~\ref{sec:ba-quotient} chooses $K$, and Section~\ref{sec:ba-end} completes the proof.
+Two programs carry out the finite checks (Section~\ref{sec:status}).
+A C++ program proves Lemmas~\ref{lem:ba-small} and~\ref{lem:ba-reserve}.
+A Python program proves Lemma~\ref{lem:ba-eight} and part~(d) of Lemma~\ref{lem:ba-cross}, and it checks Example~\ref{ex:ba-small} and the numerical inequalities with exact fractions.
+
+\subsection{Rows and segments}\label{sec:ba-segments}
+
+Let $K$ be a finite vector space over $\F_2$.
+A \emph{row} is a copy of $K$, and the element of $K$ that belongs to a point of the row is the \emph{height} of the point.
+Let rows with the numbers $0,1,\dots,t$ be given.
+They form a \emph{path} if they are pairwise distinct.
+They form a \emph{cycle} if $t\ge3$, row~$t$ is row~$0$, and the rows $1,\dots,t$ are pairwise distinct.
+For $1\le i\le t$, a \emph{segment} between row~$i-1$ and row~$i$ consists of a set $B_i\subseteq K$ of odd size and two \emph{endpoints}, one in each of the two rows, whose heights differ by $\sum B_i$.
+To \emph{expand} the segment means to find a walk from the first endpoint to the second one that alternates between the two rows and whose steps change the height by the elements of $B_i$, each used once.
+The other points of this walk are its \emph{inner points}.
+The reverse of the walk uses the same elements, so the direction of a segment does not matter.
+
+In a row between two consecutive segments, the two endpoints can coincide or differ.
+If a row contains only one endpoint, we may also forbid one further point of this row.
+The endpoints and the forbidden points are the \emph{designated points}, so a row has one or two of them.
+We say that \emph{the segments can be expanded} if all of them can be expanded at the same time such that all inner points are pairwise distinct and none of them is a designated point.
+
+In $V=Q\oplus K$, the row of $p\in Q$ is $\{p\}\times K$.
+An element $(q,x)$ of $A$ leads from the row of $p$ to the row of $p+q$ and changes the height by $x$.
+
+\begin{example}\label{ex:ba-small}
+Let $Q=K=\F_2^2$, and write the vector $(q,x)$ as the two digits $qx$.
+Take the $11$ vectors
+\[
+01,02,03;\qquad 10,11,12,13;\qquad 21,22,23;\qquad 31 .
+\]
+Their sum is $11$.
+In $Q$ the steps $3,1,2$ lead along the cycle $P$ through the points $1,2,3,1$.
+The number of vectors with first digit $1$ is even, so one of them is left over, and $J$ is the path from $0$ to $1$ with this single step.
+The walk
+\[
+00\ \xrightarrow{01}\ 01\ \xrightarrow{02}\ 03\ \xrightarrow{10}\ 13\ \Longrightarrow\ 22\ \xrightarrow{03}\ 21\ \Longrightarrow\ 31\ \Longrightarrow\ 11
+\]
+starts with two steps inside row $0$, continues with the edge of $J$ and then follows $P$.
+A double arrow is a segment.
+The three segments have the sets $\{1\}$, $\{1,2,3\}$ and $\{1,2,3\}$.
+They come from the vectors $31$, then $11,12,13$, then $21,22,23$.
+The segments have the endpoints $13$ and $11$ in row~$1$, which are different.
+In row~$2$ the step $03$ separates the endpoints $22$ and $21$, and in row~$3$ both endpoints are $31$.
+So we may forbid one further point of row~$3$, for example $30$.
+We expand the second segment to $21,33,20,31$ and the third one to $31,10,32,11$.
+The result is
+\[
+00,\ 01,\ 03,\ 13,\ 22,\ 21,\ 33,\ 20,\ 31,\ 10,\ 32,\ 11 .
+\]
+These $12$ points are pairwise distinct, they avoid $30$, and the steps are the $11$ vectors.
+\end{example}
+
+\paragraph{Normalized segments.}
+Take one segment with the set $B$, and measure the heights in each of its two rows from the endpoint of the segment in this row.
+Then both endpoints have height $0$, and every step $x\in B$ becomes $x+\sum B$.
+The new set has odd size and the sum $0$, because $|B|$ is odd.
+A \emph{segment set} is a subset of $K$ of odd size with the sum $0$.
+It may contain $0$.
+A \emph{route} of a segment set $B$ is an ordering $(b_1,\dots,b_k)$ of $B$ with partial sums $p_0=0,p_1,\dots,p_k=0$ such that its \emph{left side} and its \emph{right side}
+\[
+L=\{p_2,p_4,\dots,p_{k-1}\},\qquad R=\{p_1,p_3,\dots,p_{k-2}\}
+\]
+consist of $(k-1)/2$ distinct nonzero elements each.
+The points of $L$ lie in the row where the route starts, and those of $R$ in the other row.
+The reverse of a route is a route with the sides $R$ and $L$.
+
+Consider the common row of two consecutive segments.
+Let $\delta$ be the difference of their two endpoints in this row.
+If the row has two designated points, let $b$ be their difference.
+Otherwise let $b$ be any nonzero element of $K$.
+So $b\ne0$ and $\delta\in\{0,b\}$.
+Suppose that the first segment has the right side $R$ and the second one has the left side $L$, each measured from its own endpoint.
+Then the inner points in this row are distinct from each other and from the designated points if
+\begin{equation}\label{eq:ba-fit}
+b\notin R\cup L\qquad\text{and}\qquad(R+\delta)\cap L=\varnothing .
+\end{equation}
+The sides do not contain $0$, so the first condition keeps the inner points away from the designated points.
+The second condition keeps the inner points of the two segments apart.
+Both conditions are symmetric in $R$ and $L$.
+
+\subsection{Rows with at most 32 points}\label{sec:ba-32}
+
+\begin{lemma}\label{lem:ba-odd}
+Let $|K|\le32$.
+\begin{enumerate}[label=(\alph*)]
+\item The segments along a path can always be expanded.
+\item The segments along a cycle can be expanded if at least one of the sets $B_i$ does not have exactly three elements.
+\end{enumerate}
+\end{lemma}
+
+We apply part~(b) to cycles with many elements, so its condition will be easy to check.
+
+A walk whose steps and starting point have heights in a subspace stays in this subspace.
+So we may assume that $K=\F_2^5$ in the proof of Lemma~\ref{lem:ba-odd}.
+The proof uses two finite lemmas, one for segment sets with at most seven elements and one for larger sets.
+
+\paragraph{At most seven elements.}
+For a segment set $B$, let $\mathcal S_B$ be the set of the left sides of its routes.
+By reversal it is also the set of the right sides.
+Let $B'$ be a segment set that comes before $B$, and suppose that its left side $L'\in\mathcal S_{B'}$ is already fixed.
+For $b\ne0$ and $\delta\in\{0,b\}$, let $\mathcal X$ be the set of all $L\in\mathcal S_B$ such that $B'$ has a route with the left side $L'$ and a right side $R$ that satisfies~\eqref{eq:ba-fit}.
+We call $\mathcal X$ a \emph{choice set} for $B$.
+It depends on $B'$, $L'$, $b$ and $\delta$.
+Let $\mathcal N_B(\mathcal X)$ be the set of the right sides of the routes of $B$ whose left side lies in $\mathcal X$.
+
+\begin{lemma}\label{lem:ba-small}
+Let $B\subseteq\F_2^5$ be a segment set with at most seven elements, and consider all choice sets $\mathcal X$ for $B$ that come from segment sets $B'\subseteq\F_2^5$ with at most seven elements.
+Table~\ref{tab:ba-small} gives the least size of $\mathcal X$ and the least size of $\mathcal N_B(\mathcal X)$.
+Consequently:
+\begin{enumerate}[label=(\alph*)]
+\item no choice set is empty;
+\item if $|B|\ne3$ and $\mathcal X,\mathcal X'$ are choice sets for $B$, then $\mathcal N_B(\mathcal X)\cap\mathcal X'\ne\varnothing$.
+\end{enumerate}
+\end{lemma}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+$B$ & number of images & $|\mathcal S_B|$ & $\min|\mathcal X|$ & $\min|\mathcal N_B(\mathcal X)|$\\
+\midrule
+$0$ & $1$ & $1$ & $1$ & $1$\\
+$1,2,3$ & $155$ & $3$ & $1$ & $2$\\
+$0,1,2,4,7$ & $1{,}085$ & $18$ & $6$ & $14$\\
+$1,2,4,8,15$ & $5{,}208$ & $30$ & $16$ & $27$\\
+$0,1,2,3,4,8,12$ & $8{,}680$ & $279$ & $124$ & $256$\\
+$0,1,2,4,8,16,31$ & $13{,}888$ & $450$ & $264$ & $418$\\
+$1,2,3,4,5,6,7$ & $155$ & $35$ & $6$ & $33$\\
+$1,2,3,4,5,8,9$ & $13{,}020$ & $302$ & $147$ & $281$\\
+$1,2,3,4,8,16,28$ & $69{,}440$ & $531$ & $320$ & $501$\\
+\bottomrule
+\end{tabular}
+\caption{The nine types of segment sets with at most seven elements in $\F_2^5$.
+The second column counts the images under $\GL(5,2)$.}\label{tab:ba-small}
+\end{table}
+
+\begin{proof}
+Removing $0$ from the segment sets that contain it gives a bijection between the segment sets with at most seven elements and the subsets of $\F_2^5\setminus\{0\}$ with at most seven elements and the sum $0$.
+Exactly nine representatives of the certificate in Section~\ref{sec:certificate} have at most seven elements and the sum $0$.
+So Lemma~\ref{lem:cover} shows that every segment set with at most seven elements is an image of one of the nine sets in the table.
+Linear maps preserve all the sets defined above.
+So it suffices to take $B'$ from the table and to let $B$ run through all images.
+The program lists the routes of the nine sets by going through all orderings, forms all choice sets from the definition, and finds the two minima.
+Part~(a) says that the fourth column is positive.
+For part~(b), note that $\mathcal N_B(\mathcal X)$ and $\mathcal X'$ are subsets of $\mathcal S_B$, and that the last two entries add up to more than $|\mathcal S_B|$ in every line except the second one.
+\end{proof}
+
+\paragraph{At least nine elements.}
+For these sets we reserve half of a row for each segment.
+A \emph{functional} is a linear map to $\F_2$.
+Let $\lambda$ be a functional on $\F_2^5$, and let $b$ be a vector with $\lambda(b)=1$.
+We define two sets with $15$ elements,
+\[
+S^+_\lambda=\{x\ne0:\lambda(x)=0\},\qquad S^-_{\lambda,b}=\{x\ne b:\lambda(x)=1\}.
+\]
+We write $S^\varepsilon_{\lambda,b}$ for both, where the sign $\varepsilon$ is $+$ or $-$ and $S^+_{\lambda,b}=S^+_\lambda$.
+For $b\ne0$, let $\Lambda_b$ be the set of the $16$ functionals $\lambda$ with $\lambda(b)=1$.
+A pair $(D,D')$ of subsets of $\F_2^5$ \emph{admits} a segment set $B$ if $B$ has a route with its left side in $D$ and its right side in $D'$.
+We call $B$ \emph{whole} if $B=H\setminus\{0\}$ for a subspace $H$.
+A whole segment set with at least nine elements has $15$ or $31$ elements.
+
+\begin{lemma}\label{lem:ba-reserve}
+Let $B\subseteq\F_2^5$ be a segment set with at least nine elements, and let $a,b\in\F_2^5\setminus\{0\}$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $(\varepsilon,\varepsilon')$ be $(+,+)$ or $(+,-)$ if $B$ is not whole, and $(+,+)$ or $(-,-)$ if $B$ is whole.
+Call $\lambda\in\Lambda_a$ and $\mu\in\Lambda_b$ \emph{partners} if $(S^{\varepsilon}_{\lambda,a},S^{\varepsilon'}_{\mu,b})$ admits $B$.
+Then all but at most four $\lambda\in\Lambda_a$ have at least nine partners, and all but at most two $\mu\in\Lambda_b$ have at least nine partners.
+\item Let $\varepsilon$ be a sign.
+For all but at most two $\lambda\in\Lambda_a$, the pair $(S^\varepsilon_{\lambda,a},\F_2^5\setminus(\{0\}\cup Z))$ admits $B$ for every set $Z$ of at most four elements.
+\item The pair $(\F_2^5\setminus(\{0\}\cup Z),\F_2^5\setminus(\{0\}\cup Z'))$ admits $B$ for all sets $Z$ and $Z'$ of at most four elements.
+\item Let $B_1=H_1\setminus\{0\}$ and $B_2=H_2\setminus\{0\}$ be whole segment sets with at least nine elements.
+Let $\lambda$ and $\mu$ be functionals with $\lambda|_{H_1}\ne0$ and $\mu|_{H_2}\ne0$, and suppose that $\lambda|_{H_1}\ne\mu|_{H_1}$ if $H_1=H_2$.
+Then $B_1$ and $B_2$ have routes with sides $L_1,R_1$ and $L_2,R_2$ such that
+\[
+L_1\subseteq S^+_\lambda,\qquad R_2\subseteq S^+_\mu,\qquad R_1\cap L_2=\varnothing,\qquad b\notin R_1\cup L_2 .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+As in the previous proof, the segment sets come from the subsets of $\F_2^5\setminus\{0\}$ with the sum $0$.
+By Lemma~\ref{lem:cover}, such a subset or its complement is an image of a representative in the certificate.
+This gives $167$ segment sets with at least nine elements, and it suffices to prove (a), (b) and~(c) for them.
+Each part asks for routes with their sides in given sets.
+The program searches for these routes, and it checks from the definition every route that it finds.
+A failed search counts as ``no route'', which is safe in all four parts.
+
+In part~(a) the program goes through all $a$, $b$, $\lambda$ and $\mu$.
+If $B=H\setminus\{0\}$ is whole, it finds that $\lambda$ and $\mu$ are partners whenever $\lambda|_H$ and $\mu|_H$ are nonzero and distinct.
+In part~(b), one route with the right side $R$ serves all sets $Z$ with $Z\cap R=\varnothing$.
+The program continues until every set $Z$ of four nonzero elements is served.
+It also finds that there is no exceptional $\lambda$ if $B$ spans $\F_2^5$ and $\varepsilon=-$.
+We use this for part~(c).
+If $B$ spans $\F_2^5$, choose a functional $\lambda\ne0$ that vanishes on $Z$, and some $a$ with $\lambda(a)=1$.
+Then $S^-_{\lambda,a}\cap Z=\varnothing$, and part~(b) gives the route.
+Otherwise $B$ spans a subspace $H$ with $16$ elements.
+Then only the elements of $Z$ and $Z'$ in $H$ matter, and the program checks all pairs of sets of four nonzero elements of $H$.
+
+In part~(d), let $\eta_1$ and $\eta_2$ be functionals with the kernels $H_1$ and $H_2$, where $\eta_i=0$ if $H_i=\F_2^5$.
+Up to linear maps, the situation depends only on the linear relations between $\eta_1,\eta_2,\lambda,\mu$ and on the values of these functionals at $b$.
+This leaves $148$ cases, and the program finds the two routes in each of them.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:ba-odd}]
+We normalize every segment.
+A segment is \emph{small} if its set has at most seven elements, and \emph{large} otherwise.
+We expand the small segments first.
+
+\emph{A path of small segments.}
+We add a segment with the normalized set $\{0\}$ before the first and after the last segment.
+Such a segment has no inner points.
+In the first and the last row we take $\delta=0$, and we let $b$ be the difference of the endpoint and the forbidden point, or any nonzero element if no point is forbidden.
+Lemma~\ref{lem:ba-small}(a) now lets us go along the path.
+When the left side $L'$ of a segment is fixed, there are a right side of this segment and a left side of the next segment that satisfy~\eqref{eq:ba-fit}.
+At the end all rows satisfy~\eqref{eq:ba-fit}.
+In the first and the last row this means that the inner points avoid $b$.
+
+\emph{A cycle of small segments.}
+Let $B_1$ be a normalized set that does not have three elements, and let $B_1,\dots,B_t$ be the normalized sets in cyclic order, with $t\ge3$.
+In the row between the second and the third segment, Lemma~\ref{lem:ba-small}(a) gives a right side $R$ of $B_2$ and a left side $L$ of $B_3$ that satisfy~\eqref{eq:ba-fit}.
+We fix $R$ and $L$.
+From $L$ we go forward as before, until the left side of $B_t$ is fixed.
+The left sides of $B_1$ that are then possible form a choice set $\mathcal X$.
+From $R$ we look backward.
+By reversal, the right sides of $B_1$ that are possible form a choice set $\mathcal X'$.
+Lemma~\ref{lem:ba-small}(b) gives a route of $B_1$ with its left side in $\mathcal X$ and its right side in $\mathcal X'$.
+
+\emph{Small segments next to large ones.}
+Suppose now that there is a large segment.
+The small segments form paths, which end in the first or last row or at large segments.
+We expand each of these paths as above.
+In a row that it shares with a large segment, its inner points avoid both designated points, or the endpoint and one more point $b$.
+A small segment has at most three inner points in a row.
+So in such a row the large segment must avoid at most four heights apart from its own endpoint: $b$ and three inner points.
+In the first or the last row of a path it must avoid at most one height.
+We call these ends of large segments \emph{outer} ends.
+
+\emph{Rows between two large segments.}
+Let $b$ and $\delta$ belong to such a row.
+We choose $\lambda\in\Lambda_b$ and two signs $\varepsilon,\varepsilon'$, with $\varepsilon=\varepsilon'$ if $\delta=b$, and with $\varepsilon\ne\varepsilon'$ if $\delta=0$.
+The first segment has its right side in $S^\varepsilon_{\lambda,b}$, and the second one has its left side in $S^{\varepsilon'}_{\lambda,b}$.
+This implies~\eqref{eq:ba-fit}, for the following reasons.
+Neither set contains $b$.
+If $\delta=0$, then $\lambda$ has different values on the two sets.
+If $\delta=b$, then adding $b$ changes the value of $\lambda$, so $S^\varepsilon_{\lambda,b}+b$ and $S^\varepsilon_{\lambda,b}$ are disjoint.
+So it remains to choose signs and functionals such that each large segment has a route in the sets reserved for it.
+
+\emph{A path of large segments between two outer ends.}
+If there is only one segment, use Lemma~\ref{lem:ba-reserve}(c).
+Otherwise let $B_1,\dots,B_t$ be the sets, with $t\ge2$.
+We fix the signs from right to left.
+The left end of $B_t$ gets the sign $+$.
+If the left sign of $B_{i+1}$ is known, the rule for the row determines the right sign of $B_i$.
+We give the left end of $B_i$ the same sign if $B_i$ is whole, and the sign $+$ otherwise.
+So each $B_i$ with $1<i<t$ has signs as in Lemma~\ref{lem:ba-reserve}(a).
+In the row after $B_1$, call a functional \emph{good} for $B_1$ if $B_1$ has a route with its right side in the reserved set whose left side avoids the at most four heights at the outer end.
+By Lemma~\ref{lem:ba-reserve}(b) and reversal, at least $14$ of the $16$ functionals are good for $B_1$.
+In the same way, at least $14$ functionals in the row before $B_t$ are good for $B_t$.
+If $t=2$, these are the same row, and some functional is good for both.
+If $t\ge3$, we choose the functionals from left to right.
+In the first row we choose a functional that is good for $B_1$ and has at least nine partners for $B_2$.
+Such a functional exists because $14-4>0$.
+In each later row we choose a partner of the previous functional.
+It has at least nine partners for the next segment if at most four functionals are avoided, and $9-4>0$.
+In the row before $B_t$ we choose a partner of the previous functional that is good for $B_t$, which is possible because $9+14>16$.
+
+\emph{A cycle of large segments.}
+Let $B_1,\dots,B_t$ be the sets, and let row~$i$ lie between $B_i$ and $B_{i+1}$, where $B_{t+1}=B_1$.
+First we choose the signs.
+If some $B_i$ is not whole, we start with the sign $+$ at its left end and go once around the cycle from right to left, with the rules above.
+The last sign that we find belongs to the right end of $B_i$, and Lemma~\ref{lem:ba-reserve}(a) allows both signs there.
+If all $B_i$ are whole, the two ends of each segment need the same sign.
+This is possible if the number of rows with $\delta=0$ is even.
+In both cases we choose in row~$t$ a functional that has at least nine partners for $B_1$ and at least nine partners for $B_t$.
+It belongs to the left end of $B_1$ and to the right end of $B_t$, so Lemma~\ref{lem:ba-reserve}(a) excludes at most $4+2$ functionals.
+Then we go through the rows $1,\dots,t-2$ as before, and each functional has at least nine partners for the next segment.
+In row~$t-1$ we need a common partner for $B_{t-1}$ and $B_t$, and it exists because $9+9>16$.
+
+It remains to treat a cycle in which all $B_i$ are whole and the number of rows with $\delta=0$ is odd.
+Number the segments such that $\delta=0$ in row~$1$.
+We treat $B_1$ and $B_2$ as one segment from row~$t$ to row~$2$ and use Lemma~\ref{lem:ba-reserve}(d) with the element $b$ of row~$1$.
+Both ends of this double segment have the sign $+$, and the sides in row~$1$ satisfy~\eqref{eq:ba-fit} with $\delta=0$.
+A functional $\lambda$ in row~$t$ with $\lambda|_{H_1}\ne0$ has at least $16-1-2=13$ partners $\mu$ in row~$2$, since at most one $\mu\ne0$ vanishes on $H_2$ and at most two $\mu$ agree with $\lambda$ on $H_1$.
+At most one $\lambda$ is excluded.
+The same holds with the two rows exchanged.
+So this double segment satisfies the bounds of Lemma~\ref{lem:ba-reserve}(a).
+The number of the other rows with $\delta=0$ is even, so the signs can be chosen, and the functionals are chosen as before.
+If $t=3$, then only the double segment and $B_3$ remain.
+In this case we choose the functional in row~$3$ as above, and the two segments have a common partner in row~$2$ because $9+9>16$.
+\end{proof}
+
+\subsection{Rows with 128 points}\label{sec:ba-128}
+
+From now on we need only cycles in which the two endpoints in every row are different, and this allows larger rows.
+
+\begin{lemma}\label{lem:ba-128}
+Let $|K|=128$.
+Suppose that segments along a cycle are given, that every set $B_i$ has at least $17$ elements, and that the two endpoints in each row are different.
+Then the segments can be expanded.
+\end{lemma}
+
+For the proof we choose in each row a functional $\lambda$ that takes different values at the two endpoints.
+We measure the heights from the endpoint of the segment, and we keep the inner points of each of the two segments inside $\ker\lambda$.
+In the row itself, the two segments then lie in different cosets of $\ker\lambda$.
+The next lemma treats one segment under this restriction.
+
+\begin{lemma}[One segment in four smaller rows]\label{lem:ba-four}
+Let $|K|=128$, let $B\subseteq K$ be a segment set with at least $17$ elements, and let $\lambda,\mu$ be functionals on $K$.
+For $i,j\in\{0,1\}$ put
+\[
+B_{ij}=\{x\in B:\mu(x)=i,\ \lambda(x)=j\}.
+\]
+If $B_{01}$, $B_{10}$ and $B_{11}$ are nonempty and $|B_{01}|+|B_{11}|\ge6$, then $B$ has a route with its left side in $\ker\lambda$ and its right side in $\ker\mu$.
+\end{lemma}
+
+\begin{proof}
+Because $B_{01}$ and $B_{10}$ are nonempty, $\lambda$ and $\mu$ are nonzero and distinct.
+So $H=\ker\lambda\cap\ker\mu$ has $32$ elements.
+Let $X_i$ be the set of the points $x$ of the left row with $\lambda(x)=0$ and $\mu(x)=i$, and let $Y_j$ be the set of the points $y$ of the right row with $\mu(y)=0$ and $\lambda(y)=j$.
+A step $x\in B_{ij}$ leads from each point of $X_i$ to a point of $Y_j$ and back:
+\[
+\begin{array}{ccc}
+X_0&\overset{B_{01}}{\longleftrightarrow}&Y_1\\[1pt]
+\llap{$\scriptstyle B_{00}\,$}\Big\updownarrow&&\Big\updownarrow\rlap{$\,\scriptstyle B_{11}$}\\[1pt]
+Y_0&\underset{B_{10}}{\longleftrightarrow}&X_1
+\end{array}
+\]
+Each of the four sets is a coset of $H$ in one of the two rows.
+We choose an origin in each of them and measure heights from it.
+Then $X_0,X_1,Y_0,Y_1$ are four different rows with heights in $H$, although $X_0$ and $Y_0$ consist of the same elements of $K$.
+The change of origins adds one fixed vector to all steps in $B_{ij}$, so these steps become distinct elements of $H$.
+An odd subset of $B_{ij}$ is therefore the set of a segment between $X_i$ and $Y_j$, and Lemma~\ref{lem:ba-odd} applies to these rows.
+Below we write all points as elements of $K$.
+We need a walk from $0\in X_0$ to $0\in Y_0$ that uses each step in $B$ once and has distinct points in each of the four rows.
+
+Put $v_{ij}=\sum B_{ij}$.
+Since $\sum B=0$, the sum of the four $v_{ij}$ is $0$, and the numbers $|B_{01}|+|B_{11}|$ and $|B_{10}|+|B_{11}|$ are even.
+So $B_{01},B_{10},B_{11}$ have sizes of the same parity, and $|B_{00}|$ has the other parity, because $|B|$ is odd.
+
+\emph{Case 1: $|B_{01}|,|B_{10}|,|B_{11}|$ are odd.}
+If $B_{00}=\varnothing$, we expand the path $X_0,Y_1,X_1,Y_0$ with the sets $B_{01},B_{11},B_{10}$ from $0$ to $0$.
+
+If $B_{00}=\{0,x\}$, we first make the steps $x$ and $0$.
+They lead from $0\in X_0$ to $x\in Y_0$ and to $x\in X_0$.
+Then we expand the same path from $x\in X_0$ to $0\in Y_0$, where the point $0\in X_0$ and the point $x\in Y_0$ are forbidden.
+
+In all other cases there is an element $c\in B_{00}$ with $c\ne0$ and $c\ne v_{00}$.
+This is clear if $|B_{00}|\ge4$.
+If $B_{00}=\{x,y\}$ with $x,y\ne0$, then $v_{00}=x+y\ne x$, and we take $c=x$.
+We walk once around the cycle $X_0,Y_0,X_1,Y_1,X_0$ with the sets $B_{00}\setminus\{c\},B_{10},B_{11},B_{01}$, and then we make the step $c$ to $Y_0$.
+The walk starts at $0\in X_0$ and returns to $c\in X_0$, because the sum of $B\setminus\{c\}$ is $c$.
+So the endpoints in $X_0$ are $0$ and $c$.
+In $Y_0$ the cycle passes through $v_{00}+c\ne0$, and the last point $0$ of the whole walk is forbidden for the cycle.
+In $X_1$ and $Y_1$ there is one endpoint each.
+The four sets do not all have three elements, since $|B|>13$.
+So Lemma~\ref{lem:ba-odd}(b) expands the cycle.
+
+\emph{Case 2: $|B_{01}|,|B_{10}|,|B_{11}|$ are even.}
+Then $|B_{00}|$ is odd.
+Choose $c_{ij}\in B_{ij}$ for $ij=01,11,10$, and put $c=c_{01}+c_{11}+c_{10}$.
+We walk once around the cycle $X_0,Y_1,X_1,Y_0,X_0$ with the sets
+\[
+B_{01}\setminus\{c_{01}\},\quad B_{11}\setminus\{c_{11}\},\quad B_{10}\setminus\{c_{10}\},\quad B_{00},
+\]
+and then we make the steps $c_{01},c_{11},c_{10}$ from $X_0$ through $Y_1$ and $X_1$ to $Y_0$.
+Each row is reached twice.
+The two points are
+\[
+\begin{array}{c|cc}
+X_0&0&c\\
+Y_1&v_{01}+c_{01}&c+c_{01}\\
+X_1&v_{01}+v_{11}+c_{01}+c_{11}&c+c_{01}+c_{11}\\
+Y_0&v_{00}+c&0
+\end{array}
+\]
+They are different in each row if
+\begin{equation}\label{eq:ba-four-values}
+c\notin\{0,\ v_{01},\ v_{01}+v_{11},\ v_{00}\}.
+\end{equation}
+In $X_0$ both points are endpoints of the cycle.
+In the other rows the first point is the only endpoint, and the second one is forbidden.
+The four sets do not all have three elements, since $|B|>15$.
+So Lemma~\ref{lem:ba-odd}(b) expands the cycle if~\eqref{eq:ba-four-values} holds.
+
+It remains to choose the $c_{ij}$.
+Let $S$ be the set of all possible values of $c$.
+Since $|B_{01}|+|B_{11}|\ge6$ and both numbers are even, one of the two sets has at least four elements.
+So $|S|\ge4$.
+If $|S|\ge5$, some value satisfies~\eqref{eq:ba-four-values}.
+Let $|S|=4$, and let $C$ be the set $B_{01}$ or $B_{11}$ with at least four elements.
+For any choice from the other two sets, the sums with the elements of $C$ are all of $S$.
+So $|C|=4$, and exchanging one element $x$ of another set for a second element $y$ of that set shows that $C+(x+y)=C$.
+Hence $C$ consists of two pairs with the difference $x+y$, and $\sum C=0$.
+So $v_{01}=0$ or $v_{11}=0$, and two of the four values in~\eqref{eq:ba-four-values} are equal.
+At most three values are excluded, and one of the four elements of $S$ remains.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:ba-128}]
+We normalize every segment and keep the notation $B_i$.
+Let $B_i$ lie between row~$i$ and row~$i+1$, with $1\le i\le t$ and row~$t+1$ equal to row~$1$.
+Let $u_i\ne0$ be the difference of the two endpoints in row~$i$.
+We choose functionals $\lambda_i$ with $\lambda_i(u_i)=1$ such that Lemma~\ref{lem:ba-four} applies to $B_i$ with $\lambda=\lambda_i$ and $\mu=\lambda_{i+1}$.
+Then all inner points in row~$i$ that belong to one segment have the same value of $\lambda_i$ as the endpoint of this segment.
+The two endpoints have different values.
+So the inner points of the two segments are distinct from each other and from both endpoints, and the lemma follows.
+
+We say that a functional $\lambda$ \emph{suits} a segment set $B$ if $6\le|B\cap\lambda^{-1}(1)|\le|B|-3$.
+Fix $u\ne0$ and a segment set $B$ with $k\ge17$ elements.
+We need two estimates.
+
+\emph{First estimate.}
+Choose $\lambda$ uniformly from the $64$ functionals with $\lambda(u)=1$.
+Then $\lambda$ fails to suit $B$ with probability at most $17/81<1/4$.
+To see this, put $a=|B\cap\lambda^{-1}(1)|$ and $F(\lambda)=\sum_{x\in B}(-1)^{\lambda(x)}=k-2a$.
+The number $a$ is even, because $\lambda(\sum B)=0$.
+If $\lambda$ does not suit $B$, then $a\le4$ or $a\ge k-1$, and so $|F(\lambda)|\ge k-8$.
+For $z\in K$, the mean of $(-1)^{\lambda(z)}$ is $1$ if $z=0$, it is $-1$ if $z=u$, and it is $0$ otherwise.
+So the mean of $F(\lambda)^2=\sum_{x,y\in B}(-1)^{\lambda(x+y)}$ is $k-|B\cap(B+u)|\le k$.
+The probability is therefore at most $k/(k-8)^2$, which decreases in $k$ and equals $17/81$ for $k=17$.
+
+\emph{Second estimate.}
+Let $\lambda$ suit $B$, and choose $\mu$ uniformly from the functionals with $\mu(u)=1$.
+Then the hypotheses of Lemma~\ref{lem:ba-four} fail with probability at most $3/8$.
+Indeed, $|B_{01}|+|B_{11}|=|B\cap\lambda^{-1}(1)|\ge6$.
+The set $B_{01}$ or $B_{11}$ is empty only if $\mu$ is constant on these at least six elements.
+Their differences span a space of dimension at least three, so this has probability at most $1/8$.
+The set $B_{10}$ is empty only if $\mu$ vanishes on the at least three elements of $B$ with $\lambda=0$.
+They span a space of dimension at least two, so this has probability at most $1/4$.
+Here we used that a functional $\mu$ with $\mu(u)=1$ vanishes on a given space of dimension $r$ with probability $0$ or $2^{-r}$.
+By reversal of the route, the same estimate holds if $\lambda$ belongs to the right end of $B$ and $\mu$ is chosen at the left end.
+
+\emph{Choice of the functionals.}
+We choose $\lambda_1,\dots,\lambda_t$ in this order.
+In each step the earlier functionals are fixed, and the probabilities refer to the next functional only.
+Choose $\lambda_1$ such that it suits both $B_t$ and $B_1$.
+This is possible because $2\cdot17/81<1$.
+For $i=2,\dots,t-1$, choose $\lambda_i$ such that Lemma~\ref{lem:ba-four} applies to $B_{i-1}$ with $\lambda_{i-1},\lambda_i$ and such that $\lambda_i$ suits $B_i$.
+This is possible because $3/8+17/81<1$.
+At last choose $\lambda_t$ such that Lemma~\ref{lem:ba-four} applies to $B_{t-1}$ with $\lambda_{t-1},\lambda_t$ and, after reversal, to $B_t$ with $\lambda_1,\lambda_t$.
+This is possible because $3/8+3/8<1$.
+\end{proof}
+
+\subsection{Rows with more than 128 points}\label{sec:ba-more}
+
+For $M>0$ put
+\[
+f(M)=M/3-2.44\sqrt M .
+\]
+This function increases for $M\ge16$, and $f(128)>15.06$.
+
+\begin{lemma}\label{lem:ba-rows}
+Let $|K|=M=128\cdot8^j$ with $j\ge0$.
+Suppose that segments along a cycle are given, that every set $B_i$ has at least $f(M)$ elements, and that the two endpoints in each row are different.
+Then the segments can be expanded.
+\end{lemma}
+
+For $j=0$ this is Lemma~\ref{lem:ba-128}, because an odd number larger than $15$ is at least $17$.
+For $j\ge1$ we divide every segment into segments in rows with $M/8$ points and use induction.
+The new segments must again have different endpoints in every row, and their sets must again be large.
+We prepare this step with four lemmas.
+
+\paragraph{Values that avoid zero.}
+The first lemma chooses the heights of single steps such that prescribed sums are nonzero.
+
+\begin{lemma}\label{lem:ba-equations}
+Let $K$ be a finite vector space over $\F_2$.
+Consider affine forms $\ell_i=a_i+\sum_{j}c_{ij}x_j$ in variables $x_j$ with values in $K$, where $a_i\in K$ and $c_{ij}\in\F_2$.
+Suppose that the coefficient vectors $(c_{ij})_j$ can be divided into two families that are each linearly independent over $\F_2$.
+For each $j$, let $D_j\subseteq K$ be a set with at least four elements.
+Then there are $x_j\in D_j$ such that $\ell_i\ne0$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+Let $I_0$ and $I_1$ be the index sets of the two families, and write $C$ for the matrix $(c_{ij})$.
+Since the rows in $I_0$ are independent, there is a set $I_0'$ of columns such that the square matrix $C[I_0,I_0']$ is invertible.
+Choose $I_1'$ in the same way for $I_1$.
+Identify $K$ with the additive group of the field with $|K|$ elements, and consider the polynomial
+\[
+\Phi=\prod_{i\in I_0}\ell_i\cdot\prod_{i\in I_1}\ell_i^2,\qquad
+\ell_i^2=a_i^2+\sum_jc_{ij}x_j^2 .
+\]
+Let $d_j$ be the sum of $1$ if $j\in I_0'$ and of $2$ if $j\in I_1'$, so $d_j\in\{0,1,2,3\}$.
+Then $\deg\Phi\le|I_0|+2|I_1|=\sum_jd_j$.
+
+We compute the coefficient of the monomial $\prod_jx_j^{d_j}$.
+Its degree is the largest possible one, so no constant term $a_i$ or $a_i^2$ contributes.
+In a product of the other terms that gives this monomial, suppose that $x_j$ is taken from $\alpha_j$ factors in $I_0$ and $x_j^2$ from $\beta_j$ factors in $I_1$.
+Then $\alpha_j+2\beta_j=d_j$, so $\alpha_j$ is odd for $j\in I_0'$.
+Since $\sum_j\alpha_j=|I_0|=|I_0'|$, we get $\alpha_j=1$ for $j\in I_0'$ and $\alpha_j=0$ for all other $j$.
+Hence $\beta_j=1$ for $j\in I_1'$ and $\beta_j=0$ for all other $j$.
+So the coefficient is the product of the permanents of $C[I_0,I_0']$ and $C[I_1,I_1']$.
+In characteristic two these are the determinants, and the coefficient is $1$.
+
+By Alon's Combinatorial Nullstellensatz \cite[Theorem~1.2]{Alon99}, $\Phi$ does not vanish on $\prod_jD_j$, because $|D_j|\ge4>d_j$.
+\end{proof}
+
+\paragraph{Eight colours.}
+Let $T=\F_2^3$, with the elements $0,\dots,7$.
+We use two sets of four points,
+\[
+X=\{0,2,4,6\}\subset T,\qquad Y=\{0,1,4,5\}\subset T .
+\]
+These are the elements whose last digit is $0$ and those whose middle digit is $0$.
+We regard $X$ and $Y$ as disjoint, and we write $8,9,\mathtt C,\mathtt D$ for the points $0,1,4,5$ of $Y$.
+An \emph{edge} joins $x\in X$ and $y\in Y$, and its \emph{colour} is $x+y\in T$.
+
+\begin{lemma}\label{lem:ba-eight}
+Let $E\subseteq T$ be a set of odd size with the sum $0$.
+There is a walk $W$ from $0\in X$ to $0\in Y$ with $15$ edges that has the following properties.
+We say that the edges number $1,3,\dots,15$ of $W$ belong to $P$ and the seven others belong to $J$.
+\begin{enumerate}[label=(\alph*)]
+\item $W$ visits each of the eight points of $X$ and $Y$ exactly twice.
+\item The edges of $P$ have the eight colours of $T$, each once, and they form two disjoint cycles of length four.
+\item Every colour occurs at most twice in $J$, and $E$ is the set of the colours that occur exactly once in $J$.
+\item Give each edge $e$ of $J$ a variable $x_e$, and give the edge of $P$ with colour $q$ the sum of all $x_e$ with $e\in J$ of colour $q$.
+For each point $v$, let $\rho_v$ be the sum over the edges of $W$ between the two visits of $v$.
+Then the forms $\rho_v$, together with the forms $x_e+x_{e'}$ for the pairs of edges in $J$ with the same colour, can be divided into two families that are linearly independent over $\F_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+There are $16$ such sets $E$.
+Table~\ref{tab:ba-eight} gives for each of them the points of $W$ in their order and the second family.
+Each entry is a short calculation, and the program repeats it.
+We show the first line.
+The edges of $P$ are $09$, $6\mathtt D$, $2\mathtt D$, $08$, $6\mathtt C$, $2\mathtt C$, $49$, $48$ with the colours $1,3,7,0,2,6,5,4$, and they form the cycles $0,9,4,8$ and $6,\mathtt D,2,\mathtt C$.
+The edges of $J$ are $96$, $\mathtt D2$, $\mathtt D0$, $86$, $\mathtt C2$, $\mathtt C4$, $94$ with the colours $7,7,5,6,6,0,5$, so $E=\{0\}$.
+Call their variables $x_1,\dots,x_7$.
+Between the two visits of the point $6$, the walk uses edges with the colours $3,7,7,5,0,6$, and
+\[
+\rho_6=0+x_2+(x_1+x_2)+x_3+x_6+x_4=x_1+x_3+x_4+x_6 .\qedhere
+\]
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lll@{\qquad\qquad}lll}
+\toprule
+$E$ & $W$ & second family & $E$ & $W$ & second family\\
+\midrule
+\texttt{0} & \texttt{096D2D086C2C4948} & \texttt{D,0,2,9} & \texttt{01247} & \texttt{092D6D496C082C48} & \texttt{D,9,C}\\
+\texttt{123} & \texttt{092C6D086C2D4948} & \texttt{0,6,D} & \texttt{01256} & \texttt{092C6D492D086C48} & \texttt{9,2,6}\\
+\texttt{145} & \texttt{0C284C2D096D4968} & \texttt{C,2,D,6} & \texttt{01346} & \texttt{096D2D492C086C48} & \texttt{D,9,C}\\
+\texttt{167} & \texttt{096C2D082C6D4948} & \texttt{0,2,D} & \texttt{01357} & \texttt{092C2D496D086C48} & \texttt{2,9,6}\\
+\texttt{246} & \texttt{0C6D2D094C284968} & \texttt{D,C,4} & \texttt{02345} & \texttt{092C6D2D08496C48} & \texttt{2,6,4}\\
+\texttt{257} & \texttt{092D6D082C496C48} & \texttt{0,9,C} & \texttt{02367} & \texttt{0C694D086D2C4928} & \texttt{6,D,C}\\
+\texttt{347} & \texttt{0C29496C2D084D68} & \texttt{9,C,0} & \texttt{04567} & \texttt{096C2D6D08492C48} & \texttt{6,2,4}\\
+\texttt{356} & \texttt{092C496D2D086C48} & \texttt{9,0,C} & \texttt{1234567} & \texttt{0C6D09284C2D4968} & \texttt{0,C,2,D}\\
+\bottomrule
+\end{tabular}
+\caption{The walks of Lemma~\ref{lem:ba-eight}.
+A set $E$ is written as the list of its elements.
+The second family consists of the forms $\rho_v$ of the listed points $v$, and all other forms belong to the first family.}\label{tab:ba-eight}
+\end{table}
+
+\paragraph{Division into eight large parts.}
+The next two lemmas divide the sets $B_i$ so evenly that every part is large.
+
+\begin{lemma}\label{lem:ba-halves}
+Let $H$ be a vector space over $\F_2$ with $g\ge4$ elements, and let $S$ be a subset of a coset of $H$.
+Choose a hyperplane of $H$ uniformly at random.
+It divides the coset into two halves.
+For $\theta>0$, the probability that one half contains fewer than $|S|/2-\theta$ elements of $S$ is at most
+\[
+\frac{g^2}{16(g-1)\theta^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume that the coset is $H$.
+Let $\tau$ be the nonzero functional whose kernel is the hyperplane, and put $F(\tau)=\sum_{x\in S}(-1)^{\tau(x)}$.
+The halves contain $(|S|\pm F(\tau))/2$ elements of $S$.
+The sum of $F(\tau)^2$ over all functionals $\tau$, including $0$, is $g|S|$, and the term for $\tau=0$ is $|S|^2$.
+So the mean of $F(\tau)^2$ over $\tau\ne0$ is $|S|(g-|S|)/(g-1)\le g^2/(4(g-1))$.
+If one half has fewer than $|S|/2-\theta$ elements, then $F(\tau)^2>4\theta^2$, and Markov's inequality gives the bound.
+\end{proof}
+
+\begin{lemma}\label{lem:ba-eighths}
+Let $|K|=M\ge1024$.
+Consider a cycle with the rows $1,\dots,t$, where row~$t+1$ is row~$1$.
+For each row $i$ let $u_i\in K\setminus\{0\}$, and between the rows $i$ and $i+1$ let $B_i\subseteq K$ be a set with at least $f(M)$ elements.
+Then there are functionals $\lambda_1,\dots,\lambda_t$ with $\lambda_i(u_i)=1$ and functionals $\nu_1,\dots,\nu_t$ on $K$ such that, for each $i$, the functionals $\lambda_i,\lambda_{i+1},\nu_i$ are linearly independent, and each of the eight sets
+\[
+\{x\in B_i:\lambda_i(x)=\varepsilon_1,\ \lambda_{i+1}(x)=\varepsilon_2,\ \nu_i(x)=\varepsilon_3\}
+\]
+with $\varepsilon_1,\varepsilon_2,\varepsilon_3\in\F_2$ has at least $f(M/8)+2$ elements.
+\end{lemma}
+
+\begin{proof}
+\emph{Choice of the $\lambda_i$.}
+For $B=B_i$ put $k=|B|$, $k_*=\min(k,M/2)$ and $F(\nu)=\sum_{x\in B}(-1)^{\nu(x)}$.
+Define $G_i(\nu)=F(\nu)^2/k_*$ for functionals $\nu\ne0$, and $G_i(0)=4M/k_*$.
+Fix $u\ne0$ and a functional $\alpha$, and choose $\nu$ uniformly from the $M/2$ functionals with $\nu(u)=1$.
+We claim that
+\begin{equation}\label{eq:ba-means}
+\mathbb E\,G_i(\nu)\le1,\qquad \mathbb E\bigl(G_i(\nu)+G_i(\nu+\alpha)\bigr)\le2 .
+\end{equation}
+Put $c=|B\cap(B+u)|$.
+As in the proof of Lemma~\ref{lem:ba-128}, the mean of $F(\nu)^2$ is $k-c$.
+It is at most $k$, and it is at most $M-k$ because $c\ge2k-M$.
+So it is at most $k_*$, which is the first claim.
+If $\alpha(u)=0$, then $\nu+\alpha$ has the same distribution as $\nu$, and the second claim follows.
+If $\alpha(u)=1$, then $\nu+\alpha$ is uniform on the $M/2$ functionals that vanish at $u$.
+The mean of $F^2$ over these functionals is $k+c$.
+The zero functional contributes $k^2$ to the sum, and in $G_i$ we replace $k^2$ by $4M$.
+So
+\[
+k_*\,\mathbb E\bigl(G_i(\nu)+G_i(\nu+\alpha)\bigr)=(k-c)+(k+c)+\frac2M(4M-k^2)=2k-\frac{2k^2}M+8 .
+\]
+If $k\le M/2$, this is at most $2k=2k_*$, because $k\ge f(M)\ge2\sqrt M$.
+If $k>M/2$, it is at most $M/2+8\le M=2k_*$.
+
+Now we choose the $\lambda_i$ one after the other, and in each step the earlier ones are fixed.
+We choose $\lambda_1$ with $G_t(\lambda_1)+G_1(\lambda_1)\le2$.
+For $i=2,\dots,t-1$ we choose $\lambda_i$ with
+\[
+\tfrac12\bigl(G_{i-1}(\lambda_i)+G_{i-1}(\lambda_i+\lambda_{i-1})\bigr)+G_i(\lambda_i)\le2 ,
+\]
+and at last we choose $\lambda_t$ with
+\[
+\bigl(G_{t-1}(\lambda_t)+G_{t-1}(\lambda_t+\lambda_{t-1})\bigr)+\bigl(G_t(\lambda_t)+G_t(\lambda_t+\lambda_1)\bigr)\le4 .
+\]
+By~\eqref{eq:ba-means} the means of the left sides are at most $2$, $2$ and $4$, so these choices exist.
+For every $i$ they give
+\begin{equation}\label{eq:ba-six}
+G_i(\lambda_i)+G_i(\lambda_{i+1})+G_i(\lambda_i+\lambda_{i+1})\le6 ,
+\end{equation}
+because the functional that was chosen first contributes at most $2$, and the two terms that come with the other functional contribute at most $4$.
+Since $G_i(0)=4M/k_*\ge8>6$, the functionals $\lambda_i$ and $\lambda_{i+1}$ are different.
+
+\emph{Four parts.}
+Fix $i$ and write $B,k,k_*$ as before.
+The values of $\lambda_i$ and $\lambda_{i+1}$ divide $B$ into four parts, which lie in the four cosets of $H=\ker\lambda_i\cap\ker\lambda_{i+1}$.
+Let their sizes be $k/4+w_a\sqrt M$ for $a=1,\dots,4$.
+Each difference $w_a\sqrt M$ is a quarter of the sum of $F(\lambda_i),F(\lambda_{i+1}),F(\lambda_i+\lambda_{i+1})$ with signs that depend on $a$.
+The signs of each of these three numbers form a vector with four entries, and the three vectors are orthogonal.
+So~\eqref{eq:ba-six} gives
+\[
+\sum_aw_a=0,\qquad\sum_aw_a^2=\frac{F(\lambda_i)^2+F(\lambda_{i+1})^2+F(\lambda_i+\lambda_{i+1})^2}{4M}\le\frac{3k_*}{2M}.
+\]
+Since the other three $w$ have the sum $-w_a$, also $\tfrac43w_a^2\le3k_*/(2M)$.
+
+\emph{Eight parts.}
+Choose a hyperplane of $H$ uniformly at random.
+It is the kernel of $\nu_i|_H$ for a functional $\nu_i$ on $K$, and it divides all four parts into halves.
+We show that with positive probability all halves have at least $f(M/8)+2$ elements.
+Put
+\[
+\theta_a=\tfrac12\bigl(k/4+w_a\sqrt M\bigr)-f(M/8)-2=\delta_a\sqrt M,\qquad
+\delta_a=\frac{k-M/3}{8\sqrt M}+\frac{2.44}{\sqrt8}-\frac2{\sqrt M}+\frac{w_a}2 .
+\]
+If all $\delta_a$ are positive, then Lemma~\ref{lem:ba-halves} with $g=M/4$ bounds the probability of failure by
+\[
+\sum_a\frac{(M/4)^2}{16(M/4-1)\,\theta_a^2}=\frac M{M-4}\sum_a\frac1{64\delta_a^2}\le\frac{256}{255}\sum_a\frac1{64\delta_a^2}.
+\]
+
+Suppose first that $k\le M/3$.
+Then $k_*=k\le M/3$, so $\sum_aw_a^2\le1/2$ and $w_a\ge-\sqrt{3/8}>-0.613$.
+Since $k\ge f(M)$ and $\sqrt M\ge32$,
+\[
+\delta_a\ge2.44\Bigl(\frac1{\sqrt8}-\frac18\Bigr)-\frac1{16}+\frac{w_a}2>0.495+\frac{w_a}2 .
+\]
+At most one $w_a$ is less than $-0.36$.
+Otherwise the two other $w$ would have a sum of more than $0.72$, and $\sum_aw_a^2$ would be larger than $2\cdot0.36^2+0.72^2/2>0.51$.
+So three $\delta_a$ are at least $0.315$, and the fourth one is at least $0.188$.
+The probability of failure is at most
+\[
+\frac{256}{255}\cdot\frac1{64}\Bigl(\frac3{0.315^2}+\frac1{0.188^2}\Bigr)<0.92 .
+\]
+Now suppose that $k>M/3$.
+Since $k_*\le M/2$, we have $\sum_aw_a^2\le3/4$ and $w_a\ge-3/4$.
+So $\delta_a>0.8-3/8=0.425$ for every $a$, and the probability of failure is at most $\frac{256}{255}\cdot\frac4{64\cdot0.425^2}<0.35$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:ba-rows}]
+We use induction on $j$, and the case $j=0$ is done.
+Let $j\ge1$, so $M\ge1024$.
+We normalize the segments and keep the notation $B_i$ for their sets.
+Let $u_i$ be the difference of the two endpoints in row~$i$, and choose $\lambda_i$ and $\nu_i$ as in Lemma~\ref{lem:ba-eighths}.
+As in the proof of Lemma~\ref{lem:ba-128}, it suffices to find for each $i$ a route of $B_i$ with its left side in $\ker\lambda_i$ and its right side in $\ker\lambda_{i+1}$.
+
+Fix $i$ and put $B=B_i$.
+The map $x\mapsto(\nu_i(x),\lambda_{i+1}(x),\lambda_i(x))$ from $K$ to $T=\F_2^3$ is surjective.
+Let $H$ be its kernel, so $|H|=M/8$, and write $K=T\oplus H$.
+The last digit of the component in $T$ is the value of $\lambda_i$, and the middle digit is the value of $\lambda_{i+1}$.
+So the part $\lambda_i=0$ of the left row consists of the four smaller rows $\{x\}\times H$ with $x\in X$, and the part $\lambda_{i+1}=0$ of the right row consists of the four smaller rows $\{y\}\times H$ with $y\in Y$.
+A step $(q,z)\in B$ with $q\in T$ and $z\in H$ leads along an edge of colour $q$ in the sense of Lemma~\ref{lem:ba-eight}, and it changes the height in $H$ by $z$.
+Put
+\[
+C_q=\{z\in H:(q,z)\in B\},\qquad E=\{q\in T:|C_q|\text{ is even}\}.
+\]
+Each $C_q$ has at least $f(M/8)+2$ elements.
+Since $|B|$ is odd and $\sum B=0$, the number of $q$ with $|C_q|$ odd is odd, and the sum of these $q$ is $0$.
+All eight elements of $T$ have the sum $0$, so $|E|$ is odd and $\sum E=0$.
+Take the walk $W$ of Lemma~\ref{lem:ba-eight} for this $E$.
+
+For each edge $e$ of $J$ we choose a height $x_e\in C_q$, where $q$ is the colour of $e$.
+Two edges of $J$ with the same colour must get different heights.
+On the edge of $P$ with colour $q$ we combine all other elements of $C_q$ into one change of height, which is $\sum C_q+\sum x_e$, summed over the edges $e$ of $J$ with colour $q$.
+Follow $W$ with these changes, starting at height $0$.
+The last point has height $0$, because $\sum B=0$.
+For each point $v$ of $X\cup Y$, the heights at the two visits of $v$ differ by $\rho_v$ plus a constant.
+So we need values $x_e$ such that the affine forms with the coefficient vectors of Lemma~\ref{lem:ba-eight}(d) are all nonzero.
+They exist by Lemma~\ref{lem:ba-equations}, because each $C_q$ has more than four elements.
+
+Now each of the eight smaller rows contains exactly two points of this walk.
+The edges of $W$ belong to $P$ and $J$ in turn, starting and ending with $P$.
+So each visit of a point uses exactly one edge of $P$, and the two edges of $P$ at $v$ have different endpoints in the smaller row of $v$.
+The edge of $P$ with colour $q$ is a segment with the set $C_q$ without the elements $x_e$ of colour $q$.
+One element is removed if $q\in E$, and none or two are removed if $q\notin E$.
+So the set has odd size, and it still has at least $f(M/8)$ elements.
+Each of the two cycles of $P$ satisfies the hypotheses of the lemma with $M/8$ in place of $M$.
+By induction we can expand both cycles, and they have no row in common.
+We insert the expansions into $W$.
+All points are distinct in each smaller row, all steps in $B$ are used once, and the walk leads from $0$ in the left row to $0$ in the right row.
+This is the required route of $B$.
+\end{proof}
+
+\subsection{Two orders on the quotient}\label{sec:ba-cross}
+
+We now construct the walk in $Q$ that was described at the beginning of the section.
+Put $U=Q\setminus\{0\}$.
+
+\begin{lemma}\label{lem:ba-cross}
+Let $Q$ be a vector space over $\F_2$ with $m\in\{8,16,32\}$ elements, let $E\subseteq U$ be nonempty, and put $\sigma=\sum E$.
+There is a walk $W$ in $Q$ from $0$ to $\sigma$ whose edges are divided into two classes $P$ and $J$ with the following properties.
+\begin{enumerate}[label=(\alph*)]
+\item The edges of $P$ form a cycle that passes through each point of $U$ once and uses each step in $U$ once.
+\item The edges of $J$ use each step in $E$ once.
+They form a path from $0$ to $\sigma$ if $\sigma\ne0$, and a cycle through $0$ if $\sigma=0$.
+\item $W$ visits each nonzero point of $J$ exactly twice and each other point of $U$ once.
+Each visit of a nonzero point of $J$ uses exactly one edge of $P$.
+The walk visits $0$ only at its start and, if $\sigma=0$, at its end.
+\item Give the edges of $P$ and of $J$ with the step $q$ the same variable $x_q$ if $q\in E$, and the value $0$ if $q\notin E$.
+For each nonzero point $v$ of $J$, let $\rho_v$ be the sum over the edges of $W$ between the two visits of $v$.
+Then the forms $\rho_v$ can be divided into two families that are linearly independent over $\F_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first describe walks with the properties (a), (b) and~(c).
+For $P$, identify $Q$ with the field with $m$ elements, and let $\alpha$ be a generator of its multiplicative group.
+The cycle through $1,\alpha,\alpha^2,\dots,\alpha^{m-1}=1$ has the steps $\alpha^i(1+\alpha)$, which are all the nonzero elements.
+Every image of this cycle under an invertible linear map also has property~(a).
+For $J$, take a sequencing of $E$, which exists by Proposition~\ref{prop:bin-start}.
+
+Let $r=\sigma$ if $\sigma\ne0$, and let $r$ be the first nonzero point of $J$ if $\sigma=0$.
+Follow $J$ from $0$ to $r$, then $P$ once around from $r$ to $r$, and then the rest of $J$.
+This walk visits the points as often as~(c) requires, because $P$ avoids $0$.
+At $r$, both visits use exactly one edge of $P$.
+Let $v\ne r$ be another nonzero point of $J$.
+If one visit of $v$ uses two edges of $J$ and the other one two edges of $P$, we reverse the part of the walk between the two visits.
+Then each visit of $v$ uses one edge of each class.
+At all other points, the same pairs of edges still follow each other.
+So we can treat the points $v$ one after the other, and we obtain~(c).
+
+Property~(d) depends on the choice of $P$ and $J$, and here we use a computation.
+Linear automorphisms of $Q$ preserve all four properties, so one set $E$ from each orbit suffices.
+For $m=32$, Lemma~\ref{lem:cover} and the certificate of Section~\ref{sec:certificate} show that the nonempty representatives, their complements and $U$ are enough.
+This gives $9$, $45$ and $1371$ sets for $m=8,16,32$.
+For each of them the program finds $P$ and $J$ such that the walk constructed above has property~(d), and it checks all four properties from their definitions.
+\end{proof}
+
+In Example~\ref{ex:ba-small}, $E=\{1\}$ and $W$ is the walk $0,1,2,3,1$.
+The only form is $\rho_1=x_1$, because the step $1$ of $P$ lies between the two visits of the point~$1$.
+The heights at these visits are $3+x_1$ and $1$, so the condition is $x_1\ne2$, and we chose $x_1=0$.
+
+\subsection{Choice of the quotient}\label{sec:ba-quotient}
+
+For a decomposition $V=Q\oplus K$ and $q\in Q$, put
+\[
+A_q=\{x\in K:(q,x)\in A\},\qquad r_q=|A_q| .
+\]
+
+\begin{lemma}\label{lem:ba-quotient}
+There is a decomposition $V=Q\oplus K$, with $m=|Q|$ and $M=|K|$ as in Table~\ref{tab:ba-levels}, that has the following properties.
+\begin{enumerate}[label=(\alph*)]
+\item If $s\ne0$, then $s\notin K$.
+\item If $d\le9$, then $r_q\ge3$ for all $q\in Q$.
+\item If $d\ge10$, then $r_q\ge f(M)+2$ for all $q\in Q$, and $r_0\ge m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrlll}
+\toprule
+$d$ & $n\ge$ & $m$ & $M$ & choice of $K$ & bound used & all $r_q\ge$\\
+\midrule
+$7$ & $54$ & $8$ & $16$ & weights & $0.235<1/4$ & $3$\\
+$8$ & $87$ & $8$ & $32$ & weights & $0.029<1/32$ & $6$\\
+$9$ & $172$ & $16$ & $32$ & weights & $0.053<1/16$ & $5$\\
+$12$ & $1367$ & $32$ & $128$ & weights, one more vector & $0.0006<1/1024$ & $22$, and $r_0\ge32$\\
+\midrule
+$10+3j$, $j\ge0$ & $N/3$ & $8$ & $128\cdot8^j$ & second moment & $0.44\sqrt M\ge2$ & $f(M)+2$\\
+$11+3j$, $j\ge0$ & $N/3$ & $16$ & $128\cdot8^j$ & second moment & $0.44\sqrt M\ge2$ & $f(M)+2$\\
+$12+3j$, $j\ge1$ & $N/3$ & $32$ & $128\cdot8^j$ & second moment, halves & $0.65<1$ & $f(M)+2$\\
+\bottomrule
+\end{tabular}
+\caption{The decomposition $V=Q\oplus K$ for all $d\ge7$.
+The second column follows from~\eqref{eq:ba-density} and, for $d=7$, from Proposition~\ref{prop:bin-start}.
+The proof of Lemma~\ref{lem:ba-quotient} explains the other columns.}\label{tab:ba-levels}
+\end{table}
+
+\begin{proof}
+It suffices to find the subspace $K$, because we can take any complement for $Q$.
+Then $r_q$ is the number of elements of $A$ in the coset $q+K$.
+
+\emph{Weights.}
+Let $d\in\{7,8,9,12\}$.
+We construct $K$ by adding one vector at a time, starting with $K=0$.
+Suppose that $K$ has been constructed and that $V/K$ has $g$ points.
+Give each point $p$ of $V/K$ the weight $w(p)=2^{-r}$, where $r$ is the number of elements of $A$ in the coset $p$, and let $\bar w$ be the mean of the weights.
+For a nonzero vector $u\in V/K$, let $K_u$ be the preimage of $\{0,u\}$ in $V$.
+In $V/K_u$ the points $p$ and $p+u$ become one point, and its weight is $w(p)w(p+u)$.
+
+We only use vectors $u$ that differ from the image of $s$, so that property~(a) remains true.
+There are at least $g-2$ of them.
+The sum of the new weights is $\frac12\sum_pw(p)w(p+u)$, and the sum of these numbers over all $u\ne0$ is
+\[
+\tfrac12\Bigl(\bigl(\textstyle\sum_pw(p)\bigr)^2-\sum_pw(p)^2\Bigr)\le\tfrac12(g^2-g)\bar w^2
+\]
+by the Cauchy--Schwarz inequality.
+So for some allowed $u$, the mean of the $g/2$ new weights is at most
+\begin{equation}\label{eq:ba-weights}
+\frac2g\cdot\frac{(g^2-g)\bar w^2}{2(g-2)}=\frac{g-1}{g-2}\,\bar w^2 .
+\end{equation}
+At the beginning, $n$ weights are $1/2$ and the others are $1$, so $\bar w=1-n/(2N)$.
+We repeat the step with~\eqref{eq:ba-weights} until $g=m$ for $d\le9$ and until $g=64$ for $d=12$.
+The bound decreases in $n$, so the smallest $n$ in the table is the worst case.
+The sixth column of the table shows the resulting bound for the sum $g\bar w$ of all weights at the end.
+If this sum is less than $2^{-r}$, then every coset contains more than $r$ elements of $A$.
+This proves the lemma for $d\le9$.
+
+For $d=12$ we now have a subspace $K$ with $64$ elements such that every coset of $K$ contains at least $11$ elements of $A$.
+Let $a_p$ be the number of elements of $A$ in the coset $p\in V/K$.
+We add one more vector $u\in V/K$.
+Exclude $0$ and the image of $s$, or $0$ and any other vector if $s=0$.
+Among the remaining $62$ vectors, choose $u$ such that $a_u$ is as large as possible.
+The excluded nonzero vector stands for at most $64$ elements of $A$, so $a_u\ge(n-64-a_0)/62$ and
+\[
+a_0+a_u\ge\frac{61a_0+n-64}{62}\ge\frac{61\cdot11+1303}{62}>31 .
+\]
+So the new subspace $K_u$ has $128$ elements and contains at least $32=m$ elements of $A$.
+Every other coset of $K_u$ contains at least $22>f(128)+2$ of them.
+
+\emph{Second moment.}
+Let $d\ge10$, and let $m\in\{8,16\}$.
+Choose a subspace $K$ of index $m$ uniformly at random from those with property~(a).
+We claim that
+\begin{equation}\label{eq:ba-moment}
+\mathbb E\sum_q\Bigl(r_q-\frac nm\Bigr)^2\le\frac N4 .
+\end{equation}
+First choose $K$ from all subspaces of index $m$.
+A fixed nonzero vector lies in $K$ with probability $\pi=(N/m-1)/(N-1)$.
+The number $\sum_qr_q^2$ counts the pairs $(x,y)\in A^2$ with $x+y\in K$.
+So the mean of the sum in~\eqref{eq:ba-moment} is
+\[
+n+n(n-1)\pi-\frac{n^2}m=(1-\pi)\,\frac{n(N-n)}N ,
+\]
+where we used $1-\pi=\frac{N(m-1)}{m(N-1)}$ and $\frac1m-\pi=\frac{m-1}{m(N-1)}$.
+If $s\ne0$, then property~(a) holds with probability $1-\pi$.
+The sum is nonnegative, so its mean under this condition is at most $n(N-n)/N\le N/4$.
+
+Let $d=10+3j$ with $m=8$ or $d=11+3j$ with $m=16$, so $M=N/m=128\cdot8^j$.
+Choose $K$ such that the sum in~\eqref{eq:ba-moment} is at most $N/4$.
+Since $N=mM\le16M$ and $n>N/3$,
+\[
+r_q\ge\frac nm-\frac{\sqrt N}2>\frac M3-2\sqrt M=f(M)+0.44\sqrt M>f(M)+2 .
+\]
+This number is larger than $17$, so $r_0>m$.
+
+\emph{Second moment, then halves.}
+Let $d=12+3j$ with $j\ge1$, and put $M=128\cdot8^j\ge1024$, so $N=32M$.
+Choose a subspace $K'$ of index $16$ with property~(a) such that the sum in~\eqref{eq:ba-moment} is at most $N/4=8M$.
+Let its cosets contain $n/16+w_a\sqrt M$ elements of $A$, for $a=1,\dots,16$.
+Then $\sum_aw_a^2\le8$, so $w_a\ge-\sqrt8$.
+Choose a hyperplane $K$ of $K'$ uniformly at random.
+It has property~(a), and it divides each coset of $K'$ into two halves, which are cosets of $K$.
+Since $n/32>M/3$ and $\sqrt M\ge32$,
+\[
+\frac12\Bigl(\frac n{16}+w_a\sqrt M\Bigr)-f(M)-2\ge\theta_a,\qquad
+\theta_a=\Bigl(2.3775+\frac{w_a}2\Bigr)\sqrt M>0 .
+\]
+By Lemma~\ref{lem:ba-halves} with $g=2M$, the probability that some coset of $K$ contains fewer than $f(M)+2$ elements of $A$ is at most
+\[
+\sum_a\frac{(2M)^2}{16(2M-1)\theta_a^2}
+=\frac{2M}{2M-1}\sum_a\frac1{8(2.3775+w_a/2)^2}
+\le\frac{2048}{2047}\sum_a(0.03+0.02w_a^2)<0.65 .
+\]
+Here we used the inequality $1\le8(2.3775+w/2)^2(0.03+0.02w^2)$ for $|w|\le\sqrt8$.
+To prove it, we write the right side as $(4.755+w)^2(0.06+0.04w^2)$.
+Its derivative is $(4.755+w)(0.16w^2+0.3804w+0.12)$, so on this interval it is smallest at $w=-\sqrt8$ or at the larger root $w\approx-0.37$ of the quadratic factor.
+Both values are larger than $1.25$.
+So a suitable $K$ exists, and $r_0\ge f(1024)+2>m$.
+\end{proof}
+
+\subsection{End of the proof}\label{sec:ba-end}
+
+\begin{proof}[Proof of Theorem~\ref{thm:binary}]
+Take the decomposition $V=Q\oplus K$ of Lemma~\ref{lem:ba-quotient}, and let
+\[
+U=Q\setminus\{0\},\qquad E=\{q\in U:r_q\text{ is even}\},\qquad\sigma=\sum E .
+\]
+The component of $s$ in $Q$ is the sum of the $q\in U$ with $r_q$ odd.
+It is equal to $\sigma$, because $\sum U=0$.
+So Lemma~\ref{lem:ba-quotient}(a) says that $\sigma=0$ only if $s=0$.
+
+We construct a walk that starts at $0\in V$, uses every element of $A$ as a step exactly once, and visits pairwise distinct points, except that the last point is equal to the first one if $s=0$.
+By Remark~\ref{rem:partial}, the steps in their order then form a sequencing of $A$, which contradicts the choice of $A$.
+
+\emph{Steps inside the rows.}
+The elements of $A_0$ are the steps that do not change the row.
+We put $i$ of them aside for later, with $1\le i<r_0$, such that the sum $z$ of the other elements of $A_0$ is not $0$.
+This is possible: if the sum is $0$, exchange one of the $i$ elements for one of the others.
+The other elements of $A_0$ form a nonempty set with fewer than $n$ elements.
+By the choice of $n$ it has a sequencing.
+The walk starts with this sequencing in row $0$, and leads from height $0$ to height $z\ne0$ through distinct points.
+
+\emph{Case 1: $E\ne\varnothing$.}
+Take the walk $W$ of Lemma~\ref{lem:ba-cross}.
+We call a row \emph{single} if $W$ visits it only once and it is not row $0$.
+By Lemma~\ref{lem:ba-cross}(b) and~(c), the number $k$ of single rows is $m-1-|E|$ if $\sigma\ne0$, and $m-|E|$ if $\sigma=0$.
+If $E=U$, then $\sigma=0$.
+If $\sigma=0$, then $|E|\ge3$.
+So $1\le k\le m-2$.
+We take $i=1$ if $d\le9$, and $i=k$ if $d\ge10$.
+Then $i<r_0$ by Lemma~\ref{lem:ba-quotient}.
+We put the $i$ elements into $i$ different single rows, where each of them is one step at the visit of the row.
+
+The walk now continues along $W$.
+The edge of $J$ with the step $q\in E$ is one element $(q,x_q)$ with $x_q\in A_q$.
+The edge of $P$ with the step $q\in U$ stands for all other elements $(q,x)$ with $x\in A_q$, and changes the height by $\sum A_q$ if $q\notin E$ and by $\sum A_q+x_q$ if $q\in E$.
+At the two visits of a nonzero point $v$ of $J$, the heights differ by $\rho_v$ plus a constant that does not depend on the $x_q$.
+Since $r_q$ is even and at least $3$ for $q\in E$, each set $A_q$ with $q\in E$ has at least four elements.
+So Lemmas~\ref{lem:ba-cross}(d) and~\ref{lem:ba-equations} give elements $x_q\in A_q$ such that the two heights are different for every $v$.
+
+The edges of $P$ are now segments along a cycle with the $m-1$ rows of the points in $U$.
+Their sets have odd size: $A_q$ for $q\notin E$, and $A_q\setminus\{x_q\}$ for $q\in E$.
+We look at the two endpoints in a row.
+If the row belongs to a nonzero point of $J$, they are the points of $W$ at the two visits, by Lemma~\ref{lem:ba-cross}(c), and they are different.
+In a single row they are different if one of the $i$ elements was put there, and equal otherwise.
+So all rows have different endpoints if $d\ge10$.
+
+\emph{Case 2: $E=\varnothing$.}
+Then $\sigma=0$, so $s=0$, and all $r_q$ with $q\in U$ are odd.
+Let $P$ be a cycle as in Lemma~\ref{lem:ba-cross}(a), which does not depend on $E$, and fix $q_0\in U$.
+We take $i=1$ if $d\le9$, and $i=m-2$ if $d\ge10$, and we put the $i$ elements into $i$ different rows of points in $U\setminus\{q_0\}$.
+Since $r_{q_0}\ge3$, there are distinct $x,y\in A_{q_0}$ with $x+y\ne z$.
+The walk goes from row $0$ to row $q_0$ with the step $(q_0,x)$, then once around $P$, and back to row $0$ with the step $(q_0,y)$.
+The edge of $P$ with the step $q$ stands for all elements $(q,h)$ with $h\in A_q$, without $x$ and $y$ if $q=q_0$.
+The last point has height $0$, because $s=0$.
+So the two endpoints in row $q_0$ have the heights $z+x$ and $y$, which are different.
+Again the edges of $P$ are segments with sets of odd size, and all rows have different endpoints if $d\ge10$.
+
+\emph{Expansion.}
+In both cases we expand the segments along $P$.
+If $d\ge10$, their sets have at least $f(M)$ elements, because at most two elements of $A_q$ were removed, and Lemma~\ref{lem:ba-rows} applies.
+If $d\le9$, then $|K|\le32$, and we use Lemma~\ref{lem:ba-odd}(b).
+Suppose that all sets have three elements.
+Then $r_q\le5$ for all $q\in U$ and $r_0\le M-1$, so
+\[
+n\le(M-1)+5(m-1)=50,\ 66,\ 106\qquad\text{for }d=7,8,9 .
+\]
+This contradicts the bounds $54$, $87$ and $172$ in Table~\ref{tab:ba-levels}.
+So the expansion exists.
+
+After the expansion, all elements of $A$ are used once.
+In each row of a point in $U$, the points are the endpoints and the inner points of segments of $P$, and they are distinct.
+In row $0$ there are the points of the first part of the walk and, if $\sigma=0$, the last point, which is $s=0$.
+So the walk has the required properties.
+\end{proof}

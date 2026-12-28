@@ -1,0 +1,1656 @@
+\section{Two density lemmas}\label{sec:dense}
+
+This appendix proves the two lemmas on dense sets that Section~\ref{sec:large} uses.
+In this appendix $G$ is a finite abelian group, $g=|G|$ and $d=\log_2g$, and we assume that $d\ge95$.
+The set $A\subseteq G\setminus\{0\}$ has $n$ elements and the sum $s=\sum A$.
+We write $\log$ for the natural logarithm and $\mathrm e$ for its base.
+
+\begin{lemma}\label{lem:lg-moderate}
+Let $G$ be a finite abelian group of order $g\ge2^{95}$, and let $A\subseteq G\setminus\{0\}$ have $n=\alpha g$ elements with $0.24\le\alpha\le0.87$.
+If $|A\setminus H|\ge n/2048$ for every proper subgroup $H$ of $G$, then $A$ is sequenceable.
+\end{lemma}
+
+\begin{lemma}\label{lem:lg-dense}
+Let $G$ be a finite abelian group of order $g\ge2^{95}$, and let $A\subseteq G\setminus\{0\}$.
+If $|A|\ge0.87g$, then $A$ is sequenceable.
+\end{lemma}
+
+\subsection{Outline}
+
+We use the language of graphs.
+The elements of $G$ are \emph{vertices}.
+For different vertices $v$ and $w$ there is an \emph{edge} $v\to w$, and its \emph{colour} is $w-v$.
+A \emph{path} follows edges in their direction and visits pairwise distinct vertices.
+A \emph{closed path} returns to its first vertex, and its other vertices are pairwise distinct.
+By Remark~\ref{rem:partial}, a sequencing of $A$ is the same as a path from $0$ to $s$ that uses each element of $A$ once as a colour.
+For $s=0$ this is a closed path.
+
+Both proofs have the same plan.
+\begin{enumerate}
+\item We set aside a small part of $A$ and divide it into small packages, the \emph{tokens} of Section~\ref{sec:ds-tokens}.
+A \emph{base path} uses another small part of $A$ and offers edges at which colours can be inserted later.
+\item A random process covers all other colours, up to at most $6d\sqrt{dg}$ of them, by at most $6d\sqrt{dg}$ disjoint paths (Lemma~\ref{lem:ds-pack}).
+\item Tokens connect these paths and the base path to one long path.
+\item Further tokens complete the colours that are still missing to short lists with the sum $0$.
+Each such list is inserted at an edge of the base path.
+\end{enumerate}
+Steps~3 and~4 need new vertices, and no vertex may be used twice.
+Here the main point is to make all these choices at the same time.
+We write the possible choices for each step into a table, and we show that two choices from different tables rarely conflict.
+Then random choices succeed (Lemma~\ref{lem:ds-choice}).
+
+If $A$ is almost all of $G$, then the path has to visit almost all vertices, and the four steps leave too many of them unvisited.
+The proof of Lemma~\ref{lem:lg-dense} therefore has two additional constructions.
+One of them inserts a prescribed vertex into the path.
+The other prepares paths that can visit whatever remains of a reserved set of vertices (Lemma~\ref{lem:ds-fill}).
+
+The plan, to cover almost everything at random and to absorb the rest with a structure that was set aside, is the absorption method in the form of M\"uyesser and Pokrovskiy \cite{MP25} and of Bedert, Buci\'c, Kravitz, Montgomery and M\"uyesser \cite{BBKMM25}.
+The insertion of a short list of colours with the sum $0$ at an edge comes from \cite[Section~6]{BBKMM25}, and the lists in the proof of Lemma~\ref{lem:ds-fill} follow Montgomery \cite{Mon19}.
+
+\paragraph{Numerical conventions.}
+We put
+\[
+L=6d\sqrt{dg},\qquad \ell=L+1 .
+\]
+Then
+\begin{equation}\label{eq:ds-ell}
+\ell<2^{-35}g .
+\end{equation}
+For $g=2^{95}$ this holds because $L<1.106\cdot10^{18}<2^{60}-1$.
+The quotient $L/g=6d^{3/2}2^{-d/2}$ decreases for $d>3/\log2$, so \eqref{eq:ds-ell} holds for all $g\ge2^{95}$.
+
+The order $g$ enters the other conditions of this appendix in three ways.
+Some conditions contain $\ell/g$ or $d/g$, and these quotients decrease in $g$.
+Some conditions compare a multiple of $g$ with a multiple of $d$, and $g/d$ increases.
+Some compare two multiples of $d$, and there we give the coefficients.
+So we evaluate every condition at $g=2^{95}$, and larger groups satisfy it with more room.
+A Python script checks these inequalities and the two examples of Section~\ref{sec:ds-tokens} with exact fractions and rational bounds (Section~\ref{sec:status}).
+
+\subsection{Zero blocks and tokens}\label{sec:ds-tokens}
+
+A \emph{zero block} is a list $\mathbf x=(x_1,\dots,x_j)$ of $j\ge2$ nonzero elements of $G$ with the sum $0$ such that no nonempty proper part of the list has the sum $0$.
+The parts need not be intervals.
+Every nonempty finite list of nonzero elements with the sum $0$ can be divided into zero blocks: we repeatedly split off a smallest nonempty part with the sum $0$.
+We write $\bar x_i=x_1+\dots+x_i$.
+
+Let $v\to w$ be an edge with the colour $c$.
+To \emph{insert} the zero block $\mathbf x$ at this edge, we replace the edge by the steps $x_1,c,x_2,\dots,x_j$.
+The new steps lead from $v$ to $w$, and the $j$ new vertices between them are
+\begin{equation}\label{eq:ds-new}
+v+x_1,\quad w+\bar x_1,\quad w+\bar x_2,\quad\dots,\quad w+\bar x_{j-1}.
+\end{equation}
+The vertices $w,w+\bar x_1,\dots,w+\bar x_{j-1}$ are pairwise distinct, because $\mathbf x$ has no shorter part with the sum $0$.
+If all new vertices are pairwise distinct and unused, then a path through $v\to w$ stays a path after the insertion.
+
+\begin{example}
+In $\Z_{31}$, let $\mathbf x=(3,10,18)$.
+We insert $\mathbf x$ at the edge $5\to9$, whose colour is $4$.
+The steps $3,4,10,18$ lead from $5$ over $8,12,22$ to $9$.
+The formula \eqref{eq:ds-new} gives the same new vertices $5+3$, $9+3$ and $9+13$.
+\end{example}
+
+A \emph{token} $\tau$ consists of two lists $\tau^+$ and $\tau^-$ of elements of $A$.
+The list $\tau^+$ is a path list, and its sum $b(\tau)$ is nonzero.
+We call $b(\tau)$ the \emph{displacement} of $\tau$.
+The sum of $\tau^-$ is $-b(\tau)$.
+In the families of tokens below, all entries of all lists are different elements of $A$, and we call them the \emph{token steps}.
+
+The two lists of a token have the sum $0$ together.
+So a token that we do not need can be divided into zero blocks and inserted at edges of the path.
+A token that we need can serve two purposes.
+We can walk along $\tau^+$ from a vertex $u$ to $u+b(\tau)$, and then the entries of $\tau^-$ are still missing.
+Or we can use $\tau^+$ and $\tau^-$ to complete two different lists of missing colours to the sum $0$.
+The next lemma describes the second use.
+
+\begin{lemma}\label{lem:ds-split}
+Let $(a_1,\dots,a_m)$ be a list of nonzero elements with the sum $0$, and let $t_i=-(a_1+\dots+a_i)$ for $0\le i\le m$.
+For each $i$ with $t_i\ne0$, let $\tau_i$ and $\tau_i'$ be two tokens with $b(\tau_i)+b(\tau_i')=t_i$.
+For $1\le i\le m$, let $\Lambda_i$ be the list that consists of $a_i$, the entries of $\tau_{i-1}^-$ and $\tau_{i-1}'^-$ if $t_{i-1}\ne0$, and the entries of $\tau_i^+$ and $\tau_i'^+$ if $t_i\ne0$.
+Then each $\Lambda_i$ has the sum $0$.
+Together, the lists $\Lambda_1,\dots,\Lambda_m$ contain each $a_i$ and each entry of each of these tokens once.
+\end{lemma}
+
+\begin{proof}
+The sum of $\Lambda_i$ is $a_i-t_{i-1}+t_i=0$.
+Since $t_0=t_m=0$, each token contributes its forward list $\tau^+$ to one $\Lambda_i$ and its backward list $\tau^-$ to the next one.
+\end{proof}
+
+\begin{example}
+In $\Z_{101}$, let the missing colours be $(a_1,a_2,a_3)=(10,30,61)$.
+Then $t_1=91$, $t_2=61$ and $t_3=0$.
+We use four tokens:
+\[
+\begin{array}{c|cccc}
+&\tau_1&\tau_1'&\tau_2&\tau_2'\\\hline
+\text{forward list}&(50)&(41)&(35)&(26)\\
+\text{backward list}&(20,31)&(24,36)&(7,59)&(33,42)
+\end{array}
+\]
+For example, $\tau_1$ has the displacement $50$, and $20+31=51=-50$.
+We have $50+41=91=t_1$ and $35+26=61=t_2$.
+The three lists of Lemma~\ref{lem:ds-split} are
+\[
+(10,50,41),\qquad(30,20,31,24,36,35,26),\qquad(61,7,59,33,42),
+\]
+with the integer sums $101$, $202$ and $202$.
+\end{example}
+
+\subsection{Three tools for random choices}
+
+The first tool bounds the deviation of a sum from its mean.
+The summands may share some of the underlying random variables.
+Bounds of this kind are due to Janson \cite{Jan04}.
+
+\begin{lemma}\label{lem:ds-conc}
+Let $Z=\sum_iZ_i$ be a finite sum of random variables with values in $[0,1]$, and let $\mu_-,\mu_+>0$ and $\nu\ge1$.
+Suppose that one of the following conditions holds.
+\begin{enumerate}[label=(\roman*)]
+\item There are independent random variables such that each $Z_i$ depends on some of them, and each of them influences at most $\nu$ of the $Z_i$.
+Moreover $\mu_-\le\mathbb E Z\le\mu_+$.
+\item The $Z_i$ are revealed one after another, $\nu=1$, and the conditional means $\mathbb E(Z_i\mid\text{past})$ always have a sum between $\mu_-$ and $\mu_+$.
+\end{enumerate}
+Then for $0<\xi<1$ and $\phi>0$,
+\begin{gather}
+\Pr\bigl(Z\ge(1+\xi)\mu_+\bigr)\le \mathrm e^{-\xi^2\mu_+/(3\nu)},\qquad
+\Pr\bigl(Z\le(1-\xi)\mu_-\bigr)\le \mathrm e^{-\xi^2\mu_-/(3\nu)},\label{eq:ds-conc}\\
+\Pr\bigl(Z>1.25\,\mu_++\phi d\nu\bigr)\le \mathrm e^{-0.4\phi d}.\label{eq:ds-rare}
+\end{gather}
+For the upper tails only $\mu_+$ is needed, and for the lower tail only $\mu_-$.
+\end{lemma}
+
+\begin{proof}
+For $0\le z\le1$ and real $\eta$ we have $\mathrm e^{\eta z}\le1+(\mathrm e^\eta-1)z$ by convexity.
+
+Suppose that (i) holds.
+Finner's generalization of H\"older's inequality \cite{Fin92} bounds the mean of a product of nonnegative functions of independent variables: if each variable occurs in at most $\nu$ factors $f_i$, then $\mathbb E\prod f_i\le\prod(\mathbb E f_i^\nu)^{1/\nu}$.
+With $f_i=\mathrm e^{\eta Z_i/\nu}$ we get
+\[
+\mathbb E\,\mathrm e^{\eta Z/\nu}\le\prod_i\bigl(1+(\mathrm e^\eta-1)\mathbb EZ_i\bigr)^{1/\nu}\le\exp\bigl((\mathrm e^\eta-1)\mathbb EZ/\nu\bigr).
+\]
+Suppose that (ii) holds, and let $m_i$ be the conditional mean of $Z_i$.
+Then $\mathbb E(\mathrm e^{\eta Z_i-(\mathrm e^\eta-1)m_i}\mid\text{past})\le1$, so the product of these factors has mean at most $1$.
+
+In both cases Markov's inequality gives, for $\eta>0$ and $\eta<0$ respectively,
+\[
+\Pr(Z\ge T)\le\exp\frac{(\mathrm e^\eta-1)\mu_+-\eta T}\nu,\qquad
+\Pr(Z\le T)\le\exp\frac{(\mathrm e^\eta-1)\mu_--\eta T}\nu .
+\]
+We take $T=(1+\xi)\mu_+$ with $\eta=\log(1+\xi)$, and $T=(1-\xi)\mu_-$ with $\eta=\log(1-\xi)$.
+The inequalities $\xi-(1+\xi)\log(1+\xi)\le-\xi^2/3$ and $-\xi-(1-\xi)\log(1-\xi)\le-\xi^2/2$ for $0<\xi<1$ give \eqref{eq:ds-conc}.
+For \eqref{eq:ds-rare} we take $\eta=0.4$ and use $\mathrm e^{0.4}-1<0.492<0.4\cdot1.25$.
+\end{proof}
+
+If the summands lie in an interval $[0,z_0]$, we apply the lemma to $Z/z_0$.
+We apply \eqref{eq:ds-conc} with an exponent of at least $100d$ everywhere, except in the proof of Lemma~\ref{lem:ds-pack}, and each time for at most $g^{50}$ events.
+Since $g^{50}=\mathrm e^{34.7d}$, all these events together have probability less than $\mathrm e^{-60d}$, and we do not mention this again.
+For \eqref{eq:ds-rare} we state $\phi$ and the number of events.
+
+The second tool chooses rows from tables without conflicts.
+A \emph{table} is a finite nonempty list of \emph{rows}.
+Each row uses finitely many \emph{resources}.
+Two rows \emph{conflict} if they use a common resource.
+For two tables $\mathcal T$ and $\mathcal U$, equal or not, let $c(\mathcal T,\mathcal U)$ be the proportion of conflicting pairs among all pairs of a row of $\mathcal T$ and a row of $\mathcal U$.
+
+We consider a process that names tables one after another.
+When a table is named, we choose one of its rows, and this row must not conflict with a row that was chosen before.
+The next table may depend on the rows chosen so far, and a table may be named several times.
+At certain times the process may \emph{retire} a table, which is then never named again.
+There is an upper bound for the number of steps.
+
+\begin{lemma}\label{lem:ds-choice}
+Suppose that all tables that the process can name belong to a fixed family of at most $g^{50}$ tables, and that the following two conditions hold for the tables of this family.
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:ds-row} For all tables $\mathcal T$ and $\mathcal U$, each row of $\mathcal U$ conflicts with at most $|\mathcal T|/(4096d)$ rows of $\mathcal T$.
+\item\label{it:ds-sum} For every table $\mathcal T$ and every possible course of the process, $\sum_{\mathcal U}c(\mathcal T,\mathcal U)\le0.19$, where $\mathcal U$ runs over the tables named before $\mathcal T$ is retired, with repetitions.
+\end{enumerate}
+Then all choices can be made.
+\end{lemma}
+
+The condition \ref{it:ds-sum} concerns only the average number of conflicts.
+If at least half of each table stays available, then a random available row is at most twice as likely as a random row of the whole table to hit a given row of $\mathcal T$.
+
+\begin{proof}
+We call a row \emph{available} if it conflicts with no chosen row.
+In each step we choose an available row of the named table uniformly at random.
+We stop if some table that is not retired has fewer than half of its rows available.
+We show that with positive probability we never stop.
+
+Fix a table $\mathcal T$, and let $Z_i$ be the proportion of the rows of $\mathcal T$ that conflict with the row chosen in step $i$.
+After $\mathcal T$ is retired or the process stops, we put $Z_i=0$.
+If the table $\mathcal U$ is named in step $i$, then at least half of its rows are available, so $\mathbb E(Z_i\mid\text{past})\le2c(\mathcal T,\mathcal U)$.
+The sum of these conditional means is at most $0.38$ by \ref{it:ds-sum}.
+By \ref{it:ds-row}, $0\le4096d\,Z_i\le1$.
+As in the proof of Lemma~\ref{lem:ds-conc} with $\eta=0.3$, we get
+\[
+\Pr\Bigl(\sum_iZ_i\ge\frac12\Bigr)\le\exp\bigl(4096d\,(0.38(\mathrm e^{0.3}-1)-0.15)\bigr)<\mathrm e^{-69d}.
+\]
+There are at most $g^{50}<\mathrm e^{35d}$ tables.
+So with positive probability every table keeps more than half of its rows until it is retired.
+\end{proof}
+
+The third tool orders a list so that no partial sum is repeated often.
+
+\begin{lemma}\label{lem:ds-order}
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:ds-ordera} Every list of at most $g$ distinct elements of $G$ has an ordering $(a_1,\dots,a_m)$ such that each element of $G$ occurs at most $10d$ times among $a_1+\dots+a_i$, $1\le i\le m$.
+\item\label{it:ds-orderb} Let $u_0$ and $v_0$ be vertices, and let $q\le g$ paths with pairwise distinct first vertices be given.
+They have an ordering such that each element of $G$ occurs at most $10d+1$ times among the $q+1$ differences between the first vertex of a path and the last vertex of the preceding path.
+Here $v_0$ counts as the last vertex before the first path, and $u_0$ as the first vertex after the last path.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We order the list at random and fix $t\in G$.
+Suppose that $i$ elements are still left at some time.
+At most one of them makes the next partial sum equal to $t$, because the elements are distinct.
+So the conditional probability of this is at most $1/i$, and the sum of these bounds is at most $1+\log g$.
+As in the proof of Lemma~\ref{lem:ds-conc} with $\eta=1$, the value $t$ occurs more than $10d$ times with probability at most $\exp\bigl((\mathrm e-1)(1+\log g)-10d\bigr)$.
+This is less than $1/g$: for $d=95$ the exponent is less than $-834$, while $\log g<66$, and $\mathrm e\log2<10$.
+So some ordering is good for all $t$.
+This proves \ref{it:ds-ordera}.
+The same argument proves \ref{it:ds-orderb}, because after a given path at most one of the remaining first vertices gives the difference $t$.
+The last difference adds at most $1$.
+\end{proof}
+
+\subsection{Few paths cover almost all colours}
+
+We first distribute weights on edges so that every colour has the same weight and the weight flows through every vertex.
+
+\begin{lemma}\label{lem:ds-weights}
+Let $S\subseteq G\setminus\{0\}$ have $M$ elements, let $F\subseteq G$, and suppose that $\varepsilon_0=4|F|/M<1/2$.
+Then every edge $x\to x+a$ with $a\in S$ and $x,x+a\notin F$ can be given a weight $w(x,a)>0$ such that
+\begin{enumerate}[label=(\roman*)]
+\item the edges of each colour $a\in S$ have the total weight $1$;
+\item at each vertex outside $F$, the edges that enter and the edges that leave have the same total weight;
+\item $|g\,w(x,a)-1|\le\varepsilon_0/(1-\varepsilon_0)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $E_0$ be the set of the pairs $(x,a)$ in the statement, and let $\varepsilon'=\varepsilon_0/(1-\varepsilon_0)<1$.
+We look for numbers $w_1(x,a)\in[1-\varepsilon',1+\varepsilon']$ such that each colour has the sum $g$ and the sums at each vertex balance.
+Then $w=w_1/g$ has the required properties.
+The vectors of colour sums and vertex differences that these numbers produce form a compact convex set.
+If the required vector is not in this set, then a hyperplane separates them.
+So it is enough to show that for all real numbers $z_a$ ($a\in S$) and $\psi(x)$ ($x\notin F$),
+\begin{equation}\label{eq:ds-dual}
+g\sum_{a\in S}z_a\le\sum_{(x,a)\in E_0}\Delta_a(x)+\varepsilon'\sum_{(x,a)\in E_0}|\Delta_a(x)|,\qquad \Delta_a(x)=z_a+\psi(x)-\psi(x+a).
+\end{equation}
+The right side is the maximum of $\sum\Delta_a(x)w_1(x,a)$ over all admissible $w_1$.
+
+The values of $\psi$ on $F$ do not occur in \eqref{eq:ds-dual}, so we may choose them.
+We extend $\psi$ to $F$ so that $\sum_{c\in S}\Delta_c(x)=0$ for every $x\in F$.
+This means
+\[
+\psi(x)=\frac1M\sum_{c\in S}\bigl(\psi(x+c)-z_c\bigr)\qquad(x\in F).
+\]
+The right side is a contraction in the unknown values of $\psi$ on $F$ with the factor $|F|/M<1$, so the extension exists.
+Now $\Delta_a(x)$ is defined for all $x\in G$ and $a\in S$.
+Let $\Sigma_0=\sum_{x\in G,\,a\in S}|\Delta_a(x)|$.
+The definition gives
+\begin{equation}\label{eq:ds-square}
+\Delta_a(x)=\Delta_c(x)+\Delta_a(x+c)-\Delta_c(x+a)\qquad(a,c\in S).
+\end{equation}
+
+Let $x\in F$.
+We average \eqref{eq:ds-square} over $c\in S$, and the first term on the right disappears.
+Hence
+\[
+\sum_{x\in F,\,a\in S}|\Delta_a(x)|\le\frac1M\sum_{x\in F}\sum_{a,c\in S}\bigl(|\Delta_a(x+c)|+|\Delta_c(x+a)|\bigr)\le\frac{2|F|}M\Sigma_0,
+\]
+because each term $|\Delta_a(y)|$ occurs at most once for each $x\in F$ in each of the two sums.
+If $x+a\in F$, then the average of the last term in \eqref{eq:ds-square} is $0$.
+For a fixed $y=x+a\in F$, different pairs $(a,c)$ give different terms $\Delta_c(y-a)$ and different terms $\Delta_a(y-a+c)$.
+So each term occurs at most $|F|$ times.
+So the pairs with $x+a\in F$ also contribute at most $2|F|\Sigma_0/M$.
+Together, the pairs outside $E_0$ contribute at most $\varepsilon_0\Sigma_0$, and therefore $\varepsilon_0\Sigma_0\le\varepsilon'\sum_{E_0}|\Delta_a(x)|$.
+
+The sum of $\Delta_a(x)$ over all $x\in G$ and $a\in S$ is $g\sum_az_a$, because the values of $\psi$ cancel.
+It differs from the sum over $E_0$ by at most $\varepsilon_0\Sigma_0$.
+This proves \eqref{eq:ds-dual}.
+\end{proof}
+
+\begin{lemma}\label{lem:ds-pack}
+Let $S\subseteq G\setminus\{0\}$ have $M\ge g/6$ elements, and let $\Omega\subseteq G$.
+Suppose that one of the following conditions holds.
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:ds-packa} $|\Omega|\ge M$, and $\delta=(g-M)/M$ is at most $0.18$.
+\item\label{it:ds-packb} $|G\setminus\Omega|\le0.0016M$, and $M\le\alpha g$ with $\alpha\le0.87$.
+\end{enumerate}
+Then there are at most $L$ disjoint paths in $\Omega$ with at least one edge each, such that each colour of $S$ occurs at most once and at most $L$ colours of $S$ do not occur.
+
+In case \ref{it:ds-packb} there are numbers $\pi_x$ with $0.99M/g\le\pi_x\le1.007\alpha$ for $x\in\Omega$ and the following property.
+Choose a random subset of $\Omega$ that contains each $x$ independently with probability $\pi_x$.
+If some condition on this subset fails with probability less than $1/(8g^2)$, then there is a set $V\subseteq\Omega$ of size $M$ that satisfies the condition and contains all vertices of suitable paths as above.
+\end{lemma}
+
+The paths come from a random process that removes one start, one end and one colour in each round.
+Such processes are a standard way to find almost perfect matchings \cite{AKS97}.
+
+\begin{proof}
+Let $V\subseteq\Omega$ have $M$ elements.
+We take two copies of $V$, the \emph{starts} and the \emph{ends}.
+An edge $x\to y$ inside $V$ with a colour $a\in S$ corresponds to the \emph{triple} $(x,y,a)$ of a start, an end and a colour.
+There are three classes of $M$ elements, and two elements of different classes lie in at most one common triple.
+We give the triples nonnegative weights, and the \emph{degree} of an element is the total weight of its triples.
+Let
+\[
+B=\frac{2g}{M^2},\qquad\lambda=5\sqrt{dB},\qquad\text{so}\quad\lambda M=5\sqrt{2dg}.
+\]
+
+\emph{Step 1: the weights in case \ref{it:ds-packa}.}
+We show that in both cases there are a set $V$ and weights in $[0,B]$ such that every degree differs from $1$ by at most $0.52\lambda$.
+In case \ref{it:ds-packa} let $V$ be any subset of $\Omega$ with $M$ elements.
+We start with the weight $1/M$ on every triple and correct the weights in rounds.
+The \emph{deficit} $\operatorname{def}(e)$ of an element $e$ is $1$ minus its degree.
+The average deficit $m_0$ is the same in all three classes, because every triple contains one element of each class.
+In each round we add
+\[
+\bigl(\operatorname{def}(x)+\operatorname{def}(y)+\operatorname{def}(a)-2m_0\bigr)/M
+\]
+to the weight of each triple $(x,y,a)$.
+
+Suppose that all deficits lie in an interval $[l_0,l_1]$ that contains $0$.
+Consider one element, for example a start $x$.
+If the triples of $x$ contained every end and every colour once, then the round would add exactly $\operatorname{def}(x)$ to its degree.
+Since $|G\setminus V|=|G\setminus S|=\delta M$, at most $\delta M$ ends are missing in these triples, and the same number of colours is missing.
+We pair the missing ends with the missing colours in any way.
+The new deficit of $x$ is $\operatorname{def}(x)$ minus the added weight, so it is the part of the full sum that belongs to the missing ends and colours.
+So it is a sum of at most $\delta M$ such increments, and it lies in $[\delta(3l_0-2m_0),\delta(3l_1-2m_0)]$.
+This interval contains $0$, because $l_0\le m_0\le l_1$ and $l_0\le0\le l_1$, and it is $3\delta$ times as long as $[l_0,l_1]$.
+
+The first deficits lie in $[0,\delta]$.
+So the deficits tend to $0$, and the weights converge to weights for which every degree is $1$.
+In the first round each weight changes by at least $-2\delta/M$ and at most $3\delta/M$.
+In a later round it changes by at most $3/M$ times the length of the current interval, because each of $|\operatorname{def}(x)-m_0|$, $|\operatorname{def}(y)-m_0|$ and $|\operatorname{def}(a)|$ is at most this length.
+So the limit weights lie between
+\[
+\frac1M\Bigl(1-2\delta-\frac{9\delta^2}{1-3\delta}\Bigr)\qquad\text{and}\qquad\frac1M\cdot\frac1{1-3\delta}.
+\]
+The lower bound is nonnegative if $5\delta+3\delta^2\le1$, and the upper bound is at most $B=2(1+\delta)/M$ if $2(1+\delta)(1-3\delta)\ge1$.
+For $\delta=0.18$ the two left sides are $0.9972$ and $1.0856$, and both inequalities get weaker for smaller $\delta$.
+
+\emph{Step 2: the weights in case \ref{it:ds-packb}.}
+Let $F=G\setminus\Omega$.
+Lemma~\ref{lem:ds-weights} applies with $\varepsilon_0\le0.0064$, and $\varepsilon_0/(1-\varepsilon_0)<0.0065$.
+Let $\pi_x$ be the total weight of the edges that leave $x$, which is also the total weight of the edges that enter $x$.
+The sum of all $\pi_x$ is $M$.
+At least $M-|F|$ and at most $M$ edges leave $x$, so
+\[
+0.99\,\frac Mg<\frac{0.9984M\cdot0.9935}g\le\pi_x\le\frac{1.0065M}g<1.007\alpha<1 .
+\]
+Let $V$ be the random subset of the statement.
+An edge $x\to y$ inside $V$ with the colour $a$ gets the weight $w(x,a)/(\pi_x\pi_y)$, which is at most $1.0065g/(0.99M)^2<B$.
+
+The degree of each colour has the mean $1$.
+For $x\in\Omega$ we also consider the sums $\sum_aw(x,a)/(\pi_x\pi_{x+a})$ over the $a$ with $x+a\in V$ and the corresponding sum for the edges that enter $x$.
+They do not depend on whether $x\in V$, their mean is $1$, and for $x\in V$ they are the two degrees of $x$.
+The choice of one vertex influences at most two terms of each of these sums.
+By \eqref{eq:ds-conc} with $\xi=0.52\lambda$ and $\nu=2$, applied to the terms divided by $B$, some degree differs from $1$ by more than $0.52\lambda$ with probability at most
+\[
+6g\exp\Bigl(-\frac{(0.52\lambda)^2}{6B}\Bigr)<6g\,\mathrm e^{-1.126d},\qquad\text{since }\frac{0.52^2\cdot25}6>1.126 .
+\]
+
+We also need $|V|=M$.
+The number $|V|$ is a sum of independent variables with values $0$ and $1$, and its mean is the integer $M$, so $M$ is its most likely value \cite{Darroch64}.
+Its variance is at most $g/4$, so $\bigl||V|-M\bigr|<\sqrt g$ with probability at least $3/4$ by Chebyshev's inequality.
+At most $2\sqrt g+1$ values satisfy this inequality, and hence
+\[
+\Pr(|V|=M)\ge\frac{3/4}{2\sqrt g+1}>\frac1{3\sqrt g}.
+\]
+This is larger than $6g\,\mathrm e^{-1.126d}+1/(8g^2)$, because $1.126>1.5\log2$ and for $d=95$ the quotient is less than $0.01$.
+So some set $V$ has $M$ elements, satisfies the additional condition, and has all degrees within $0.52\lambda$ of $1$.
+
+\emph{Step 3: the process.}
+From now on the two cases are the same.
+We remove elements in rounds, one from each class in each round.
+An element that has not been removed is \emph{alive}, and a triple is alive if its three elements are.
+Suppose that each class has $r$ alive elements, and put
+\[
+\sigma=r/M,\qquad\varepsilon=\lambda/\sigma .
+\]
+For an element $e$, let $\omega_e$ be the total weight of the triples of $e$ whose \emph{other} two elements are alive.
+We expect $\omega_e$ to be close to $\sigma^2$.
+We stop early if some alive $e$ violates
+\begin{equation}\label{eq:ds-track}
+|\omega_e/\sigma^2-1|\le\varepsilon .
+\end{equation}
+Otherwise the process ends when $r=r_0=\lceil16\lambda M\rceil$.
+Here $100<r_0<M$, and $\varepsilon\le1/16$ during the process.
+
+In each round we choose each alive triple with probability equal to its weight divided by $r\sigma^2(1+\frac54\varepsilon)$, and at most one of them.
+By \eqref{eq:ds-track} the sum of these probabilities is less than $1$.
+If a triple is chosen, we keep its edge and remove its three elements.
+If no triple is chosen, the round is \emph{idle}, and we also remove one element from each class.
+We do this because then each alive element can be removed with the same probability $1/r$.
+Let $p_e=\omega_e/(r\sigma^2(1+\frac54\varepsilon))$ be the probability that the chosen triple contains $e$, and let $p_0$ be the probability of an idle round.
+By \eqref{eq:ds-track},
+\[
+\frac{\varepsilon/4}{r(1+\frac54\varepsilon)}\le\frac1r-p_e\le\frac{9\varepsilon/4}{r(1+\frac54\varepsilon)},
+\]
+and in each class these differences have the sum $p_0$.
+In an idle round we remove $e$ with probability $(1/r-p_e)/p_0$, independently in the three classes.
+So each alive element is removed with probability exactly $1/r$, and $p_0\le9\varepsilon/4$.
+
+Two given alive elements of different classes are both removed with probability at most
+\begin{equation}\label{eq:ds-both}
+\frac B{r\sigma^2}+\frac{81\varepsilon}{4r^2}\le\frac{2B}{r\sigma^2}.
+\end{equation}
+The first term is for a common triple.
+In the second term, an idle round has the probability $p_0\ge(\varepsilon/4)/(1+\frac54\varepsilon)$, and we multiply the two upper bounds for $1/r-p_e$ and divide by $p_0$.
+The last inequality holds because $81\lambda/4\le2\le BM$.
+
+\emph{Step 4: the process does not stop early.}
+Fix an element $e$, and let $\omega=\omega_e$ and $Z=\omega/\sigma^2$.
+We follow $Z$ until $e$ is removed or the process stops, and after that we keep $Z$ constant.
+In the round that removes $e$, the value $\omega$ still depends only on the other two classes, so the following estimates hold in this round too.
+
+Let $\omega'$, $\sigma'=\sigma(1-1/r)$ and $Z'$ be the values after the round, and let $Y=\omega-\omega'$.
+At most one element in each of the two other classes is removed, so $0\le Y\le2B$.
+A triple of $e$ disappears if at least one of its other two elements is removed.
+By \eqref{eq:ds-both} this has a probability between $2/r-2B/(r\sigma^2)$ and $2/r$.
+Hence $\mathbb EY\le2\omega/r$ and $|\mathbb E\omega'-(1-1/r)^2\omega|\le2B\omega/(r\sigma^2)$, where we use $1/r^2\le2B/(r\sigma^2)$.
+With $\omega\le\frac{17}{16}\sigma^2$ and $r>100$ we get
+\begin{equation}\label{eq:ds-moments}
+|\mathbb EZ'-Z|\le\frac{3B}{r\sigma^2},\qquad
+\operatorname{Var}Z'\le\frac{2B\,\mathbb EY}{\sigma'^4}\le\frac{5B}{r\sigma^2},\qquad
+|Z'-\mathbb EZ'|\le\frac{3B}{\sigma^2}.
+\end{equation}
+Without rounding, the constants are $2.17$, $4.43$ and $2.05$.
+
+Fix a time when $r_*$ elements are left, and put $\sigma_*=r_*/M$.
+Since $\sum_{r>r_*}^M M^2/r^3\le(\sigma_*^{-2}-1)/2$, the changes of the mean up to this time add up to at most
+\[
+\tfrac32B(\sigma_*^{-2}-1)\le2B/\sigma_*^2\le0.01\lambda/\sigma_* .
+\]
+The second inequality uses $\sigma_*\ge16\lambda$ and $\lambda^2=25dB$.
+Let $D_i$ be the change of $Z$ in round $i$ minus its conditional mean.
+By \eqref{eq:ds-moments},
+\[
+|D_i|\le\frac{3B}{\sigma_*^2},\qquad
+\sum_i\mathbb E(D_i^2\mid\text{past})\le\frac{5B}2(\sigma_*^{-2}-1)\le \mathcal V:=\frac{3B}{\sigma_*^2}(1-0.9\sigma_*^2).
+\]
+Put $\xi_*=(0.99-0.52\sigma_*)\lambda/\sigma_*$ and $\eta=\xi_*/(1.4\mathcal V)$.
+Then $|\eta D_i|\le1/(16\cdot1.4\cdot0.1)<0.45$, and $\mathrm e^z\le1+z+0.7z^2$ for $|z|\le0.45$.
+So $\exp(\eta\sum D_i-0.7\eta^2\sum\mathbb E(D_i^2\mid\text{past}))$ has mean at most $1$, and the same holds for $-\eta$.
+Therefore
+\[
+\Pr\Bigl(\Bigl|\sum_iD_i\Bigr|\ge\xi_*\Bigr)\le2\exp\Bigl(-\frac{\xi_*^2}{2.8\mathcal V}\Bigr)
+=2\exp\Bigl(-\frac{25d}{8.4}\cdot\frac{(0.99-0.52\sigma_*)^2}{1-0.9\sigma_*^2}\Bigr)<2\mathrm e^{-2.02d}.
+\]
+The last step uses $25(0.99^2-0.52^2/0.9)/8.4>2.022$ and the inequality $(0.99-0.52\sigma)^2\ge(0.99^2-0.52^2/0.9)(1-0.9\sigma^2)$, in which the difference of the two sides is the square of $0.99\sqrt{0.9}\,\sigma-0.52/\sqrt{0.9}$.
+
+If $|\sum D_i|<\xi_*$, then $|Z-1|$ at the time $r_*$ is less than
+\[
+0.52\lambda+0.01\lambda/\sigma_*+\xi_*=\lambda/\sigma_* .
+\]
+So \eqref{eq:ds-track} is not violated at this time.
+There are at most $3g$ elements and at most $g$ times.
+The process stops early with probability at most $6g^2\mathrm e^{-2.02d}<0.01$, because $2.02>2\log2$.
+
+\emph{Step 5: the paths.}
+In the kept edges each vertex is at most once a start and at most once an end.
+So they form disjoint paths and closed paths, and their colours are distinct.
+Consider a round with $r$ alive elements in each class.
+A chosen edge closes a path only if it leads from the last vertex of a kept path to its first vertex, and there are at most $r$ such edges.
+Each of them is chosen with probability at most $B/(r\sigma^2)$.
+So the expected number of closed paths is at most $\sum_{r>r_0}BM^2/r^2\le BM^2/r_0$.
+The expected number of idle rounds is at most $\sum_{r>r_0}^M\frac94\lambda M/r\le\frac94\lambda M\log(M/r_0)$.
+
+Let $\kappa$ be the number $r_0$ plus the number of idle rounds plus the number of closed paths, where we count the rounds until the process ends or stops early.
+Suppose now that it does not stop early.
+We delete one edge from each closed path.
+Then $\kappa$ colours do not occur on the paths.
+The number of paths with at least one edge is at most $M$ minus the number of their edges, which is also $\kappa$.
+Since $M/r_0\le\sqrt g/(80\sqrt{2d})$ and $80\sqrt{190}>\mathrm e^7$, the expectation of $\kappa$, divided by $\lambda M$, is at most
+\[
+16+\frac94\Bigl(\frac{d\log2}2-7\Bigr)+0.01<0.81d .
+\]
+The number $0.01$ accounts for the rounding in $r_0$ and for the closed paths.
+For $d=95$ the left side is less than $74.35$ and the right side is $76.95$, and the left side grows more slowly, since $\frac98\log2<0.78$.
+As $\lambda M=5\sqrt{2dg}$, the expectation of $\kappa$ is at most $0.81\cdot\frac{5\sqrt2}6L<0.96L$.
+By Markov's inequality $\kappa\le L$ has a probability of more than $0.04$.
+So with positive probability the process does not stop early and $\kappa\le L$.
+\end{proof}
+
+\subsection{Conflicts between insertions}\label{sec:ds-overlap}
+
+In both proofs we insert zero blocks at edges of a set $E$.
+This subsection counts how often insertions of two blocks at two edges of $E$ need a common vertex or a common edge.
+
+Let $E$ be a set of $p$ edges whose $2p$ endpoints are pairwise distinct and whose colours are pairwise distinct.
+We use two conditions on $E$, where $\theta>0$ is a constant:
+\begin{enumerate}[label=(E\arabic*)]
+\item\label{it:ds-E1} Choose the start or the end as the endpoint of a first edge, and independently the start or the end as the endpoint of a second edge.
+For every $z\in G\setminus\{0\}$ there are at most $\theta p$ pairs of different edges in $E$ for which the second endpoint minus the first is $z$.
+\item\label{it:ds-E2} For all $a,b\in G$ there are at most $32d$ pairs of different edges $v\to w$ and $v'\to w'$ in $E$ with $(v',w')=(v+a,w+b)$, and at most $32d$ with $(v',w')=(w+a,v+b)$.
+\end{enumerate}
+For a zero block $\mathbf x$, the \emph{insertion table} $\mathcal I(\mathbf x)$ has one row for each edge $v\to w$ in $E$ for which the new vertices \eqref{eq:ds-new} are pairwise distinct and different from $v$ and $w$.
+The row uses the edge and the $j$ new vertices.
+Each vertex is a new vertex in at most $j$ rows, once for each expression in \eqref{eq:ds-new}, because the endpoints of the edges are distinct.
+
+Let $\mathbf x=(x_1,\dots,x_j)$ and $\mathbf y=(y_1,\dots,y_k)$ be zero blocks.
+We say that $\mathbf y$ is \emph{compatible} with $\mathbf x$ if no $y_i$ is equal to $x_1$ or to a difference $\bar x_i-\bar x_{i'}$ with $1\le i\ne i'<j$.
+These are at most $1+(j-1)(j-2)$ forbidden values.
+
+\begin{lemma}\label{lem:ds-overlap}
+Suppose that $E$ satisfies \ref{it:ds-E1} and \ref{it:ds-E2}.
+Declare each vertex \emph{free} at random, independently and with probability at most $\rho$.
+In each insertion table keep only rows whose new vertices are all free.
+With probability more than $1-1/(32g^2)$ the following holds for all zero blocks $\mathbf x$ and $\mathbf y$ of lengths $j,k\le45$ such that $\mathbf y$ is compatible with $\mathbf x$.
+Put $k_*=\lfloor k/2\rfloor$.
+The number of conflicting pairs of a kept row of $\mathcal I(\mathbf x)$ and a kept row of $\mathcal I(\mathbf y)$ is at most
+\begin{equation}\label{eq:ds-overlap}
+1.25\,p\,\rho^{\,j+k-k_*}\Bigl(1+\theta jk\max\{\rho^{\,k_*-1},1/k_*\}\Bigr)+d\bigl(33j^2k^2+200(j+k)(1+jk)\bigr).
+\end{equation}
+\end{lemma}
+
+If the two rows have no vertex in common, they need $j+k$ free vertices.
+The lemma says that common vertices save at most $k_*$ of them.
+
+\begin{proof}
+We consider a row of $\mathcal I(\mathbf x)$ for the edge $v\to w$ and a row of $\mathcal I(\mathbf y)$ for the edge $v'\to w'$.
+A \emph{coincidence} is an equation between a new vertex of the first row and a new vertex of the second row.
+Since the new vertices in one row are distinct, each vertex takes part in at most one coincidence.
+The first expression in \eqref{eq:ds-new} contains the start $v$, and we call it the \emph{start expression}.
+The other $j-1$ expressions are the \emph{end expressions}.
+
+\emph{Special pairs.}
+Suppose that there are at least two coincidences and that one of them uses a start expression.
+We choose this coincidence and another one, and we record the expressions that occur in them.
+There are at most $j^2k^2$ possible records.
+Table~\ref{tab:ds-special} shows that each record belongs to at most $32d+1\le33d$ pairs of rows.
+We use here that an edge of $E$ is determined by its colour, and also by one of its endpoints.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+Expressions in $\mathcal I(\mathbf x)$ and in $\mathcal I(\mathbf y)$ & Consequence & Pairs\\
+\midrule
+start and end; twice end & colour of $v\to w$ is determined & $\le1$\\
+twice end; start and end & colour of $v'\to w'$ is determined & $\le1$\\
+start $=$ start and end $=$ end & $(v',w')=(v+a,w+b)$ with fixed $a,b$ & $\le32d$\\
+start $=$ end and end $=$ start & $(v',w')=(w+a,v+b)$ with fixed $a,b$ & $\le32d+1$\\
+\bottomrule
+\end{tabular}
+\caption{Two coincidences, one of which uses a start expression.
+In the third line the two edges are different, because otherwise $x_1=y_1$.
+In the fourth line equal edges have a determined colour.}
+\label{tab:ds-special}
+\end{table}
+
+\emph{Other pairs.}
+In every other pair with at least two coincidences, all coincidences are between end expressions.
+Two consecutive end expressions $w'+\bar y_i$ and $w'+\bar y_{i+1}$ cannot both take part, because $y_{i+1}$ would be a difference $\bar x_l-\bar x_{l'}$.
+So a pair of rows that is not special has at most $\lceil(k-1)/2\rceil=k_*$ coincidences.
+
+Suppose first that both rows use the same edge.
+There are at most $p$ such pairs.
+They have at least $j+k-k_*$ different new vertices, so each pair is kept with probability at most $\rho^{j+k-k_*}$.
+
+Suppose now that the edges are different.
+A conflict then needs at least one coincidence.
+A fixed pair of expressions gives a coincidence for at most $\theta p$ pairs of edges by \ref{it:ds-E1}, since the endpoints of different edges are different.
+So if $i$ is the number of coincidences of a pair, then the sum of $i$ over all these pairs is at most $\theta jkp$.
+A pair with $i$ coincidences is kept with probability at most
+\[
+\rho^{\,j+k-i}=\rho^{\,j+k-k_*}\cdot i\cdot\frac{\rho^{\,k_*-i}}i .
+\]
+The quotient of consecutive terms of the sequence $\rho^{k_*-i}/i$ increases with $i$.
+Hence its maximum over $1\le i\le k_*$ is at an end, and it is $\max\{\rho^{k_*-1},1/k_*\}$.
+
+So the expected number of conflicting kept pairs that are not special is at most the first term of \eqref{eq:ds-overlap} without the factor $1.25$.
+One vertex is a new vertex in at most $j$ rows of the first table and $k$ rows of the second, and each row conflicts with at most $1+jk$ rows of the other table.
+So whether a vertex is free influences at most $(j+k)(1+jk)$ pairs.
+We apply \eqref{eq:ds-rare} with $\phi=200$, and we add the special pairs.
+A zero block of length $j$ is determined by $j-1$ of its entries, so there are at most $(2g^{44})^2$ pairs $(\mathbf x,\mathbf y)$.
+The probability of failure is at most $4g^{88}\mathrm e^{-80d}<1/(32g^2)$, because $90\log2<63$.
+If we keep fewer rows, the bound stays valid.
+\end{proof}
+
+\subsection{Moderate density}
+
+This subsection proves Lemma~\ref{lem:lg-moderate}.
+We first show that few steps suffice to reach every vertex.
+For $0.24\le\alpha\le1$ let
+\[
+K(\alpha)=\begin{cases}
+\lfloor3.2/\alpha-2\rfloor&\text{if }\alpha\le0.522,\\
+3&\text{if }0.522<\alpha\le0.76,\\
+2&\text{if }\alpha>0.76 .
+\end{cases}
+\]
+So $2\le K(\alpha)\le11$.
+
+\begin{lemma}\label{lem:ds-short}
+Let $0.24\le\alpha\le1$ and $n=\alpha g$.
+Let $S\subseteq G\setminus\{0\}$ and $F\subseteq G$ with $|S|\ge0.999n$ and $|F|\le0.001n$, and suppose that $|S\setminus H|\ge2^{28}$ for every proper subgroup $H$ of $G$.
+Then for any two different vertices $u$ and $v$ there is a path from $u$ to $v$ with at most $K(\alpha)$ edges, whose colours are distinct elements of $S$ and whose inner vertices lie outside $F$.
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma_i$ be the set of the vertices that we can reach from $u$ by a path with at most $i$ edges whose colours are distinct elements of $S$ and whose vertices after $u$ lie outside $F$.
+Then $|\Gamma_1|\ge0.998n$.
+
+\emph{Growth.}
+Let $1\le i\le11$ and suppose that $g-|\Gamma_i|\ge0.92n$.
+We show that
+\begin{equation}\label{eq:ds-growth}
+|\Gamma_{i+1}|\ge|\Gamma_i|+0.315n .
+\end{equation}
+For each $z\in\Gamma_i$ we fix one path to $z$.
+Let $Y$ be the set of the colours in $S$ that occur on fewer than $0.001n$ of these paths.
+At most $ig/(0.001n)=1000i/\alpha<2^{16}$ colours of $S$ are not in $Y$.
+So $|Y|\ge0.998n$, and $Y$ lies in no proper subgroup of $G$.
+
+Let $U=\Gamma_{i+1}\cup F$, and let $z\in\Gamma_i$ and $y\in Y$ with $z+y\notin U$.
+Then $y$ occurs on the fixed path to $z$, because otherwise the edge $z\to z+y$ would extend this path.
+So $|(z+Y)\setminus U|\le i$ for each $z\in\Gamma_i$, and $|(\Gamma_i+y)\setminus U|\le0.001n$ for each $y\in Y$.
+
+Suppose that $|U\setminus\Gamma_i|<0.316n$.
+We apply Lemma~\ref{lem:lg-growth} to $Y$ and $P=\Gamma_i$.
+Its number $e$ is less than $0.317n$, and its number $q$ is at least $|Y|-0.316n-i>|Y|-0.3161n>0.68n>2e$.
+Hence
+\[
+g-|\Gamma_i|\le\frac{0.317n\,|Y|}{|Y|-0.6331n}\le\frac{0.317\cdot0.998}{0.998-0.6331}\,n<0.868n,
+\]
+because the first quotient decreases in $|Y|$.
+This contradicts the assumption on $\Gamma_i$.
+So $|U\setminus\Gamma_i|\ge0.316n$, and we subtract $|F|$.
+
+\emph{The last two steps.}
+Suppose that $g-|\Gamma_i|\le0.92n$ with $1\le i\le11$.
+For each $b\in S$ there are at least $|S|-0.92n$ elements $a\in S$ with $v-b-a\in\Gamma_i$, so there are at least $0.079n|S|$ such pairs $(a,b)$.
+We discard the pairs with $a=b$, the pairs with $v-b\in F$, and the pairs for which $a$ or $b$ occurs on the fixed path to $v-b-a$.
+These are at most $|S|+0.001n|S|+2ig<0.002n|S|$ pairs.
+So a pair is left, and the fixed path to $v-b-a$ followed by the steps $a$ and $b$ is a walk from $u$ to $v$ with distinct colours.
+If a vertex occurs twice on this walk, we delete the part between the two visits.
+After finitely many deletions we have a path from $u$ to $v$ with at most $i+2$ edges.
+
+\emph{The number of edges.}
+Let $\alpha>0.522$.
+Then $g-|\Gamma_1|\le(1/0.522-0.998)n<0.918n$, and three edges suffice.
+Let $\alpha\le0.522$.
+As long as $g-|\Gamma_i|>0.92n$, each step adds at least $0.315n$ vertices by \eqref{eq:ds-growth}.
+So the last two steps are possible for some $i\le1+\lceil(1/\alpha-1.918)/0.315\rceil$ if $1/\alpha>1.918$, and for $i=1$ otherwise.
+In the first case the number of edges is at most
+\[
+3+\Bigl\lceil\frac{1/\alpha-1.918}{0.315}\Bigr\rceil<4+\frac{1/\alpha-1.918}{0.315}<\frac{3.2}\alpha-2 .
+\]
+In the second case it is $3$, and $3<K(\alpha)$.
+
+Let $\alpha>0.76$ and $t=v-u$.
+At least $2|S|-g$ elements $a\in S$ satisfy $t-a\in S$.
+At most $g/2$ of them satisfy $2a=t$: if $2a=0$ for all $a\in G$ there are none, and otherwise the kernel of $a\mapsto2a$ has at most $g/2$ elements.
+At most $|F|$ of them satisfy $u+a\in F$.
+Since $2\cdot0.999\alpha-1-0.5-0.001>0$, some $a$ is left, and $u\to u+a\to v$ is the required path.
+\end{proof}
+
+From now on let $A$ and $\alpha$ be as in Lemma~\ref{lem:lg-moderate}, and put
+\[
+K=K(\alpha),\qquad\beta=\frac\alpha{5000(4K+2)},\qquad\zeta=\frac\alpha{60000K}.
+\]
+We have $\beta>10^{-6}$ and $\zeta>3\cdot10^{-7}$; both are smallest for $\alpha=0.24$ and $K=11$.
+The displacements of $\mathcal B_1$ and $\mathcal B_3$ in the next lemma are elements of $A$, and those of $\mathcal B_2$ and $\mathcal B_4$ are random elements of $G$.
+We connect with three tokens, because for small $\alpha$ a given difference need not be a sum of two elements of $A$.
+
+\begin{lemma}\label{lem:ds-tokens}
+There are four families $\mathcal B_1,\dots,\mathcal B_4$ of tokens such that all entries of all their lists are different elements of $A$, each list has at most $K$ entries, the total number $h$ of token steps is at most $0.000257n$, and the following holds.
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:ds-connect} For different vertices $u$ and $v$ let $\mathcal C(u,v)$ be the set of the triples $(\tau_1,\tau_2,\tau_3)\in\mathcal B_1\times\mathcal B_2\times\mathcal B_3$ for which the steps of $\tau_1^+$, $\tau_2^+$ and $\tau_3^+$ in this order form a path from $u$ to $v$.
+Then $|\mathcal C(u,v)|\ge0.85\beta^3g^2$.
+Each path has at most $K+1$ inner vertices.
+Each token of $\mathcal B_1$ and $\mathcal B_3$ occurs in at most $2\beta^2g$ triples of $\mathcal C(u,v)$, and each token of $\mathcal B_2$ in at most $2\beta^2g/\alpha$.
+Each vertex is an inner vertex of the paths for at most $6\beta^2g$ of these triples.
+\item\label{it:ds-splits} For $t\ne0$ let $\mathcal S(t)$ be the set of the pairs $(\tau,\tau')$ of different tokens in $\mathcal B_4$ with $b(\tau)+b(\tau')=t$.
+Then $|\mathcal S(t)|\ge0.48\zeta^2g$.
+For different $t,t'\ne0$ there are at most $5.2\zeta^3g$ pairs of an element of $\mathcal S(t)$ and an element of $\mathcal S(t')$ with a common token.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We choose $\mathcal B_2$ first, then $\mathcal B_1$ and $\mathcal B_3$ together, and then $\mathcal B_4$.
+The families $\mathcal B_1$, $\mathcal B_2$ and $\mathcal B_3$ will have at most $1.1\beta g$ tokens each, and $\mathcal B_4$ at most $1.1\zeta g$.
+The forward lists in $\mathcal B_1$ and $\mathcal B_3$ will have one entry.
+So the number of token steps is at most
+\[
+1.1\bigl(2K+2(K+1)\bigr)\beta g+1.1\cdot2K\zeta g=1.1\Bigl(\frac1{5000}+\frac1{30000}\Bigr)n<0.000257n .
+\]
+At every time at least $0.999n$ elements of $A$ are unused, and outside each proper subgroup at least $n/2048-0.000257n>2^{28}$ of them.
+So we can apply Lemma~\ref{lem:ds-short} to the unused elements, with at most $0.001n$ forbidden vertices.
+Every use of \eqref{eq:ds-conc} below has an exponent of at least $100d$; the smallest exponents belong to $\mathcal B_4$, where they are at least $0.01\zeta^3g>10^7$.
+
+\emph{The family $\mathcal B_2$.}
+Let $X_2$ be a random set that contains each nonzero element of $G$ independently with probability $\beta$.
+We may assume that $|X_2|\le1.1\beta g$ and
+\begin{equation}\label{eq:ds-meet}
+0.95\,\alpha\beta g\le|X_2\cap(y-A)|\le1.05\,\alpha\beta g\qquad(y\in G).
+\end{equation}
+For each $b\in X_2$ in turn we choose a path from $0$ to $b$ and a path from $0$ to $-b$ with at most $K$ edges and with unused colours.
+The colours of the first path form the forward list of a token with the displacement $b$, and the colours of the second one form its backward list.
+
+We choose the forward lists such that all their nonempty initial sums are pairwise distinct, for all tokens of $\mathcal B_2$ together, and the same holds for all their nonempty final sums.
+For this, let $F_1$ consist of $X_2$ and the initial sums of the earlier forward lists, and let $F_2$ consist of $X_2$ and their final sums.
+An inner vertex $z$ of a path from $0$ to $b$ is an initial sum, and $b-z$ is a final sum.
+So it suffices that the inner vertices avoid $F_1\cup(b-F_2)$.
+This set has at most $2K|X_2|\le2.2K\beta g<0.001n$ elements.
+
+\emph{The families $\mathcal B_1$ and $\mathcal B_3$.}
+Let $A'$ be the set of the elements of $A$ that $\mathcal B_2$ does not use.
+We put each element of $A'$ into a set $X_1$ with probability $\beta/\alpha$, into a set $X_3$ with probability $\beta/\alpha$, and into neither otherwise.
+These choices are independent for different elements, and $X_1$ and $X_3$ have at most $1.1\beta g$ elements.
+
+Let $t\ne0$, and consider the pairs $(a,c)$ of different elements of $A'$ with $t-a-c\in X_2$.
+If $a$ and $c$ may be any elements of $A$, then by \eqref{eq:ds-meet} there are at least $0.95\alpha^2\beta g^2$ pairs.
+At most $g$ of them have $a=c$, and at most $2\cdot0.000257n\cdot1.1\beta g$ contain an element outside $A'$.
+So at least $0.94\alpha^2\beta g^2$ pairs are left.
+Each of them satisfies $a\in X_1$ and $c\in X_3$ with probability $(\beta/\alpha)^2$, and each element of $A'$ occurs in at most $2|X_2|$ of the pairs.
+So by \eqref{eq:ds-conc} with $\xi=0.08$, for every $t\ne0$ at least $0.92\cdot0.94\beta^3g^2>0.864\beta^3g^2$ pairs satisfy this.
+
+If we fix $a$, then there are at most $1.05\alpha\beta g$ possible elements $c$ by \eqref{eq:ds-meet}.
+So $a$ occurs in at most $2\beta^2g$ of the chosen pairs, and the same holds for $c$.
+If we fix the element $b=t-a-c$ of $X_2$, then there are at most $\alpha g$ possible pairs, and at most $2\beta^2g/\alpha$ of them are chosen.
+
+For each $a\in X_1\cup X_3$ we choose a token with the forward list $(a)$.
+From now on all elements of $X_1\cup X_3$ count as used.
+Lemma~\ref{lem:ds-short} gives a path from $0$ to $-a$ for its backward list.
+Then the pairs above correspond to the triples of tokens whose displacements have the sum $t=v-u$.
+
+Let $y$ be a vertex.
+We count the triples for which the walk from $u$ to $v$ visits $y$ between $u$ and $v$.
+If $y=u+a$, then $a$ is fixed, and there are at most $2\beta^2g$ triples.
+The same bound holds if $y=v-c$.
+Otherwise $y=u+a+z$, where $z$ is an initial sum of the forward list with the sum $b$, and $z\ne b$.
+Then
+\[
+a=y-u-z,\qquad c=v-y-(b-z).
+\]
+There are at most $K|X_2|$ pairs $(b,z)$.
+By the choice of the forward lists, different pairs give different $a$ and different $c$.
+So each element of $A'$ occurs for at most two pairs $(b,z)$, and the expected number of chosen triples of this kind is at most $1.1K\beta g(\beta/\alpha)^2<\beta^2g$.
+For all $y-u$ and $v-y$ at the same time the number is at most $2\beta^2g$.
+Together this is the bound $6\beta^2g$ for the vertex $y$.
+
+The walk of a triple can only repeat a vertex if $u$ or $v$ occurs between its ends, because the middle part is a path.
+So at most $12\beta^2g$ triples do not give a path, and $0.864\beta^3g^2-12\beta^2g>0.85\beta^3g^2$.
+This proves \ref{it:ds-connect}.
+
+\emph{The family $\mathcal B_4$.}
+Let $X_4$ be a random set that contains each nonzero element of $G$ independently with probability $\zeta$.
+It has at most $1.1\zeta g$ elements.
+Let $t\ne0$.
+As in the proof of Lemma~\ref{lem:ds-short}, at most $g/2$ elements $x$ satisfy $2x=t$.
+So there are at least $g/2-2$ pairs $(x,t-x)$ of different nonzero elements, and at least $0.48\zeta^2g$ of them lie in $X_4$.
+Now let $t'\ne0$ be different from $t$.
+If a pair for $t$ and a pair for $t'$ have the common element $x$, then the three different elements $x$, $t-x$ and $t'-x$ lie in $X_4$.
+The expected number of such $x$ is at most $\zeta^3g$, so there are at most $1.3\zeta^3g$ of them.
+Each $x$ can be the first or the second element in each pair, which gives the factor $4$.
+Finally we use Lemma~\ref{lem:ds-short} for each $b\in X_4$ to choose a forward and a backward list with at most $K$ entries.
+\end{proof}
+
+The next lemma gives the base path.
+It has two parts.
+The first part contains a \emph{home edge} for each zero block that we need for an unused token.
+The second part contains the set $E$ of edges for the insertion tables of Section~\ref{sec:ds-overlap}.
+
+\begin{lemma}\label{lem:ds-base}
+Let $p=\lfloor0.0005n\rfloor$, and divide the entries of each token of Lemma~\ref{lem:ds-tokens} into zero blocks.
+There are a path $\Pi$ that starts at $0$, whose colours are distinct elements of $A$ and no token steps, a set $E$ of $p$ edges of $\Pi$, and a set $F$ of vertices with the following properties.
+\begin{enumerate}[label=(\alph*)]
+\item The set $F$ contains $s$ and all vertices of $\Pi$, and $|F|\le0.00152n$.
+If $s\ne0$, then $\Pi$ does not visit $s$.
+At least $0.9984n$ elements of $A$ are neither token steps nor colours of $\Pi$.
+\item\label{it:ds-home} Each of the zero blocks has its own home edge on $\Pi$ outside $E$.
+If all these blocks are inserted at their home edges, then all new vertices are pairwise distinct, lie in $F\setminus\{s\}$ and are not on $\Pi$.
+\item\label{it:ds-keep} For all different vertices $u$ and $v$, at least $0.9\,|\mathcal C(u,v)|$ triples in $\mathcal C(u,v)$ have all their inner vertices outside $F$.
+\item\label{it:ds-shift} For every $z\ne0$, at most $0.004p$ edges $v\to w$ in $E$ satisfy $v+z\in F$, and at most $0.004p$ satisfy $w+z\in F$.
+\item\label{it:ds-E} The endpoints of the edges in $E$ are pairwise distinct, and $E$ satisfies \ref{it:ds-E1} with $\theta=0.004$ and \ref{it:ds-E2}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We build $\Pi$ edge by edge, and at the same time we collect the set $F$, which starts with $0$ and $s$.
+For each zero block $\mathbf x=(x_1,\dots,x_j)$ of a token we make two steps, first to a vertex $v$ and then to a vertex $w$, and $v\to w$ is the home edge.
+With $v$ we also put $v+x_1$ into $F$, and with $w$ we put the vertices $w+\bar x_1,\dots,w+\bar x_{j-1}$ into $F$.
+After all home edges we make $2p$ further steps, and $E$ consists of every second one of them.
+There we only put the vertices of $\Pi$ into $F$.
+
+In each step we choose the colour uniformly at random among the \emph{admissible} colours.
+These are the elements of $A$ that are no token steps, have not been used, and for which none of the vertices that we add in this step is already in $F$.
+
+A zero block of length $j$ adds $j+2\le2j$ vertices to $F$, so
+\[
+|F|\le2h+2p+2<0.00152n .
+\]
+The token steps and the colours of $\Pi$ are at most $2h+2p\le0.001514n$ elements of $A$.
+A step adds at most $2K\le22$ vertices, and each of them excludes at most $|F|$ colours.
+So there are always at least $(1-23\cdot0.00152)n>0.96n$ admissible colours, and in the last $2p$ steps at least $(1-2\cdot0.00152)n>0.99n$.
+This proves (a) and \ref{it:ds-home}.
+
+For the other properties we use \eqref{eq:ds-rare} in the case (ii) of Lemma~\ref{lem:ds-conc}.
+There are less than $10g^2$ requirements, and each of them fails with probability at most $\mathrm e^{-5.6d}$.
+So all of them hold with positive probability, since $2\log2<1.4$.
+
+\emph{Property \ref{it:ds-keep}.}
+Fix $u$ and $v$.
+Each vertex that a step adds is a fixed translate of the new vertex of $\Pi$.
+So it is equal to a given vertex with probability at most $1/(0.96n)$.
+The triples of $\mathcal C(u,v)$ have together at most $(K+1)|\mathcal C(u,v)|$ inner vertices.
+So the conditional means of the numbers of triples that the new vertices hit have a sum of at most
+\[
+\frac{|F|(K+1)|\mathcal C(u,v)|}{0.96n}\le\frac{0.00152\cdot12}{0.96}|\mathcal C(u,v)|<0.02\,|\mathcal C(u,v)| .
+\]
+A step hits at most $2K\cdot6\beta^2g$ triples.
+By \eqref{eq:ds-rare} with $\phi=40$, applied to the numbers divided by this bound, all steps together hit at most $0.025|\mathcal C(u,v)|+480Kd\beta^2g$ triples.
+The vertices $0$ and $s$ hit at most $12\beta^2g$ further triples.
+Together this is less than $0.1|\mathcal C(u,v)|$, because $|\mathcal C(u,v)|\ge0.85\beta^3g^2$ and $\beta g>10^{22}$.
+
+\emph{Property \ref{it:ds-shift}.}
+Fix $z\ne0$ and one of the two types of endpoints.
+Let $x$ be the endpoint of this type of an edge in $E$.
+When we choose $x$, the vertex $x+z$ is already in $F$ with conditional probability at most $0.00152/0.99$.
+In a later step the new vertex is one of the at most $p$ vertices $x+z$ with conditional probability at most $p/(0.99n)$, and there are at most $2p$ such steps.
+Each step contributes at most one event of each kind.
+The sum of all these conditional probabilities is at most $(0.00152+2\cdot0.0005)p/0.99<0.0026p$.
+By \eqref{eq:ds-rare} with $\phi=40$ for half of the number of events, at most $0.00325p+80d<0.004p$ endpoints $x$ satisfy $x+z\in F$.
+
+\emph{Property \ref{it:ds-E}.}
+The set $E$ consists of every second edge of a path, so its endpoints are pairwise distinct.
+All of them lie in $F$, so \ref{it:ds-shift} implies \ref{it:ds-E1}.
+For \ref{it:ds-E2} we fix $a$, $b$ and one of the two equations.
+Consider an edge of $E$ and an earlier edge of $E$.
+If they satisfy the equation in one of the two orders, then the earlier edge and this order determine both endpoints of the later edge.
+So the later edge satisfies the equation with some earlier edge with conditional probability at most $2p/(0.99n)^2$.
+The sum of these probabilities is less than $1$.
+Each edge of $E$ creates at most two ordered pairs with earlier edges.
+By \eqref{eq:ds-rare} with $\phi=14$ for half of the number of pairs, there are at most $2(1.25+14d)<32d$ pairs.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:lg-moderate}]
+We use the tokens, the path $\Pi$ and the sets $E$ and $F$ of Lemmas~\ref{lem:ds-tokens} and~\ref{lem:ds-base}.
+Let $S$ be the set of the elements of $A$ that are neither token steps nor colours of $\Pi$, and let $M=|S|\ge0.9984n$.
+
+\emph{Step 1: the paths.}
+We apply Lemma~\ref{lem:ds-pack}\ref{it:ds-packb} to $S$ and $\Omega=G\setminus F$.
+This is possible, because $M>g/6$ and $|F|\le0.00152n<0.0016M$.
+The lemma gives a set $V\subseteq G\setminus F$ of size $M$ that contains all vertices of the paths.
+We call a vertex \emph{free} if it lies outside $F\cup V$.
+For the random subset of Lemma~\ref{lem:ds-pack}, each vertex $x$ outside $F$ is free independently of the others with the probability $1-\pi_x$, which lies between
+\[
+\rho_-=1-1.007\alpha\qquad\text{and}\qquad\rho_+=1-0.987\alpha,
+\]
+since $\pi_x\ge0.99\cdot0.9984\alpha>0.987\alpha$.
+Put
+\[
+J=4K+1,\qquad K_+=3K+1 .
+\]
+So $J\le45$ and $K_+\le34$.
+We ask for four properties of $V$.
+\begin{enumerate}[label=(V\arabic*)]
+\item\label{it:ds-V1} For all different $u,v$, at least $0.8\,\rho_-^{K+1}|\mathcal C(u,v)|$ triples in $\mathcal C(u,v)$ have only free inner vertices.
+\item\label{it:ds-V2} For every zero block $\mathbf x$ of length $j\le J$, at least $0.75\,p\,\rho_-^j$ rows of $\mathcal I(\mathbf x)$ have only free new vertices.
+\item\label{it:ds-V3} The rows of $\mathcal I(\mathbf x)$ and $\mathcal I(\mathbf y)$ whose new vertices are free satisfy the bound \eqref{eq:ds-overlap} with $\rho=\rho_+$ and $\theta=0.004$, for all zero blocks $\mathbf x,\mathbf y$ of lengths at most $J$ such that $\mathbf y$ is compatible with $\mathbf x$.
+\item\label{it:ds-V4} For all different $u,v$ and every zero block $\mathbf x$ of length $j\le J$, there are at most $1.3(K+1)j\rho_+^j|\mathcal C(u,v)|$ pairs of a triple in $\mathcal C(u,v)$ and a row of $\mathcal I(\mathbf x)$ with only free new vertices such that some new vertex of the row is an inner vertex for the triple.
+\end{enumerate}
+We show that for the random set these properties fail with probability less than $1/(8g^2)$.
+
+For \ref{it:ds-V1}, Lemma~\ref{lem:ds-base}\ref{it:ds-keep} leaves at least $0.9|\mathcal C(u,v)|$ triples with inner vertices outside $F$.
+Each of them has at most $K+1$ inner vertices, and each vertex belongs to at most $6\beta^2g$ of them.
+We use \eqref{eq:ds-conc} with $\nu=6\beta^2g$ and $\xi=1/9$.
+
+For \ref{it:ds-V2}, at most $0.004jp$ edges of $E$ have a new vertex in $F$ by Lemma~\ref{lem:ds-base}\ref{it:ds-shift}, because every new vertex is a translate of an endpoint by a nonzero element.
+At most $j$ edges have two equal new vertices, because an equation $v+x_1=w+\bar x_i$ determines the colour of the edge.
+New vertices outside $F$ are different from $v$ and $w$, because $v,w\in F$.
+So there are at least $0.81p$ rows with new vertices outside $F$, and we use \eqref{eq:ds-conc} with $\nu=j$ and $\xi=0.074$.
+
+Property \ref{it:ds-V3} fails with probability less than $1/(32g^2)$ by Lemma~\ref{lem:ds-overlap}, because the vertices in $F$ are never free.
+
+For \ref{it:ds-V4}, let $o(y)$ be the number of the triples in $\mathcal C(u,v)$ for which $y$ is an inner vertex.
+Then $o(y)\le6\beta^2g$ and $\sum_yo(y)\le(K+1)|\mathcal C(u,v)|$.
+The number of pairs in \ref{it:ds-V4} is at most
+\[
+Z=\sum_{\text{rows}}\ \Bigl(\sum_{y}o(y)\Bigr)\cdot[\text{all new vertices of the row are free}],
+\]
+where the inner sum is over the $j$ new vertices $y$ of the row, and the bracket is $1$ or $0$.
+Here we also count triples whose other inner vertices are not free.
+Each vertex is a new vertex in at most $j$ rows, so the inner sums have together at most the value $j(K+1)|\mathcal C(u,v)|$, and each of them is at most $6j\beta^2g$.
+Therefore $\mathbb EZ\le j(K+1)\rho_+^j|\mathcal C(u,v)|$.
+By \eqref{eq:ds-rare} with $\phi=200$ and $\nu=j$, applied to the summands divided by $6j\beta^2g$, we get
+\[
+Z\le1.25j(K+1)\rho_+^j|\mathcal C(u,v)|+1200dj^2\beta^2g ,
+\]
+except with probability $\mathrm e^{-80d}$ for each of at most $2g^{46}$ choices of $u$, $v$ and $\mathbf x$.
+The last term is less than $0.05j(K+1)\rho_+^j|\mathcal C(u,v)|$ by a factor of more than $10^8$.
+
+So the probability of failure is small enough, and Lemma~\ref{lem:ds-pack} gives a set $V$ with \ref{it:ds-V1}--\ref{it:ds-V4} and at most $L$ disjoint paths in $V$ that miss at most $L$ colours of $S$.
+
+\emph{Step 2: the tables and their order.}
+We use three kinds of tables.
+\begin{itemize}
+\item The \emph{connection table} for $u\ne v$ has one row for each triple in $\mathcal C(u,v)$ with free inner vertices.
+The row uses the three tokens and the inner vertices.
+\item The \emph{splitting table} for $t\ne0$ has one row for each pair in $\mathcal S(t)$.
+The row uses the two tokens.
+\item The \emph{insertion table} for a zero block $\mathbf x$ of length at most $J$ has the rows of $\mathcal I(\mathbf x)$ with free new vertices.
+\end{itemize}
+These are at most $g^2+g+2g^{44}<g^{50}$ tables.
+We name them in the following order.
+
+First we connect the last vertex of $\Pi$ to the first vertex of the first path in $V$, then the last vertex of each path in $V$ to the first vertex of the next one, and the last vertex of the last path to $s$.
+This gives at most $\ell=L+1$ connections, and each time the two vertices are different.
+Then we retire the connection tables.
+
+Let $a_1,\dots,a_m$ be the colours of $S$ that the paths miss and all entries of the backward lists of the tokens in the connections.
+They are different elements of $A$, and
+\[
+m\le L+3K\ell\le K_+\ell .
+\]
+Their sum is $0$: the walk that we have built leads from $0$ to $s=\sum A$, and each token that we have not used has the sum $0$.
+By Lemma~\ref{lem:ds-order}\ref{it:ds-ordera} we can order them such that each element of $G$ occurs at most $10d$ times among the elements $t_i=-(a_1+\dots+a_i)$.
+For each $t_i\ne0$ we choose a row of its splitting table.
+Then we retire the splitting tables.
+
+Lemma~\ref{lem:ds-split} gives lists $\Lambda_1,\dots,\Lambda_m$ with the sum $0$.
+Each of them has at most $1+2K+2K=J$ entries.
+We divide them into zero blocks of lengths $k_1,k_2,\dots$ and choose a row of the insertion table for each block.
+Here
+\begin{equation}\label{eq:ds-total}
+\sum_\nu k_\nu\le J m\le JK_+\ell .
+\end{equation}
+
+\emph{Step 3: a choice without conflicts gives a sequencing.}
+Suppose that no two chosen rows conflict.
+We insert the zero blocks at the chosen edges of $E$, and we insert each token that is still unused at its home edges.
+Now each element of $A$ is used once.
+The vertices of $\Pi$ and the new vertices at home edges lie in $F$ and are distinct by Lemma~\ref{lem:ds-base}\ref{it:ds-home}.
+The vertices of the other paths lie in $V$.
+All other vertices are free, and they are distinct because the chosen rows do not conflict.
+So we have a path from $0$ to $s$, or a closed path if $s=0$, and $A$ is sequenceable.
+
+\emph{Step 4: single rows.}
+It remains to verify the two conditions of Lemma~\ref{lem:ds-choice}.
+For $\alpha$ in the range $[\alpha_0,\alpha_1]$ of a fixed value $K$ (Table~\ref{tab:ds-moderate}), we take the lower bounds of $\beta$, $\zeta$ and $p/g\ge0.000499\alpha$ at $\alpha_0$.
+The number $\rho_-$ decreases in $\alpha$ and $\rho_+/\rho_-$ increases, so we bound them at $\alpha_1$.
+This gives
+\begin{equation}\label{eq:ds-rows}
+\rho_-^J>2^{-28},\qquad\beta\rho_-^{K+1}>2^{-26},\qquad0.75\,(p/g)\rho_-^J>2^{-40}.
+\end{equation}
+All three are tightest for $K=3$, where the binary logarithms of these lower bounds are $-27.19$, $-25.40$ and $-39.51$.
+
+A row uses at most $J+1\le46$ resources.
+We use Lemma~\ref{lem:ds-tokens} for the connection and splitting tables.
+A token or a vertex occurs in at most $(6+2/\alpha)\beta^2g$ rows of a connection table, a token occurs in at most two rows of a splitting table, and an edge or a vertex occurs in at most $J$ rows of an insertion table.
+By \ref{it:ds-V1}, \ref{it:ds-V2} and \eqref{eq:ds-rows}, a connection table has at least $0.68\beta^3\rho_-^{K+1}g^2$ rows, a splitting table at least $0.48\zeta^2g$, and an insertion table at least $2^{-40}g$.
+So one row conflicts with a proportion of at most $10^{-7}/(4096d)$ of the rows of any table.
+This is condition \ref{it:ds-row}.
+
+\emph{Step 5: sums of conflicts.}
+For condition \ref{it:ds-sum} we fix a table $\mathcal T$.
+
+Let $\mathcal T$ be a connection table.
+Only connection tables are named before it is retired, and at most $\ell<2^{-35}g$ times.
+A row of a connection table uses one token of each of $\mathcal B_1,\mathcal B_2,\mathcal B_3$ and at most $K+1$ vertices, so it conflicts with at most $(4+2/\alpha+6(K+1))\beta^2g$ rows of $\mathcal T$.
+The sum in \ref{it:ds-sum} is at most
+\begin{equation}\label{eq:ds-sumC}
+\frac{2^{-35}\,(4+2/\alpha+6(K+1))}{0.68\,\beta\rho_-^{K+1}} .
+\end{equation}
+
+Let $\mathcal T$ be the splitting table for $t$.
+Connection tables use other tokens and do not conflict with $\mathcal T$.
+At most $K_+\ell$ splitting tables for other elements $t'$ are named, each with $c(\mathcal T,\mathcal U)\le5.2\zeta^3g/(0.48\zeta^2g)^2<24/(\zeta g)$ by Lemma~\ref{lem:ds-tokens}\ref{it:ds-splits}.
+The table for $t$ itself is named at most $10d$ times, and each row conflicts with at most four rows of $\mathcal T$.
+So the sum is at most
+\begin{equation}\label{eq:ds-sumS}
+\frac{24K_+2^{-35}}\zeta+\frac{40d}{0.48\zeta^2g}.
+\end{equation}
+
+Let $\mathcal T$ be the insertion table for a zero block $\mathbf x$ of length $j$.
+Splitting tables do not conflict with it.
+By \ref{it:ds-V1}, \ref{it:ds-V2} and \ref{it:ds-V4}, the connection tables contribute at most
+\begin{equation}\label{eq:ds-sumB}
+2^{-35}g\cdot\frac{1.3(K+1)j\rho_+^j}{0.8\rho_-^{K+1}\cdot0.75p\rho_-^j}\le\frac{1.3(K+1)J\,2^{-35}(\rho_+/\rho_-)^J}{0.6\,(p/g)\rho_-^{K+1}} .
+\end{equation}
+The zero blocks $\mathbf y$ that we insert have no common entries, so at most $1+(J-1)(J-2)$ of them are not compatible with $\mathbf x$.
+Each of their rows conflicts with at most $1+J^2$ rows of $\mathcal T$, and by \eqref{eq:ds-rows} all these blocks contribute less than $10^{-6}$.
+
+For a compatible block of length $k$ we use \ref{it:ds-V3}.
+We divide both terms of \eqref{eq:ds-overlap} by the numbers of rows.
+Let $f_0(k)$ be the first term of \eqref{eq:ds-overlap} divided by $0.75^2p^2\rho_-^{j+k}$.
+Then
+\[
+\sum_\nu f_0(k_\nu)\le\Bigl(\sum_\nu k_\nu\Bigr)\max_{2\le k\le J}\frac{f_0(k)}k .
+\]
+By \eqref{eq:ds-total} and $\rho_+\ge\rho_-$, the first terms contribute at most
+\begin{equation}\label{eq:ds-sumE}
+\frac{1.25JK_+2^{-35}}{0.75^2\,(p/g)}\max_{2\le k\le J}\frac{(\rho_+/\rho_-)^{J+k}}{k\,\rho_+^{k_*}}\Bigl(1+0.004Jk\max\{\rho_+^{k_*-1},1/k_*\}\Bigr),\qquad k_*=\lfloor k/2\rfloor .
+\end{equation}
+In the second term of \eqref{eq:ds-overlap} we replace $j$ and $k$ by $J$.
+There are at most $JK_+\ell/2$ blocks, and each table has at least $2^{-40}g$ rows.
+So the second terms contribute at most
+\[
+\frac{JK_+2^{-35}d}{2g}\,2^{80}\bigl(33J^4+400J(1+J^2)\bigr)<0.012 ,
+\]
+with the extreme case $J=45$, $K_+=34$ and $d=95$.
+
+Table~\ref{tab:ds-moderate} lists upper bounds for the other four expressions.
+So the sum in \ref{it:ds-sum} is at most $0.106$ for a connection table, at most $0.066$ for a splitting table, and at most $0.012+0.059+0.012+10^{-6}<0.09$ for an insertion table.
+Lemma~\ref{lem:ds-choice} applies, and all choices can be made without conflicts.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{clcccc}
+\toprule
+$K$&Range of $\alpha$&\eqref{eq:ds-sumC}&\eqref{eq:ds-sumS}&\eqref{eq:ds-sumB}&\eqref{eq:ds-sumE}\\
+\midrule
+$2$&$(0.76,\,0.87]$&$0.0365$&$0.0008$&$0.0077$&$0.0345$\\
+$3$&$(0.522,\,0.76]$&$0.0603$&$0.0025$&$0.0094$&$0.0586$\\
+$4$&$(3.2/7,\,0.522]$&$0.0135$&$0.0048$&$0.0015$&$0.0030$\\
+$5$&$(3.2/8,\,3.2/7]$&$0.0215$&$0.0084$&$0.0023$&$0.0052$\\
+$6$&$(3.2/9,\,3.2/8]$&$0.0299$&$0.0135$&$0.0033$&$0.0069$\\
+$7$&$(3.2/10,\,3.2/9]$&$0.0406$&$0.0202$&$0.0044$&$0.0091$\\
+$8$&$(3.2/11,\,3.2/10]$&$0.0538$&$0.0289$&$0.0059$&$0.0117$\\
+$9$&$(3.2/12,\,3.2/11]$&$0.0699$&$0.0397$&$0.0077$&$0.0146$\\
+$10$&$(3.2/13,\,3.2/12]$&$0.0890$&$0.0528$&$0.0098$&$0.0181$\\
+$11$&$[0.24,\,3.2/13]$&$0.1056$&$0.0654$&$0.0117$&$0.0209$\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds for the four expressions, for all $\alpha$ in the range and all $g\ge2^{95}$.
+We take $\beta$, $\zeta$, $1/\alpha$, $p/g$ and $\rho_+^{k_*-1}$ at the lower end of the range, and $1/\rho_-$, $1/\rho_+$ and $\rho_+/\rho_-$ at the upper end.}
+\label{tab:ds-moderate}
+\end{table}
+
+\subsection{Density at least 0.87}
+
+This subsection proves Lemma~\ref{lem:lg-dense}.
+Here a token has one entry $x$ in its forward list and two entries $y_x$, $z_x$ in its backward list.
+So two tokens connect two vertices through one new vertex.
+Before we connect anything, we choose a set $W$ of \emph{spare vertices}, and all new vertices must lie in $W$.
+We divide $W$ into small \emph{cells}, and at most one vertex of each cell may be used.
+Paths that we prepare in Lemma~\ref{lem:ds-fill} then visit the unused vertices of each cell.
+
+\begin{lemma}\label{lem:ds-cells}
+Let $W\subseteq G$ with $0.020g\le|W|\le0.0211g$.
+Let at most $g^8$ tables with at most $10^{-5}g$ rows each be given.
+Each row of a table lists the same number, at most $7$, of different vertices of $W$, and no vertex occurs twice at the same place in the rows of one table.
+Then $W$ can be divided into $\lceil|W|/1024\rceil$ nonempty cells of at most $1024$ vertices such that the following holds.
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:ds-cella} In each table, at most $21\cdot1024\cdot30d$ rows contain two vertices of one cell.
+\item\label{it:ds-cellb} Let two tables have $N_1$ and $N_2$ rows with $j$ and $k$ vertices.
+There are at most
+\[
+1024\,jk\,\bigl(14N_1N_2/|W|+30d\bigr)
+\]
+pairs of a row of the first and a row of the second table such that some vertex of the first row and a different vertex of the second row lie in one cell.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $f=\lceil|W|/1024\rceil$.
+We add $1024f-|W|<1024$ dummy points to $W$ and place all points at random on the positions $(i,\epsilon)$ with $1\le i\le f$ and $\epsilon\in\F_2^{10}$.
+The $i$-th cell consists of the points of $W$ on the positions $(i,\epsilon)$.
+It is nonempty, because there are fewer than $1024$ dummy points.
+
+For each of the $1023$ nonzero vectors $\epsilon'\in\F_2^{10}$, the pairs of positions $(i,\epsilon)$ and $(i,\epsilon+\epsilon')$ give a random perfect matching of all points.
+Two different points lie in one cell exactly if one of these matchings joins them.
+
+Fix one of the matchings.
+For \ref{it:ds-cellb} we also fix a place in each of the two tables.
+Each pair of rows gives a pair of vertices at these places, and different pairs of rows give different ordered pairs.
+Let $N\le N_1N_2$ be the number of these ordered pairs of different vertices.
+For \ref{it:ds-cella} we fix two places in one table, and $N$ is its number of rows.
+Let $i=\lceil7N/|W|+14d\rceil$.
+If the matching joins at least $2i$ of the $N$ ordered pairs, then it contains at least $i$ different edges among them.
+The number $2i$ is less than $0.01|W|$.
+So $i$ given disjoint pairs all belong to the random matching with probability at most $(1.02/|W|)^i$.
+Hence the matching joins at least $2i$ pairs with probability at most
+\[
+\binom Ni\Bigl(\frac{1.02}{|W|}\Bigr)^i\le\Bigl(\frac{1.02\,\mathrm eN}{i|W|}\Bigr)^i\le\Bigl(\frac{1.02\,\mathrm e}7\Bigr)^i<0.4^{14d}.
+\]
+There are at most $1023\cdot100\,g^{16}$ choices of a matching, of one or two tables and of the places.
+Since $16\log2<11.1$ and $14\log(1/0.4)>12.6$, the sum of all these probabilities is less than $1$.
+So for some placement every matching joins at most $2i\le14N/|W|+28d+2$ of the pairs in each case.
+In \ref{it:ds-cella} we have $N\le10^{-5}g$, and this number is at most $30d$.
+We add over the $1023$ matchings and over the at most $21$ pairs of places or the $jk$ pairs of places.
+\end{proof}
+
+We now describe the choices in the dense case.
+The letters $\beta$ and $\rho$ get new values here, and the values of the previous subsection are no longer used.
+Let
+\[
+\beta=\frac1{90000},\qquad\gamma=0.004,\qquad\rho=0.021 .
+\]
+Let $S$ be a set of colours and $E$ a set of edges, and let $X\subseteq S$ be a set with two elements $y_x,z_x\in S$ for each $x\in X$ such that $x+y_x+z_x=0$.
+We write $x$ also for the token with the forward list $(x)$ and the backward list $(y_x,z_x)$.
+Let $W$ be a set of spare vertices, divided into cells.
+There are four kinds of \emph{tasks}.
+\begin{itemize}
+\item \emph{Connect} $u$ to $v$, where $u\ne v$.
+Choose different $x,x'\in X$ with $x+x'=v-u$ and $u+x\in W$.
+The task uses the tokens $x$ and $x'$ and the spare vertex $u+x$, and it gives the path $u\to u+x\to v$.
+\item \emph{Split} $t\ne0$.
+Choose different $x,x'\in X$ with $x+x'=t$.
+The task uses the two tokens.
+\item \emph{Fill} a vertex $a\notin W$.
+Choose a token $x\in X$ and an edge $v\to w$ in $E$ with $v+x=a$ such that the two vertices $w+x$ and $w+x+y_x$ lie in $W$.
+The task uses the token, the edge and these two spare vertices.
+The insertion of $(x,y_x,z_x)$ at $v\to w$ has the new vertices $a$, $w+x$ and $w+x+y_x$.
+\item \emph{Insert} a zero block of length at most $7$.
+Choose an edge in $E$ such that all new vertices \eqref{eq:ds-new} are distinct and lie in $W$.
+The task uses the edge and the new vertices.
+\end{itemize}
+
+\begin{lemma}\label{lem:ds-reserve}
+Let $S\subseteq G\setminus\{0\}$ and $F\subseteq G$ with $|S|\ge0.869g$ and $|F|\le0.022g$.
+There are
+\begin{itemize}
+\item a set $E$ of at most $\gamma g$ edges with distinct colours in $S$, whose endpoints are distinct and lie outside $F$;
+\item a set $X\subseteq S$ with $0.8\beta g\le|X|\le1.01\beta g$ and elements $y_x,z_x\in S$ with $x+y_x+z_x=0$ for $x\in X$, such that these $3|X|$ elements are distinct and different from the colours of $E$;
+\item a set $W\subseteq G\setminus F$ with $0.020g\le|W|\le0.0211g$ that contains no endpoint of an edge in $E$ and is divided into $\lceil|W|/1024\rceil$ nonempty cells of at most $1024$ vertices
+\end{itemize}
+with the following property.
+Suppose that tasks are given one after another, and that a task may depend on the earlier choices.
+Suppose that in every possible course
+\begin{enumerate}[label=(\roman*)]
+\item there are at most $\ell$ connecting tasks and at most $5\ell$ splitting tasks, and for each $t\ne0$ at most $21d$ of them have $v-u=t$ or split $t$;
+\item there are at most $\ell$ filling tasks, for different vertices $a\notin F\cup W$;
+\item the inserted zero blocks have a total length of at most $35\ell$, and no element occurs in two of them or twice in one of them.
+\end{enumerate}
+Then all tasks can be carried out such that no token, no edge of $E$ and no cell of $W$ is used twice, also not by two vertices of the same task.
+\end{lemma}
+
+\begin{proof}
+We choose $E$, $X$, the elements $y_x$, the set $W$ and its cells in this order.
+After each step we count the rows of the tables and the conflicts between them.
+All uses of \eqref{eq:ds-conc} have exponents of at least $100d$.
+The tightest one is $0.1^2\beta^4g/12>5\cdot10^5$ in Step~2.
+
+\emph{Step 1: the edges.}
+Let $p=\lfloor\gamma g\rfloor$.
+We choose $p$ edges $v\to w$ one after another.
+First we choose $v$ uniformly at random among the vertices that are neither in $F$ nor endpoints of earlier edges.
+There are at least $(1-0.022-0.008)g=0.97g$ of them.
+Then we choose the colour $c$ uniformly at random among the unused colours in $S$ for which $w=v+c$ is neither in $F$ nor an endpoint of an earlier edge.
+There are at least $(0.869-0.004-0.022-0.008)g>0.83g$ of them.
+We can choose the edges such that the following four statements hold.
+
+(1) The set $E$ satisfies \ref{it:ds-E1} with $\theta=0.05$.
+In each of the two orders, a new edge forms a pair as in \ref{it:ds-E1} with some earlier edge with conditional probability at most $p/(0.83g)$.
+So the conditional means have a sum of at most $2\gamma p/0.83<0.01p$, and \eqref{eq:ds-rare} with $\phi=40$ gives the bound.
+
+(2) The set $E$ satisfies \ref{it:ds-E2}, as in the proof of Lemma~\ref{lem:ds-base}, since $2p^2/(0.83g)^2<1$.
+
+(3) For every zero block $\mathbf x$ of length $j\le7$, at least $0.80p$ edges of $E$ have new vertices \eqref{eq:ds-new} that are distinct, different from $v$ and $w$, and outside $F$.
+For a new edge, $v+x_1$ lies in $F$ with probability at most $0.022/0.97$, and each of the at most six vertices $w+\bar x_i$ lies in $F$ with probability at most $0.022/0.83$.
+At most $12$ colours $c$ give an equation between two of the vertices.
+So the edge is good with conditional probability at least $0.81$, and we use the lower tail in \eqref{eq:ds-conc}.
+
+(4) For every $a\in G\setminus F$, at least $0.79p$ edges $v\to w$ in $E$ are \emph{good for} $a$.
+This means that $x=a-v$ is in $S$ and is not the colour of an edge in $E$, and that $w+x=a+c$ is outside $F$ and different from $v$.
+At most $0.131g$ vertices $v$ have $a-v\notin S$.
+So the conditions, apart from the one on colours of $E$, hold with conditional probability at least
+\[
+1-\frac{0.131}{0.97}-\frac{0.022+1/g}{0.83}>0.83,
+\]
+and hence for at least $0.82p$ edges.
+The element $a-v$ is the colour of an earlier edge with conditional probability at most $p/(0.97g)$.
+The new colour is an element $a-v'$ for the new edge or an earlier edge $v'\to w'$ with conditional probability at most $p/(0.83g)$.
+By \eqref{eq:ds-rare} with $\phi=40$ this excludes at most $0.02p$ edges.
+
+\emph{Step 2: the set $X$.}
+Let $S'$ be the set of the elements of $S$ that are not colours of $E$, so $|S'|\ge0.865g$.
+The set $X$ contains each element of $S'$ independently with probability $\beta$.
+Then $0.8\beta g\le|X|\le1.01\beta g$.
+
+Let $u\in G$ and $t\ne0$.
+At least $2|S'|-g$ elements $x\in S'$ satisfy $t-x\in S'$, at most $g/2$ of them satisfy $2x=t$, and at most $|F|$ satisfy $u+x\in F$.
+So there are at least $0.207g$ pairs $(x,x')$ of different elements of $S'$ with $x+x'=t$ and $u+x\notin F$.
+Hence for all $u$ and $t$, between $0.20\beta^2g$ and $1.1\beta^2g$ of the pairs with $x,x'\in X$ satisfy these conditions, and the same holds without the condition on $u$.
+We call this set of pairs the \emph{pair table} for $(u,t)$ or for $t$.
+
+For $a\notin F$, let $\mathcal F_0(a)$ be the set of the edges that are good for $a$ and satisfy $x=a-v\in X$.
+Its size is between $0.75\beta\gamma g$ and $1.1\beta\gamma g$.
+Different edges in $\mathcal F_0(a)$ belong to different $x$.
+
+We count pairs of rows that have a common resource.
+In each of the following cases a pair is determined by one element of $G$ or one edge of $E$, a given number of different elements of $S'$ must lie in $X$, and one element of $S'$ influences at most four pairs.
+So \eqref{eq:ds-conc} with $\xi=0.1$ gives the stated bounds.
+\begin{itemize}
+\item Let two pair tables have different sums $t\ne t'$.
+If the rows have a common token $x$, then $x$, $t-x$ and $t'-x$ lie in $X$.
+There are four possible positions of $x$ and at most $1.1\beta^3g$ pairs for each of them.
+If the rows have four different tokens, but the vertices $u+x$ and $u'+x''$ are equal, then $x$ determines the other three tokens, and there are at most $1.1\beta^4g$ pairs.
+\item Consider a pair table and $\mathcal F_0(a)$.
+A common token gives at most $2\cdot1.1\beta^2\gamma g$ pairs, because the edge determines the rows up to the position of the token.
+If the tokens are different, but the vertex $u+x''$ of the pair table is equal to $w+x=a+c$, then the edge determines all three tokens, and there are at most $1.1\beta^3\gamma g$ pairs.
+\item Consider $\mathcal F_0(a)$ and $\mathcal F_0(a')$ with $a\ne a'$, and rows with different tokens.
+A common edge gives at most $1.1\beta^2\gamma g$ pairs.
+If $a+c=a'+c'$ for the colours of the two edges, then one edge determines the other, and there are again at most $1.1\beta^2\gamma g$ pairs.
+\end{itemize}
+
+\emph{Step 3: the elements $y_x$ and $z_x$.}
+We go through the elements $x\in X$ in a fixed order.
+Each time we choose $(y_x,z_x)$ uniformly at random among the pairs of different elements of $S'\setminus X$ with the sum $-x$ that have not been used.
+At least $(0.865-3\cdot1.01\beta)g>0.864g$ elements are available, so there are at least $(2\cdot0.864-1.5)g>0.22g$ pairs.
+Hence $y_x$ takes each value with conditional probability at most $1/(0.22g)$.
+
+Let $\mathcal F_1(a)$ contain an edge $v\to w$ of $\mathcal F_0(a)$ with the token $x$ if the vertex $w+x+y_x$ is neither in $F$ nor equal to $v$, $w$ or $a$, and if it differs from all vertices $w'+x'$ of $\mathcal F_0(a)$ and from the vertices $w'+x'+y_{x'}$ of the earlier edges in $\mathcal F_1(a)$.
+An edge is lost with conditional probability at most $(0.022+2.2\beta\gamma+3/g)/0.22<0.11$.
+So $\mathcal F_1(a)$ has at least $0.75\cdot0.89\cdot0.99\,\beta\gamma g>0.58\beta\gamma g$ rows.
+All spare vertices $w+x$ and $w+x+y_x$ in one table are distinct, because the vertices $w+x=a+c$ belong to different colours $c$.
+
+The new vertices $w+x+y_x$ give new conflicts.
+We use \eqref{eq:ds-rare} with $\phi=40$ or, for the last item, with $\phi=14$.
+\begin{itemize}
+\item In a pair table there are at most $1.1\beta^2g$ vertices, so $w+x+y_x$ is one of them with conditional probability at most $5\beta^2$.
+This gives at most $7\beta^3\gamma g$ pairs of a row of the pair table and a row of $\mathcal F_1(a)$.
+\item Let $a\ne a'$, and consider rows with different tokens $x$ and $x'$.
+The vertex $w+x+y_x$ can be equal to $w'+x'$, or $w'+x'+y_{x'}$ to $w+x$, or the two second vertices can be equal, and then $y_x$ or $y_{x'}$ was chosen later.
+In each of these four cases there are at most $7\beta^2\gamma^2g$ pairs.
+\item Let $a\ne a'$, and consider rows with the same token $x$.
+There are at most $1.1\beta\gamma g$ such pairs.
+Then $v\ne v'$, so the edges are different, and the four spare vertices can only have a coincidence if $y_x=\pm(w-w')$.
+This has a conditional probability of at most $2/(0.22g)$ for each $x$.
+So at most $32d$ pairs have a coincidence.
+\end{itemize}
+Together with Step~2 we get the following bounds for the numbers of conflicting pairs of rows, where the last line is only about rows with different tokens:
+\begin{equation}\label{eq:ds-table}
+\begin{array}{ll}
+\text{two pair tables with }t\ne t':&6\beta^3g,\\
+\text{a pair table and }\mathcal F_1(a):&4\beta^2\gamma g,\\
+\mathcal F_1(a)\text{ and }\mathcal F_1(a')\text{ with }a\ne a':&3\beta^2\gamma g .
+\end{array}
+\end{equation}
+
+\emph{Step 4: the spare vertices.}
+The set $W$ contains each vertex outside $F$ independently with probability $\rho$.
+Its mean size is between $0.978\rho g$ and $\rho g$, so we may assume that $0.020g\le|W|\le0.0211g$.
+The rows of the pair table for $t$ are the possible choices for the task to split $t$.
+For the task to connect $u$ to $u+t$ we keep the rows of the pair table for $(u,t)$ with $u+x\in W$.
+For the task to fill $a$ we keep the rows of $\mathcal F_1(a)$ with $w+x,w+x+y_x\in W$ and $v,w\notin W$.
+For the task to insert $\mathbf x$ we keep the edges in statement (3) of Step~1 with all new vertices in $W$ and $v,w\notin W$.
+Later we delete from $E$ all edges with an endpoint in $W$.
+
+Let $j(\mathcal T)$ be the number of spare vertices in each row of a table $\mathcal T$, and let $\Theta(\mathcal T)$ be given by
+\[
+\begin{array}{l|cccc}
+\mathcal T&\text{split}&\text{connect}&\text{fill}&\text{insert, length }k\\\hline
+j(\mathcal T)&0&1&2&k\\
+\Theta(\mathcal T)&0.18\beta^2&0.18\beta^2\rho&0.44\beta\gamma\rho^2&0.70\gamma\rho^k
+\end{array}
+\]
+Each table has at least $1.01\Theta(\mathcal T)g$ and at most $10^{-5}g$ rows.
+For the splitting tables this holds by Step~2.
+For the lower bound in the other cases, the mean numbers of rows are at least $0.20\beta^2\rho g$, $0.58\beta\gamma\rho^2(1-\rho)^2g$ and $0.80p\rho^k(1-\rho)^2$, and one vertex influences at most $9$ rows.
+We use \eqref{eq:ds-conc} with $\xi=0.02$.
+The smallest number $\Theta(\mathcal T)$ is $0.70\gamma\rho^7>2^{-48}$.
+There are fewer than $g^8$ tables.
+
+We count the conflicting pairs of rows for two tables $\mathcal T$ and $\mathcal U$ again, now for the rows that are left.
+We leave out the following \emph{exceptional} cases: both tasks connect or split with the same difference $t$; both tasks fill the same vertex; both tasks insert, and the block of $\mathcal U$ is not compatible with the block of $\mathcal T$.
+In all other cases the number of conflicting pairs is at most
+\begin{equation}\label{eq:ds-before}
+\Phi(\mathcal T,\mathcal U)\,g+220000\,d
+\end{equation}
+with the function $\Phi$ of Table~\ref{tab:ds-phi}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{ll}
+\toprule
+Tasks of $\mathcal T$ and $\mathcal U$, in any order&$\Phi(\mathcal T,\mathcal U)$\\
+\midrule
+connect or split; connect or split&$7.5\beta^3\rho^{\max\{j,k\}}$\\
+connect or split; fill&$5\beta^2\gamma\rho^2$\\
+fill; fill&$1.4\beta\gamma\rho^4+3.8\beta^2\gamma\rho^2$\\
+connect or split; insert&$1.4\,jk\beta^2\rho^k$\\
+fill; insert&$1.4(1+2k)\beta\gamma\rho^k$\\
+insert; insert&$1.25\gamma\rho^{j+k-k_*}\bigl(1+0.05jk\max\{\rho^{k_*-1},1/k_*\}\bigr)$, $k_*=\lfloor k/2\rfloor$\\
+\bottomrule
+\end{tabular}
+\caption{The function $\Phi$ for tables that are not exceptional.
+Here $j$ and $k$ are the numbers of spare vertices in a row for the first and for the second task of the line.
+In the last line, $j$ belongs to $\mathcal T$ and $k$ to $\mathcal U$.}
+\label{tab:ds-phi}
+\end{table}
+
+For two insertions this bound is \eqref{eq:ds-overlap} with $j,k\le7$, since $33\cdot7^4+200\cdot14\cdot50<220000$.
+In the other cases, the numbers in Table~\ref{tab:ds-phi} are at least $1.25$ times the mean numbers of pairs, divided by $g$:
+\begin{itemize}
+\item In the cases of \eqref{eq:ds-table}, a conflicting pair has at least $\max\{j(\mathcal T),j(\mathcal U)\}$ spare vertices.
+\item Two rows that fill different vertices with the same token have four different spare vertices, except for at most $32d$ pairs, which we add separately.
+\item A row that connects has one spare vertex, which lies in at most $k$ rows of the insertion table of a block of length $k$.
+A row that fills has an edge and two spare vertices, and conflicts with at most $1+2k$ of these rows.
+There are at most $1.1\beta^2g$ and $1.1\beta\gamma g$ rows of these kinds before the choice of $W$, and the insertion needs $k$ spare vertices.
+\end{itemize}
+A row conflicts with at most $4+1+49=54$ rows of another table, because it has at most two tokens, one edge and seven spare vertices.
+A vertex lies in at most $14$ rows of the two tables, so it influences at most $14\cdot54=756$ pairs.
+Here we ignored the condition $v,w\notin W$, which only makes the numbers of pairs smaller.
+We use \eqref{eq:ds-rare} with $\phi=200$ for at most $g^{16}$ pairs of tables, and $200\cdot756+32<220000$.
+
+\emph{Step 5: the cells.}
+We apply Lemma~\ref{lem:ds-cells} to the tables of Step~4 and their spare vertices.
+Each spare vertex occurs at most once at each place.
+For filling tasks Step~3 shows this, and for insertions it holds because the endpoints of the edges in $E$ are distinct.
+We delete all rows with two spare vertices in one cell.
+These are less than one in a thousand of the rows, so each table keeps at least $\Theta(\mathcal T)g$ rows.
+
+From now on the resources of a row are its tokens, its edge and the \emph{cells} of its spare vertices.
+Let $j=j(\mathcal T)$ and $k=j(\mathcal U)$.
+We add \eqref{eq:ds-before} and Lemma~\ref{lem:ds-cells}\ref{it:ds-cellb} and divide by the numbers of rows.
+The deleted rows change the product of these numbers by a factor of less than $1.01$, and $14\cdot1.01/0.020<750$.
+The constants below are $30720=1024\cdot30$ and $768000=1024\cdot750$.
+So in all cases that are not exceptional
+\[
+c(\mathcal T,\mathcal U)\le\frac{\Psi(\mathcal T,\mathcal U)}g,\qquad
+\Psi(\mathcal T,\mathcal U)=\frac{\Phi(\mathcal T,\mathcal U)+(220000+30720jk)\,d/g}{\Theta(\mathcal T)\Theta(\mathcal U)}+768000jk .
+\]
+
+\emph{Step 6: the choice.}
+We verify the conditions of Lemma~\ref{lem:ds-choice}, where we never retire a table.
+A cell has at most $1024$ vertices, and each of them lies in at most $7$ rows of a table.
+Each of the at most two tokens of a row lies in at most two rows of another table, and its edge lies in at most one.
+So one row conflicts with at most $5+7\cdot7\cdot1024=50181$ rows of another table.
+This is condition \ref{it:ds-row}, because each table has at least $2^{-48}g=2^{47}$ rows for $g=2^{95}$, and $50181\cdot4096d<2^{47}$.
+
+For condition \ref{it:ds-sum} we fix $\mathcal T$.
+By (i)--(iii) at most $21d+1+31$ tasks are exceptional for $\mathcal T$: a block of length at most $7$ has at most $1+6\cdot5=31$ forbidden values in the definition of compatible blocks.
+Together they contribute less than $0.001$.
+Since $\ell<2^{-35}g$, the other tasks contribute at most
+\begin{equation}\label{eq:ds-final}
+2^{-35}\Bigl(5\Psi(\mathcal T,\text{split})+\Psi(\mathcal T,\text{connect})+\Psi(\mathcal T,\text{fill})+35\max_{2\le k\le7}\frac{\Psi(\mathcal T,\text{insert }k)}k\Bigr).
+\end{equation}
+For the insertions we used $\sum_\nu f_0(k_\nu)\le(\sum_\nu k_\nu)\max_kf_0(k)/k$ again.
+Table~\ref{tab:ds-psi} lists upper bounds for the four terms.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+$\mathcal T$&Split&Connect&Fill&Insert\\
+\midrule
+split&$0.0031$&$0.0007$&$0.0002$&$0.0001$\\
+connect&$0.0031$&$0.0290$&$0.0080$&$0.0010$\\
+fill&$0.0009$&$0.0080$&$0.0052$&$0.0082$\\
+insert, length $2,\dots,7$&$0.0001$&$0.0002$&$0.0015$&$0.0474$\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds for the four terms in \eqref{eq:ds-final} with the factor $2^{-35}$, for all $g\ge2^{95}$.}
+\label{tab:ds-psi}
+\end{table}
+
+For example, if $\mathcal T$ and $\mathcal U$ connect, then
+\[
+2^{-35}\,\Psi(\mathcal T,\mathcal U)\approx2^{-35}\Bigl(\frac{7.5\beta^3\rho}{(0.18\beta^2\rho)^2}+768000\Bigr)
+=2^{-35}\Bigl(\frac{7.5\cdot90000}{0.18^2\cdot0.021}+768000\Bigr)<0.0290 .
+\]
+The sum of each line of Table~\ref{tab:ds-psi} is less than $0.06$, which is below $0.19$.
+So Lemma~\ref{lem:ds-choice} applies, and all tasks can be carried out.
+\end{proof}
+
+If $A$ is almost all of $G$, then the path must also visit the spare vertices that the tasks do not use.
+The next lemma prepares paths for this.
+In the application $Z$ is the set of the new vertices at the home edges of the tokens, and $U$ is the set of the vertices of $W\cup Z$ that the rest of the path visits.
+
+\begin{lemma}\label{lem:ds-fill}
+Let $W,Z\subseteq G$ be disjoint and nonempty, let $|W|\le0.0211g$, and let $W$ be divided into $f$ nonempty cells.
+Let $h=|Z|$ and $m=f+h$, and suppose that $m\le0.0000544g$ and $f\le0.45m$.
+Let $F_1\subseteq G\setminus(W\cup Z)$ be a set of forbidden vertices with $|F_1|\le0.030g$, and let $C_0$ be a set of forbidden colours with $|C_0|\le0.026g$.
+
+Then there are a set $O\subseteq G\setminus(W\cup Z\cup F_1)$ and finitely many triples $(o_i,o_i',C_i)$ such that the $o_i,o_i'$ are different vertices of $O$, the $C_i$ are disjoint sets of nonzero colours outside $C_0$, and the following holds.
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:ds-filla} Let $U\subseteq W\cup Z$ be a set of $h$ vertices with at most one vertex in each cell.
+Then there are disjoint paths from $o_i$ to $o_i'$, where the $i$-th path uses each colour of $C_i$ exactly once, such that all paths together visit exactly the vertices of $O\cup\bigl((W\cup Z)\setminus U\bigr)$.
+\item\label{it:ds-fillb} $\sum_i(|C_i|+2)\le4|W|+576m$.
+\end{enumerate}
+\end{lemma}
+
+The ends and the colours of the paths do not depend on $U$.
+So we can place these paths first and choose $U$ last.
+
+\begin{proof}
+\emph{The switch.}
+Let $q_1$ and $q_2$ be different vertices.
+For a vertex $x$, consider the two paths
+\[
+x\to q_1\to q_1+q_2-x\qquad\text{and}\qquad x\to q_2\to q_1+q_2-x .
+\]
+Both use the two colours $q_1-x$ and $q_2-x$, in different orders.
+So a \emph{switch} for $q_1$ and $q_2$ has fixed ends and fixed colours, and it visits exactly one of $q_1$ and $q_2$, as we like.
+
+\emph{The cells.}
+We add one new vertex, the \emph{tail}, at the end of each cell.
+Let $Q$ be the set of the $f$ tails.
+We write the vertices of each cell and then its tail in a line and place a switch between any two neighbours.
+This gives $|W|$ switches.
+We can choose any one vertex of the line and visit all others: the switches before it visit their left vertex, and the switches after it visit their right vertex.
+For example, in the line $w_1,w_2,w_3,q$ we omit $w_2$ if the three switches visit $w_1$, $w_3$ and $q$.
+
+Let $U$ be as in \ref{it:ds-filla}.
+In a cell that meets $U$ we omit the vertex of $U$, and in every other cell we omit the tail.
+Then the vertices of $Q\cup Z$ that we still have to visit are the tails of the cells that do not meet $U$ and the vertices of $Z\setminus U$.
+Their number is
+\[
+\bigl(f-|U\cap W|\bigr)+\bigl(h-|U\cap Z|\bigr)=f .
+\]
+So it remains to prepare paths that can visit any $f$ of the $m$ vertices in $Q\cup Z$.
+
+\emph{The lists.}
+We take a set $R$ of $m$ new vertices.
+We claim that there are $m+f$ lists of vertices of $R\cup Q\cup Z$, with a total length of at most $32m$ and at least $8$ entries each, with the following property.
+For every set $U'\subseteq Q\cup Z$ of $f$ vertices there is a bijection between the lists and the vertices of $R\cup U'$ that assigns to each list one of its entries.
+Entries may be repeated.
+Lists of this kind come from the work of Montgomery \cite{Mon19}.
+
+Each list gets $8$ random entries from $R$, and each vertex of $R\cup Q\cup Z$ is added to $10$ random lists.
+All choices are uniform and independent.
+The total length is $8(m+f)+20m\le31.6m$.
+By Hall's theorem \cite{Hall35} the bijection exists for every $U'$ if any $j$ lists contain together at least $j$ vertices of $R\cup U'$.
+
+Suppose that this fails for $j\le m/2$ lists.
+Then the $8j$ random entries of these lists lie in a set of $j$ vertices of $R$.
+Since $m+f\le1.45m<2m$, this happens for some $j$ lists with probability at most
+\[
+\binom{m+f}j\binom mj\Bigl(\frac jm\Bigr)^{8j}\le\Bigl(2\mathrm e^2\Bigl(\frac jm\Bigr)^6\Bigr)^j\le\Bigl(\frac{2\mathrm e^2}{64}\Bigr)^j .
+\]
+Suppose that it fails for $j>m/2$ lists, and let $i=m+f-j$ be the number of the other lists.
+Then at least $i+1$ of the $m+f$ vertices of $R\cup U'$ occur only in the $i$ other lists.
+This is impossible for $i=0$.
+For $i\ge1$ it has a probability of at most
+\[
+\binom{m+f}i\binom{2m}{i+1}\Bigl(\frac i{m+f}\Bigr)^{10(i+1)}\le\Bigl(2\mathrm e^2\Bigl(\frac i{m+f}\Bigr)^8\Bigr)^{i+1},\qquad\frac i{m+f}\le1-\frac{0.5}{1.45}.
+\]
+The sum of the first bound over $j\ge1$ and of the second bound over $i\ge1$ is less than $0.31+0.51<1$.
+So suitable lists exist.
+
+\emph{From lists to choices between three vertices.}
+Consider a list with $r\ge8$ entries.
+We take $r-2$ \emph{selectors} in a line and put one new vertex, a \emph{link}, between any two consecutive selectors.
+Each selector has three options.
+The first one has two entries of the list and the first link, the last one has the last link and two entries, and every other one has the link before it, one entry and the link after it.
+So each entry is an option once.
+Suppose that every selector visits exactly one of its options.
+We can visit any given entry and all links: the selector with this entry visits it, the selectors before it visit the link after them, and the selectors after it visit the link before them.
+We do this for every list and its vertex in the bijection.
+Then we visit all links, all vertices of $R$ and exactly the vertices of $U'$ in $Q\cup Z$.
+There are at most $32m$ selectors and at most $32m$ links.
+
+\emph{A selector.}
+Let $q_1,q_2,q_3$ be the options.
+We take a path with four edges that starts at a vertex $x$ and uses the colours $c_1$, $c_2$, $c_1+c_2$ and $c_3$ in one of three orders:
+\[
+\begin{array}{l|lllll}
+\text{order of the colours}&\multicolumn5{l}{\text{vertices minus }x}\\\hline
+c_1,\ c_2,\ c_3,\ c_1+c_2&0&\underline{c_1}&c_1+c_2&c_1+c_2+c_3&2c_1+2c_2+c_3\\
+c_1+c_2,\ c_3,\ c_1,\ c_2&0&c_1+c_2&c_1+c_2+c_3&\underline{2c_1+c_2+c_3}&2c_1+2c_2+c_3\\
+c_1+c_2,\ c_3,\ c_2,\ c_1&0&c_1+c_2&c_1+c_2+c_3&\underline{c_1+2c_2+c_3}&2c_1+2c_2+c_3
+\end{array}
+\]
+The three paths have the same ends and the same colours.
+They have four common vertices, and each of them has one underlined vertex that the other two do not visit.
+We add a switch for the $i$-th underlined vertex and the option $q_i$, for $i=1,2,3$.
+If the long path takes its $i$-th order, then the $i$-th switch must visit $q_i$, and the other two switches visit their underlined vertices.
+So the selector visits its $4+3$ vertices, the $6$ ends of its switches, and exactly one option.
+It consists of $4$ paths with $4+3\cdot2=10$ colours.
+
+\emph{The choice of vertices and colours.}
+We choose all new vertices one after another: first $Q$, $R$ and the links, then the selectors, then the switches in the cells.
+They must be distinct and avoid $F_1\cup W\cup Z$, and the colours must be distinct, nonzero and outside $C_0$.
+While we choose the selectors, we have to avoid at most
+\[
+0.030g+|W|+(34+13\cdot32)m<0.076g\text{ vertices}\qquad\text{and}\qquad0.026g+1+320m<0.044g\text{ colours.}
+\]
+For the long path of a selector we choose $x,c_1,c_2,c_3\in G$ uniformly at random.
+Each of its $7$ vertices and $4$ colours is uniformly distributed.
+The difference of any two of the vertices and of any two of the colours contains one of $c_1,c_2,c_3$ with the coefficient $\pm1$, so it is $0$ with probability $1/g$.
+So the choice fails with probability at most $7\cdot0.076+4\cdot0.044+27/g<1$.
+
+For a switch we choose $x$ uniformly at random.
+The two ends and the two colours are uniformly distributed, and the colours are different because $q_1\ne q_2$.
+The ends are equal if $2x=q_1+q_2$.
+If $2G=\{0\}$, this is impossible, because then $q_1+q_2=q_1-q_2\ne0$.
+Otherwise it has a probability of at most $1/2$.
+The switches in the cells need at most $2|W|$ further vertices and $2|W|$ further colours.
+So each choice of a switch fails with probability at most
+\[
+2\,(0.076+0.044+4\cdot0.0211)+\tfrac12<0.91 .
+\]
+
+Let $O$ be the set of all new vertices.
+Then \ref{it:ds-filla} holds.
+Each switch in a cell contributes $2+2$ to the sum in \ref{it:ds-fillb}, and each selector contributes $10+4\cdot2=18$.
+The sum is at most $4|W|+18\cdot32m$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:lg-dense}]
+If $s\ne0$, let $c_0=-s$ and $S=A$.
+If $s=0$, let $c_0$ be an element of $A$ and $S=A\setminus\{c_0\}$.
+In both cases $c_0+\sum S=0$.
+Put $N=|S|+1$.
+We look for a closed path with $N$ edges that contains the edge $0\to c_0$ and uses each element of $S$ once as the colour of another edge.
+If we delete the edge $0\to c_0$ in the case $s\ne0$, we get a path from $c_0$ to $0$, and its colours form a sequencing of $A$.
+In the case $s=0$ the closed path itself gives a sequencing of $A$.
+
+Since $0.87g\le|A|\le g-1$, we have $N\le g$, $g-N\le0.13g$ and $|S|\ge0.869g$.
+We distinguish two cases.
+\begin{itemize}
+\item In the \emph{tight case} $g-N<0.0211g$.
+Let $P$ be any set of $N$ vertices that contains $0$ and $c_0$.
+We construct a closed path with $N$ edges inside $P$.
+It has $N$ vertices, so it visits every vertex of $P$.
+\item In the \emph{loose case} $g-N\ge0.0211g$, and we put $P=G$.
+\end{itemize}
+Let $F=(G\setminus P)\cup\{0,c_0\}$.
+Then $|F|<0.0212g$.
+
+\emph{Step 1: the reserve.}
+Lemma~\ref{lem:ds-reserve} gives $E$, $X$, $y_x$, $z_x$ and $W$ with its cells.
+Let $h=3|X|$ be the number of token steps.
+We give each token $x$ a home edge $v\to w$ with a colour in $S$, and we reserve the three new vertices $v+x$, $w+x$ and $w+x+y_x$ of the insertion of $(x,y_x,z_x)$ at this edge.
+All these vertices must be distinct and avoid $F$, $W$ and the endpoints of $E$, and the colours of the home edges must be distinct and different from the colours of $E$ and the token steps.
+This is possible: we have to avoid at most $(0.0212+0.0211+0.008+5\cdot1.01\beta)g<0.051g$ vertices.
+We first choose $v$ such that $v$ and $v+x$ are allowed.
+Then at least $(0.869-0.004-4\cdot1.01\beta)g>0.864g$ colours are allowed for $v\to w$, and we choose one for which $w$, $w+x$ and $w+x+y_x$ are allowed.
+The vertices $w$, $w+x$ and $w+x+y_x$ are distinct because $(x,y_x,z_x)$ is a zero block, and at most four colours make one of them equal to $v$ or $v+x$.
+Let $Z$ be the set of the $h$ reserved vertices.
+
+\emph{Step 2: paths for the remaining spare vertices.}
+Only in the tight case we use Lemma~\ref{lem:ds-fill} for $W$ and $Z$.
+Let $f=\lceil|W|/1024\rceil$ and $m=f+h$.
+From $0.8\beta g\le|X|\le1.01\beta g$ we get $m\le0.0000543g$ and $f/m\le0.436$.
+The set $F_1$ consists of $F$ and the endpoints of $E$ and of the home edges, and it has at most $(0.0212+0.008+2.02\beta)g<0.030g$ elements.
+The set $C_0$ consists of $G\setminus S$, the colours of $E$ and of the home edges, and the token steps, and it has at most $(0.0212+0.004+4.04\beta)g<0.026g$ elements.
+The lemma gives \emph{absorbing paths}, whose ends and colours are fixed.
+
+\emph{Step 3: the base path.}
+We join the edge $0\to c_0$, the edges of $E$, the home edges and, in the tight case, the absorbing paths in any order to one path $\Pi$.
+Between two consecutive pieces we use a connection with two edges, whose colours are unused elements of $S$ and no token steps.
+Let $N_\Pi$ be the number of edges of $\Pi$, and let $M=N-N_\Pi-h$.
+This is the number of the elements of $S$ that are neither colours of $\Pi$ nor token steps.
+There are at most $1+\gamma g+|X|$ single edges, so in the tight case Lemma~\ref{lem:ds-fill}\ref{it:ds-fillb} gives
+\[
+\begin{aligned}
+g-M&=(g-N)+N_\Pi+h\\
+&\le0.0211g+\bigl(1+3\gamma g+3|X|\bigr)+4|W|+576m+3|X|\\
+&\le(0.0211+0.012+6.06\beta+0.0844+0.0314)g+1<0.149g .
+\end{aligned}
+\]
+In the loose case $g-M\le(0.13+0.012+6.06\beta)g+1<0.143g$.
+So we have at least $M>0.851g$ available colours for each connection.
+As in the proof of Lemma~\ref{lem:ds-short}, there are at least $2M-1.5g>0.202g$ pairs of different available colours with a given nonzero sum.
+Each pair gives another middle vertex.
+The middle vertex must avoid $G\setminus P$, the pieces, the earlier connections, $W$ and $Z$, and these are at most
+\[
+(g-N)+(N_\Pi+1)+|W|+h=g-M+1+|W|<0.171g
+\]
+vertices.
+So the connections exist.
+Let $u_0$ be the first and $v_0$ the last vertex of $\Pi$.
+
+\emph{Step 4: the other colours.}
+Let $\Omega$ be the set of the vertices of $P$ that are not in $W\cup Z$ and not on $\Pi$.
+In the tight case the absorbing paths visit exactly $|W|$ vertices of $W\cup Z$, for every choice of $U$.
+So
+\[
+|\Omega|=N-(|W|+h)-(N_\Pi+1-|W|)=M-1 .
+\]
+In the loose case $|\Omega|=g-(|W|+h)-(N_\Pi+1)\ge M-1$, because $|W|\le g-N$.
+
+We set aside one of the $M$ remaining colours and apply Lemma~\ref{lem:ds-pack}\ref{it:ds-packa} to the other $M-1$ colours and $\Omega$.
+This is possible, because $(g-M+1)/(M-1)<0.1751+10^{-6}<0.18$.
+Let $q$ be the number of the paths that we get, and let $\kappa$ be the number of the remaining colours that do not occur on them, including the one set aside.
+Then $q+1\le\ell$ and $\kappa\le\ell$.
+
+\emph{Step 5: the tasks.}
+We carry out the following tasks with Lemma~\ref{lem:ds-reserve}.
+\begin{enumerate}[label=(\arabic*)]
+\item We order the $q$ paths as in Lemma~\ref{lem:ds-order}\ref{it:ds-orderb}.
+We connect $v_0$ to the first path, each path to the next one, and the last path to $u_0$.
+These are $q+1$ connecting tasks, and each difference occurs at most $10d+1$ times.
+\item In the tight case we fill each vertex of $\Omega$ that is not on one of the $q$ paths.
+These paths have $M-\kappa$ edges and $M-\kappa+q$ vertices, so there are $q'=\kappa-q-1$ filling tasks.
+\item The connecting tasks use $2(q+1)$ tokens, and the $4(q+1)$ entries of their backward lists are still missing.
+Together with the $\kappa$ missing colours they are $\kappa+4(q+1)\le5\ell$ different elements.
+Their sum is $0$: we have built a closed path, and each token that fills a vertex or is still unused has the sum $0$.
+We order them as in Lemma~\ref{lem:ds-order}\ref{it:ds-ordera} and split each partial sum $t_i\ne0$ of Lemma~\ref{lem:ds-split}.
+Each $t$ occurs at most $10d$ times.
+\item The lists $\Lambda_i$ of Lemma~\ref{lem:ds-split} have at most $1+4+2=7$ entries.
+We divide them into zero blocks and insert these.
+Their total length is at most $35\ell$, and they have no common entries.
+\end{enumerate}
+So the assumptions of Lemma~\ref{lem:ds-reserve} hold.
+Finally we insert each token that is still unused at its home edge.
+
+\emph{Step 6: the result.}
+Every colour is now used once, and we have a closed walk that contains the edge $0\to c_0$.
+Its vertices outside $W\cup Z$ are distinct: they are the vertices of $\Pi$, the vertices of the $q$ paths and the filled vertices.
+Its vertices in $W\cup Z$ that are not on absorbing paths are distinct, and at most one of them lies in each cell.
+In the loose case we are done.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcc}
+\toprule
+&Inserted colours&New vertices\\
+\midrule
+$q+1$ connecting tasks&$0$&$q+1$\\
+$q'=\kappa-q-1$ filling tasks&$3q'$&$2q'$\\
+$k_0$ unused tokens&$3k_0$&$3k_0$\\
+inserted zero blocks&$\kappa+h-2(q+1)-3q'-3k_0$&$\kappa+h-2(q+1)-3q'-3k_0$\\
+\bottomrule
+\end{tabular}
+\caption{The new vertices in $W\cup Z$ in the tight case.
+The zero blocks contain the $\kappa$ missing colours and all $h$ token steps except for the $2(q+1)$ steps of the connections and the steps inserted in the two lines above it in the table.
+An inserted colour needs one new vertex, and in each filling task one of the three new vertices is the filled vertex in $\Omega$.}
+\label{tab:ds-count}
+\end{table}
+
+In the tight case let $U$ be the set of these vertices of $W\cup Z$.
+Table~\ref{tab:ds-count} counts them, where $k_0$ is the number of the tokens that are inserted at their home edges and $q'=\kappa-q-1$.
+The sum of its last column is
+\[
+(q+1)+2q'+3k_0+\bigl(\kappa+h-2(q+1)-3q'-3k_0\bigr)=\kappa+h-(q+1)-q'=h .
+\]
+So Lemma~\ref{lem:ds-fill}\ref{it:ds-filla} applies to $U$, and the absorbing paths visit exactly the other vertices of $W\cup Z$.
+We have a closed path that visits each vertex of $P$ once.
+\end{proof}
