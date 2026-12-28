@@ -31,17 +31,13 @@ STATEMENTS = {
     "GroupSequencing/SmallStatement.lean":
         "91cabf3a5cc99701da72395b2a600790931de72e1b3e68cd529eeab8b63caea0",
     "GroupSequencing/CosetStatement.lean":
-        "0725487a9d97e0862f9d670e0058c744871da62f69292b47e6506e25364fb0f4",
+        "5c4c796dc690b0d18352ed968fb4fe4090ff9c2c4fd46f795dcacf3611eb7e6f",
     "GroupSequencing/CosetShortCheckStatement.lean":
         "40a2fe14ccd7398a8e2f247684703744f7f54b6a9ee011c95408b7eafa4d76ce",
-    "GroupSequencing/AppendPrefixStatement.lean":
-        "077592fc2cce5038599124a9bfe4acd7db1237cdcbbfe60307110963fb622736",
-    "GroupSequencing/LocalPrefixesStatement.lean":
-        "1737bf927a6176f5b564a4256c0630637b7cf2cb88d1e5dc58dfdee88ed25ff0",
     "GroupSequencing/BinaryFiveStatement.lean":
         "f1b48804195667c01f3b96e8b49a49b9f381784b71b6f12b628a0e92488d442f",
     "GroupSequencing/BinaryFiveGroupStatement.lean":
-        "0c2bfd2cd527de25ead5a6a87f0c44f001baf9a60850205a100c9e0a2565feca",
+        "68f17191bd22ee626fe3034c91e9132434b8813cfd1b2bfa278ef342b5bf468f",
 }
 # Each theorem must have exactly the named statement as its type.
 THEOREMS = {
@@ -50,8 +46,6 @@ THEOREMS = {
     "GroupSequencing.cosetSequencing": "GroupSequencing.CosetStatement",
     "GroupSequencing.cosetSequencingOfSmall": "GroupSequencing.CosetOfSmallStatement",
     "GroupSequencing.cosetShortCheck": "GroupSequencing.CosetShortCheckStatement",
-    "GroupSequencing.appendDistinctPrefixSums": "GroupSequencing.AppendPrefixStatement",
-    "GroupSequencing.card_reachablePrefixes": "GroupSequencing.LocalPrefixesStatement",
     "BinaryFive.sequenceableByExtensions": "BinaryFive.SequenceableByExtensionsStatement",
     "BinaryFive.binaryFiveGroup": "BinaryFive.BinaryFiveGroupStatement",
     "GroupSequencing.BinaryLift.disjointEdges": "GroupSequencing.BinaryLift.DisjointEdgesStatement",

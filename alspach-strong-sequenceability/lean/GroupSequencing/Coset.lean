@@ -51,7 +51,7 @@ private theorem separators_sublist {G : Type*} (stages : List (List G × G)) (ta
     change (a.2 :: rest.map Prod.snd).Sublist (a.1 ++ a.2 :: interleave rest tail)
     exact (ih.cons_cons a.2).trans (List.sublist_append_right a.1 _)
 
-/-- Step 3 of the proof of Theorem B: weave at most `m + 1` kernel blocks around `ys`. -/
+/-- Step 3 of the proof of the coset theorem: weave at most `m + 1` kernel blocks around `ys`. -/
 private theorem weave_blocks {G Q : Type} [AddCommGroup G] [AddCommGroup Q] (f : G →+ Q)
     (c : Q) (K : Finset G) (ys : List G) (hK : ∀ x ∈ K, f x = 0) (hy : ∀ y ∈ ys, f y = c)
     (hn : ∀ j : ℕ, 0 < j → j ≤ ys.length → j • c ≠ 0) (blocks : List (List G))
@@ -87,7 +87,7 @@ private theorem weave_blocks {G Q : Type} [AddCommGroup G] [AddCommGroup Q] (f :
   rw [hflat] at hperm
   exact hperm.trans (hp.append_right ys)
 
-/-- Theorem B for a bound `s ≥ 2` on the sequenceable sets: Lemma 5.1 and
+/-- The coset theorem for a bound `s ≥ 2` on the sequenceable sets: Lemma 5.1 and
 Corollary 4.2 give at most `m + 1` kernel blocks, and Step 3 weaves them. -/
 private theorem coset_of_small {s : ℕ} (hs : 2 ≤ s)
     (small : ∀ {G : Type} [AddCommGroup G] [DecidableEq G] (A : Finset G),

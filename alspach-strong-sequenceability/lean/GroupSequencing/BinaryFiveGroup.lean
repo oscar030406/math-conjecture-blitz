@@ -2,7 +2,7 @@ import GroupSequencing.BinaryFiveGroupStatement
 import GroupSequencing.Certificates.BinaryFive
 
 /-!
-# Theorem A for `𝔽₂⁵`
+# The group `𝔽₂⁵` is strongly sequenceable
 
 The certificate of `Certificates.BinaryFive` passes `Cert.check`, so every set of
 nonzero vectors of `𝔽₂⁵` is sequenceable.

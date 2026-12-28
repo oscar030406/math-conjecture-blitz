@@ -6,7 +6,7 @@ Orderings and relabellings are packed in base 8 (each digit plus one). A table i
 a balanced search tree by key. The tables for k <= 6 share one module. The table
 for k = 7 is split into parts, and one module checks the parts one after another.
 
-binary_five.json (Theorem A for F_2^5): see binary_five().
+binary_five.json (all subsets of F_2^5): see binary_five().
 
 Usage: python scripts/lean_certificates.py [--check]
 """
